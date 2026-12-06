@@ -55,6 +55,8 @@ ok(p["favorites"] == fav[:2] and p["ui"] == {"sidebar_open": True, "palette": "r
 print("== la page du selecteur dans l'onglet et le panneau")
 doc = m.cpk_doc()
 ok("<link rel" not in doc and "<script src=" not in doc and doc.count("<!--CPK-HEAD-->") == 1, "page d'Orca d'un seul morceau")
+ok(doc.count("function munchVariants(") == 1 and doc.count("munchVariants(visible.length)") == 2 and ".saved-swatch.variant" in doc,
+   "variantes de la couleur en cours dans les places libres (0.13.1)")
 ok("ColorPickerModel" in doc and "ColorPickerPalettes" in doc and 'id="paletteCombo"' in doc and "RAL" in doc, "fichiers d'Orca tels quels")
 page, panel = m.page_html("fr"), m.panel_html("fr")
 for name, h in (("onglet", page), ("panneau", panel)):

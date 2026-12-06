@@ -1,5 +1,11 @@
 # Historique des versions — Munch-3MF (anciennement Mange-3MF)
 
+## 0.13.1 — 06/12/2026
+
+- **Variantes proposées** (demandé par Dragg : « il faut proposer des variantes ») : dans le sélecteur de couleur, les places libres des couleurs gardées proposent des variantes de la couleur en cours : 8 plus foncées et plus claires, puis moins ou plus saturées et des teintes voisines (pour un gris : d'autres gris). Elles sont rondes (tes couleurs gardées restent carrées) et suivent la couleur choisie ; un clic en prend une, comme une couleur de la liste. Une couleur gardée prend la place d'une variante.
+- C'est le seul ajout de Munch-3MF au code du sélecteur d'Orca (fait au moment de mettre la page dans le plugin, `_CPK_VARIANTS_JS` ; les fichiers d'Orca restent tels quels).
+- Tests : 1107 vérifications ; `check_0130.py` vérifie les variantes (rondes, différentes, un clic la prend, une place de moins après une couleur gardée).
+
 ## 0.13.0 — 06/12/2026
 
 - **Le sélecteur de couleur d'OrcaSlicer** (demandé par Dragg avec une capture de celui d'Orca : « reprend ça ») : un clic sur la pastille de couleur d'un filament ouvre maintenant le même sélecteur que dans Orca, à la place de la palette de 24 couleurs : listes **Couleurs de base**, **Palette Orca** et **RAL Classic** (et **Dégradés**) avec recherche, spectre et curseur de saturation, hex, opacité, H / S / L et R / V / B, couleur d'origine, **couleurs gardées** (l'étoile : 16 places, retenues entre deux ouvertures), **pipette** (là où la page peut prendre une couleur de l'écran), OK / Annuler / Échap. Volet des listes et liste choisie retenus, comme dans Orca.

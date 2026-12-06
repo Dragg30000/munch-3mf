@@ -55,13 +55,21 @@ fs.mkdirSync(outDir, { recursive: true });
   await page.screenshot({ path: path.join(outDir, 'onglet_selecteur.png') });
   const ib = await page.$eval('.cpk .cpkw', e => { const r = e.getBoundingClientRect(); return [r.x, r.y, r.width, r.height]; });
   await page.screenshot({ path: path.join(outDir, '13_palette.png'), clip: { x: ib[0] - 1, y: ib[1] - 1, width: ib[2] + 2, height: ib[3] + 2 } });
+  // variantes de la couleur en cours dans les places libres (0.13.1) : rondes, 16 au plus, un clic la prend
+  const vars = await f.$$eval('#userColors .saved-swatch.variant', x => x.map(e => [e.title, getComputedStyle(e).borderRadius]));
+  if (vars.length < 12 || vars.length > 16 || vars.some(v => !/^#[0-9A-F]{6}$/.test(v[0]) || v[1] !== '50%') || new Set(vars.map(v => v[0])).size !== vars.length) fail('variantes proposees', vars);
+  await page.screenshot({ path: path.join(outDir, 'onglet_variantes.png') });
+  await f.click('#userColors .saved-swatch.variant >> nth=2');
+  if ((await f.inputValue('#hexInput')).toUpperCase() !== vars[2][0].slice(1) + 'FF') fail('variante choisie', [await f.inputValue('#hexInput'), vars[2]]);
+  await f.click('#palette .color-item:nth-child(2)');
   // couleur gardee (l'etoile)
   await page.evaluate(() => { window.__sent.length = 0; });
   await f.click('#colorPreview');
   s = await page.evaluate(() => window.__sent);
   const fav = s.find(m => m.command === 'cpk_fav');
   if (!fav || fav.favorites[0].colors[0] !== '#FF8000FF') fail('couleur gardee envoyee au plugin', s);
-  if (await f.$$eval('#userColors .saved-swatch:not(.empty)', x => x.length) !== 1) fail('couleur gardee affichee');
+  if (await f.$$eval('#userColors .saved-swatch:not(.empty):not(.variant)', x => x.length) !== 1) fail('couleur gardee affichee');
+  if (await f.$$eval('#userColors .saved-swatch.variant', x => x.length) !== Math.min(vars.length, 15)) fail('une place de moins pour les variantes');
   await page.evaluate(() => { window.__sent.length = 0; });
   await f.click('#confirmBtn');
   await page.waitForSelector('.cpk', { state: 'detached' });
@@ -72,7 +80,7 @@ fs.mkdirSync(outDir, { recursive: true });
   if (!plan || plan.files[0].slots[1].color !== '#FF8000') fail('plan envoye avec la couleur', s);
   // degrade
   f = await open(page, pick, false);
-  if (await f.$$eval('#userColors .saved-swatch:not(.empty)', x => x.length) !== 1) fail('couleurs gardees a la reouverture');
+  if (await f.$$eval('#userColors .saved-swatch:not(.empty):not(.variant)', x => x.length) !== 1) fail('couleurs gardees a la reouverture');
   if (!(await f.isVisible('#palettePanel.open'))) fail('volet reste ouvert');
   await f.click('#modeControls .switch-slider');
   await f.click('#gradientAdd');

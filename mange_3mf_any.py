@@ -5,7 +5,7 @@
 # name = "Munch-3MF (Snapmaker U1)"
 # description = "Tab that converts any 3MF (MakerWorld / Bambu Studio, PrusaSlicer / Printables, Snapmaker Orca, other Orca forks) into an OrcaSlicer project for your printer (Snapmaker U1, Bambu Lab, Prusa, Flashforge, Creality, Anycubic, Elegoo, Qidi...): exactly the model's colors, painting and plates kept, with your own settings. In all 23 languages of OrcaSlicer."
 # author = "Dragg avec son ami Claude"
-# version = "0.13.0"
+# version = "0.13.1"
 # ///
 """Munch-3MF - convertit un 3MF d'un autre logiciel en projet OrcaSlicer pour ton imprimante.
 
@@ -60,7 +60,7 @@ try:
 except ImportError:  # tests hors d'OrcaSlicer
     orca = None
 
-VERSION = "0.13.0"
+VERSION = "0.13.1"
 PLUGIN_NAME = "Munch-3MF"
 
 # --------------------------------------------------------------------------- fichiers du 3MF
@@ -15063,6 +15063,9 @@ def cpk_doc():
     h = h.replace('<script src="palettes.js"></script><script src="colorpicker-model.js"></script><script src="colorpicker.js"></script>',
                   "<script>" + CPK_PALETTES_JS + "</script><script>" + CPK_COLORPICKER_MODEL_JS + "</script><script>"
                   + CPK_COLORPICKER_JS + "</script>")
+    h = h.replace(_CPK_EMPTY_SLOT, _CPK_VARIANT_SLOT, 1)      # variantes dans les places libres (0.13.1)
+    h = h.replace(_CPK_DRAW_FAV, _CPK_VARIANTS_JS + _CPK_DRAW_FAV, 1)
+    h = h.replace(_CPK_RENDER_END, "    updateIndicator(hsl);\n    updateConfirm();\n    drawFavorites();\n  }", 1)
     h = h.replace("<head>", "<head><!--CPK-HEAD-->", 1)
     assert "<link rel" not in h and "<script src=" not in h
     return h
@@ -15078,8 +15081,38 @@ def _cpk_global_css():
     end = css.index("}\n}", a)
     return css[:a] + ':root[data-orca-theme="dark"] {' + css[a + len(head):end] + "}" + css[end + 3:]
 
+
+# Seul ajout de Munch-3MF au code du selecteur (0.13.1, demande de Dragg : « il faut proposer des variantes ») :
+# les places libres des couleurs gardees proposent des variantes de la couleur en cours (rondes, pour ne pas les
+# confondre avec tes couleurs gardees, carrees) : plus foncees et plus claires, puis moins / plus saturees et
+# teintes voisines (un gris : d'autres gris). Un clic la prend ; les variantes suivent la couleur choisie.
+_CPK_EMPTY_SLOT = 'else { swatch.classList.add("empty"); swatch.disabled = true; }'
+_CPK_VARIANT_SLOT = (
+    'else if (munchVariants(visible.length)[index - visible.length]) {\n'
+    '        const hex = munchVariants(visible.length)[index - visible.length];\n'
+    '        setSwatch(swatch, {type: "solid", colors: [hex]}); swatch.classList.add("variant"); swatch.title = hex;\n'
+    '        swatch.addEventListener("click", () => { if (model.setHex(state, hex)) render(true); });\n'
+    '      } else { swatch.classList.add("empty"); swatch.disabled = true; }'
+)
+_CPK_DRAW_FAV = "  function drawFavorites() {"
+_CPK_RENDER_END = "    updateIndicator(hsl);\n    updateConfirm();\n  }"
+_CPK_VARIANTS_JS = (
+    "  // Munch-3MF (0.13.1) : variantes de la couleur en cours (redessinees a chaque changement de couleur)\n"
+    "  function munchVariants(used) {\n"
+    "    const base = model.activeColor(state); if (!base) return [];\n"
+    "    const [h, s, l] = model.rgbToHsl(base[0], base[1], base[2]), grey = s < 8, out = [], own = model.toHex(base).slice(0, 7);\n"
+    "    const add = (hh, ss, ll) => { const x = model.toHex(model.hslToRgb(hh, Math.max(0, Math.min(100, ss)), Math.max(4, Math.min(96, ll)))).slice(0, 7);\n"
+    "      if (x !== own && !out.includes(x)) out.push(x); };\n"
+    "    for (const d of [-32, -24, -16, -8, 8, 16, 24, 32]) add(h, s, l + d);\n"
+    "    if (grey) for (const d of [-28, -20, -12, -4, 4, 12, 20, 28]) add(h, s, l + d);\n"
+    "    else { for (const d of [-40, -20]) add(h, s + d, l); for (const d of [-24, -12, 12, 24]) add(h + d, s, l); for (const d of [20, 40]) add(h, s + d, l); }\n"
+    "    return out.slice(0, Math.max(0, FAVORITE_SLOTS - used));\n"
+    "  }\n"
+)
+
+
 # Dans le cadre de Munch-3MF : pas de marge autour, fond du theme d'Orca.
-_CPK_EXTRA_CSS = "\nhtml,body{margin:0}\n"
+_CPK_EXTRA_CSS = "\nhtml,body{margin:0}\n.saved-swatch.variant{border-radius:50%}\n"
 
 
 def cpk_strings(lang):
