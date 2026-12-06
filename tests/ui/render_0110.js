@@ -66,9 +66,13 @@ const S = 1.5;  // deviceScaleFactor
   await pg.selectOption('#tplEdit select[data-ep="1"]', String(jayo));
   f = await form(pg);
   if (f.cols[1] != '#FF6A13') fail('profil choisi : sa couleur va sur la bobine', f);
+  // selecteur de couleur d'Orca (0.13.0) : textes demandes au plugin, couleur tapee, OK
   await pg.click('#tplEdit input.pick[data-eh="3"]');
-  if (!(await pg.$('.pal'))) fail('palette sur la couleur de T4');
-  await pg.click('.pal .palc[data-c="#0056B8"]');
+  await pg.evaluate(m => window.__recv(m), load('cpk.json'));
+  const cf = await (await pg.waitForSelector('.cpk:not(.wait) iframe')).contentFrame();
+  await cf.fill('#hexInput', '0056B8FF');
+  await cf.click('#confirmBtn');
+  await pg.waitForSelector('.cpk', { state: 'detached' });
   await pg.selectOption('#edProc', 'PLA - U1 - 0.12 Fin');
   await pg.selectOption('#edBed', 'Textured PEI Plate');
   f = await form(pg);

@@ -1,5 +1,13 @@
 # Historique des versions — Munch-3MF (anciennement Mange-3MF)
 
+## 0.13.0 — 06/12/2026
+
+- **Le sélecteur de couleur d'OrcaSlicer** (demandé par Dragg avec une capture de celui d'Orca : « reprend ça ») : un clic sur la pastille de couleur d'un filament ouvre maintenant le même sélecteur que dans Orca, à la place de la palette de 24 couleurs : listes **Couleurs de base**, **Palette Orca** et **RAL Classic** (et **Dégradés**) avec recherche, spectre et curseur de saturation, hex, opacité, H / S / L et R / V / B, couleur d'origine, **couleurs gardées** (l'étoile : 16 places, retenues entre deux ouvertures), **pipette** (là où la page peut prendre une couleur de l'écran), OK / Annuler / Échap. Volet des listes et liste choisie retenus, comme dans Orca.
+- C'est la page même du sélecteur d'OrcaSlicer 2.5.3 (ses fichiers tels quels, licence AGPL-3.0, combinés à Munch-3MF selon l'article 13 de la GPL-3.0), avec les textes de la traduction d'Orca dans les 23 langues (noms des couleurs compris). Elle suit le thème clair ou sombre d'Orca. Dans le panneau de Préparer, elle est réduite pour tenir dans sa largeur.
+- **Uni / Dégradé, comme Orca** (choix de Dragg) : un filament peut être en dégradé de 2 à 7 couleurs (soie bicolore, arc-en-ciel…). La pastille montre le dégradé, et le projet converti l'écrit comme Orca (`filament_colour` = la première couleur, `filament_multi_colour` = toutes, `filament_colour_type` = 0) : Orca dessine la bobine en dégradé. Une couleur transparente (opacité) est gardée en `#RRGGBBAA`, comme Orca.
+- Un filament en dégradé dans le 3MF de l'auteur (MakerWorld, Orca) reste en dégradé dans le projet converti, et sa pastille le montre. Aussi dans la fenêtre « Modifier » des réglages mémorisés.
+- Tests : 1106 vérifications, dont `test_picker.py` (nouveau, remplace `test_palette.py`) ; dans Chrome, `check_0130.py` (nouveau, remplace `check_092.py`) ouvre le sélecteur dans l'onglet et le panneau ; `check_0110.py` choisit la couleur d'une tête avec le sélecteur ; les autres vérifications dans Chrome passent toujours. Capture `13_palette` refaite (le sélecteur).
+
 ## 0.12.0 — 06/12/2026
 
 - **Réglages de l'auteur au choix** (demandé par Dragg : « voir l'option pour garder les réglages qualité, solidité et vitesse du 3MF ») : sous les couleurs, trois cases **« Garder la qualité de l'auteur »**, **« Garder la solidité de l'auteur »**, **« Garder la vitesse de l'auteur »**, une par onglet du profil d'impression d'Orca (Qualité, Solidité, Vitesse). Chaque case montre l'essentiel, chez l'auteur et chez toi : hauteur de couche ; parois et remplissage ; vitesse des parois et du remplissage. Décochées (par défaut), c'est ton profil d'impression, comme avant.

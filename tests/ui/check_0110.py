@@ -73,6 +73,7 @@ def prepare(lang):
     conv = m.Converter()
     p1s_state = dict(after, saved=dict(conv.template_summary(p1s), target=True), printers=[dict(conv.template_summary(p1s), target=True)])
     data = os.path.join(tmp, "data"); os.makedirs(data)
+    json.dump(sys.modules["mange_3mf_any"].cpk_payload(), open(os.path.join(data, "cpk.json"), "w"))   # selecteur (0.13.0)
     for name, obj in (("state.json", state), ("edit.json", edit), ("done.json", done), ("after.json", after),
                       ("p1s_state.json", p1s_state), ("p1s_edit.json", p1s_edit)):
         json.dump(obj, open(os.path.join(data, name), "w"))

@@ -18,7 +18,7 @@ TESTS = [
     ("test_printers.py", "toutes les imprimantes (vrais profils d'Orca) : familles, emplacements, purge, réglages par imprimante"),
     ("test_merge.py", "fusion de couleurs : deux couleurs du modèle sur un filament, conversion, alertes, choix gardés"),
     ("test_preview.py", "aperçu des couleurs : vignettes de chaque plaque envoyées à la page, limites, PrusaSlicer"),
-    ("test_palette.py", "palette de couleurs : la même dans l'onglet et le panneau, couleurs, texte dans les 23 langues"),
+    ("test_picker.py", "sélecteur de couleur d'Orca : couleurs complètes (dégradé, transparence), textes d'Orca, page, conversion"),
     ("test_mix.py", "mélange de filaments : calcul d'Orca, plan, réglages écrits, règles d'Orca, refus, onglet et panneau"),
     ("test_edit.py", "réglages modifiés dans la fenêtre : buse, filament et couleur des têtes, profil d'impression, plaque"),
     ("test_author.py", "réglages de l'auteur : Qualité, Solidité, Vitesse gardées au choix, vitesses plafonnées, PrusaSlicer"),

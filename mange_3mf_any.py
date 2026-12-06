@@ -5,7 +5,7 @@
 # name = "Munch-3MF (Snapmaker U1)"
 # description = "Tab that converts any 3MF (MakerWorld / Bambu Studio, PrusaSlicer / Printables, Snapmaker Orca, other Orca forks) into an OrcaSlicer project for your printer (Snapmaker U1, Bambu Lab, Prusa, Flashforge, Creality, Anycubic, Elegoo, Qidi...): exactly the model's colors, painting and plates kept, with your own settings. In all 23 languages of OrcaSlicer."
 # author = "Dragg avec son ami Claude"
-# version = "0.12.0"
+# version = "0.13.0"
 # ///
 """Munch-3MF - convertit un 3MF d'un autre logiciel en projet OrcaSlicer pour ton imprimante.
 
@@ -50,6 +50,7 @@ import os
 import struct
 import re
 import threading
+import zlib
 import time
 import zipfile
 import xml.etree.ElementTree as ET
@@ -59,7 +60,7 @@ try:
 except ImportError:  # tests hors d'OrcaSlicer
     orca = None
 
-VERSION = "0.12.0"
+VERSION = "0.13.0"
 PLUGIN_NAME = "Munch-3MF"
 
 # --------------------------------------------------------------------------- fichiers du 3MF
@@ -315,7 +316,6 @@ TEXTS = {
         "pv_zoom": "Voir en grand",
         "pv_note": "Aperçu fait sur la vignette du modèle : proche de la vraie pièce, pas exact.",
         "pv_note2": "Aperçu dessiné par Munch-3MF à partir des pièces du modèle : couleurs justes, rendu simplifié.",
-        "pal_custom": "Personnalisé…",
         "mix_btn": "Mélange",
         "mix_btn_t": "Faire cette couleur avec un mélange de tes filaments (couches qui alternent)",
         "mix_title": "Mélange pour « {0} »",
@@ -716,7 +716,6 @@ TEXTS = {
         "pv_zoom": "View larger",
         "pv_note": "Preview made from the model's thumbnail: close to the real print, not exact.",
         "pv_note2": "Preview drawn by Munch-3MF from the model's parts: right colors, simplified rendering.",
-        "pal_custom": "Custom…",
         "mix_btn": "Mix",
         "mix_btn_t": "Make this color by mixing your filaments (alternating layers)",
         "mix_title": "Mix for “{0}”",
@@ -1112,7 +1111,6 @@ TEXTS = {
         "pv_zoom": "Größer anzeigen",
         "pv_note": "Vorschau aus dem Vorschaubild des Modells: nah am echten Druck, nicht exakt.",
         "pv_note2": "Vorschau von Munch-3MF aus den Teilen des Modells gezeichnet: richtige Farben, vereinfachte Darstellung.",
-        "pal_custom": "Eigene Farbe…",
         "mix_btn": "Mischen",
         "mix_btn_t": "Diese Farbe aus deinen Filamenten mischen (abwechselnde Schichten)",
         "mix_title": "Mischung für „{0}“",
@@ -1509,7 +1507,6 @@ TEXTS = {
         "pv_zoom": "Ver en grande",
         "pv_note": "Vista previa hecha con la miniatura del modelo: parecida a la pieza real, no exacta.",
         "pv_note2": "Vista previa dibujada por Munch-3MF a partir de las piezas del modelo: colores correctos, dibujo simplificado.",
-        "pal_custom": "Personalizado…",
         "mix_btn": "Mezcla",
         "mix_btn_t": "Hacer este color mezclando tus filamentos (capas alternas)",
         "mix_title": "Mezcla para «{0}»",
@@ -1907,7 +1904,6 @@ TEXTS = {
         "pv_zoom": "Vedi più grande",
         "pv_note": "Anteprima fatta sulla miniatura del modello: vicina al pezzo reale, non esatta.",
         "pv_note2": "Anteprima disegnata da Munch-3MF a partire dalle parti del modello: colori giusti, resa semplificata.",
-        "pal_custom": "Personalizzato…",
         "mix_btn": "Miscela",
         "mix_btn_t": "Ottieni questo colore mescolando i tuoi filamenti (strati alternati)",
         "mix_title": "Miscela per «{0}»",
@@ -2303,7 +2299,6 @@ TEXTS = {
         "pv_zoom": "Mostra-ho més gran",
         "pv_note": "Previsualització feta amb la miniatura del model: propera a la peça real, no exacta.",
         "pv_note2": "Previsualització dibuixada per Munch-3MF a partir de les peces del model: colors correctes, dibuix simplificat.",
-        "pal_custom": "Personalitzat…",
         "mix_btn": "Barreja",
         "mix_btn_t": "Fes aquest color barrejant els teus filaments (capes alternes)",
         "mix_title": "Barreja per a «{0}»",
@@ -2705,7 +2700,6 @@ TEXTS = {
         "pv_zoom": "Zobrazit větší",
         "pv_note": "Náhled podle miniatury modelu: blízko skutečnému výtisku, ne přesně.",
         "pv_note2": "Náhled nakreslený Munch-3MF z dílů modelu: správné barvy, zjednodušené vykreslení.",
-        "pal_custom": "Vlastní…",
         "mix_btn": "Míchání",
         "mix_btn_t": "Udělat tuto barvu smícháním tvých filamentů (střídající se vrstvy)",
         "mix_title": "Míchání pro „{0}“",
@@ -3100,7 +3094,6 @@ TEXTS = {
         "pv_zoom": "Ikusi handiago",
         "pv_note": "Ereduaren miniaturarekin egindako aurrebista: benetako piezaren antzekoa, ez zehatza.",
         "pv_note2": "Munch-3MF-k ereduaren piezetatik marraztutako aurrebista: kolore zuzenak, marrazki sinplifikatua.",
-        "pal_custom": "Pertsonalizatua…",
         "mix_btn": "Nahasketa",
         "mix_btn_t": "Kolore hau zure filamentuak nahastuz egin (geruza txandakatuak)",
         "mix_title": "«{0}» kolorearen nahasketa",
@@ -3509,7 +3502,6 @@ TEXTS = {
         "pv_zoom": "Nagyobb nézet",
         "pv_note": "Előnézet a modell bélyegképe alapján: közel áll a valódi nyomathoz, de nem pontos.",
         "pv_note2": "A Munch-3MF által a modell részeiből rajzolt előnézet: helyes színek, egyszerűsített megjelenítés.",
-        "pal_custom": "Egyéni…",
         "mix_btn": "Keverés",
         "mix_btn_t": "Ez a szín a filamentjeid keverésével (váltakozó rétegek)",
         "mix_title": "Keverék ehhez: „{0}”",
@@ -3912,7 +3904,6 @@ TEXTS = {
         "pv_zoom": "拡大して見る",
         "pv_note": "モデルのサムネイルから作ったプレビュー：実物に近いですが、正確ではありません。",
         "pv_note2": "Munch-3MF がモデルのパーツから描いたプレビュー：色は正確、描画は簡略化されています。",
-        "pal_custom": "カスタム…",
         "mix_btn": "ミックス",
         "mix_btn_t": "手持ちのフィラメントを混ぜてこの色を作る（層を交互に重ねる）",
         "mix_title": "「{0}」のミックス",
@@ -4308,7 +4299,6 @@ TEXTS = {
         "pv_zoom": "크게 보기",
         "pv_note": "모델 썸네일로 만든 미리보기: 실제 출력물과 비슷하지만 정확하지는 않습니다.",
         "pv_note2": "Munch-3MF가 모델의 파트로 그린 미리보기: 색은 정확하고, 그림은 단순화되어 있습니다.",
-        "pal_custom": "사용자 지정…",
         "mix_btn": "혼합",
         "mix_btn_t": "가진 필라멘트를 섞어 이 색을 만들기 (번갈아 쌓는 레이어)",
         "mix_title": "'{0}' 혼합",
@@ -4701,7 +4691,6 @@ TEXTS = {
         "pv_zoom": "Rodyti didesnį",
         "pv_note": "Peržiūra pagal modelio miniatiūrą: artima tikram spaudiniui, bet ne tiksli.",
         "pv_note2": "Munch-3MF nupiešta peržiūra pagal modelio dalis: spalvos teisingos, vaizdas supaprastintas.",
-        "pal_custom": "Kita spalva…",
         "mix_btn": "Maišymas",
         "mix_btn_t": "Gauti šią spalvą maišant tavo gijas (pakaitiniai sluoksniai)",
         "mix_title": "Maišymas spalvai „{0}“",
@@ -5101,7 +5090,6 @@ TEXTS = {
         "pv_zoom": "Groter bekijken",
         "pv_note": "Voorbeeld gemaakt van de miniatuur van het model: dicht bij de echte print, niet exact.",
         "pv_note2": "Voorbeeld getekend door Munch-3MF op basis van de onderdelen van het model: juiste kleuren, vereenvoudigde weergave.",
-        "pal_custom": "Aangepast…",
         "mix_btn": "Mengen",
         "mix_btn_t": "Deze kleur maken door je filamenten te mengen (afwisselende lagen)",
         "mix_title": "Menging voor ‘{0}’",
@@ -5503,7 +5491,6 @@ TEXTS = {
         "pv_zoom": "Powiększ",
         "pv_note": "Podgląd na podstawie miniatury modelu: zbliżony do prawdziwego wydruku, ale nie dokładny.",
         "pv_note2": "Podgląd narysowany przez Munch-3MF na podstawie części modelu: kolory prawidłowe, uproszczony rysunek.",
-        "pal_custom": "Własny…",
         "mix_btn": "Mieszanie",
         "mix_btn_t": "Uzyskaj ten kolor, mieszając swoje filamenty (naprzemienne warstwy)",
         "mix_title": "Mieszanka dla „{0}”",
@@ -5900,7 +5887,6 @@ TEXTS = {
         "pv_zoom": "Ver maior",
         "pv_note": "Prévia feita a partir da miniatura do modelo: próxima da peça real, não exata.",
         "pv_note2": "Prévia desenhada pelo Munch-3MF a partir das peças do modelo: cores certas, desenho simplificado.",
-        "pal_custom": "Personalizado…",
         "mix_btn": "Mistura",
         "mix_btn_t": "Fazer esta cor misturando seus filamentos (camadas alternadas)",
         "mix_title": "Mistura para “{0}”",
@@ -6297,7 +6283,6 @@ TEXTS = {
         "pv_zoom": "Увеличить",
         "pv_note": "Предпросмотр по миниатюре модели: близко к настоящей печати, но не точно.",
         "pv_note2": "Предпросмотр нарисован Munch-3MF по деталям модели: цвета верные, изображение упрощённое.",
-        "pal_custom": "Свой цвет…",
         "mix_btn": "Смешать",
         "mix_btn_t": "Получить этот цвет, смешав твои филаменты (чередующиеся слои)",
         "mix_title": "Смесь для «{0}»",
@@ -6691,7 +6676,6 @@ TEXTS = {
         "pv_zoom": "Visa större",
         "pv_note": "Förhandsvisning gjord från modellens miniatyrbild: nära den riktiga utskriften, inte exakt.",
         "pv_note2": "Förhandsvisning ritad av Munch-3MF utifrån modellens delar: rätt färger, förenklad bild.",
-        "pal_custom": "Anpassad…",
         "mix_btn": "Blanda",
         "mix_btn_t": "Gör den här färgen genom att blanda dina filament (växlande lager)",
         "mix_title": "Blandning för ”{0}”",
@@ -7086,7 +7070,6 @@ TEXTS = {
         "pv_zoom": "ดูภาพใหญ่",
         "pv_note": "ภาพตัวอย่างจากภาพย่อของโมเดล: ใกล้เคียงชิ้นงานจริง แต่ไม่ตรงทั้งหมด",
         "pv_note2": "ภาพตัวอย่างที่ Munch-3MF วาดจากชิ้นส่วนของโมเดล: สีถูกต้อง แต่ภาพเรียบง่ายกว่า",
-        "pal_custom": "กำหนดเอง…",
         "mix_btn": "ผสม",
         "mix_btn_t": "ทำสีนี้โดยผสมเส้นพลาสติกของคุณ (ชั้นสลับกัน)",
         "mix_title": "การผสมสำหรับ “{0}”",
@@ -7467,7 +7450,6 @@ TEXTS = {
         "pv_zoom": "Büyük göster",
         "pv_note": "Modelin küçük resminden yapılan önizleme: gerçek baskıya yakın, ama tam değil.",
         "pv_note2": "Munch-3MF'in modelin parçalarından çizdiği önizleme: renkler doğru, görüntü basitleştirilmiş.",
-        "pal_custom": "Özel…",
         "mix_btn": "Karışım",
         "mix_btn_t": "Bu rengi filamentlerini karıştırarak yap (dönüşümlü katmanlar)",
         "mix_title": "“{0}” için karışım",
@@ -7865,7 +7847,6 @@ TEXTS = {
         "pv_zoom": "Збільшити",
         "pv_note": "Попередній перегляд за мініатюрою моделі: близько до справжнього друку, але не точно.",
         "pv_note2": "Попередній перегляд, намальований Munch-3MF за деталями моделі: кольори правильні, зображення спрощене.",
-        "pal_custom": "Свій колір…",
         "mix_btn": "Змішати",
         "mix_btn_t": "Отримати цей колір, змішавши твої філаменти (шари по черзі)",
         "mix_title": "Суміш для «{0}»",
@@ -8261,7 +8242,6 @@ TEXTS = {
         "pv_zoom": "Xem lớn hơn",
         "pv_note": "Bản xem trước làm từ ảnh thu nhỏ của mô hình: gần giống bản in thật, nhưng không chính xác.",
         "pv_note2": "Bản xem trước do Munch-3MF vẽ từ các phần của mô hình: màu đúng, hình vẽ đơn giản hóa.",
-        "pal_custom": "Tùy chỉnh…",
         "mix_btn": "Trộn",
         "mix_btn_t": "Tạo màu này bằng cách trộn các filament của bạn (các lớp xen kẽ)",
         "mix_title": "Trộn cho “{0}”",
@@ -8654,7 +8634,6 @@ TEXTS = {
         "pv_zoom": "放大查看",
         "pv_note": "根据模型缩略图生成的预览：接近实际打印效果，但不完全准确。",
         "pv_note2": "由 Munch-3MF 根据模型的零件绘制的预览：颜色准确，画面经过简化。",
-        "pal_custom": "自定义…",
         "mix_btn": "混色",
         "mix_btn_t": "用你的耗材混出这个颜色（层层交替）",
         "mix_title": "“{0}”的混色",
@@ -9033,7 +9012,6 @@ TEXTS = {
         "pv_zoom": "放大檢視",
         "pv_note": "根據模型縮圖產生的預覽：接近實際列印效果，但不完全準確。",
         "pv_note2": "由 Munch-3MF 根據模型的零件繪製的預覽：顏色準確，畫面經過簡化。",
-        "pal_custom": "自訂…",
         "mix_btn": "混色",
         "mix_btn_t": "用你的線材混出這個顏色（層層交替）",
         "mix_title": "「{0}」的混色",
@@ -9450,6 +9428,42 @@ def norm_color(value):
     if re.fullmatch(r"[0-9A-Fa-f]{6}([0-9A-Fa-f]{2})?", c):
         return "#" + c[:6].upper()
     return None
+
+
+MAX_GRADIENT_COLORS = 7       # selecteur de couleur d'Orca 2.5.3 (COLOR_PICKER_MAX_GRADIENT_COLORS)
+
+
+def full_color(value):
+    """Couleur choisie avec le selecteur (0.13.0), comme Orca l'ecrit : '#RRGGBB', '#RRGGBBAA' (transparente)
+    ou un degrade '#RRGGBB #RRGGBB …' (2 a 7 couleurs). Normalisee (majuscules, FF retire), None si illisible."""
+    parts = str(value or "").replace(",", " ").split()
+    if not 1 <= len(parts) <= MAX_GRADIENT_COLORS:
+        return None
+    out = []
+    for c in parts:
+        c = c.strip('"').lstrip("#")
+        if not re.fullmatch(r"[0-9A-Fa-f]{6}([0-9A-Fa-f]{2})?", c):
+            return None
+        c = c.upper()
+        out.append("#" + (c[:6] if c[6:] in ("", "FF") else c))
+    return " ".join(out)
+
+
+def color_parts(value):
+    """Les couleurs d'une couleur choisie : ['#RRGGBB(AA)', …] ([] si illisible)."""
+    f = full_color(value)
+    return f.split() if f else []
+
+
+def source_full_color(cfg, i, col):
+    """Couleur complete du filament i d'un projet : son degrade (filament_colour_type « 0 » d'Orca, plusieurs
+    couleurs dans filament_multi_colour), sinon sa couleur."""
+    multi, types = _cfg_list(cfg, "filament_multi_colour"), _cfg_list(cfg, "filament_colour_type")
+    if i < len(multi) and i < len(types) and str(types[i]).strip() == "0":
+        f = full_color(multi[i])
+        if f and len(f.split()) > 1:
+            return f
+    return col
 
 
 def _rgb(hexc):
@@ -9992,7 +10006,8 @@ class Source3MF:
             ftype = types[i] if i < len(types) else ""
             fname = names[i] if i < len(names) else ""
             self.filaments.append({
-                "index": i + 1, "color": col, "type": ftype, "base": base_type(ftype),
+                "index": i + 1, "color": col, "full": source_full_color(cfg, i, col) if col else None,
+                "type": ftype, "base": base_type(ftype),
                 "name": fname, "vendor": vendors[i] if i < len(vendors) else "",
                 "mixed": bool(i < len(mixed) and mixed[i].strip()),
             })
@@ -11051,7 +11066,8 @@ class Template:
         prereglages de l'utilisateur (avec leur couleur par defaut s'ils en ont une)."""
         out = []
         for i, (c, t) in enumerate(zip(self.slot_colors, self.slot_types)):
-            out.append({"n": i + 1, "color": c, "fill": c, "cname": color_name(c), "type": t or "?", "base": base_type(t),
+            out.append({"n": i + 1, "color": c, "fill": c, "full": source_full_color(self.config, i, c) if c else None,
+                        "cname": color_name(c), "type": t or "?", "base": base_type(t),
                         "name": self.profile(i)[0], "group": "slot",
                         "user": bool(getattr(self.slot_presets.get(i), "user", False))})
         for p in self.presets:
@@ -11091,8 +11107,10 @@ class Template:
             "bed_type": _cfg_str(cfg, "curr_bed_type"),
             "nozzles": nozzles,
             "flows": flows,
-            "slots": [{"color": c, "cname": color_name(c) if c else "", "type": t, "name": strip_project_suffix(n)}
-                      for c, t, n in zip(self.slot_colors, self.slot_types[:self.slot_count], self.slot_names[:self.slot_count])],
+            "slots": [{"color": c, "full": source_full_color(cfg, i, c) if c else None,
+                       "cname": color_name(c) if c else "", "type": t, "name": strip_project_suffix(n)}
+                      for i, (c, t, n) in enumerate(zip(self.slot_colors, self.slot_types[:self.slot_count],
+                                                        self.slot_names[:self.slot_count]))],
             "captured_at": self.captured_at,
             "app": self.application,
             "key": self.key,
@@ -11827,7 +11845,7 @@ def carry_choices(old_files, old_profiles, profiles, files):
         return names.index(key) if key in names else None
 
     def pick_of(o, base, model):
-        c = norm_color(o.get("color") or "")
+        c = full_color(o.get("color") or "")
         if not c or model:
             return c
         p = profiles[base] if 0 <= base < len(profiles) else {}
@@ -11920,6 +11938,3190 @@ def copy_author_supports(src_cfg, cfg, mapping):
             v = _int(value, 0)
             value = str(mapping.get(v, 0)) if v >= 1 else "0"
         cfg[key] = value
+
+
+# --------------------------------------------------------------------------- selecteur de couleur d'Orca (0.13.0)
+# Le selecteur de couleur d'OrcaSlicer 2.5.3 (resources/web/dialog/ColorPickerDialog, AGPL-3.0), repris dans la
+# page (CPK_PAGE). Ses textes viennent des traductions d'Orca 2.5.3 (localization/i18n/*/OrcaSlicer_*.po :
+# color_picker_ui_strings de ColorPickerDialog.cpp, 419 textes, noms des couleurs compris), compresses ici.
+CPK_STRINGS_Z = (
+    "eNq0vf+TXMdx4PmvdDBiQ3cRgiP24uJ+mN8GIL6QAAgsBiRvuXE/1HTX9Dx093uj1/2GmN64CBHwrkVZOp3Ou7ZleW1CS1mCbC5Pgk3LXJKO2Cb+kRtT"
+    "sv6Ly8zKqsrMqjeANlZhmZj3Ml+9evW9svLT+W9fWfiz9St7/+aVK92y6yd3m+nC9698/ZXLbt1MJ3RzDZd3+qmb3HVLv9l4uLy3f2tyZenWoANX13s3"
+    "a3y7WYu/xZ+T9cb16oZvZ/Jyim+BG/uzWfr7nl91pz5dHrjN0LtN07WUmWbetG4ppKg69L1MjXOLmcKvCvcnR323mqynvfeY0oF3/fQ4iFDxWrPc+D5f"
+    "v9FNVm4zPW7aeb55wz9ML7lz4qbN5iz/NTnx/TR8f8gVK15x7dQvUe8m/Odqi69xIF2dQC795Ng/dDM/bVbiq15rT92ymU2a9mTA9N5yy8FPmvWkGzaT"
+    "7mjSu3bufw8E94/z16+G5aa5FL517Zd+imWGDy38yWYytJtmOTnrhsn0uOvWHrIwa46OfC44TO/Nk8mmm/wLroz1ZD2cnHT9xs9+jyoG6+5K36zWXBmY"
+    "jUlPt+93UFxdugt/vOr6xaSLV9e7JapdHvrl2eTdrqOLZv2NAYW3mzWUXw/Zgot/7ZfL7l3441YzP95MztIltIsWcg+5ptdf9g2lHNTmkL5vIY1ZfgLb"
+    "gRDAnZvHbtHEvC344q530BJOhqMjzEo3nUIHaOnxE3fmJu8eNyf4uiXU47GfTdwS8oGJ7UORQv5RgbrGG+7UPejS5dvH3m34y1MGrhx3ULSOFO76fqCW"
+    "1/vJYQ8NFVsOdIvWUROazZZ4v3uXPpb/vdetz9LNA8pKKoJ1vKSvS1cHrp3lZ65AjSzTI1O+eq2dNa7lqqTHw5+3Xd9RItex2+SSDXU0mXNnunIM3bz3"
+    "A9XfLfdumyS3mpVPFwcnPXaneHnbz5oBuqS+i0/EF2LpdL1fb5KU8hYv7iwb6Gez3h3Gi9TsSBL1QjtI6VNzMXnwLudS/B1KUty4An11MzlchmYbHnbf"
+    "GBwMFvAVePP+0H9j6Jq1UNiIW5SivEGZkzf2ITl805nL2Z2Gi9sNdtbeuxUORl3rzyYz/y4/k3LArcF+Bqdx31ONhy/Dlgha7iw/Jm8dyItXvT+ZrBdn"
+    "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"
+)
+_CPK_STRINGS = None
+
+
+# Fichiers du selecteur de couleur d'OrcaSlicer 2.5.3, tels quels (tag v2.5.3) :
+#   resources/web/dialog/ColorPickerDialog/{index.html, style.css, palettes.js, colorpicker-model.js, colorpicker.js},
+#   resources/web/include/global.css, resources/web/dialog/css/theme.css.
+# Copyright (c) les auteurs d'OrcaSlicer, sous licence GNU AGPL-3.0 (https://github.com/OrcaSlicer/OrcaSlicer).
+# Munch-3MF (GPL-3.0) les combine selon l'article 13 de la GPL-3.0 : ces fichiers restent sous AGPL-3.0.
+CPK_INDEX_HTML = r'''<!DOCTYPE html>
+<html lang="en" data-orca-page="color-picker">
+<head><title data-i18n="Color Picker">Color Picker</title>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="../../include/global.css">
+<link rel="stylesheet" href="../css/theme.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<p id="selectionNotice" hidden data-i18n="The current multi-color selection is kept until you choose a different color.">The current multi-color selection is kept until you choose a different color.</p>
+<fieldset id="pickerEditors" disabled>
+<div class="main-wrapper">
+
+  <div class="left-panel" id="palettePanel">
+    <div class="palette thin-scroll" id="palette" tabindex="-1"></div>
+    <p class="palette-empty hidden" id="paletteEmpty" data-i18n="No matching colors">No matching colors</p>
+    <div class="palette-toolbar">
+      <div class="palette-select ComboBox" id="paletteSelect">
+        <div class="arrow-icon"></div>
+        <select id="paletteCombo" tabindex="-1">
+          <option value="basic"           data-i18n="Basic Colors">Basic Colors</option>
+          <option value="orca"            data-i18n="Orca Palette">Orca Palette</option>
+          <option value="ral"             data-i18n="RAL Classic" >RAL Classic</option>
+          <option value="gradient" hidden data-i18n="Gradients"   >Gradients</option>
+        </select>
+      </div>
+      <input type="search" id="paletteFilter" class="palette-filter hidden" autocomplete="off" spellcheck="false"
+             placeholder="Filter colors" data-i18n-placeholder="Filter colors" aria-label="Filter colors" data-i18n-aria-label="Filter colors">
+      <button type="button" id="paletteSearchToggle" class="palette-search-button" aria-pressed="false" title="Search colors" data-i18n-title="Search colors">
+        <div class="icon-search icon16"></div>
+        <div class="icon-close icon16"></div>
+      </button>
+    </div>
+  </div>
+
+  <div class="right-panel">
+    <div class="spectrum-row">
+      <div class="saturation-slider">
+        <input class="valueSlider" type="range" id="satSlider" min="0" max="100" step="0.1" tabindex="-1" aria-label="Saturation" data-i18n-aria-label="Saturation">
+      </div>
+      <div class="spectrum-container">
+        <canvas id="spectrum"></canvas>
+        <div id="colorIndicator"></div>
+      </div>
+    </div>
+    <div class="editor-grid">
+      <div class="editor-column">
+        <div id="modeControls" class="hidden">
+          <input class="switch-check" type="checkbox" id="modeSwitch">
+          <label class="switch-slider" for="modeSwitch">
+            <div class="switch-label" data-i18n="Solid">Solid</div>
+            <div class="switch-label" data-i18n="Gradient">Gradient</div>
+          </label>
+        </div>
+
+        <div class="hex-row">
+          <div class="inline-field field-hex">
+            <label for="hexInput">#</label>
+            <input type="text" id="hexInput" required value="808080" maxlength="8" autocomplete="off" spellcheck="false" aria-label="Hex color" data-i18n-aria-label="Hex color">
+          </div>
+          <div class="inline-field value-field hidden" id="alphaControls" title="Opacity percent">
+            <label for="oValue">
+              <svg viewBox="0 0 12 12" width="12" height="12">
+                 <path d="M0,1v10c0,.55.45,1,1,1h10c.55,0,1-.45,1-1V1c0-.55-.45-1-1-1H1C.45,0,0,.45,0,1ZM6,6v5H1v-5h5V1h5v5h-5Z" style="fill:#999"/>
+              </svg>
+            </label>
+            <input type="number" id="oValue" min="0" max="100" aria-label="Opacity percent" data-i18n-aria-label="Opacity percent">
+          </div>
+        </div>
+
+        <!-- Third row: gradient endpoints, replaced by the opacity slider while the opacity field is in use. -->
+        <div id="thirdRow" class="third-row">
+          <!-- Gradient colors: evenly spaced thumbs (built by colorpicker.js); a click selects the nearest. -->
+          <div id="gradientCtrlBar" class="invisible" role="group" aria-label="Gradient" data-i18n-aria-label="Gradient">
+            <div id="gradientStops" class="gradient-stops">
+              <div class="gradient-track"></div>
+            </div>
+            <div class="gradient-step-buttons hidden">
+              <button type="button" id="gradientRemove" class="gradient-step-button hidden" title="Remove color" data-i18n-title="Remove color">
+                <svg viewBox="0 0 10 10" width="10" height="10" aria-hidden="true"><rect x="0" y="4" width="10" height="2" fill="currentColor"/></svg>
+              </button>
+              <button type="button" id="gradientAdd" class="gradient-step-button hidden" title="Add color" data-i18n-title="Add color">
+                <svg viewBox="0 0 10 10" width="10" height="10" aria-hidden="true"><rect x="0" y="4" width="10" height="2" fill="currentColor"/><rect x="4" y="0" width="2" height="10" fill="currentColor"/></svg>
+              </button>
+            </div>
+          </div>
+          <div id="opacitySliderBar" hidden>
+            <input class="valueSlider" type="range" id="opacitySlider" min="0" max="100" step="0.1" tabindex="-1" aria-label="Opacity" data-i18n-aria-label="Opacity">
+          </div>
+        </div>
+      </div>
+      <div class="editor-column">
+        <div class="inline-field value-field" title="Hue">
+          <label for="hValue">H</label>
+          <input type="number" id="hValue" min="0" max="360" step="1">
+        </div>
+        <div class="inline-field value-field" title="Saturation">
+          <label for="sValue">S</label>
+          <input type="number" id="sValue" min="0" max="100" step="1">
+        </div>
+        <div class="inline-field value-field" title="Lightness">
+          <label for="lValue">L</label>
+          <input type="number" id="lValue" min="0" max="100" step="1">
+        </div>
+      </div>
+      <div class="editor-column">
+        <div class="inline-field value-field" title="Red">
+          <label for="rValue">R</label>
+          <input type="number" id="rValue" min="0" max="255" step="1">
+        </div>
+        <div class="inline-field value-field" title="Green">
+          <label for="gValue">G</label>
+          <input type="number" id="gValue" min="0" max="255" step="1">
+        </div>
+        <div class="inline-field value-field" title="Blue">
+          <label for="bValue">B</label>
+          <input type="number" id="bValue" min="0" max="255" step="1">
+        </div>
+      </div>
+    </div>
+
+    <div class="bottom-container">
+      <button id="originalPreview" type="button" class="color-preview original-preview"  title="Original color" data-i18n-title="Original color">
+        <svg viewBox="0 0 24 24" width="24" height="24">
+          <circle cx="11.5" cy="11.5" r="11.5" style="fill:#ff6f00;"/>
+          <g style="fill:none;stroke:#fff;stroke-linecap:round;stroke-linejoin:round;">
+            <polyline points="5.5 5.5 5.5 9.5 9.5 9.5" />
+            <path d="M5.84,9.5c.82-2.33,3.05-4,5.66-4,3.31,0,6,2.69,6,6s-2.69,6-6,6c-2.95,0-5.41-2.13-5.91-4.94"/>
+          </g>
+        </svg>
+      </button>
+      <button id="colorPreview" class="color-preview" title="Save current color" data-i18n-title="Save current color">
+        <svg viewBox="0 0 24 24" width="24" height="24">
+          <circle cx="11.5" cy="11.5" r="11.5" style="fill:#009688"/>
+          <path d="M11.85,5.11l1.43,4.39h4.61c.35,0,.5.45.22.66l-3.73,2.71,1.43,4.39c.11.34-.28.62-.56.41l-3.73-2.71-3.73,2.71c-.29.21-.67-.07-.56-.41l1.43-4.39-3.73-2.71c-.29-.21-.14-.66.22-.66h4.61s1.43-4.39,1.43-4.39c.11-.34.59-.34.7,0Z" style="fill:none; stroke:#fff; stroke-linecap:round; stroke-linejoin:round;"/>
+        </svg>
+      </button>
+      <div class="saved-grid" id="userColors"></div>
+    </div>
+
+    <div class="dialog-actions">
+      <button type="button" id="paletteToggle" class="icon-button" aria-expanded="false" aria-controls="palettePanel" title="Palettes" data-i18n-title="Palettes">
+        <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor">
+          <rect x="0.5" y="1.5" width="15" height="13" rx="2"/>
+          <line x1="4.5" y1="1.5" x2="4.5" y2="14.5"/>
+        </svg>
+      </button>
+      <!-- Shown only where the host can use color sampler -->
+      <button type="button" id="eyedropperBtn" class="icon-button hidden" aria-pressed="false" title="Pick color from screen" data-i18n-title="Pick color from screen">
+        <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="7.5" y1="2.5" x2="13.5" y2="8.5"/>
+          <line x1="3.5" y1="9.5" x2="9.5" y2="9.5"/>
+          <path d="M10.5,3.5h-1l-7,7-.72,2.86c-.13.52.34.98.85.85l2.86-.72,7-7v-1"/>
+          <path d="M10.5,3.5c0-1.1.9-2,2-2s2,.9,2,2-.9,2-2,2" stroke-width="1.1"/> <!-- Somehow 1px causes clipping on shape -->
+        </svg>
+      </button>
+      <div class="stretch-spacer"></div>
+      <button id="confirmBtn" class="ButtonTypeChoice ButtonStyleConfirm" data-i18n="OK">OK</button>
+      <button id="cancelBtn"  class="ButtonTypeChoice ButtonStyleRegular" data-i18n="Cancel">Cancel</button>
+    </div>
+  </div>
+</div>
+</fieldset>
+<script src="palettes.js"></script><script src="colorpicker-model.js"></script><script src="colorpicker.js"></script></body></html>
+'''
+
+CPK_GLOBAL_CSS = r'''/*----ORCA UNIFIED STYLING FOR ALL CONTROLS----*/
+
+/*////////////////////////////*/
+/*         VARIABLES          */
+/*////////////////////////////*/
+
+/*/// CONTROL VALUES ///*/
+:root {
+	--dialog-button-sizer-height : 62px; /*----32 + 15 * 2----*/
+	--dialog-button-gap          : 15px;
+}
+
+/*/// COLORS ///*/
+:root { 
+	/*
+	{"#EEEEEE", "#4C4C55"} sidebar
+	{"#FEFFFF", "#242428"} bg color-
+	*/
+	--main-color			: #009688;
+	--main-color-hover		: #26A69A;
+	--main-color-fixed		: #009688;
+	--bg-color				: #FFFFFF;
+	--bg-color-secondary	: #F4F4F4;
+	--bg-color-alt			: #F0F0F0;
+	--bg-color-sidebar  	: #FEFFFF; /* color matches with sidebar background that used on BBL Device, Project, Calibration, Multi device pages*/
+	--fg-color-text			: #262E30;
+	--fg-color-label		: #363636;
+	--fg-color-disabled		: #ACACAC;
+	--focus-bg-item			: #BFE1DE; /*ORCA color with %10 opacity. Used for focused item background like combobox, text input*/
+	--focus-bg-box			: #E5F0EE; /*ORCA color with %25 opacity. Used for checked / active item background*/
+	--border-color			: #DBDBDB;
+	--icon-color			: #7C8282;
+	--button-fg-light		: #FEFEFE;
+	--button-fg-text		: #262E30;
+	--button-fg-disabled	: #6B6B6B;
+	--button-bg-normal		: #DFDFDF;
+	--button-bg-hover		: #D4D4D4;
+	--button-bg-disabled	: var(--button-bg-normal);
+	--button-bg-alert		: #E14747;
+	--menu-shadow           : 0 10px 28px rgba(0, 0, 0, 0.16);
+
+	/* Static colors */
+	--warn-color            : #F07E4A;
+	--warn-color-bg         : #F07E4A1F; /* 12% opacity */
+	--alert-color           : #E14747;
+	--alert-color-bg        : #E147471F; /* 12% opacity */
+}
+  
+@media (prefers-color-scheme: dark) { 
+:root {
+	--main-color			: #00675B;
+	--main-color-hover		: #008172;
+	--main-color-fixed		: #009688;
+	--bg-color				: #2D2D31;
+	--bg-color-secondary	: #36363B;
+	--bg-color-alt			: #242428;
+	--bg-color-sidebar  	: #242428;
+	--fg-color-text			: #EFEFF0;
+	--fg-color-label		: #B2B3B5;
+	--fg-color-disabled		: #65656A;
+	--focus-bg-item			: #223C3C;
+	--focus-bg-box			: #283232;
+	--border-color			: #4A4A51;
+	--icon-color			: #949494;
+	--button-fg-light		: #FEFEFE;
+	--button-fg-text		: #EFEFF0;
+	--button-fg-disabled	: #818183;
+	--button-bg-normal		: #3E3E45;
+	--button-bg-hover		: #4D4D54;
+	--button-bg-disabled	: var(--button-bg-normal);
+	--button-bg-alert		: #E14747;
+	--menu-shadow           : 0 10px 28px rgba(0, 0, 0, 0.32); /* requires more opacity for dark mode */
+}
+}
+
+/*////////////////////////////*/
+/*           ICONS            */
+/*////////////////////////////*/
+
+.icon16 {
+	-webkit-mask-image: var(--icon-url);
+	mask-image: var(--icon-url);
+	width:  16px;
+  	height: 16px;
+	background-color: var(--icon-color);
+	pointer-events: none;
+}
+
+:root {
+--icon-filter:
+	url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16"><g style="fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round"><polygon points=".5 .5 5.5 7.5 5.5 13.5 9.5 15.5 9.5 7.5 14.5 .5 .5 .5"/><line x1="8.64" y1="4.5" x2="10.19" y2="2.34"/></g></svg>');
+--icon-search:
+	url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M6.5,2A4.505,4.505,0,0,0,2,6.5a.5.5,0,0,0,1,0A3.5,3.5,0,0,1,6.5,3a.5.5,0,0,0,0-1Z"/><path d="M14.854,14.146l-3.423-3.422a6.518,6.518,0,1,0-.707.707l3.422,3.423a.5.5,0,0,0,.708-.708ZM1,6.5A5.5,5.5,0,1,1,6.5,12,5.507,5.507,0,0,1,1,6.5Z"/></svg>');
+--icon-input-clear:
+	url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16"><g style="fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round"><path d="M.76,7.32L4.91,2.82c.19-.21.46-.32.74-.32h8.86c.55,0,1,.45,1,1v9c0,.55-.45,1-1,1H5.64c-.28,0-.55-.12-.74-.32L.76,8.68c-.35-.38-.35-.97,0-1.35Z"/><line x1="12.5" y1="5.5" x2="7.5" y2="10.5"/><line x1="12.5" y1="10.5" x2="7.5" y2="5.5"/></g></svg>');
+--icon-combo-arrow:
+	url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16"><polyline points="11.5 6.5 6.5 9.5 1.5 6.5" style="fill:none; stroke:currentColor; stroke-linecap:round; stroke-linejoin:round"/></svg>'); 
+--icon-sidebar:
+	url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16"><path d="M14.5,15.5H1.5c-.55,0-1-.45-1-1V1.5C.5.95.95.5,1.5.5h13c.55,0,1,.45,1,1v13c0,.55-.45,1-1,1ZM6.5.5v15M2.5,3.5h2M2.5,6.5h2M2.5,9.5h2M2.5,12.5h2" style="fill:none;stroke:currentColor;stroke-linecap:square"/></svg>');
+--icon-layout-list:
+	url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16"><path d="M.5,3.5h6M.5.5h6M.5,6.5h6M.5,9.5h6M.5,12.5h6M.5,15.5h6M9.5,3.5h6M9.5.5h6M9.5,6.5h6M9.5,9.5h6M9.5,12.5h6M9.5,15.5h6" style="fill:none; stroke:currentColor; stroke-linecap:square"/></svg>');
+--icon-layout-compact:
+	url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16"><path d="M2.83,3.5h-1.67c-.37,0-.67-.3-.67-.67v-1.67c0-.37.3-.67.67-.67h1.67c.37,0,.67.3.67.67v1.67c0,.37-.3.67-.67.67ZM8.83,3.5h-1.67c-.37,0-.67-.3-.67-.67v-1.67c0-.37.3-.67.67-.67h1.67c.37,0,.67.3.67.67v1.67c0,.37-.3.67-.67.67ZM14.83,3.5h-1.67c-.37,0-.67-.3-.67-.67v-1.67c0-.37.3-.67.67-.67h1.67c.37,0,.67.3.67.67v1.67c0,.37-.3.67-.67.67ZM2.83,9.5h-1.67c-.37,0-.67-.3-.67-.67v-1.67c0-.37.3-.67.67-.67h1.67c.37,0,.67.3.67.67v1.67c0,.37-.3.67-.67.67ZM8.83,9.5h-1.67c-.37,0-.67-.3-.67-.67v-1.67c0-.37.3-.67.67-.67h1.67c.37,0,.67.3.67.67v1.67c0,.37-.3.67-.67.67ZM14.83,9.5h-1.67c-.37,0-.67-.3-.67-.67v-1.67c0-.37.3-.67.67-.67h1.67c.37,0,.67.3.67.67v1.67c0,.37-.3.67-.67.67ZM2.83,15.5h-1.67c-.37,0-.67-.3-.67-.67v-1.67c0-.37.3-.67.67-.67h1.67c.37,0,.67.3.67.67v1.67c0,.37-.3.67-.67.67ZM8.83,15.5h-1.67c-.37,0-.67-.3-.67-.67v-1.67c0-.37.3-.67.67-.67h1.67c.37,0,.67.3.67.67v1.67c0,.37-.3.67-.67.67ZM14.83,15.5h-1.67c-.37,0-.67-.3-.67-.67v-1.67c0-.37.3-.67.67-.67h1.67c.37,0,.67.3.67.67v1.67c0,.37-.3.67-.67.67Z" style="fill:none; stroke:currentColor"/></svg>');
+--icon-layout-cover:
+	url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16"><path d="M5.5,6.5H1.5c-.55,0-1-.45-1-1V1.5C.5.95.95.5,1.5.5h4c.55,0,1,.45,1,1v4c0,.55-.45,1-1,1ZM15.5,5.5V1.5c0-.55-.45-1-1-1h-4c-.55,0-1,.45-1,1v4c0,.55.45,1,1,1h4c.55,0,1-.45,1-1ZM5.5,15.5H1.5c-.55,0-1-.45-1-1v-4c0-.55.45-1,1-1h4c.55,0,1,.45,1,1v4c0,.55-.45,1-1,1ZM15.5,14.5v-4c0-.55-.45-1-1-1h-4c-.55,0-1,.45-1,1v4c0,.55.45,1,1,1h4c.55,0,1-.45,1-1Z" style="fill:none; stroke:currentColor"/></svg>');
+--icon-cross:
+	url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16"><g style="fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round"><line x1="2.5" y1="2.5" x2="13.5" y2="13.5"/><line x1="13.5" y1="2.5" x2="2.5" y2="13.5"/></g></svg>');
+--icon-nav-arrow:
+	url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16"><g style="fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round"><path d="M5 12L8.50024 7.6247C8.79242 7.25948 8.79204 6.74005 8.49986 6.37483C7.23348 4.79185 6.38744 3.73431 5 2"/></g></svg>');
+--icon-shortcut:
+	url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16"><g style="fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round"><path d="M8.5,2.5h3c.55,0,1,.45,1,1v3M5.5,3.5h-2c-.55,0-1,.45-1,1v7c0,.55.45,1,1,1h7c.55,0,1-.45,1-1v-2M12,3l-4.5,4.5"/></g></svg>');
+}
+
+/*////////////////////////////*/
+/*       UI COMPONENTS        */
+/*////////////////////////////*/
+
+/*/// BUTTONS ///*/
+/*----Values slightly different since renderer is different----*/
+/*----Currently no support for focus border----*/
+.ButtonTypeCompact   { font-size: 11px; padding: 0px 8px ; border-radius: 12px; line-height: 23px; height: 24px; text-align: center}
+.ButtonTypeWindow    { font-size: 13px; padding: 0px 11px; border-radius: 12px; line-height: 23px; height: 24px; text-align: center}
+.ButtonTypeChoice    { font-size: 15px; padding: 0px 13px; border-radius: 4px ; line-height: 31px; height: 32px; text-align: center}
+.ButtonTypeParameter { font-size: 15px; padding: 0px 12px; border-radius: 4px ; line-height: 25px; height: 26px; text-align: center}
+.ButtonTypeExpanded  { font-size: 15px; padding: 0px 12px; border-radius: 4px ; line-height: 31px; height: 32px; text-align: center}
+
+.ButtonTypeWindow,
+.ButtonTypeCompact {
+	min-width: 36px; /*----58 - 11*2(padding)----*/
+}
+
+.ButtonTypeWindow.ButtonStyleConfirm { /*---- Commonly used as "All" button before "Clear All" button----*/
+	margin-right:10px;
+}
+
+.ButtonTypeChoice {
+	min-width: 74px; /*----100 - 13*2(padding)----*/
+	margin-left:var(--dialog-button-gap);
+}
+
+.ButtonTypeExpanded {
+	width: 100%;
+}
+
+.ButtonTypeExpanded {
+	width: 120px;
+}
+
+.ButtonStyleConfirm        { background: var(--main-color        ); color: var(--button-fg-light   )}
+.ButtonStyleConfirm:hover  { background: var(--main-color-hover  ); color: var(--button-fg-light   )}
+.ButtonStyleRegular        { background: var(--button-bg-normal  ); color: var(--button-fg-text    )}
+.ButtonStyleRegular:hover  { background: var(--button-bg-hover   ); color: var(--button-fg-text    )}
+.ButtonStyleAlert          { background: var(--button-bg-normal  ); color: var(--button-fg-text    )}
+.ButtonStyleAlert:hover    { background: var(--button-bg-alert   ); color: var(--button-fg-light   )}
+.ButtonStyleDisabled       { background: var(--button-bg-disabled); color: var(--button-fg-disabled)}
+
+/*/// COMBOBOX ///*/
+/*
+STRUCTURE
+	<div class="ComboBox NoLabel">
+		<div class="arrow-icon"></div>
+		<select id="filter-tags">
+			<option value="0" disabled selected hidden></option>
+			<option value="1">Checked</option>
+			<option value="2">Unchecked</option>
+		</select>
+	</div>
+OPTIONS
+	NoLabel : Hides label and just shows arrow icon
+*/
+.ComboBox {
+	position: relative;
+    background: inherit;
+}
+
+.ComboBox > select {
+    width: 120px;
+    background: inherit;
+    border: 1px solid var(--border-color);
+    border-radius: 0;
+	appearance: none;
+    -webkit-appearance: none; /* Hide arrow */
+	font-size: 14px;
+    color: var(--fg-color-text);
+    padding: 4px 4px 4px 24px;
+}
+
+.ComboBox > .arrow-icon {
+    position: absolute;
+    width:  16px;
+    height: 16px;
+    left: 7px;
+    top:  50%;
+    transform: translateY(-50%);
+	mask-image: var(--icon-combo-arrow);
+	-webkit-mask-image: var(--icon-combo-arrow);
+	background-color: var(--icon-color);
+    pointer-events: none;
+}
+
+.ComboBox > select:focus {
+    outline: none;
+    background-color: var(--focus-bg-box);
+    border-color: var(--main-color);;
+}
+    
+.ComboBox > select:hover {
+    border-color: var(--main-color);;
+}
+
+.ComboBox.NoLabel > select {
+    width: 28px;
+	height: 28px;
+    padding: 4px;
+    color: transparent;
+	font-size: unset;
+}
+
+.ComboBox option {
+    background: var(--bg-color);
+}
+
+.ComboBox option:checked {
+    background: var(--focus-bg-item);
+}
+
+/*/// SCROLL BARS ///*/
+.thin-scroll::-webkit-scrollbar {
+	width: 10px;
+	height: 10px;
+	background:  var(--bg-color-alt);
+}
+
+.thin-scroll::-webkit-scrollbar-thumb {
+	background:  var(--button-bg-normal);
+	border-radius: 5px;
+}
+
+.thin-scroll::-webkit-scrollbar-thumb:hover {
+	background: var(--button-bg-hover);
+}'''
+
+CPK_THEME_CSS = r'''/* Shared theme for resources/web/dialog/* pages.
+ *
+ * App-matched roles are pulled from the host theme "contract" (:root{--orca-*}),
+ * injected from live C++ app colors by WebViewHostDialog. Web-only semantics (row
+ * selection, status/source badges, footer/button/context surfaces) have no native
+ * equivalent, so they are curated here for light and selected for dark by the
+ * [data-orca-theme="dark"] attribute the host sets — the single authoritative theme
+ * signal on all platforms (prefers-color-scheme is intentionally not used).
+ *
+ * This file is linked AFTER common.css so its element rules re-theme the shared chrome
+ * via variables (replacing the retired dark.css). It replaces each page's own :root
+ * palette and the dark.css <link>. */
+
+:root {
+  /* --- app-matched roles (from the injected contract) --- */
+  --bg: var(--orca-bg);
+  --panel: var(--orca-bg);
+  --text: var(--orca-fg);
+  --muted: var(--orca-muted);
+  --border: var(--orca-border);
+  --border-strong: var(--orca-border);
+  --border-soft: var(--orca-border);
+  --col-sep: var(--orca-border);
+  --row-selected-outline: var(--orca-accent);
+  --main-color: var(--orca-accent);
+  --main-color-hover: var(--orca-accent);
+  --plugin-link-text: var(--orca-accent);
+
+  /* --- web-only semantics: LIGHT --- */
+  --row-hover: #f7f9fb;
+  --row-selected: #eaf2ff;
+  --plugin-status-danger: #b42318;
+  --plugin-status-ok: #137333;
+  --plugin-status-warn: #a15c00;
+  --plugin-status-inactive: var(--muted);
+  --plugin-status-danger-bg: rgba(180, 35, 24, 0.12);
+  --plugin-status-ok-bg: rgba(19, 115, 51, 0.12);
+  --plugin-status-warn-bg: rgba(199, 122, 22, 0.12);
+  --plugin-status-inactive-bg: #edf1f5;
+  --plugin-status-inactive-text: #44505c;
+  --plugin-source-mine-bg: rgba(0, 137, 123, 0.12);
+  --plugin-source-mine-text: #00897b;
+  --plugin-source-neutral-bg: #edf1f5;
+  --plugin-source-neutral-text: #44505c;
+  --plugin-source-subscribed-bg: rgba(37, 99, 170, 0.12);
+  --plugin-source-subscribed-text: #2563aa;
+  --footer-bg: #fafafa;
+  --btn-bg: #ffffff;
+  --btn-border: #cccccc;
+  --btn-hover: #f0f0f0;
+  --ctx-bg: #ffffff;
+  --ctx-border: #cccccc;
+  --ctx-hover: #efefef;
+
+  /* Speed dial icon tile treatment */
+  --speed-tile-bg: #efefef;
+  --speed-tile-border: #d8d8d8;
+
+  /* Transparency and control markers are UI surfaces, never color data. */
+  --checker-light: #eeeeee;
+  --checker-dark: #aaaaaa;
+  --color-marker-outline: #ffffff;
+  --color-marker-shadow: rgba(0, 0, 0, 0.7);
+  --control-invalid: var(--plugin-status-danger);
+}
+
+:root[data-orca-theme="dark"] {
+  /* The app-injected border (var(--orca-border) ≈ #36363B in dark) sits almost on top of
+     the dark panels; lift the border roles a touch so dividers/outlines stay visible. */
+  --border: #4a4a51;
+  --border-strong: #4a4a51;
+  --border-soft: #4a4a51;
+  --col-sep: #4a4a51;
+  --row-hover: #2b3340;
+  --row-selected: #244945;
+  --plugin-link-text: #5eead4;
+  --plugin-status-danger: #ff7b72;
+  --plugin-status-ok: #37c871;
+  --plugin-status-warn: #f0b45a;
+  --plugin-status-inactive: #b9c0c8;
+  --plugin-status-danger-bg: rgba(255, 123, 114, 0.16);
+  --plugin-status-ok-bg: rgba(55, 200, 113, 0.16);
+  --plugin-status-warn-bg: rgba(240, 180, 90, 0.18);
+  --plugin-status-inactive-bg: #36363b;
+  --plugin-status-inactive-text: #c7ccd2;
+  --plugin-source-mine-bg: rgba(0, 150, 136, 0.18);
+  --plugin-source-mine-text: #8de5d6;
+  --plugin-source-neutral-bg: #36363b;
+  --plugin-source-neutral-text: #c7ccd2;
+  --plugin-source-subscribed-bg: rgba(88, 166, 255, 0.18);
+  --plugin-source-subscribed-text: #8fc0f0;
+  --footer-bg: #20262d;
+  --btn-bg: #2a313a;
+  --btn-border: #4b5664;
+  --btn-hover: #333c47;
+  --ctx-bg: #2a313a;
+  --ctx-border: #4b5664;
+  --ctx-hover: #3a4451;
+
+  /* Speed dial icon tile treatment */
+  --speed-tile-bg: #34343b;
+  --speed-tile-border: #50505a;
+  --checker-light: #68686f;
+  --checker-dark: #414148;
+}
+
+/* Re-theme the shared common.css chrome through variables (replaces dark.css's
+ * hardcoded element overrides). Placed after common.css in every page's <head>. */
+html { background: var(--bg); }
+body { background: var(--bg); color: var(--text); }
+#Content { color: var(--text); }
+#Title div, #Title div.TitleUnselected { color: var(--orca-accent); }
+.HyperLink { color: var(--orca-accent); }
+.ZScrol::-webkit-scrollbar-thumb { background-color: var(--border); }
+.ZScrol::-webkit-scrollbar-track { background: var(--bg); }
+input[type="checkbox"] { background-color: var(--bg); border-color: var(--border); }
+input[type="checkbox"]:checked { background-color: var(--orca-accent); border-color: var(--orca-accent); }
+input[type="checkbox"]::before { box-shadow: inset 1em 1em var(--orca-accent-fg); }
+'''
+
+CPK_STYLE_CSS = r''':root {
+  --thumb-size  : 20px;
+  --field-height: 28px;
+  --number-width: 52px;
+  --preview-size: 52px;
+  --checkerboard: conic-gradient(var(--checker-light) 25%, var(--checker-dark) 0 50%, var(--checker-light) 0 75%, var(--checker-dark) 0);
+}
+
+* {
+	padding: 0;
+	border: 0;
+	margin: 0;
+	user-select: none;
+	-webkit-user-select: none;
+  box-sizing: border-box;
+  min-width: 0;
+  min-height: 0;
+}
+
+html, body {
+  /* Report the full content width even before the native host expands its viewport.
+     WebKit's fit-content can clip the sidebar and retain the expanded width on close. */
+  width: max-content;
+  overflow: hidden;
+}
+
+body {
+  font-family: var(--orca-font, system-ui, sans-serif);
+  background: var(--bg-color);
+  color: var(--fg-color-text);
+  padding: 10px;
+}
+
+#selectionNotice {
+  width: 0;
+  min-width: 100%;
+  margin-bottom: 8px;
+  color: var(--fg-color-label);
+}
+
+.main-wrapper {
+  display: flex;
+  gap: 10px;
+  height: 360px;
+}
+
+/* ---------- Palette sidebar ---------- */
+.left-panel {
+  flex: 0 0 160px;
+  width: 160px;
+  display: none;
+  flex-direction: column;
+}
+.left-panel.open {
+  display: flex;
+  padding-right: 0px;
+  border-right: 1px solid var(--border-color);
+}
+
+#paletteCombo {
+  font-size: 13px;
+  width: 100%;
+}
+
+/* Combo box or filter box, with the search / close button on the right. */
+.palette-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  height: 25px;
+  margin-right:5px;
+}
+.palette-toolbar > .palette-select { flex: 1 }
+.palette-filter {
+  flex: 1;
+  height: 25px;
+  padding: 0 6px;
+  font-size: 13px;
+  font-family: inherit;
+  color: var(--fg-color-text);
+  background: var(--bg-color);
+  border: 1px solid var(--main-color);
+  outline: none;
+  -webkit-user-select: text;
+  user-select: text;
+}
+.palette-filter::-webkit-search-cancel-button { -webkit-appearance: none }
+.palette-filter:focus-visible{
+  background-color: var(--focus-bg-box);
+}
+
+.palette-search-button {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 25px;
+  height: 25px;
+  background-color: var(--button-bg-normal);
+  border: 1px solid var(--border-color);
+  border-left: 0;
+}
+.palette-search-button:hover {
+  background-color: var(--button-bg-hover);
+}
+
+.palette-search-button .icon-search {
+  --icon-url: var(--icon-search);
+}
+.palette-search-button .icon-close {
+  --icon-url: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16"><g style="fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round"><line x1="3.5" y1="2.5" x2="13.5" y2="12.5"/><line x1="3.5" y1="12.5" x2="13.5" y2="2.5"/></g></svg>');;
+}
+.palette-search-button .icon-close,
+.palette-search-button[aria-pressed="true"] .icon-search { display: none }
+.palette-search-button[aria-pressed="true"] .icon-close { display: block }
+.palette-empty {
+  flex: 1;
+  padding: 8px 2px;
+  font-size: 13px;
+  color: var(--fg-color-label);
+}
+
+.palette {
+  flex: 1;
+  overflow-y: auto;
+  padding-right: 1px;
+  margin-bottom: 5px;
+}
+
+.color-item {
+  display: flex;
+  align-items: center;
+  padding: 1px 2px 1px 0;
+  border:1px solid transparent;
+  font-size: 13px;
+  color: var(--fg-color-text);
+}
+
+.color-item:hover {
+  border-color: var(--main-color);
+}
+
+.color-swatch {
+  flex: 0 0 18px;
+  height: 18px;
+  border-radius: 3px;
+  margin-right: 5px;
+  margin: 0 5px 0 1px;
+  border: 1px solid var(--border-color);
+}
+
+.color-name {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ---------- Picker ---------- */
+.right-panel {
+  flex: 0 0 330px;
+  /* WebKit uses width, rather than flex-basis, for the parent's intrinsic width. */
+  width: 330px;
+  display: flex;
+  flex-direction: column;
+}
+
+.spectrum-row {
+  --spectrum-height: 150px;
+  display: flex;
+  gap: 8px;
+  height: var(--spectrum-height);
+  margin-bottom: 8px;
+}
+
+.spectrum-container {
+  position: relative;
+  flex: 1;
+  border-radius: 7px;
+  overflow: hidden;
+}
+
+#spectrum {
+  position: absolute; /* Absolute so the canvas's pixel size never feeds back into the flex layout */
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+}
+
+#pickerEditors:disabled #spectrum { pointer-events: none }
+
+#colorIndicator {
+  position: absolute;
+  width: var(--thumb-size);
+  height: var(--thumb-size);
+  border: 2px solid var(--color-marker-outline);
+  box-shadow: 0 0 0 2px var(--color-marker-shadow);
+  border-radius: 50%;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  z-index: 10;
+}
+
+.saturation-slider {
+  position: relative;
+  flex: 0 0 var(--thumb-size);
+}
+
+#satSlider {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  flex: none;
+  width: var(--spectrum-height);
+  transform: translate(-50%, -50%) rotate(-90deg);
+}
+
+.valueSlider {
+  height: 14px;
+  border-radius: 8px;
+  outline: none;
+  -webkit-appearance: none;
+  background: transparent;
+}
+
+.valueSlider::-webkit-slider-runnable-track {
+  height: 14px;
+  border-radius: 8px;
+  background: var(--track-gradient);
+  border: 1px solid var(--border-color);
+}
+
+.valueSlider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: var(--thumb-size);
+  height: var(--thumb-size);
+  border-radius: 50%;
+  border: 2px solid var(--color-marker-outline);
+  box-shadow: 0 0 0 2px var(--color-marker-shadow);
+  background: var(--thumb-color);
+  margin-top: -4px;
+}
+
+/* Left column: mode switch, hex + alpha, gradient endpoints. Right: H S L and R G B columns. */
+.editor-grid {
+  --editor-grid-gap: 5px;
+  display: flex;
+  gap: var(--editor-grid-gap);
+  margin-bottom: 10px;
+}
+
+.editor-column:first-of-type {flex:1}
+.editor-column {
+  display: grid;
+  grid-template-rows: repeat(3, var(--field-height));
+  gap: var(--editor-grid-gap);
+}
+
+.hex-row {
+  display: flex;
+  gap: var(--editor-grid-gap);
+}
+
+.switch-check {
+  display: none !important;
+}
+.switch-label {
+  font-size: 13px;
+  padding: 2px 10px;
+  text-align: center;
+  line-height: 18px;
+  z-index: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.switch-slider {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-radius: 20px;
+  background: var(--bg-color-alt);
+  border: 2px solid var(--bg-color-alt);
+  height:26px;
+}
+.switch-slider:before {
+  content: '';
+  position: absolute;
+  width: 50%;
+  height: 100%;
+  left: 0%;
+  border-radius:20px;
+  background: var(--main-color);
+  transition: all 0.2s;
+}
+.switch-check:checked + .switch-slider:before {
+  left: 50%;
+}
+.switch-check:checked + .switch-slider div:first-child,
+.switch-check         + .switch-slider div:last-child{
+  color: var(--fg-color-label);
+  transition: all 0.2s;
+}
+.switch-check:checked + .switch-slider div:last-child,
+.switch-check         + .switch-slider div:first-child{
+  color: var(--button-fg-light);
+  transition: all 0.2s;
+}
+
+/* H S L / R G B / Hex / Alpha input boxes */
+.inline-field {
+  display: flex;
+  align-items: center;
+  padding-left: 5px;
+  border: 1px solid var(--border-color);
+  background: var(--bg-color);
+}
+.inline-field > label {
+  width: 8px;
+  font-size: 12px;
+  color: var(--fg-color-text);
+  opacity: 0.6;
+}
+.inline-field > input {
+  flex: 1;
+  border: 0;
+  background: transparent;
+  padding: 0 2px 0 5px;
+  color: var(--fg-color-text);
+  font-size: 15px;
+  line-height: var(--field-height);
+  appearance: textfield; /* No spinner buttons; Up/Down keys and the wheel still step by 1. */
+}
+.inline-field:focus-within { 
+  border-color: var(--main-color); 
+  background: var(--focus-bg-box); 
+}
+.inline-field:has(input:invalid) { 
+  border-color: var(--control-invalid);
+}
+.inline-field > input:focus {
+  outline: none;
+}
+
+.inline-field > input[type="number"]::-webkit-inner-spin-button,
+.inline-field > input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none }
+
+.value-field { width: var(--number-width)}
+.field-hex   { flex: 1 }
+#alphaControls {
+  width: calc(var(--number-width) + 2px)
+}
+#alphaControls > input {
+  padding-left: 7px;
+}
+
+/* Third row holds the gradient bar and the opacity slider in the same cell. The slider only
+   shows while the opacity field or the slider itself is in use, and hides the gradient bar. */
+.third-row { position: relative }
+.third-row > * {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  align-items: center;
+}
+
+.third-row.opacity-open > #opacitySliderBar { display: flex }
+.third-row.opacity-open > #gradientCtrlBar  { display: none }
+
+#opacitySlider { width: 100%; }
+#opacitySlider::-webkit-slider-runnable-track {
+  background: var(--track-gradient), var(--checkerboard); /* Transparent end shows the checkerboard through the color. */
+  background-size: auto, 8px 8px;
+}
+
+/* Gradient colors: thumbs are evenly spaced and fixed; a click anywhere selects the nearest. */
+#gradientCtrlBar {
+  display: flex;
+}
+.gradient-stops {
+  position: relative;
+  flex: 1;
+  height: 100%;
+}
+/* Kept 10px away from the gradient bar so a click near its right end can't hit − or +. */
+.gradient-step-buttons {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: 10px;
+  margin-right: 4px;
+}
+.gradient-step-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--thumb-size);
+  height: var(--thumb-size);
+  border-radius: 4px;
+  background: var(--button-bg-normal);
+  color: var(--icon-color);
+}
+.gradient-step-button svg { display: block; flex: none }
+.gradient-step-button:hover:not([aria-disabled="true"]) { background: var(--button-bg-hover) }
+.gradient-step-button[aria-disabled="true"] { opacity: 0.4; cursor: default }
+.gradient-track {
+  position: absolute;
+  inset: 0;
+  top: 50%;
+  height: var(--thumb-size);
+  transform: translateY(-50%);
+  border-radius: 4px;
+  border: 1px solid var(--border-color);
+  background-image: var(--swatch-color, linear-gradient(transparent, transparent)), var(--checkerboard);
+  background-size: auto, 8px 8px;
+}
+.gradient-thumb {
+  position: absolute;
+  top: 50%;
+  width: 10px;
+  height: 10px;
+  border-radius: 1px;
+  border: 1px solid var(--color-marker-outline);
+  box-shadow: 0 0 0 1px var(--color-marker-shadow);
+  background: var(--thumb-color);
+  transform: translate(-50%, -50%);
+}
+/* Thumb i of n sits at 10px + (100% - 20px) * i / (n - 1), set inline as --stop. */
+.gradient-thumb { left: calc(10px + (100% - 20px) * var(--stop, 0)) }
+.gradient-thumb[aria-pressed="true"] {
+  width: var(--thumb-size);
+  height: var(--thumb-size);
+  border: 2px solid var(--color-marker-outline);
+  box-shadow: 0 0 0 2px var(--color-marker-shadow);
+  border-radius: 4px;
+}
+
+.gradient-thumb:hover {
+  box-shadow: 0 0 0 3px var(--color-marker-shadow);
+}
+
+/* ---------- Original / current / favorites ---------- */
+.bottom-container {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: var(--preview-size);
+}
+
+.color-preview {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--preview-size);
+  height: var(--preview-size);
+  border-radius: 4px;
+  border: 1px solid var(--border-color);
+}
+
+.color-preview svg {
+  display: none;
+  pointer-events: none;
+}
+
+.color-preview:hover svg {
+  display: block;
+}
+
+.saved-grid {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 24px));
+  grid-template-rows:    repeat(2, minmax(0, 24px));
+  gap: 4px;
+}
+
+.saved-swatch {
+  position: relative;
+  width: 24px;
+  height: 24px;
+  border-radius: 4px;
+  border: 1px solid var(--border-color);
+  cursor: pointer;
+}
+
+.saved-swatch.empty {
+  background: var(--bg-color);
+  cursor: default;
+}
+
+/* Each layer is separate so transparent RGBA shows the checkerboard beneath it. */
+.color-swatch, .saved-swatch, .color-preview {
+  background-image: var(--swatch-color, linear-gradient(transparent, transparent)), var(--checkerboard);
+  background-size: auto, 12px 12px;
+}
+.color-item { width: 100%; background: transparent; text-align: left; font-family: inherit; }
+
+/* ---------- Actions ---------- */
+
+.dialog-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-top: 12px;
+}
+.dialog-actions button { margin: 0 }
+#confirmBtn[disabled]  { opacity: 0.5 }
+.stretch-spacer { flex: 1 }
+
+.icon-button {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  background: var(--button-bg-normal);
+  color: var(--fg-color-text);
+}
+.icon-button:hover {
+  background: var(--button-bg-hover);
+}
+.icon-button[aria-expanded="true"] { 
+  background: var(--main-color);
+  color: var(--button-fg-light);
+}
+.icon-button[aria-expanded="true"]:hover { 
+  background: var(--main-color-hover);
+}
+.icon-button[aria-pressed="true"] {
+  background: var(--main-color);
+  color: var(--button-fg-light);
+}
+
+.hidden    { display: none !important }
+.invisible { visibility: hidden }
+
+.color-item:focus-visible, .saved-swatch:focus-visible,
+select:focus-visible, button:focus-visible { outline: 2px solid var(--main-color); outline-offset: -1px; }
+'''
+
+CPK_PALETTES_JS = r'''"use strict";
+(() => {
+const cssColors = [
+  {hex: "#FF0000", name: "Red"},
+  {hex: "#DC143C", name: "Crimson"},
+  {hex: "#FF4500", name: "Orange red"},
+  {hex: "#FF6347", name: "Tomato"},
+  {hex: "#FFA500", name: "Orange"},
+  {hex: "#FF8C00", name: "Dark orange"},
+  {hex: "#FFD700", name: "Gold"},
+  {hex: "#DEB887", name: "Burly wood"},
+  {hex: "#FFE4C4", name: "Bisque"},
+  {hex: "#FFE4E1", name: "Misty rose"},
+  {hex: "#FFFF00", name: "Yellow"},
+  {hex: "#FFFFE0", name: "Light yellow"},
+  {hex: "#FFFACD", name: "Lemon chiffon"},
+  {hex: "#F5F5DC", name: "Beige"},
+  {hex: "#FAFAD2", name: "Light golden rod yellow"},
+  {hex: "#EEE8AA", name: "Pale golden rod"},
+  {hex: "#F0E68C", name: "Khaki"},
+  {hex: "#BDB76B", name: "Dark khaki"},
+  {hex: "#FFDAB9", name: "Peach puff"},
+  {hex: "#FFE4B5", name: "Moccasin"},
+  {hex: "#FFEFD5", name: "Papaya whip"},
+  {hex: "#FFEBCD", name: "Blanched almond"},
+  {hex: "#FAEBD7", name: "Antique white"},
+  {hex: "#FFDEAD", name: "Navajo white"},
+  {hex: "#F5DEB3", name: "Wheat"},
+  {hex: "#DAA520", name: "Golden rod"},
+  {hex: "#D2691E", name: "Chocolate"},
+  {hex: "#CD853F", name: "Peru"},
+  {hex: "#B22222", name: "Fire brick"},
+  {hex: "#A0522D", name: "Sienna"},
+  {hex: "#8B4513", name: "Saddle brown"},
+  {hex: "#A52A2A", name: "Brown"},
+  {hex: "#BC8F8F", name: "Rosy brown"},
+  {hex: "#FA8072", name: "Salmon"},
+  {hex: "#FFA07A", name: "Light salmon"},
+  {hex: "#E9967A", name: "Dark salmon"},
+  {hex: "#F4A460", name: "Sandy brown"},
+  {hex: "#FF7F50", name: "Coral"},
+  {hex: "#F08080", name: "Light coral"},
+  {hex: "#CD5C5C", name: "Indian red"},
+  {hex: "#8B0000", name: "Dark red"},
+  {hex: "#800000", name: "Maroon"},
+  {hex: "#ADFF2F", name: "Green yellow"},
+  {hex: "#9ACD32", name: "Yellow green"},
+  {hex: "#7FFF00", name: "Chartreuse"},
+  {hex: "#7CFC00", name: "Lawn green"},
+  {hex: "#32CD32", name: "Lime green"},
+  {hex: "#00FF7F", name: "Spring green"},
+  {hex: "#00FA9A", name: "Medium spring green"},
+  {hex: "#00FF00", name: "Lime"},
+  {hex: "#008000", name: "Green"},
+  {hex: "#228B22", name: "Forest green"},
+  {hex: "#006400", name: "Dark green"},
+  {hex: "#6B8E23", name: "Olive drab"},
+  {hex: "#808000", name: "Olive"},
+  {hex: "#556B2F", name: "Dark olive green"},
+  {hex: "#98FB98", name: "Pale green"},
+  {hex: "#90EE90", name: "Light green"},
+  {hex: "#3CB371", name: "Medium sea green"},
+  {hex: "#2E8B57", name: "Sea green"},
+  {hex: "#8FBC8F", name: "Dark sea green"},
+  {hex: "#5F9EA0", name: "Cadet blue"},
+  {hex: "#66CDAA", name: "Medium aqua marine"},
+  {hex: "#40E0D0", name: "Turquoise"},
+  {hex: "#48D1CC", name: "Medium turquoise"},
+  {hex: "#00CED1", name: "Dark turquoise"},
+  {hex: "#AFEEEE", name: "Pale turquoise"},
+  {hex: "#00FFFF", name: "Aqua"},
+  {hex: "#00FFFF", name: "Cyan"},
+  {hex: "#E0FFFF", name: "Light cyan"},
+  {hex: "#F5FFFA", name: "Mint cream"},
+  {hex: "#F0FFF0", name: "Honey dew"},
+  {hex: "#7FFFD4", name: "Aquamarine"},
+  {hex: "#20B2AA", name: "Light sea green"},
+  {hex: "#008B8B", name: "Dark cyan"},
+  {hex: "#008080", name: "Teal"},
+  {hex: "#2F4F4F", name: "Dark slate gray"},
+  {hex: "#778899", name: "Light slate gray"},
+  {hex: "#708090", name: "Slate gray"},
+  {hex: "#00BFFF", name: "Deep sky blue"},
+  {hex: "#1E90FF", name: "Dodger Blue"},
+  {hex: "#87CEEB", name: "Sky blue"},
+  {hex: "#87CEFA", name: "Light sky blue"},
+  {hex: "#ADD8E6", name: "Light blue"},
+  {hex: "#B0E0E6", name: "Powder blue"},
+  {hex: "#B0C4DE", name: "Light steel blue"},
+  {hex: "#4682B4", name: "Steel blue"},
+  {hex: "#6495ED", name: "Cornflower blue"},
+  {hex: "#4169E1", name: "Royal blue"},
+  {hex: "#0000FF", name: "Blue"},
+  {hex: "#0000CD", name: "Medium blue"},
+  {hex: "#191970", name: "Midnight blue"},
+  {hex: "#00008B", name: "Dark blue"},
+  {hex: "#000080", name: "Navy"},
+  {hex: "#6A5ACD", name: "Slate blue"},
+  {hex: "#483D8B", name: "Dark slate blue"},
+  {hex: "#7B68EE", name: "Medium slate blue"},
+  {hex: "#8A2BE2", name: "Blue violet"},
+  {hex: "#4B0082", name: "Indigo"},
+  {hex: "#9400D3", name: "Dark violet"},
+  {hex: "#9932CC", name: "Dark orchid"},
+  {hex: "#BA55D3", name: "Medium orchid"},
+  {hex: "#DA70D6", name: "Orchid"},
+  {hex: "#EE82EE", name: "Violet"},
+  {hex: "#9370DB", name: "Medium purple"},
+  {hex: "#800080", name: "Purple"},
+  {hex: "#663399", name: "Rebecca purple"},
+  {hex: "#C71585", name: "Medium violet red"},
+  {hex: "#DB7093", name: "Pale violet red"},
+  {hex: "#FF1493", name: "Deep pink"},
+  {hex: "#FF69B4", name: "Hot pink"},
+  {hex: "#FFB6C1", name: "Light pink"},
+  {hex: "#FFC0CB", name: "Pink"},
+  {hex: "#DDA0DD", name: "Plum"},
+  {hex: "#D8BFD8", name: "Thistle"},
+  {hex: "#FF00FF", name: "Magenta"},
+  {hex: "#FF00FF", name: "Fuchsia"},
+  {hex: "#8B008B", name: "Dark magenta"},
+
+  {hex: "#FAF0E6", name: "Linen"},
+  {hex: "#FDF5E6", name: "Old lace"},
+  {hex: "#FFF5EE", name: "Sea shell"},
+  {hex: "#FFFFF0", name: "Ivory"},
+  {hex: "#FFFAF0", name: "Floral white"},
+  {hex: "#FFF0F5", name: "Lavender blush"},
+  {hex: "#F8F8FF", name: "Ghost white"},
+  {hex: "#F0F8FF", name: "Alice blue"},
+  {hex: "#E6E6FA", name: "Lavender"},
+  {hex: "#F5F5F5", name: "White smoke"},
+  {hex: "#DCDCDC", name: "Gainsboro"},
+];
+
+const palettes = {
+  basic: [
+    {hex: "#FF0000", name: "Red"},
+    {hex: "#FF8000", name: "Orange"},
+    {hex: "#FFFF00", name: "Yellow"},
+    {hex: "#80FF00", name: "Lime"},
+    {hex: "#00FF00", name: "Green"},
+    {hex: "#00FFFF", name: "Cyan"},
+    {hex: "#0000FF", name: "Blue"},
+    {hex: "#8000FF", name: "Purple"},
+    {hex: "#FF00FF", name: "Magenta"},
+    {hex: "#FF8080", name: "Pink"},
+    {hex: "#804000", name: "Brown"},
+    {hex: "#000000", name: "Black"},
+    {hex: "#191919", name: "%90"},
+    {hex: "#333333", name: "%80"},
+    {hex: "#4c4c4c", name: "%70"},
+    {hex: "#666666", name: "%60"},
+    {hex: "#808080", name: "%50"},
+    {hex: "#999999", name: "%40"},
+    {hex: "#b3b3b3", name: "%30"},
+    {hex: "#cccccc", name: "%20"},
+    {hex: "#e6e6e6", name: "%10"},
+    {hex: "#FFFFFF", name: "White"},
+    ...cssColors
+  ],
+  orca: [
+    {hex: "#ED1C24", name: "Coral fire"},
+    {hex: "#C41E3A", name: "Sea anemone"},
+    {hex: "#800000", name: "Deep abyss"},
+    {hex: "#B22222", name: "Lobster red"},
+    {hex: "#A0522D", name: "Sandy clay"},
+    {hex: "#8B4513", name: "Driftwood"},
+    {hex: "#D2691E", name: "Sea buckthorn"},
+    {hex: "#F26722", name: "Sunset reef"},
+    {hex: "#FF8C00", name: "Tiger coral"},
+    {hex: "#FA8173", name: "Pink coral"},
+    {hex: "#FFA07A", name: "Seashell glow"},
+    {hex: "#F4E2C1", name: "Sand"},
+    {hex: "#FFD700", name: "Golden kelp"},
+    {hex: "#F7B763", name: "Sunlit dune"},
+    {hex: "#FFAA33", name: "Amber nautilus"},
+    {hex: "#FFEB31", name: "Sea lemon"},
+    {hex: "#D4ED91", name: "Pale starfish"},
+    {hex: "#00FF7F", name: "Spring tide"},
+    {hex: "#32CD32", name: "Lime algae"},
+    {hex: "#A4C41E", name: "Sea grass"},
+    {hex: "#7CFC00", name: "Neon plankton"},
+    {hex: "#228B22", name: "Kelp forest"},
+    {hex: "#008000", name: "Emerald wave"},
+    {hex: "#345B2F", name: "Whale shadow"},
+    {hex: "#2E8B57", name: "Sea turtle"},
+    {hex: "#00C1AE", name: "Lagoon"},
+    {hex: "#20B2AA", name: "Tropical current"},
+    {hex: "#115877", name: "Midnight trench"},
+    {hex: "#008B8B", name: "Dark kelp"},
+    {hex: "#00FFFF", name: "Crystal surf"},
+    {hex: "#40E0D0", name: "Turquoise bay"},
+    {hex: "#2EBDEF", name: "Sky over reef"},
+    {hex: "#87CEEB", name: "Shallow sky"},
+    {hex: "#1E90FF", name: "Electric blue"},
+    {hex: "#4169E1", name: "Dolphin"},
+    {hex: "#0000CD", name: "Ocean depths"},
+    {hex: "#191970", name: "Whale"},
+    {hex: "#4B0082", name: "Indigo abyss"},
+    {hex: "#7841CE", name: "Sea urchin"},
+    {hex: "#9370DB", name: "Lavender coral"},
+    {hex: "#800080", name: "Violet tide"},
+    {hex: "#8B008B", name: "Deep sea orchid"},
+    {hex: "#FF00FF", name: "Neon jelly"},
+    {hex: "#ED1E79", name: "Fuchsia coral"},
+    {hex: "#FF69B4", name: "Pink jellyfish"},
+    {hex: "#FFFFFF", name: "Foam"},
+    {hex: "#D3D3D3", name: "Seashell white"},
+    {hex: "#808080", name: "Pebble gray"},
+    {hex: "#696969", name: "Storm cloud"},
+    {hex: "#000000", name: "Ink black"}
+  ],
+  ral: [
+    {hex: "#716F52", name: "1000 Green beige"},
+    {hex: "#9B8E79", name: "1001 Beige"},
+    {hex: "#D4BB87", name: "1002 Sand yellow"},
+    {hex: "#F4A460", name: "1003 Signal yellow"},
+    {hex: "#EFBF04", name: "1004 Golden yellow"},
+    {hex: "#D7A500", name: "1005 Honey yellow"},
+    {hex: "#F2D185", name: "1006 Maize yellow"},
+    {hex: "#FDD185", name: "1007 Daffodil yellow"},
+    {hex: "#8B7D6B", name: "1011 Brown beige"},
+    {hex: "#F5DB50", name: "1012 Lemon yellow"},
+    {hex: "#F3E5AB", name: "1013 Oyster white"},
+    {hex: "#F8E4BC", name: "1014 Ivory"},
+    {hex: "#FAE6D3", name: "1015 Light ivory"},
+    {hex: "#E4B922", name: "1018 Zinc yellow"},
+    {hex: "#A19D94", name: "1019 Grey beige"},
+    {hex: "#B9975B", name: "1020 Olive yellow"},
+    {hex: "#B8860B", name: "1021 Rape yellow"},
+    {hex: "#FF8C00", name: "1023 Traffic yellow"},
+    {hex: "#CC7722", name: "1024 Ochre yellow"},
+    {hex: "#FDBA37", name: "1026 Traffic orange yellow"},
+    {hex: "#F3A55C", name: "1027 Curry"},
+    {hex: "#E87C33", name: "1028 Melon yellow"},
+    {hex: "#F2A641", name: "1032 Broom yellow"},
+    {hex: "#E09F39", name: "1033 Dahlia yellow"},
+    {hex: "#F0B76E", name: "1034 Pastel yellow"},
+    {hex: "#D1BCA0", name: "1035 Pearl beige"},
+    {hex: "#D4AF37", name: "1036 Pearl gold"},
+    {hex: "#F7C64F", name: "1037 Sun yellow"},
+    {hex: "#F28C38", name: "2000 Yellow orange"},
+    {hex: "#E55B2B", name: "2001 Deep orange"},
+    {hex: "#E34234", name: "2002 Vermilion"},
+    {hex: "#F27B33", name: "2003 Pearl orange"},
+    {hex: "#F37322", name: "2004 Pure orange"},
+    {hex: "#F75C03", name: "2005 Luminous orange"},
+    {hex: "#F46C1F", name: "2007 Luminous bright orange"},
+    {hex: "#E14423", name: "2008 Bright red orange"},
+    {hex: "#F28500", name: "2009 Traffic orange"},
+    {hex: "#F46A0A", name: "2010 Signal orange"},
+    {hex: "#E0490C", name: "2011 Deep orange"},
+    {hex: "#F46F42", name: "2012 Salmon orange"},
+    {hex: "#E6761C", name: "2013 Pearl orange"},
+    {hex: "#E8A18B", name: "2015 Pearl pink"},
+    {hex: "#B8612C", name: "2016 Copper orange"},
+    {hex: "#8B4513", name: "2017 Signal brown"},
+    {hex: "#C14A0F", name: "2018 Fir orange"},
+    {hex: "#BC2E1F", name: "2020 Signal red"},
+    {hex: "#D52713", name: "2021 Luminous red"},
+    {hex: "#9F261E", name: "2022 Carmine red"},
+    {hex: "#D53832", name: "2023 Pearl carmine red"},
+    {hex: "#C2341C", name: "2024 Pure red"},
+    {hex: "#B32D1C", name: "2025 Luminous deep red"},
+    {hex: "#A62320", name: "2027 Currant red"},
+    {hex: "#B9301E", name: "2028 Pearl ruby red"},
+    {hex: "#A91D2E", name: "3000 Fire red"},
+    {hex: "#A1262A", name: "3001 Signal red"},
+    {hex: "#8F2626", name: "3002 Carmine red"},
+    {hex: "#9B2428", name: "3003 Ruby red"},
+    {hex: "#872241", name: "3004 Purple red"},
+    {hex: "#722F37", name: "3005 Wine red"},
+    {hex: "#3D1818", name: "3007 Black red"},
+    {hex: "#8A3324", name: "3009 Oxide red"},
+    {hex: "#A22C29", name: "3011 Brown red"},
+    {hex: "#B22D20", name: "3012 Pine red"},
+    {hex: "#D23741", name: "3013 Tomato red"},
+    {hex: "#A8282E", name: "3014 Antique pink"},
+    {hex: "#C8283C", name: "3015 Light pink"},
+    {hex: "#D23F39", name: "3016 Coral red"},
+    {hex: "#D1425E", name: "3017 Rose"},
+    {hex: "#C4232F", name: "3018 Strawberry red"},
+    {hex: "#C8102E", name: "3020 Traffic red"},
+    {hex: "#E36A5A", name: "3022 Salmon pink"},
+    {hex: "#E63E62", name: "3024 Luminous rose"},
+    {hex: "#E02A27", name: "3026 Luminous bright red"},
+    {hex: "#B8315F", name: "3027 Raspberry red"},
+    {hex: "#C61C23", name: "3028 Pure red"},
+    {hex: "#AD2932", name: "3031 Orient red"},
+    {hex: "#D32F2F", name: "3032 Pearl ruby"},
+    {hex: "#D13C6F", name: "3033 Pearl pink"},
+    {hex: "#7B2B5F", name: "4001 Red purple"},
+    {hex: "#912E8C", name: "4002 Red violet"},
+    {hex: "#9C366F", name: "4003 Heather violet"},
+    {hex: "#6A1F49", name: "4004 Bordeaux violet"},
+    {hex: "#4B2663", name: "4005 Blue violet"},
+    {hex: "#5C2D3C", name: "4006 Mahogany"},
+    {hex: "#5E3559", name: "4007 Grey purple"},
+    {hex: "#9C3568", name: "4008 Signal violet"},
+    {hex: "#5E6E3A", name: "4009 Fir green"},
+    {hex: "#5B5B8A", name: "4010 Sabine grey"},
+    {hex: "#8F3A70", name: "4011 Pearl violet"},
+    {hex: "#5E3252", name: "4012 Pearl blackberry"},
+    {hex: "#1B4F72", name: "5001 Green blue"},
+    {hex: "#18669E", name: "5002 Ultramarine blue"},
+    {hex: "#0F4C8A", name: "5003 Sapphire blue"},
+    {hex: "#0D324A", name: "5004 Black blue"},
+    {hex: "#1B5583", name: "5005 Signal blue"},
+    {hex: "#2C5F9D", name: "5007 Brilliant blue"},
+    {hex: "#3B5AA9", name: "5008 Grey blue"},
+    {hex: "#0077A3", name: "5009 Azure blue"},
+    {hex: "#0A558C", name: "5010 Gentian blue"},
+    {hex: "#2B547E", name: "5011 Steel blue"},
+    {hex: "#0066A1", name: "5012 Light blue"},
+    {hex: "#124780", name: "5013 Cobalt blue"},
+    {hex: "#1F4E79", name: "5014 Pigeon blue"},
+    {hex: "#0384A7", name: "5015 Sky blue"},
+    {hex: "#006A9E", name: "5017 Traffic blue"},
+    {hex: "#005F87", name: "5018 Turquoise blue"},
+    {hex: "#1B5583", name: "5019 Capri blue"},
+    {hex: "#04749F", name: "5020 Ocean blue"},
+    {hex: "#009AAA", name: "5021 Water blue"},
+    {hex: "#1A3D5F", name: "5022 Night blue"},
+    {hex: "#047AA6", name: "5023 Distant blue"},
+    {hex: "#5B9BB8", name: "5024 Pastel blue"},
+    {hex: "#3C6A98", name: "5025 Pearl gentian blue"},
+    {hex: "#1C3F5F", name: "5026 Pearl midnight blue"},
+    {hex: "#36673A", name: "6000 Patina green"},
+    {hex: "#0E5C34", name: "6001 Emerald green"},
+    {hex: "#437034", name: "6002 Leaf green"},
+    {hex: "#3F3F2A", name: "6003 Olive green"},
+    {hex: "#2B4E52", name: "6004 Blue green"},
+    {hex: "#3B5F3F", name: "6005 Moss green"},
+    {hex: "#4A563C", name: "6006 Grey olive"},
+    {hex: "#2B4638", name: "6007 Pine green"},
+    {hex: "#4A4139", name: "6008 Pine brown"},
+    {hex: "#3B3A2E", name: "6009 Fir green"},
+    {hex: "#3E7A5F", name: "6010 Grass green"},
+    {hex: "#5E716A", name: "6011 Reseda green"},
+    {hex: "#3A4E48", name: "6012 Brown green"},
+    {hex: "#6B8E23", name: "6013 Reed green"},
+    {hex: "#6B8E23", name: "6014 Yellow green"},
+    {hex: "#1E3E2F", name: "6015 Black green"},
+    {hex: "#1E4D4B", name: "6016 Turquoise green"},
+    {hex: "#4C7C47", name: "6017 May green"},
+    {hex: "#9CBF60", name: "6018 Yellow green"},
+    {hex: "#2E5A3A", name: "6019 Pine green"},
+    {hex: "#2E5A3A", name: "6020 Chrome oxide green"},
+    {hex: "#9DC0A5", name: "6021 Pale green"},
+    {hex: "#4A563C", name: "6022 Brown green"},
+    {hex: "#009E60", name: "6024 Traffic green"},
+    {hex: "#3F7044", name: "6025 Fern green"},
+    {hex: "#4F7942", name: "6026 Opal green"},
+    {hex: "#3B5F3F", name: "6027 Pine green"},
+    {hex: "#3B5F3F", name: "6028 Pine green"},
+    {hex: "#00A550", name: "6029 Mint green"},
+    {hex: "#3E5A40", name: "6031 Bronze green"},
+    {hex: "#3D7E5A", name: "6032 Pearl green"},
+    {hex: "#007D6E", name: "6033 Sax turquoise"},
+    {hex: "#3D7E5A", name: "6034 Pearl turquoise"},
+    {hex: "#3D7E5A", name: "6035 Pearl green"},
+    {hex: "#3D7E5A", name: "6036 Pearl jade"},
+    {hex: "#00A550", name: "6037 Pure green"},
+    {hex: "#00A550", name: "6038 Luminous green"},
+    {hex: "#00A550", name: "6039 Mint green"},
+    {hex: "#7D7D7D", name: "7000 Squirrel grey"},
+    {hex: "#A8A9AD", name: "7001 Silver grey"},
+    {hex: "#6F7368", name: "7002 Olive grey"},
+    {hex: "#8F9080", name: "7003 Moss grey"},
+    {hex: "#8E9291", name: "7004 Signal grey"},
+    {hex: "#8B8788", name: "7005 Mouse grey"},
+    {hex: "#9A8373", name: "7006 Beige grey"},
+    {hex: "#828C6A", name: "7008 Khaki grey"},
+    {hex: "#6F7368", name: "7009 Green grey"},
+    {hex: "#5F6563", name: "7010 Tarpaulin grey"},
+    {hex: "#4A5656", name: "7011 Iron grey"},
+    {hex: "#4D5656", name: "7012 Basalt grey"},
+    {hex: "#635147", name: "7013 Brown grey"},
+    {hex: "#6B6B83", name: "7015 Slate grey"},
+    {hex: "#32373D", name: "7016 Anthracite grey"},
+    {hex: "#8B8B83", name: "7021 Light grey"},
+    {hex: "#716347", name: "7022 Umber grey"},
+    {hex: "#76787A", name: "7023 Concrete grey"},
+    {hex: "#5E6565", name: "7024 Graphite grey"},
+    {hex: "#5E6565", name: "7026 Granite grey"},
+    {hex: "#8F9494", name: "7030 Stone grey"},
+    {hex: "#4A5656", name: "7031 Iron grey"},
+    {hex: "#B2BFC0", name: "7032 Pebble grey"},
+    {hex: "#9B9B9B", name: "7033 Cement grey"},
+    {hex: "#8F9D9B", name: "7034 Yellow grey"},
+    {hex: "#CBD0CC", name: "7035 Light grey"},
+    {hex: "#6D7A80", name: "7036 Platinum grey"},
+    {hex: "#8A9191", name: "7037 Dusty grey"},
+    {hex: "#7E8181", name: "7038 Agate grey"},
+    {hex: "#6E7D7E", name: "7039 Quartz grey"},
+    {hex: "#8A9191", name: "7040 Window grey"},
+    {hex: "#8A9191", name: "7042 Traffic grey A"},
+    {hex: "#6E7D7E", name: "7043 Traffic grey B"},
+    {hex: "#9B9B9B", name: "7044 Silk grey"},
+    {hex: "#A1A7B0", name: "7045 Telegrey 1"},
+    {hex: "#7E848C", name: "7046 Telegrey 2"},
+    {hex: "#7E848C", name: "7047 Telegrey 4"},
+    {hex: "#6D7A80", name: "7048 Pearl mouse grey"},
+    {hex: "#786D5F", name: "8000 Green brown"},
+    {hex: "#8B7355", name: "8001 Ochre brown"},
+    {hex: "#8B6F47", name: "8003 Clay brown"},
+    {hex: "#8B6F47", name: "8004 Copper brown"},
+    {hex: "#5C4033", name: "8007 Chocolate brown"},
+    {hex: "#6E5C4A", name: "8008 Olive brown"},
+    {hex: "#8B4513", name: "8011 Nut brown"},
+    {hex: "#8B4513", name: "8012 Red brown"},
+    {hex: "#5C3317", name: "8014 Sepia brown"},
+    {hex: "#854636", name: "8015 Chestnut brown"},
+    {hex: "#8B4513", name: "8016 Mahogany brown"},
+    {hex: "#5C3317", name: "8017 Chocolate brown"},
+    {hex: "#786D5F", name: "8019 Grey brown"},
+    {hex: "#854636", name: "8022 Chestnut brown"},
+    {hex: "#8B6F47", name: "8023 Pearl copper"},
+    {hex: "#8B7355", name: "8024 Beige brown"},
+    {hex: "#8B6F47", name: "8025 Pearl mocha brown"},
+    {hex: "#8B6F47", name: "8027 Clay brown"},
+    {hex: "#8B6F47", name: "8028 Earth brown"},
+    {hex: "#8B6F47", name: "8029 Pearl brown"},
+    {hex: "#FAF0E6", name: "9001 Cream"},
+    {hex: "#EDECE6", name: "9002 Grey white"},
+    {hex: "#FFFFFF", name: "9003 Signal white"},
+    {hex: "#000000", name: "9004 Signal black"},
+    {hex: "#1D1D1D", name: "9005 Jet black"},
+    {hex: "#C0C0C0", name: "9006 White aluminium"},
+    {hex: "#8C7853", name: "9007 Grey aluminium"},
+    {hex: "#FFFFFF", name: "9010 Pure white"},
+    {hex: "#1D1D1D", name: "9011 Graphite black"},
+    {hex: "#FFFFFF", name: "9016 Traffic white"},
+    {hex: "#000000", name: "9017 Traffic black"},
+    {hex: "#FAF0E6", name: "9018 Papyrus white"},
+    {hex: "#B2BFC0", name: "9022 Pearl light grey"}
+  ],
+  gradient: [
+    {grad: "#FFF47B-#CD9800", name: "Metal: Gold"},
+    {grad: "#373737-#F5F4F4", name: "Metal: Silver"},
+    {grad: "#C39292-#C73725", name: "Metal: Copper"},
+    {grad: "#DED699-#C99620", name: "Metal: Brass"},
+    {grad: "#6E4316-#B0742E", name: "Metal: Bronze"},
+    // More than two colors: only listed when the page enables multi-color gradients.
+    {grad: "#FF0000-#FFFF00-#00FF00-#00FFFF-#0000FF-#FF00FF-#FF0000", name: "Nature: Rainbow"},
+
+    {grad: "#D8FEE7-#FFF5BD", name: "Nature: Pearl"},
+    {grad: "#1E5AA8-#3D8BD9-#7DB9F0-#C9E6FF", name: "Nature: Clear Sky"},
+    {grad: "#2B1B5A-#7A2E7E-#D9466E-#F57C3A-#FFC857", name: "Nature: Sunset"},
+    {grad: "#3B2416-#5A3A24-#45291A-#6B4630-#3B2416", name: "Wood: Dark"},
+    {grad: "#8B5A2B-#A8733F-#946235-#B5844F-#8B5A2B", name: "Wood: Medium"},
+    {grad: "#D9B98C-#E8CFA6-#D3AE7C-#EBD5B0-#D9B98C", name: "Wood: Light"},
+  ]
+};
+
+
+window.ColorPickerPalettes = palettes;
+})();
+'''
+
+CPK_COLORPICKER_MODEL_JS = r'''/* Pure color/state helpers shared by the page and its node:test contract tests. */
+(function (root, factory) {
+  "use strict";
+  const api = factory();
+  if (typeof module === "object" && module.exports) module.exports = api;
+  else root.ColorPickerModel = api;
+})(typeof globalThis === "object" ? globalThis : this, function () {
+  "use strict";
+
+  function parseHex(hex) {
+    if (typeof hex !== "string" || !/^#[0-9a-f]{6}([0-9a-f]{2})?$/i.test(hex)) return null;
+    return [1, 3, 5, 7].map((offset) => offset === 7 && hex.length === 7 ? 255 : parseInt(hex.slice(offset, offset + 2), 16));
+  }
+
+  function toHex(color) {
+    return "#" + color.map((byte) => Math.round(byte).toString(16).padStart(2, "0")).join("").toUpperCase();
+  }
+
+  const MAX_GRADIENT_COLORS    = 7;  // Most colors a gradient may have. A caller allows 2 (the default) up to this many.
+  const NEW_GRADIENT_HUE_SHIFT = 75; // Hue step used for every newly created gradient color.
+  const gradientLimit = (value) => Math.max(2, Math.min(MAX_GRADIENT_COLORS, Math.floor(Number(value)) || 2));
+
+  // `maxGradientColors` caps how many colors a gradient may have (2 when omitted).
+  function normalizeSelection(value, options = {}, maxGradientColors = 2) {
+    if (!value || !["solid", "gradient"].includes(value.type) || !Array.isArray(value.colors)) return null;
+    if (value.type === "gradient" && !options.allow_gradient) return null;
+    const count = value.colors.length;
+    if (value.type === "solid" ? count !== 1 : count < 2 || count > gradientLimit(maxGradientColors)) return null;
+    const colors = value.colors.map(parseHex);
+    if (colors.some((color) => color === null)) return null;
+    if (!options.allow_alpha) colors.forEach((color) => { color[3] = 255; });
+    return {type: value.type, colors: colors.map(toHex)};
+  }
+
+  function rgbToHsl(r, g, b) {
+    r /= 255; g /= 255; b /= 255;
+    const max = Math.max(r, g, b), min = Math.min(r, g, b), delta = max - min;
+    let h = 0, s = 0;
+    const l = (max + min) / 2;
+    if (delta) {
+      s = delta / (1 - Math.abs(2 * l - 1));
+      if (max === r) h = ((g - b) / delta + (g < b ? 6 : 0)) / 6;
+      else if (max === g) h = ((b - r) / delta + 2) / 6;
+      else h = ((r - g) / delta + 4) / 6;
+    }
+    return [h * 360, s * 100, l * 100];
+  }
+
+  function hslToRgb(h, s, l) {
+    h = ((h % 360) + 360) % 360 / 60; s /= 100; l /= 100;
+    const c = (1 - Math.abs(2 * l - 1)) * s;
+    const x = c * (1 - Math.abs(h % 2 - 1)), m = l - c / 2;
+    const sectors = [[c,x,0], [x,c,0], [0,c,x], [0,x,c], [x,0,c], [c,0,x]];
+    return sectors[Math.floor(h)].map((channel) => Math.round((channel + m) * 255));
+  }
+
+  function contrastColor(color, hueShift = 90) {
+    if (!Number.isFinite(hueShift)) hueShift = 90;
+    const degrees = Math.max(-180, Math.min(180, hueShift));
+    const amount = Math.abs(degrees) / 180;
+    const [h, s, l] = rgbToHsl(color[0], color[1], color[2]);
+    const grey = s < 10;
+    const target = grey ? (l < 50 ? 100 : 0) : 100 - l;
+    const rgb = hslToRgb(h + degrees, grey ? 0 : s, l + (target - l) * amount);
+    return [...rgb, color[3]];
+  }
+
+  // options.max_gradient_colors (2..7, default 2) is how many colors this page lets a gradient have.
+  function createState(options = {}, selection = {type: "solid", colors: ["#808080"]}) {
+    const capabilities = {allow_gradient: options.allow_gradient === true, allow_alpha: options.allow_alpha === true};
+    // gradient stays null until a selection provides one or the user switches to gradient mode.
+    const state = {options: capabilities, maxGradientColors: gradientLimit(options.max_gradient_colors),
+                   mode: "solid", active: 0, solid: [128,128,128,255], gradient: null};
+    if (!applySelection(state, selection)) return null;
+    return state;
+  }
+
+  function applySelection(state, value) {
+    const selection = normalizeSelection(value, state.options, state.maxGradientColors);
+    if (!selection) return false;
+    state.mode = selection.type;
+    const colors = selection.colors.map(parseHex);
+    if (state.mode === "solid") state.solid = colors[0];
+    else {
+      state.gradient = colors;
+      state.active = Math.min(state.active, colors.length - 1); // A gradient with fewer colors must not leave the selected stop past its end.
+    }
+    return true;
+  }
+
+  function activeColor(state) { return state.mode === "solid" ? state.solid : state.gradient[state.active]; }
+
+  function setMode(state, mode) {
+    if (mode !== "solid" && (mode !== "gradient" || !state.options.allow_gradient)) return false;
+    // A new gradient starts at the current solid color and ends at its contrast color.
+    if (mode === "gradient" && !state.gradient) state.gradient = [[...state.solid], contrastColor(state.solid, NEW_GRADIENT_HUE_SHIFT)];
+    state.mode = mode;
+    return true;
+  }
+
+  function addGradientColor(state) {
+    if (state.mode !== "gradient" || state.gradient.length >= state.maxGradientColors) return false;
+    state.gradient.splice(state.active + 1, 0, contrastColor(state.gradient[state.active], NEW_GRADIENT_HUE_SHIFT));
+    state.active += 1;
+    return true;
+  }
+
+  function removeGradientColor(state) {
+    if (state.mode !== "gradient" || state.gradient.length <= 2) return false;
+    state.gradient.splice(state.active, 1);
+    state.active = Math.min(state.active, state.gradient.length - 1);
+    return true;
+  }
+
+  function setRgb(state, rgb) {
+    if (rgb.length !== 3 || rgb.some((v) => !Number.isFinite(v) || v < 0 || v > 255)) return false;
+    const color = activeColor(state);
+    rgb.forEach((v, i) => { color[i] = Math.round(v); });
+    return true;
+  }
+
+  function setAlphaPercent(state, value) {
+    if (!state.options.allow_alpha || !Number.isFinite(value) || value < 0 || value > 100) return false;
+    activeColor(state)[3] = Math.round(value * 255 / 100);
+    return true;
+  }
+
+  function setHex(state, hex) {
+    const color = parseHex(hex);
+    if (!color) return false;
+    if (hex.length === 7) color[3] = activeColor(state)[3];
+    if (!state.options.allow_alpha) color[3] = 255;
+    if (state.mode === "solid") state.solid = color;
+    else state.gradient[state.active] = color;
+    return true;
+  }
+
+  function exportSelection(state) {
+    const colors = state.mode === "solid" ? [state.solid] : state.gradient;
+    return normalizeSelection({type: state.mode, colors: colors.map(toHex)}, state.options, state.maxGradientColors);
+  }
+
+  // Favorites retain full capabilities regardless of what this caller can select.
+  function normalizeFavorites(values) {
+    if (!Array.isArray(values)) return [];
+    return values.slice(0, 24).map((value) => normalizeSelection(value, {allow_gradient: true, allow_alpha: true}, MAX_GRADIENT_COLORS)).filter(Boolean);
+  }
+
+  function selectionBackground(value) {
+    return value.type === "gradient" ? `linear-gradient(to right, ${value.colors.join(", ")})` : `linear-gradient(${value.colors[0]}, ${value.colors[0]})`;
+  }
+
+  return {MAX_GRADIENT_COLORS, NEW_GRADIENT_HUE_SHIFT, contrastColor, parseHex, toHex, normalizeSelection, rgbToHsl, hslToRgb, createState, applySelection, activeColor, setMode,
+          addGradientColor, removeGradientColor, setRgb, setAlphaPercent, setHex, exportSelection, normalizeFavorites, selectionBackground};
+});
+'''
+
+CPK_COLORPICKER_JS = r'''"use strict";
+(() => {
+  if (window.ORCA_COLOR_PICKER_LANGUAGE) document.documentElement.lang = window.ORCA_COLOR_PICKER_LANGUAGE;
+  const T = (key) => window.ORCA_UI_STRINGS?.[key] || key;
+  document.title = T("Color Picker");
+  for (const element of document.querySelectorAll("[data-i18n]")) element.textContent = T(element.dataset.i18n);
+  for (const attribute of ["aria-label", "title", "placeholder"])
+    for (const element of document.querySelectorAll(`[data-i18n-${attribute}]`))
+      element.setAttribute(attribute, T(element.getAttribute(`data-i18n-${attribute}`)));
+  function paletteName(name) {
+    const ral = name.match(/^(\d{4}) (.+)$/);
+    return ral ? `${ral[1]} ${T(ral[2])}` : /^%\d+$/.test(name) ? name : T(name);
+  }
+
+  const FAVORITE_SLOTS              = 16;
+  const SPECTRUM_FOLLOWS_SATURATION = true; // true: the spectrum is drawn at the current saturation, false: it always shows full saturation
+  const MULTI_COLOR_GRADIENTS       = true; // true: gradients may have more than 2 colors (− / + buttons and the multi-color palette entries), false: exactly 2 colors.
+                                            // up to the native limit the host sends as options.max_gradient_colors.
+  let   maxGradientColors           = 2;    // Stays 2 until init, and with a host that does not send a limit.
+
+  const model = window.ColorPickerModel;
+  const palettes = window.ColorPickerPalettes;
+  const byId = (id) => document.getElementById(id);
+  const canvas = byId("spectrum"), context = canvas.getContext("2d");
+  const paletteCombo = byId("paletteCombo"), palette = byId("palette"), preview = byId("colorPreview"), confirmBtn = byId("confirmBtn");
+  const modeSwitch = byId("modeSwitch"), satSlider = byId("satSlider"), opacitySlider = byId("opacitySlider");
+  const gradientBar = byId("gradientCtrlBar"), gradientStops = byId("gradientStops"), gradientAdd = byId("gradientAdd"), gradientRemove = byId("gradientRemove");
+  const hostGradientLimit = (options) => options.max_gradient_colors === undefined ? 2 : options.max_gradient_colors;
+  const originalPreview = byId("originalPreview"), palettePanel = byId("palettePanel"), paletteToggle = byId("paletteToggle");
+  const paletteSelect = byId("paletteSelect"), paletteFilter = byId("paletteFilter"), paletteSearchToggle = byId("paletteSearchToggle");
+  const rgbInputs = ["r", "g", "b"].map((name) => byId(name + "Value"));
+  const hslInputs = ["h", "s", "l"].map((name) => byId(name + "Value"));
+  const hexInput = byId("hexInput"), opacityInput = byId("oValue");
+  const eyedropperBtn = byId("eyedropperBtn");
+  // The host's native sampler (macOS NSColorSampler, a GDI overlay on Windows). The web EyeDropper
+  // API is not used: in WebView2 it captures through Windows Graphics Capture, which draws a
+  // yellow border around the screen.
+  let canSampleScreen = false;
+  const pageId = Date.now().toString(36) + Math.random().toString(36).slice(2);
+  let state = model.createState(), favorites = [], initialized = false, favoritesWritable = true;
+  // The selection the dialog opened with; the original swatch shows it and restores it on click.
+  let originalSelection = model.exportSelection(state);
+  let lastContentHeight = 0, lastContentWidth = 0, resizePending = false;
+  // Last HSL shown or set. Kept while it still produces the current color: hue 360 and 0 are
+  // both red, and greys, black and white have no hue or saturation in RGB.
+  let hslMemory = [0, 0, 50];
+  function displayHsl(color) {
+    const rgb = model.hslToRgb(...hslMemory);
+    if (!rgb.every((value, index) => value === color[index])) hslMemory = model.rgbToHsl(...color.slice(0, 3));
+    return hslMemory;
+  }
+  // Copy of `values` with one entry replaced.
+  const replaced = (values, index, value) => values.map((current, i) => i === index ? value : current);
+  function setHslChannel(index, value) {
+    hslMemory = replaced(displayHsl(model.activeColor(state)), index, value);
+    model.setRgb(state, model.hslToRgb(...hslMemory));
+  }
+  const round1 = (value) => Math.round(value * 10) / 10;
+
+  function emit(command, data = {}) {
+    window.dispatchEvent(new CustomEvent("color-picker-message", {detail: {command, ...data}}));
+    if (window.wx && typeof window.wx.postMessage === "function")
+      window.wx.postMessage(JSON.stringify({command, page_id: pageId, ...data}));
+  }
+
+  function scheduleResize() {
+    if (!initialized || resizePending) return;
+    resizePending = true;
+    requestAnimationFrame(() => {
+      resizePending = false;
+      const rect = document.body.getBoundingClientRect();
+      const height = Math.min(900 , Math.max(300, Math.ceil(rect.height)));
+      const width  = Math.min(1200, Math.max(300, Math.ceil(rect.width )));
+      if (height !== lastContentHeight || width !== lastContentWidth) {
+        lastContentHeight = height; lastContentWidth = width;
+        // viewport: the host compares it with the WebView's real width to learn the page zoom
+        // (WebKitGTK zooms pages by the system text scaling), so it can convert CSS px to window px.
+        emit("resize", {width, height, viewport: window.innerWidth});
+      }
+    });
+  }
+  new ResizeObserver(scheduleResize).observe(document.body);
+
+  function setSwatch(element, selection) {
+    element.style.setProperty("--swatch-color", model.selectionBackground(selection));
+  }
+
+  // `editing` is the control the user is typing in. Its text is left alone so the caret,
+  // partial input like "05" and fine steps that round-trip through bytes aren't overwritten.
+  function render(resetEditors = false, editing = null) {
+    const color = model.activeColor(state), hsl = displayHsl(color);
+    const show = (input, value) => {
+      if (input === editing) return;
+      if (resetEditors) input.setCustomValidity("");
+      if (resetEditors || input.checkValidity()) input.value = value;
+    };
+    show(hexInput, model.toHex(color).slice(1, state.options.allow_alpha ? 9 : 7));
+    rgbInputs.forEach((input, index) => show(input, color[index]));
+    // Shown in whole numbers; decimals can still be typed, and hslMemory keeps exact values.
+    hslInputs.forEach((input, index) => show(input, Math.round(hsl[index])));
+    // Percentage is a display only until explicitly edited. Never round it back
+    // into the alpha byte on endpoint switches, RGB edits, or confirmation.
+    show(opacityInput, Math.round(color[3] / 255 * 100));
+    if (opacitySlider !== editing) opacitySlider.value = color[3] / 255 * 100;
+    const rgb = color.slice(0, 3).join(",");
+    opacitySlider.style.setProperty("--track-gradient", `linear-gradient(to right, rgba(${rgb},0), rgb(${rgb}))`);
+    opacitySlider.style.setProperty("--thumb-color", `rgba(${rgb},${color[3] / 255})`);
+    if (satSlider !== editing) satSlider.value = hsl[1];
+    satSlider.style.setProperty("--track-gradient", `linear-gradient(to right, hsl(${hsl[0]},0%,${hsl[2]}%), hsl(${hsl[0]},100%,${hsl[2]}%))`);
+    satSlider.style.setProperty("--thumb-color", `hsl(${hsl[0]},${hsl[1]}%,${hsl[2]}%)`);
+    modeSwitch.checked = state.mode === "gradient";
+    const selection = model.exportSelection(state);
+    // Kept in the layout (visibility only) so the grid doesn't shift between Solid and Gradient.
+    gradientBar.classList.toggle("invisible", state.mode !== "gradient");
+    if (state.mode === "gradient") renderGradient(selection);
+    setSwatch(preview, selection);
+    preview.title = `${T("Save current color")}\n${selection.colors.join(" → ")}`;
+    if (SPECTRUM_FOLLOWS_SATURATION && hsl[1] !== spectrumSaturation) { spectrumSaturation = hsl[1]; paintSpectrum(); }
+    updateIndicator(hsl);
+    updateConfirm();
+  }
+
+  // One thumb per gradient color, evenly spaced; rebuilt only when the number of colors changes.
+  function renderGradient(selection) {
+    const count = selection.colors.length;
+    setSwatch(gradientStops.querySelector(".gradient-track"), selection);
+    let thumbs = [...gradientStops.querySelectorAll(".gradient-thumb")];
+    if (thumbs.length !== count) {
+      thumbs.forEach((thumb) => thumb.remove());
+      thumbs = selection.colors.map((_, index) => {
+        const thumb = document.createElement("button");
+        thumb.type = "button"; thumb.className = "gradient-thumb"; thumb.dataset.index = index;
+        thumb.style.setProperty("--stop", index / (count - 1));
+        thumb.setAttribute("aria-label", count === 2 ? T(index ? "Gradient end" : "Gradient start") : `${T("Gradient color")} ${index + 1}`);
+        gradientStops.appendChild(thumb);
+        return thumb;
+      });
+    }
+    thumbs.forEach((thumb, index) => {
+      thumb.style.setProperty("--thumb-color", selection.colors[index]);
+      thumb.setAttribute("aria-pressed", String(state.active === index));
+    });
+
+    const multi = maxGradientColors > 2; // −/+ buttons only exist when more than 2 colors are allowed; − also needs a color to spare.
+    gradientAdd.parentElement.classList.toggle("hidden", !multi);
+    gradientRemove.classList.toggle("hidden", !multi || count <= 2);
+    gradientAdd.classList.toggle("hidden", !multi);
+    // aria-disabled instead of disabled: a disabled button gets no hover, so its tooltip would never show.
+    const full = count >= maxGradientColors;
+    gradientAdd.setAttribute("aria-disabled", String(full));
+    gradientAdd.title = full ? T("Up to %d colors supported.").replace("%d", maxGradientColors) : T("Add color");
+  }
+
+  // Every editor the user can see; alpha only when this caller allows it.
+  function editors() {
+    const inputs = [hexInput, ...rgbInputs, ...hslInputs];
+    if (state.options.allow_alpha) inputs.push(opacityInput);
+    return inputs;
+  }
+  // OK stays disabled while any visible editor holds an invalid or incomplete value.
+  function updateConfirm() {
+    confirmBtn.disabled = !editors().every((input) => input.checkValidity());
+  }
+
+  // Matches the filter against the shown (translated) name, the English name and the hex digits.
+  function paletteMatches(entry, query) {
+    if (!query) return true;
+    const haystack = [paletteName(entry.name), entry.name, entry.hex || "", entry.grad || ""].join(" ").toLowerCase();
+    return query.split(/\s+/).every((word) => haystack.includes(word.replace(/^#/, "")));
+  }
+
+  function populatePalette() {
+    palette.replaceChildren();
+    const query = paletteSearchToggle.getAttribute("aria-pressed") === "true" ? paletteFilter.value.trim().toLowerCase() : "";
+    for (const entry of palettes[paletteCombo.value] || []) {
+      const selection = {type: entry.grad ? "gradient" : "solid", colors: entry.grad ? entry.grad.split("-") : [entry.hex]};
+      if (!model.normalizeSelection(selection, state.options, maxGradientColors) || !paletteMatches(entry, query)) continue;
+      const row    = document.createElement("button"); row.type = "button"; row.className = "color-item";
+      const swatch = document.createElement("span"); swatch.className = "color-swatch";
+      const name   = document.createElement("span"); name.className = "color-name"; name.textContent = paletteName(entry.name);
+      setSwatch(swatch, model.normalizeSelection(selection, {allow_gradient: true, allow_alpha: true}, maxGradientColors));
+      row.append(swatch, name); row.title = paletteName(entry.name);
+      row.addEventListener("click", () => {
+        // Solid palette colors edit the active endpoint while gradient mode is on.
+        const changed = entry.grad ? model.applySelection(state, selection) : model.setHex(state, entry.hex);
+        if (changed) render(true);
+      });
+      palette.appendChild(row);
+    }
+    byId("paletteEmpty").classList.toggle("hidden", palette.childElementCount > 0);
+    palette.classList.toggle("hidden", palette.childElementCount === 0);
+  }
+
+  // Sidebar state the host keeps in the app config: open/closed and the chosen palette.
+  const uiState = () => ({sidebar_open: palettePanel.classList.contains("open"), palette: paletteCombo.value});
+  function setSidebarOpen(open) {
+    palettePanel.classList.toggle("open", open);
+    paletteToggle.setAttribute("aria-expanded", String(open));
+  }
+  // The search button swaps the combo box for a filter box; closing it clears the filter.
+  function setPaletteSearch(open) {
+    paletteSearchToggle.setAttribute("aria-pressed", String(open));
+    paletteSelect.classList.toggle("hidden", open);
+    paletteFilter.classList.toggle("hidden", !open);
+    if (open) paletteFilter.focus();
+    else paletteFilter.value = "";
+    populatePalette();
+  }
+
+  function drawFavorites() {
+    const grid = byId("userColors"); grid.replaceChildren();
+    // Favorites keep every color, but only those this page can select are shown.
+    const visible = favorites.filter((favorite) => model.normalizeSelection(favorite, {...state.options, allow_alpha: true}, maxGradientColors));
+    for (let index = 0; index < FAVORITE_SLOTS; ++index) {
+      const swatch = document.createElement("button"); swatch.type = "button"; swatch.className = "saved-swatch";
+      const favorite = visible[index];
+      if (favorite) {
+        setSwatch(swatch, favorite); swatch.title = favorite.colors.join(" → ");
+        swatch.addEventListener("click", () => { if (model.applySelection(state, favorite)) render(true); });
+      } else { swatch.classList.add("empty"); swatch.disabled = true; }
+      grid.appendChild(swatch);
+    }
+  }
+
+  function init(payload) {
+    if (!payload || typeof payload !== "object" || (payload.options !== undefined && (!payload.options || typeof payload.options !== "object"))) return false;
+    maxGradientColors = Math.min(MULTI_COLOR_GRADIENTS ? model.MAX_GRADIENT_COLORS : 2, hostGradientLimit(payload.options || {}));
+    // A gradient the host allows but this page does not (switch off) opens as its first color, like
+    // other multi-color selections the picker cannot edit; OK then replaces it, Cancel keeps it.
+    let selection = payload.selection, preserve = payload.preserve_multi_color === true;
+    if (selection?.type === "gradient" && selection.colors?.length > maxGradientColors) {
+      selection = {type: "solid", colors: [selection.colors[0]]};
+      preserve = true;
+    }
+    const next = model.createState({...payload.options, max_gradient_colors: maxGradientColors}, selection);
+    if (!next) return false;
+    byId("selectionNotice").hidden = !preserve;
+    state = next; favorites = model.normalizeFavorites(payload.favorites || []);
+    originalSelection = model.exportSelection(state);
+    setSwatch(originalPreview, originalSelection);
+    originalPreview.title = `${T("Original color")}\n${originalSelection.colors.join(" → ")}`;
+    favoritesWritable = payload.favorites_writable !== false;
+    preview.disabled = !favoritesWritable;
+    byId("modeControls").classList.toggle("hidden", !state.options.allow_gradient);
+    for (const option of paletteCombo.options) option.hidden = option.value === "gradient" && !state.options.allow_gradient;
+    const ui = payload.ui || {}; // Restore the sidebar the way it was left; a palette this caller can't use falls back to basic.
+    const saved = [...paletteCombo.options].find((option) => option.value === ui.palette && !option.hidden);
+    if (saved) paletteCombo.value = saved.value;
+    if (!state.options.allow_gradient && paletteCombo.value === "gradient") paletteCombo.value = "basic";
+    setSidebarOpen(ui.sidebar_open === true);
+    byId("alphaControls").classList.toggle("hidden", !state.options.allow_alpha);
+    canSampleScreen = payload.can_sample_screen === true;
+    eyedropperBtn.classList.toggle("hidden", !canSampleScreen);
+    hexInput.maxLength = state.options.allow_alpha ? 9 : 7;
+    populatePalette(); drawFavorites(); render(true);
+    initialized = true;
+    byId("pickerEditors").disabled = false;
+    return true;
+  }
+
+  function focusInput() {
+    if (!initialized) return;
+    // Restore initial keyboard focus without replacing an editor's in-progress input.
+    const active = document.activeElement;
+    if (!active || active === document.body || active === document.documentElement)
+      hexInput.focus({preventScroll: true});
+  }
+
+  function handleMessage(payload) {
+    if (!payload || typeof payload !== "object" || payload.page_id !== pageId) return false;
+    if (payload.command === "init") {
+      const options = payload.options;
+      const hostLimit = options && hostGradientLimit(options);
+      if (!options || typeof options.allow_gradient !== "boolean" || typeof options.allow_alpha !== "boolean" ||
+          !Number.isInteger(hostLimit) || hostLimit < 2 || hostLimit > model.MAX_GRADIENT_COLORS ||
+          !model.normalizeSelection(payload.selection, options, hostLimit) || !validFavorites(payload.favorites) ||
+          (payload.favorites_writable !== undefined && typeof payload.favorites_writable !== "boolean") ||
+          (payload.preserve_multi_color !== undefined && typeof payload.preserve_multi_color !== "boolean") ||
+          (payload.can_sample_screen !== undefined && typeof payload.can_sample_screen !== "boolean") ||
+          (payload.ui !== undefined && (!payload.ui || typeof payload.ui !== "object" ||
+            (payload.ui.sidebar_open !== undefined && typeof payload.ui.sidebar_open !== "boolean") ||
+            (payload.ui.palette !== undefined && typeof payload.ui.palette !== "string")))) return false;
+      if (initialized) return true;
+      if (!init(payload)) return false;
+      emit("initialized");
+      scheduleResize();
+      return true;
+    }
+    if (payload.command === "favorites" && initialized && validFavorites(payload.favorites)) {
+      favorites = model.normalizeFavorites(payload.favorites); drawFavorites(); return true;
+    }
+    if (payload.command === "sampled_color" && initialized && typeof payload.picked === "boolean") {
+      setSampling(false);
+      if (!payload.picked) return true;
+      return applySampledRgb(payload.rgb);
+    }
+    return false;
+  }
+
+  function setSampling(active) {
+    eyedropperBtn.setAttribute("aria-pressed", String(active));
+  }
+  // A sampled screen color replaces the active color's RGB and keeps its alpha.
+  function applySampledRgb(rgb) {
+    if (!Array.isArray(rgb) || rgb.length !== 3 || !rgb.every((v) => Number.isInteger(v) && v >= 0 && v <= 255)) return false;
+    if (!model.setRgb(state, rgb)) return false;
+    render(true);
+    return true;
+  }
+  function sampleScreen() {
+    if (!initialized || !canSampleScreen || eyedropperBtn.getAttribute("aria-pressed") === "true") return;
+    setOpacitySliderOpen(false);
+    setSampling(true);
+    emit("sample_screen");
+  }
+
+  function validFavorites(values) {
+    return Array.isArray(values) && values.length <= 24 && values.every((value) => model.normalizeSelection(value, {allow_gradient: true, allow_alpha: true}, model.MAX_GRADIENT_COLORS));
+  }
+
+  // Saturation the spectrum is currently painted at (always 100 when the option is off).
+  let spectrumSaturation = 100;
+  function drawSpectrum() {
+    const rect = canvas.getBoundingClientRect();
+    canvas.width = Math.max(1, Math.round(rect.width)); canvas.height = Math.max(1, Math.round(rect.height));
+    paintSpectrum();
+  }
+  function paintSpectrum() {
+    const hue = context.createLinearGradient(0, 0, canvas.width, 0);
+    for (let i = 0; i <= 6; ++i) hue.addColorStop(i / 6, `hsl(${i * 60},100%,50%)`);
+    context.fillStyle = hue; context.fillRect(0, 0, canvas.width, canvas.height);
+    const shade = context.createLinearGradient(0, 0, 0, canvas.height);
+    shade.addColorStop(0, "#FFFFFF"); shade.addColorStop(0.5, "#FFFFFF00"); shade.addColorStop(0.5, "#00000000"); shade.addColorStop(1, "#000000");
+    context.fillStyle = shade; context.fillRect(0, 0, canvas.width, canvas.height);
+    // HSL desaturation blends each color toward the grey of the same lightness, and on this
+    // canvas that grey only depends on the row (white at the top, black at the bottom).
+    if (spectrumSaturation < 100) {
+      const grey = context.createLinearGradient(0, 0, 0, canvas.height);
+      grey.addColorStop(0, "#FFFFFF"); grey.addColorStop(1, "#000000");
+      context.globalAlpha = 1 - spectrumSaturation / 100;
+      context.fillStyle = grey; context.fillRect(0, 0, canvas.width, canvas.height);
+      context.globalAlpha = 1;
+    }
+  }
+
+  const indicator = byId("colorIndicator");
+  function updateIndicator(hsl) {
+    indicator.style.left = hsl[0] / 360 * (canvas.width - 1) + "px";
+    indicator.style.top = (1 - hsl[2] / 100) * (canvas.height - 1) + "px";
+  }
+
+  // Spectrum position maps straight to hue (x, 0..360) and lightness (y, 100..0); saturation is
+  // the third dimension and comes from the slider below. hslMemory keeps these exact values,
+  // including hue 360 at the right edge and the hue of the white and black corners.
+  function sampleSpectrum(event) {
+    const rect = canvas.getBoundingClientRect();
+    const fraction = (client, start, size, pixels) =>
+      Math.max(0, Math.min(pixels - 1, Math.floor((client - start) * pixels / size))) / Math.max(1, pixels - 1);
+    const saturation = displayHsl(model.activeColor(state))[1];
+    hslMemory = [round1(fraction(event.clientX, rect.left, rect.width, canvas.width) * 360), saturation,
+                 round1((1 - fraction(event.clientY, rect.top, rect.height, canvas.height)) * 100)];
+    model.setRgb(state, model.hslToRgb(...hslMemory));
+    // A pick replaces every editor's value, so clear any invalid state left from typing.
+    render(true);
+  }
+
+  const clamp = (control, value) => Math.min(Number(control.max), Math.max(Number(control.min), value));
+  function bindValue(control, apply) {
+    // Number fields are required, so an empty field is invalid; a range input always has a value.
+    if (control.type === "number") control.required = true;
+    const commit = (value) => { apply(value); render(false, control); };
+    control.addEventListener("input", () => {
+      control.setCustomValidity("");
+      // Out-of-range numbers snap to the field's min/max instead of becoming invalid.
+      if (control.value !== "") {
+        const clamped = clamp(control, Number(control.value));
+        if (clamped !== Number(control.value)) control.value = clamped;
+      }
+      if (control.checkValidity()) commit(Number(control.value));
+    });
+    control.addEventListener("wheel", (event) => {
+      event.preventDefault();
+      const step = control.type === "range" ? 5 : 1;
+      control.value = clamp(control, (Number(control.value) || 0) + (event.deltaY > 0 ? -step : step));
+      control.setCustomValidity("");
+      commit(Number(control.value));
+    }, {passive: false});
+    // Normalize the text (e.g. "05" → "5") once the user leaves the field.
+    control.addEventListener("blur", () => { if (control.checkValidity()) render(); });
+  }
+
+  rgbInputs.forEach((input, index) => bindValue(input, (value) => model.setRgb(state, replaced(model.activeColor(state).slice(0, 3), index, value))));
+  hslInputs.forEach((input, index) => bindValue(input, (value) => setHslChannel(index, value)));
+  bindValue(satSlider, (value) => setHslChannel(1, value));
+  bindValue(opacityInput, (value) => model.setAlphaPercent(state, value));
+  bindValue(opacitySlider, (value) => model.setAlphaPercent(state, value));
+  // The opacity slider takes the gradient bar's row while the opacity field or the slider is in
+  // use: it opens when the field is clicked or focused, and closes on a click or focus elsewhere.
+  const thirdRow = byId("thirdRow"), alphaControls = byId("alphaControls");
+  const inOpacityControls = (target) => target instanceof Element && target.closest("#alphaControls, #opacitySliderBar");
+  const setOpacitySliderOpen = (open) => thirdRow.classList.toggle("opacity-open", open);
+  for (const type of ["focusin", "click"]) alphaControls.addEventListener(type, () => setOpacitySliderOpen(true));
+  for (const type of ["pointerdown", "focusin"])
+    document.addEventListener(type, (event) => { if (!inOpacityControls(event.target)) setOpacitySliderOpen(false); });
+  hexInput.addEventListener("input", () => {
+    const text = hexInput.value;
+    const valid = model.setHex(state, text.startsWith("#") ? text : "#" + text);
+    hexInput.setCustomValidity(valid ? "" : T("Enter a complete hexadecimal color"));
+    // render() leaves the typed text alone, so alpha isn't appended after the sixth digit.
+    if (valid) render(false, hexInput);
+  });
+  hexInput.addEventListener("blur", () => { if (hexInput.checkValidity()) render(); });
+  modeSwitch.addEventListener("change", () => {
+
+    setOpacitySliderOpen(false); // Close the opacity slider before the row changes, so it doesn't linger over the gradient bar.
+    model.setMode(state, modeSwitch.checked ? "gradient" : "solid");
+    render(true);
+  });
+  // Click on the track selects the nearest thumb. Keyboard users tab to a thumb and press Enter or Space.
+  gradientStops.addEventListener("click", (event) => {
+    if (state.mode !== "gradient") return;
+    // A thumb is read from its index: a keyboard-triggered click has no pointer position.
+    const thumb = event.target.closest(".gradient-thumb"), rect = gradientStops.getBoundingClientRect();
+    const last = state.gradient.length - 1;
+    // Thumbs sit at 10px + (width - 20px) * i / last, matching the CSS.
+    const fraction = Math.max(0, Math.min(1, (event.clientX - rect.left - 10) / Math.max(1, rect.width - 20)));
+    const index = thumb ? Number(thumb.dataset.index) : Math.round(fraction * last);
+    if (index !== state.active) { state.active = index; render(true); }
+  });
+  gradientAdd.addEventListener("click", () => { if (gradientAdd.getAttribute("aria-disabled") !== "true" && model.addGradientColor(state)) render(true); });
+  gradientRemove.addEventListener("click", () => { if (model.removeGradientColor(state)) render(true); });
+  originalPreview.addEventListener("click", () => { if (model.applySelection(state, originalSelection)) render(true); });
+  paletteToggle.addEventListener("click", () => {
+    setSidebarOpen(!palettePanel.classList.contains("open"));
+    if (initialized) emit("update_ui", uiState());
+  });
+  paletteCombo.addEventListener("change", () => {
+    populatePalette();
+    if (initialized) emit("update_ui", uiState());
+  });
+  eyedropperBtn.addEventListener("click", sampleScreen);
+  paletteSearchToggle.addEventListener("click", () => setPaletteSearch(paletteSearchToggle.getAttribute("aria-pressed") !== "true"));
+  paletteFilter.addEventListener("input", populatePalette);
+  // Pointer capture ends by itself on pointerup/pointercancel, so it doubles as the drag state.
+  canvas.addEventListener("pointerdown", (event) => { canvas.setPointerCapture(event.pointerId); sampleSpectrum(event); });
+  canvas.addEventListener("pointermove", (event) => { if (canvas.hasPointerCapture(event.pointerId)) sampleSpectrum(event); });
+  // The spectrum takes the panel's free height, which also changes with the notice, alpha and
+  // gradient controls, so redraw on any size change rather than on window resize only.
+  new ResizeObserver(() => { drawSpectrum(); updateIndicator(displayHsl(model.activeColor(state))); }).observe(canvas.parentElement);
+  // Bubble phase on document runs after each editor's own handler has set its validity.
+  document.addEventListener("input", updateConfirm);
+  // Hex keeps its own message from its input handler; number fields get a translated one.
+  function validateEditors() {
+    const inputs = editors();
+    for (const input of inputs.filter((input) => input !== hexInput)) {
+      input.setCustomValidity("");
+      const {valid, rangeUnderflow, rangeOverflow} = input.validity;
+      if (!valid) input.setCustomValidity(T(rangeUnderflow || rangeOverflow ? "Value is out of range." : "Invalid input"));
+    }
+    return inputs.every((input) => input.reportValidity());
+  }
+  function confirm() {
+    if (initialized && validateEditors()) emit("confirm", {selection: model.exportSelection(state)});
+  }
+  preview.addEventListener("click", () => {
+    if (!initialized || !favoritesWritable || !validateEditors()) return;
+    const selection = model.exportSelection(state);
+    const key = JSON.stringify(selection);
+    favorites = [selection, ...favorites.filter((favorite) => JSON.stringify(favorite) !== key)].slice(0, FAVORITE_SLOTS);
+    drawFavorites(); emit("update_favorites", {favorites});
+  });
+  confirmBtn.addEventListener("click", confirm);
+  byId("cancelBtn").addEventListener("click", () => emit("cancel"));
+  document.addEventListener("keydown", (event) => {
+    // Escape in the filter box closes the search first; a second Escape cancels the dialog.
+    if (event.key === "Escape" && event.target === paletteFilter) { event.preventDefault(); setPaletteSearch(false); paletteSearchToggle.focus(); }
+    else if (event.key === "Escape") { event.preventDefault(); emit("cancel"); }
+    else if (event.key === "Enter" && event.target instanceof HTMLInputElement && ["text", "number"].includes(event.target.type)) {
+      event.preventDefault(); confirm();
+    }
+  });
+
+  window.ColorPickerDialog = {
+    init, handleMessage, focusInput, exportSelection: () => model.exportSelection(state),
+    setFavorites: (values) => { favorites = model.normalizeFavorites(values); drawFavorites(); }
+  };
+  // The host passes the saved sidebar state before the page loads (the same values come again in
+  // init), so the first paint already matches the window size the host opened with.
+  const earlyUi = window.ORCA_COLOR_PICKER_UI;
+  if (earlyUi && typeof earlyUi === "object") {
+    if (typeof earlyUi.palette === "string" && [...paletteCombo.options].some((option) => option.value === earlyUi.palette))
+      paletteCombo.value = earlyUi.palette;
+    if (typeof earlyUi.sidebar_open === "boolean") setSidebarOpen(earlyUi.sidebar_open);
+  }
+  setSwatch(originalPreview, originalSelection);
+  drawSpectrum(); populatePalette(); drawFavorites(); render(true); emit("ready");
+})();
+'''
+
+
+def cpk_doc():
+    """Page du selecteur d'Orca, ses fichiers mis dans la page (chargee dans un cadre par l'onglet et le
+    panneau). <!--CPK-HEAD--> : la page de Munch-3MF y met les couleurs du theme d'Orca et les textes."""
+    h = CPK_INDEX_HTML
+    h = h.replace('<link rel="stylesheet" href="../../include/global.css">', "<style>" + _cpk_global_css() + "</style>")
+    h = h.replace('<link rel="stylesheet" href="../css/theme.css">', "<style>" + CPK_THEME_CSS + "</style>")
+    h = h.replace('<link rel="stylesheet" href="style.css">', "<style>" + CPK_STYLE_CSS + _CPK_EXTRA_CSS + "</style>")
+    h = h.replace('<script src="palettes.js"></script><script src="colorpicker-model.js"></script><script src="colorpicker.js"></script>',
+                  "<script>" + CPK_PALETTES_JS + "</script><script>" + CPK_COLORPICKER_MODEL_JS + "</script><script>"
+                  + CPK_COLORPICKER_JS + "</script>")
+    h = h.replace("<head>", "<head><!--CPK-HEAD-->", 1)
+    assert "<link rel" not in h and "<script src=" not in h
+    return h
+
+
+
+def _cpk_global_css():
+    """global.css d'Orca avec ses couleurs sombres suivant le theme d'Orca (data-orca-theme, comme theme.css) et
+    non le reglage du systeme (prefers-color-scheme) : la page de Munch-3MF n'a pas les reglages d'une fenetre d'Orca."""
+    css = CPK_GLOBAL_CSS
+    head = "@media (prefers-color-scheme: dark) { \n:root {"
+    a = css.index(head)
+    end = css.index("}\n}", a)
+    return css[:a] + ':root[data-orca-theme="dark"] {' + css[a + len(head):end] + "}" + css[end + 3:]
+
+# Dans le cadre de Munch-3MF : pas de marge autour, fond du theme d'Orca.
+_CPK_EXTRA_CSS = "\nhtml,body{margin:0}\n"
+
+
+def cpk_strings(lang):
+    """Textes du selecteur dans la langue de l'interface (les cles anglaises en anglais)."""
+    global _CPK_STRINGS
+    if _CPK_STRINGS is None:
+        _CPK_STRINGS = json.loads(zlib.decompress(base64.b64decode("".join(CPK_STRINGS_Z))).decode("utf-8"))
+    d = _CPK_STRINGS
+    tr_ = d["tr"].get(lang) or {}
+    return {k: tr_.get(k, k) for k in d["keys"]}
+
+
+def cpk_payload():
+    """Ce que la page recoit quand elle ouvre le selecteur : textes, couleurs gardees, palette et volet."""
+    o = load_options()
+    fav = o.get("cpk_fav") if isinstance(o.get("cpk_fav"), list) else []
+    ui = o.get("cpk_ui") if isinstance(o.get("cpk_ui"), dict) else {}
+    lang = current_language()
+    return {"command": "cpk", "lang": {"pt": "pt-BR", "zh_CN": "zh-CN", "zh_TW": "zh-TW"}.get(lang, lang),
+            "strings": cpk_strings(lang), "favorites": [f for f in fav if _cpk_sel(f)][:24],
+            "ui": {"sidebar_open": ui.get("sidebar_open") is True,
+                   "palette": ui.get("palette") if ui.get("palette") in ("basic", "orca", "ral", "gradient") else "basic"}}
+
+
+def _cpk_sel(v):
+    return (isinstance(v, dict) and v.get("type") in ("solid", "gradient") and isinstance(v.get("colors"), list)
+            and all(isinstance(c, str) and re.fullmatch(r"#[0-9A-Fa-f]{8}", c) for c in v["colors"])
+            and (len(v["colors"]) == 1 if v["type"] == "solid" else 2 <= len(v["colors"]) <= MAX_GRADIENT_COLORS))
+
+
+def cpk_save(msg):
+    """Couleurs gardees (« Enregistrer la couleur actuelle ») ou volet / palette du selecteur, comme Orca les garde."""
+    o = load_options()
+    if msg.get("command") == "cpk_fav" and isinstance(msg.get("favorites"), list):
+        o["cpk_fav"] = [f for f in msg["favorites"] if _cpk_sel(f)][:24]
+    elif msg.get("command") == "cpk_ui" and isinstance(msg.get("ui"), dict):
+        u = msg["ui"]
+        o["cpk_ui"] = {"sidebar_open": u.get("sidebar_open") is True,
+                       "palette": u.get("palette") if u.get("palette") in ("basic", "orca", "ral", "gradient") else "basic"}
+    else:
+        return
+    save_options(o)
 
 
 # --------------------------------------------------------------------------- reglages de l'auteur (0.12.0)
@@ -12417,11 +15619,13 @@ def build_project_config(template, slots):
     ctype = _cfg_list(template.config, "filament_colour_type")
     new_cols, new_multi, new_types = [], [], []
     for s, b in zip(slots, bases):
-        col = s.get("color")
+        col = color_parts(s.get("color"))
         if col:
-            new_cols.append(col + ("FF" if alpha else ""))
-            new_multi.append(col + ("FF" if alpha else ""))
-            new_types.append("1")
+            # comme Orca (sync_colour_config) : la premiere couleur, toutes les couleurs, degrade « 0 » / uni « 1 »
+            col = [c + ("FF" if alpha and len(c) == 7 else "") for c in col]
+            new_cols.append(col[0])
+            new_multi.append(" ".join(col))
+            new_types.append("0" if len(col) > 1 else "1")
         else:
             new_cols.append(colours[b] if b < len(colours) else "#FFFFFF")
             new_multi.append(multi[b] if b < len(multi) else new_cols[-1])
@@ -12432,9 +15636,10 @@ def build_project_config(template, slots):
             c = mix_hex([new_cols[x - 1][:7] for x in m["of"]], m["ratios"]) + ("FF" if alpha else "")
             new_cols[j], new_multi[j], new_types[j] = c, c, "1"
     cfg["filament_colour"] = new_cols
-    if isinstance(cfg.get("filament_multi_colour"), list):
+    grads = "0" in new_types          # un filament en degrade (0.13.0) : Orca le lit dans ces deux reglages
+    if isinstance(cfg.get("filament_multi_colour"), list) or grads:
         cfg["filament_multi_colour"] = new_multi
-    if isinstance(cfg.get("filament_colour_type"), list):
+    if isinstance(cfg.get("filament_colour_type"), list) or grads:
         cfg["filament_colour_type"] = new_types
     # profils utilises : [traitement, filaments..., imprimante]. Pour un prereglage d'Orca : son
     # parent, ses conditions, et aucun ecart note (Orca reprend alors les valeurs du projet telles
@@ -12747,7 +15952,8 @@ def build_output(src, template, group, slots, report, keep_supports=False, keep_
         if len({src.filament(i)["color"] for i in s["src"]}) > 1:
             color = s.get("pick")       # toutes les couleurs sur une bobine : la tienne, sauf choix
         else:
-            color = s.get("pick") or (src.filament(s["src"][0])["color"] if s["src"] else None)
+            fl0 = src.filament(s["src"][0]) if s["src"] else {}
+            color = s.get("pick") or fl0.get("full") or fl0.get("color")
         cfg_slots.append({"base": base, "preset": preset, "color": None if s.get("mix") else color, "mix": s.get("mix")})
     cfg = build_project_config(template, cfg_slots)
     if keep_supports:
@@ -13450,6 +16656,7 @@ def analyze(src, template, one_per_plate=False, with_thumbs=True, choices=None, 
     for idx in sorted(used):
         f = src.filament(idx)
         filaments.append({"index": idx, "color": f["color"] or "#808080", "known": bool(f["color"]),
+                          "full": f.get("full") if f.get("full") != f["color"] else None,
                           "name": color_name(f["color"]), "type": f["type"] or "?", "base": f["base"],
                           "preset": f["name"], "mixed": f["mixed"],
                           "plates": [p.id for p in src.plates if idx in p.filaments]})
@@ -13482,6 +16689,7 @@ def analyze(src, template, one_per_plate=False, with_thumbs=True, choices=None, 
             slots.append({"n": j + 1, "src": s["src"], "base": s["base"], "pad": False,
                           "auto": s.get("auto"), "mem": s.get("mem"), "merged": s.get("merged", 0),
                           "color": fl["color"] or "#808080", "known": bool(fl["color"]),
+                          "full": fl.get("full") if fl.get("full") != fl["color"] else None,
                           "name": color_name(fl["color"]), "type": fl["type"] or "?", "ftype": fl["base"],
                           "preset": fl["name"], "mixed": any(src.filament(i)["mixed"] for i in s["src"]),
                           "same": len(s["src"]),
@@ -13546,8 +16754,7 @@ def check_plan(src, template, files):
             base = _int(s.get("base"), -1)
             if not 0 <= base < k + len(template.presets):
                 raise ConvertError(tr("err_profile", base + 1))
-            pick = s.get("color")
-            pick = pick.upper() if isinstance(pick, str) and re.fullmatch(r"#[0-9A-Fa-f]{6}", pick) else None
+            pick = full_color(s.get("color")) if isinstance(s.get("color"), str) else None
             # sans couleur du modele : case libre de la U1, ou couleur en plus ajoutee dans l'onglet
             # (pas utilisee par le modele, prete pour peindre ou reattribuer une piece dans Orca)
             entry = {"src": srcs, "base": base, "pick": pick, "extra": bool(s.get("extra")) and not srcs}
@@ -14151,7 +17358,7 @@ def edit_heads(template, picks):
         if not 0 <= i < k:
             continue
         pick = _int(p.get("pick"), i)
-        color = norm_color(p.get("color") or "") or None
+        color = full_color(p.get("color") or "") or None
         if pick < k:
             heads[i] = {"base": pick, "preset": None, "color": color}
             continue
@@ -14420,15 +17627,17 @@ input.pick{-webkit-appearance:none;appearance:none;width:22px;height:22px;paddin
 input.pick:hover{box-shadow:inset 0 0 0 1px rgba(255,255,255,.22),0 0 0 3px var(--edge2)}input.pick:focus-visible{outline:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.22),0 0 0 3px var(--teal)}
 input.pick::-webkit-color-swatch-wrapper{padding:0}input.pick::-webkit-color-swatch{border:none;border-radius:50%}
 /* palette (0.9.2) : debut */
-.pal{position:fixed;z-index:1000;display:flex;flex-direction:column;gap:9px;padding:10px;background:var(--card);border:1px solid var(--edge2);border-radius:10px;box-shadow:0 12px 30px rgba(0,0,0,.5)}
-.pal .palg{display:grid;grid-template-columns:repeat(8,22px);gap:6px}
-.pal button.palc{width:22px;height:22px;min-width:0;padding:0;margin:0;border:0;border-radius:50%;cursor:pointer;box-shadow:inset 0 0 0 1px rgba(255,255,255,.22);transition:box-shadow .12s}
-.pal button.palc:hover{box-shadow:inset 0 0 0 1px rgba(255,255,255,.22),0 0 0 3px var(--edge2)}
-.pal button.palc.on{box-shadow:inset 0 0 0 1px rgba(255,255,255,.22),0 0 0 2px var(--card),0 0 0 4px var(--fg)}
-.pal button.palc:focus-visible{outline:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.22),0 0 0 2px var(--card),0 0 0 4px var(--teal)}
-.pal button.palx{width:100%;height:30px;padding:0 10px;gap:8px;justify-content:flex-start;font-size:13px;font-weight:600;border-radius:7px}
-.pal button.palx:focus-visible{outline:2px solid var(--teal);outline-offset:1px}
-.pal .palx i{width:16px;height:16px;flex:none;border-radius:50%;background:conic-gradient(#f33,#fd0,#3d5,#2cd,#36f,#c3f,#f33);box-shadow:inset 0 0 0 1px rgba(255,255,255,.25)}
+/* selecteur de couleur d'Orca (0.13.0) : sa page dans un cadre, au-dessus de la page */
+.cpk{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;overflow:hidden;background:rgba(0,0,0,.45)}
+.cpk .cpkw{flex:none;transform-origin:center}
+.cpk .cpkw{display:flex;flex-direction:column;background:#2d2d31;border:1px solid #4a4a51;border-radius:8px;box-shadow:0 14px 40px rgba(0,0,0,.6);overflow:hidden}
+.cpk .cpkh{display:flex;align-items:center;gap:8px;height:34px;padding:0 6px 0 14px;flex:none;font-size:13px;color:#efeff0;border-bottom:1px solid #3a3a40}
+.cpk .cpkh b{flex:1;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cpk .cpkh button{width:28px;height:28px;min-width:0;padding:0;border:0;border-radius:6px;background:none;color:#cfcfd3;font-size:18px;line-height:1;cursor:pointer}
+.cpk .cpkh button:hover{background:#3a3a40;color:#fff}
+.cpk iframe{display:block;border:0;width:540px;height:430px;background:#2d2d31}
+.cpk.wait iframe{visibility:hidden}
+input.pick[data-g]::-webkit-color-swatch{background:var(--g)!important}
 /* palette : fin */
 /* melange (0.10.0) : debut */
 .mixw{position:fixed;inset:0;z-index:900;background:rgba(10,11,13,.62);display:flex;align-items:center;justify-content:center;padding:12px}
@@ -14834,56 +18043,82 @@ function pvRun(){if(PV.run)return;PV.run=true;setTimeout(function(){PV.run=false
  if(typeof pvDone=="function")pvDone();if(PV.q.length)pvRun()},0)}
 /* ---- apercu des couleurs : fin ---- */
 /* ---- palette (0.9.2) : debut (reprise telle quelle par le panneau de Preparer) ----
-   Un clic sur une pastille de couleur ouvre d'abord une palette de couleurs courantes de filament ; le bouton
-   « Personnalise… » ouvre le selecteur complet du systeme. Choisir une couleur fait comme le selecteur : la
-   valeur de la pastille change et son evenement « change » part, la page fait le reste comme avant. */
-var PAL=["#FFFFFF","#F7E6DE","#D1D3D5","#A6A9AA","#8E9089","#545454","#000000","#6F5034",
- "#EC008C","#F55A74","#9D2235","#C12E1F","#FF6A13","#FEC600","#F4EE2A","#E4BD68",
- "#BECF00","#00AE42","#3F8E43","#00B1B7","#0086D6","#0056B8","#0A2989","#5E43B7"];
-var palEl=null,palFor=null,palPass=false;
-/* la pastille peut etre redessinee pendant que la palette est ouverte : on la retrouve par ses data-… */
-function palSel(inp){var a=inp.attributes,k="input.pick";for(var i=0;i<a.length;i++)if(/^data-/.test(a[i].name))k+="["+a[i].name+'="'+String(a[i].value).replace(/["\\]/g,"")+'"]';return k}
-function palLive(){if(!palFor)return null;return document.contains(palFor.el)?palFor.el:document.querySelector(palFor.sel)}
-/* retour a la pastille (redessinee ou non) ; une seconde fois plus tard seulement si rien d'autre n'a pris la main */
-function palFocus(sel){function f(){var i=document.querySelector(sel);if(i&&document.activeElement!==i)try{i.focus({preventScroll:true})}catch(e){}}f();
- setTimeout(function(){var a=document.activeElement;if(!palEl&&(!a||a===document.body))f()},0)}
-function palClose(back){if(!palEl)return;var sel=palFor&&palFor.sel;palEl.remove();palEl=null;palFor=null;if(back&&sel)palFocus(sel)}
-function palSet(c){var i=palLive(),sel=palFor&&palFor.sel;palClose(false);if(!i||i.disabled)return;
- if(String(i.value).toUpperCase()!=c){i.value=c;i.dispatchEvent(new Event("input",{bubbles:true}));i.dispatchEvent(new Event("change",{bubbles:true}))}
- if(sel)palFocus(sel)}
-function palCustom(){var i=palLive();palClose(false);if(!i||i.disabled)return;
- try{if(i.showPicker){i.showPicker();return}}catch(e){}
- palPass=true;try{i.click()}finally{palPass=false}}
-function palOpen(inp){palClose(false);
- var cur=String(inp.value||"").toUpperCase(),d=document.createElement("div"),h='<div class="palg">';
- d.className="pal";d.setAttribute("role","dialog");d.setAttribute("aria-label",inp.getAttribute("aria-label")||inp.title||"");
- PAL.forEach(function(c){var on=c==cur;h+='<button type="button" class="palc'+(on?' on':'')+'" data-c="'+c+'" style="background:'+c+'" title="'+c+'" aria-label="'+c+'" aria-pressed="'+on+'"></button>'});
- d.innerHTML=h+'</div><button type="button" class="palx"><i></i><span></span></button>';
- d.querySelector(".palx span").textContent=t("pal_custom");
- d.addEventListener("mousedown",function(e){if(!(e.target.closest&&e.target.closest("button")))e.preventDefault()});
- d.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("button");if(!b)return;if(b.classList.contains("palx"))palCustom();else palSet(b.getAttribute("data-c"))});
- d.addEventListener("focusout",function(){setTimeout(function(){if(palEl===d&&!d.contains(document.activeElement)&&document.hasFocus())palClose(false)},0)});
- document.body.appendChild(d);palEl=d;palFor={el:inp,sel:palSel(inp)};
- var r=inp.getBoundingClientRect(),w=d.offsetWidth,hh=d.offsetHeight,de=document.documentElement,vw=de.clientWidth,vh=de.clientHeight,
-  x=Math.max(6,Math.min(r.left-9,vw-w-6)),y=r.bottom+7;
- if(y+hh>vh-6&&r.top-hh-7>=6)y=r.top-hh-7;y=Math.max(6,Math.min(y,vh-hh-6));
- d.style.left=Math.round(x)+"px";d.style.top=Math.round(y)+"px";
- var f=d.querySelector(".palc.on")||d.querySelector(".palc");try{f.focus({preventScroll:true})}catch(e){}}
-/* le clic sur une pastille ouvre la palette au lieu du selecteur (sauf pour « Personnalise… ») */
+   0.13.0 : le selecteur de couleur d'OrcaSlicer 2.5.3 (sa page, AGPL-3.0, dans un cadre) au lieu de la palette :
+   listes de couleurs (de base, Orca, RAL) avec recherche, spectre, saturation, hex, opacite, HSL / RVB, couleurs
+   gardees, pipette, Uni / Degrade (2 a 7 couleurs, filament multicolore comme dans Orca). Une couleur choisie fait
+   comme avant : la valeur de la pastille change (premiere couleur) et son evenement « change » part ; la couleur
+   complete est dans data-full (« #RRGGBB », « #RRGGBBAA », ou « #A #B … » pour un degrade). */
+var CPK_DOC=__CPKDOC__;
+var CPK={strings:null,lang:"en",fav:[],ui:{},el:null,inp:null,sel:"",page:null,wait:null};
+function c7(v){var x=String(v||"").trim().split(/\s+/)[0]||"";return /^#[0-9A-Fa-f]{6}/.test(x)?x.slice(0,7).toUpperCase():x}
+function cpkNorm(v){var p=String(v||"").replace(/,/g," ").trim().split(/\s+/),o=[];
+ for(var i=0;i<p.length;i++){var c=p[i].replace(/^#/,"").toUpperCase();if(!/^[0-9A-F]{6}([0-9A-F]{2})?$/.test(c))return null;o.push("#"+(c.slice(6)=="FF"?c.slice(0,6):c))}
+ return o.length&&o.length<=7?o.join(" "):null}
+/* couleur complete d'une pastille ; sa valeur changee autrement (sans le selecteur) l'emporte */
+function cpkFull(inp){var v=String(inp.value||"").toUpperCase(),f=cpkNorm(inp.getAttribute("data-full"));return f&&c7(f)==v?f:v}
+/* attributs d'une pastille : valeur (premiere couleur), couleur complete, degrade dessine comme dans Orca */
+function cpkGrad(f){var p=f.split(" ");return p.length>1?"linear-gradient(to right,"+p.join(",")+")":""}
+function cpkAttrs(v){var f=cpkNorm(v)||"#808080",g=cpkGrad(f);
+ return ' value="'+c7(f)+'" data-full="'+f+'"'+(g?' data-g="1" style="--g:'+g+'"':'')}
+function cpkPut(inp,v){var f=cpkNorm(v)||"#808080",g=cpkGrad(f);inp.value=c7(f);inp.setAttribute("data-full",f);
+ if(g){inp.setAttribute("data-g","1");inp.style.setProperty("--g",g)}else{inp.removeAttribute("data-g");inp.style.removeProperty("--g")}}
+/* la pastille peut etre redessinee pendant que le selecteur est ouvert : on la retrouve par ses data-… */
+function cpkSelOf(inp){var a=inp.attributes,k="input.pick";for(var i=0;i<a.length;i++)if(/^data-/.test(a[i].name)&&!/^data-(full|g)$/.test(a[i].name))k+="["+a[i].name+'="'+String(a[i].value).replace(/["\\]/g,"")+'"]';return k}
+function cpkLive(){if(!CPK.inp)return null;return document.contains(CPK.inp)?CPK.inp:document.querySelector(CPK.sel)}
+function cpkWin(){var f=CPK.el&&CPK.el.querySelector("iframe");return f&&f.contentWindow}
+function cpkTo(m){var w=cpkWin();if(!w||!w.ColorPickerDialog)return;m.page_id=CPK.page;try{w.ColorPickerDialog.handleMessage(JSON.parse(JSON.stringify(m)))}catch(e){}}
+function cpkClose(back){if(!CPK.el)return;var sel=CPK.sel;CPK.el.remove();CPK.el=null;CPK.inp=null;CPK.page=null;
+ if(back&&sel){var i=document.querySelector(sel);if(i)try{i.focus({preventScroll:true})}catch(e){}}}
+function cpkThemeHead(){var v=document.getElementById("orca-host-theme-vars"),th=document.documentElement.getAttribute("data-orca-theme")||"dark",
+  css=v?v.textContent:":root{--orca-bg:#2D2D31;--orca-fg:#EFEFF0;--orca-muted:#B3B3B5;--orca-border:#36363B;--orca-accent:#009688;color-scheme:dark}";
+ return '<style id="orca-host-theme-vars">'+css+'</style><script>document.documentElement.setAttribute("data-orca-theme",'+JSON.stringify(th)+');'
+  +'window.ORCA_UI_STRINGS='+JSON.stringify(CPK.strings).replace(/<\//g,"<\\/")+';window.ORCA_COLOR_PICKER_LANGUAGE='+JSON.stringify(CPK.lang)+';'
+  +'window.ORCA_COLOR_PICKER_UI='+JSON.stringify(CPK.ui)+';window.wx={postMessage:function(s){try{parent.cpkFrom(s)}catch(e){}}};<\/script>'}
+function cpkSelection(inp){var p=cpkFull(inp).split(" ");return p.length>1?{type:"gradient",colors:p}:{type:"solid",colors:[p[0]]}}
+function cpkOpen(inp){cpkClose(false);
+ if(!CPK.strings){CPK.wait=inp;send({command:"cpk_open"});return}
+ var d=document.createElement("div");d.className="cpk wait";d.setAttribute("role","dialog");
+ d.innerHTML='<div class="cpkw"><div class="cpkh"><b></b><button type="button" class="cpkx" aria-label="×">×</button></div><iframe></iframe></div>';
+ d.querySelector("b").textContent=CPK.strings["Color Picker"]||"Color Picker";
+ d.querySelector(".cpkx").setAttribute("aria-label",CPK.strings["Cancel"]||"Cancel");
+ d.addEventListener("mousedown",function(e){if(e.target===d){e.preventDefault();cpkClose(true)}});
+ d.querySelector(".cpkx").onclick=function(){cpkClose(true)};
+ document.body.appendChild(d);CPK.el=d;CPK.inp=inp;CPK.sel=cpkSelOf(inp);CPK.start=cpkSelection(inp);
+ d.querySelector("iframe").srcdoc=CPK_DOC.replace("<!--CPK-HEAD-->",cpkThemeHead())}
+/* taille donnee par la page d'Orca ; fenetre trop petite (panneau de Preparer) : le selecteur est reduit */
+function cpkFit(){if(!CPK.el||!CPK.size)return;var f=CPK.el.querySelector("iframe"),w=CPK.el.querySelector(".cpkw"),de=document.documentElement,
+  k=Math.min(1,(de.clientWidth-12)/CPK.size[0],(de.clientHeight-12)/(CPK.size[1]+35));
+ f.style.width=CPK.size[0]+"px";f.style.height=CPK.size[1]+"px";w.style.transform=k<1?"scale("+Math.max(.5,k)+")":""}
+window.addEventListener("resize",cpkFit);
+/* messages de la page d'Orca (ce qu'elle envoie a OrcaSlicer, ColorPickerDialog.cpp) */
+function cpkFrom(s){var m;try{m=typeof s=="string"?JSON.parse(s):s}catch(e){return}if(!m||!CPK.el)return;var c=m.command;
+ if(c=="ready"){CPK.page=m.page_id;
+  cpkTo({command:"init",options:{allow_gradient:true,allow_alpha:true,max_gradient_colors:7},selection:CPK.start,favorites:CPK.fav,
+   favorites_writable:true,ui:CPK.ui,can_sample_screen:typeof window.EyeDropper=="function"});return}
+ if(m.page_id!=CPK.page)return;
+ if(c=="initialized"){CPK.el.classList.remove("wait");var w=cpkWin();try{w.ColorPickerDialog.focusInput()}catch(e){}return}
+ if(c=="resize"){CPK.size=[Math.ceil(m.width),Math.ceil(m.height)];cpkFit();return}
+ if(c=="cancel"){cpkClose(true);return}
+ if(c=="update_favorites"&&Array.isArray(m.favorites)){CPK.fav=m.favorites.slice(0,24);send({command:"cpk_fav",favorites:CPK.fav});cpkTo({command:"favorites",favorites:CPK.fav});return}
+ if(c=="update_ui"){CPK.ui={sidebar_open:m.sidebar_open===true,palette:String(m.palette||"basic")};send({command:"cpk_ui",ui:CPK.ui});return}
+ if(c=="sample_screen"){try{new window.EyeDropper().open().then(function(r){var h=String(r.sRGBHex||"");
+   var x=/^#[0-9a-f]{6}$/i.test(h)?[1,3,5].map(function(o){return parseInt(h.slice(o,o+2),16)}):null;cpkTo(x?{command:"sampled_color",picked:true,rgb:x}:{command:"sampled_color",picked:false})},
+   function(){cpkTo({command:"sampled_color",picked:false})})}catch(e){cpkTo({command:"sampled_color",picked:false})}return}
+ if(c=="confirm"&&m.selection&&Array.isArray(m.selection.colors)){var v=cpkNorm(m.selection.colors.join(" ")),i=cpkLive(),sel=CPK.sel;cpkClose(false);
+  if(!v||!i||i.disabled)return;if(cpkFull(i)!=v){cpkPut(i,v);i.dispatchEvent(new Event("input",{bubbles:true}));i.dispatchEvent(new Event("change",{bubbles:true}))}
+  var j=document.querySelector(sel);if(j)try{j.focus({preventScroll:true})}catch(e){}}}
+window.cpkFrom=cpkFrom;   /* appele par la page du selecteur (cadre de meme origine) */
+/* reponse du plugin : textes du selecteur (traductions d'Orca), couleurs gardees, volet et palette */
+function cpkGot(m){CPK.strings=m.strings||{};CPK.lang=m.lang||"en";CPK.fav=Array.isArray(m.favorites)?m.favorites:[];CPK.ui=m.ui||{};
+ var i=CPK.wait;CPK.wait=null;if(i&&document.contains(i)&&!i.disabled)cpkOpen(i)}
+/* nouvelle langue : les textes du selecteur seront redemandes */
+function cpkLang(){CPK.strings=null}
+/* le clic sur une pastille ouvre le selecteur d'Orca au lieu de celui du systeme */
 document.addEventListener("click",function(e){var el=e.target;
- if(palEl&&palEl.contains(el))return;
- if(el&&el.matches&&el.matches("input.pick")){if(palPass)return;e.preventDefault();e.stopPropagation();
-  if(palEl&&palLive()===el){palClose(true);return}if(!el.disabled)palOpen(el);return}
- if(palEl)palClose(false)},true);
-window.addEventListener("keydown",function(e){if(!palEl)return;
- if(e.key=="Escape"){e.preventDefault();e.stopPropagation();palClose(true);return}
- var bs=[].slice.call(palEl.querySelectorAll(".palc")),k=bs.indexOf(document.activeElement),
-  m={ArrowLeft:-1,ArrowRight:1,ArrowUp:-8,ArrowDown:8}[e.key];
- if(m==null)return;var x=palEl.querySelector(".palx");e.preventDefault();e.stopPropagation();
- if(k<0){if(document.activeElement===x&&e.key=="ArrowUp")bs[bs.length-1].focus();return}
- var n=k+m;if(n>=0&&n<bs.length)bs[n].focus();else if(e.key=="ArrowDown")x.focus()},true);
-window.addEventListener("resize",function(){palClose(false)});
-document.addEventListener("scroll",function(e){if(palEl&&!palEl.contains(e.target))palClose(false)},true);
+ if(el&&el.matches&&el.matches("input.pick")){e.preventDefault();e.stopPropagation();if(!el.disabled)cpkOpen(el)}},true);
+document.addEventListener("keydown",function(e){var el=e.target;
+ if(CPK.el&&e.key=="Escape"){e.preventDefault();e.stopPropagation();cpkClose(true);return}
+ if(el&&el.matches&&el.matches("input.pick")&&(e.key=="Enter"||e.key==" ")){e.preventDefault();if(!el.disabled)cpkOpen(el)}},true);
 /* ---- palette : fin ---- */
 /* ---- melange (0.10.0) : debut (reprise telle quelle par le panneau de Preparer) ----
    « Melange » sur une couleur du modele : la faire avec 2 ou 3 de tes filaments, en couches qui alternent (les
@@ -15310,7 +18545,7 @@ function renderAnalysis(a,fresh){S.an=a;S.token=a.token;if(a.one_per_plate!=null
    if(sl.pick)extra.push('<span class="changed">'+esc(t("color_changed"))+'</span> (<a class="reset" data-rf="'+fi+'" data-rs="'+si+'">'+esc(t(free?"color_reset_prof":"color_reset"))+'</a>)');
    var us=mixUsers(f,sl);if(us.length)extra.push(esc(t("mix_used",us.map(function(x){return x.n}).join(", "))));
    var nm=free?t(sl.pad?"pad_name":"extra_name"):sl.merged?t("all_colors",sl.merged):sl.name,sub=free?t(sl.pad?"pad_sub":"extra_sub"):sl.merged?t("all_colors_sub"):[sl.type,sl.preset].filter(Boolean).join(", ");
-   h+='<div class="tr'+(sl.pad?' pad':'')+(sl.extra?' ex':'')+'"><span class="num'+(free?' gr':'')+'">'+sl.n+'</span><div class="cn"><input type="color" class="pick" data-cf="'+fi+'" data-cs="'+si+'" value="'+esc(String(col).slice(0,7))+'" title="'+esc(t("pick_color"))+'"><div class="tx"><div><b>'+esc(nm)+'</b> <span class="sub">'+esc(sub)+'</span></div>'+mg+(extra.length?'<div class="sub">'+extra.join(", ")+'</div>':'')+'</div></div>'
+   h+='<div class="tr'+(sl.pad?' pad':'')+(sl.extra?' ex':'')+'"><span class="num'+(free?' gr':'')+'">'+sl.n+'</span><div class="cn"><input type="color" class="pick" data-cf="'+fi+'" data-cs="'+si+'"'+cpkAttrs(slotFull(a,sl))+' title="'+esc(t("pick_color"))+'"><div class="tx"><div><b>'+esc(nm)+'</b> <span class="sub">'+esc(sub)+'</span></div>'+mg+(extra.length?'<div class="sub">'+extra.join(", ")+'</div>':'')+'</div></div>'
     +'<span class="pl">'+(free?'—':esc(platesOf(ps,sl).join(", ")))+'</span><div><div class="prof"><select data-f="'+fi+'" data-s="'+si+'" aria-label="'+esc(t("th_profile"))+'">'+profOpts(sl.base)+mergeOpts(a,f,sl)+'</select>'
     +(canMerge(a,f,sl)?'<button class="mgb'+(S.mgOpen==fi+":"+si?' on':'')+'" data-mf="'+fi+'" data-ms="'+si+'" title="'+esc(t("merge_btn_t"))+'" aria-label="'+esc(t("merge_btn_t"))+'" aria-expanded="'+(S.mgOpen==fi+":"+si)+'">'+MERGE_ICON+'<span>'+esc(t("merge_btn"))+'</span></button>':'')
     +(canMix(a,f,sl)?'<button class="mxb" data-xf="'+fi+'" data-xs="'+si+'" title="'+esc(t("mix_btn_t"))+'" aria-label="'+esc(t("mix_btn_t"))+'">'+MIX_ICON+'<span>'+esc(t("mix_btn"))+'</span></button>':'')
@@ -15358,7 +18593,7 @@ function renderAnalysis(a,fresh){S.an=a;S.token=a.token;if(a.one_per_plate!=null
  each("button.mgt",function(b){b.onclick=function(){mergeRows(a,a.files[+b.getAttribute("data-mf")],+b.getAttribute("data-ms"),+b.getAttribute("data-mt"));renderAnalysis(a)}});
  each("button.mgx",function(b){b.onclick=function(){var k=S.mgOpen;S.mgOpen=null;renderAnalysis(a);var o=k&&document.querySelector('button.mgb[data-mf="'+k.split(":")[0]+'"][data-ms="'+k.split(":")[1]+'"]');if(o)o.focus()}});
  if(S.mgFocus){S.mgFocus=false;var c=document.querySelector(".mgc button");if(c)c.focus()}
- each("input.pick",function(inp){inp.onchange=function(){var sl=a.files[+inp.getAttribute("data-cf")].slots[+inp.getAttribute("data-cs")],v=inp.value.toUpperCase(),was=sl.pick;delete sl.pick;if(v!=String(slotCol(a,sl)).slice(0,7).toUpperCase())sl.pick=v;else if(!was)return;renderAnalysis(a)}});
+ each("input.pick",function(inp){inp.onchange=function(){var sl=a.files[+inp.getAttribute("data-cf")].slots[+inp.getAttribute("data-cs")],v=cpkFull(inp),was=sl.pick;delete sl.pick;if(v!=String(slotFull(a,sl)).toUpperCase())sl.pick=v;else if(!was)return;renderAnalysis(a)}});
  each("button.addc",function(b){b.onclick=function(){var f=a.files[+b.getAttribute("data-af")];if(f.slots.length>=(a.max_filaments||16))return;
   f.slots.splice(mixStart(f),0,{n:0,src:[],extra:true,base:nextBase(a,f),pick:null});f.slots.forEach(function(s,i){s.n=i+1});renderAnalysis(a)}});
  /* « Melange » : la fenetre de melange ; une ligne en melange : la pastille ou « modifier » la rouvre, « defaire » */
@@ -15368,7 +18603,9 @@ function renderAnalysis(a,fresh){S.an=a;S.token=a.token;if(a.one_per_plate!=null
  each("button.rmc",function(b){b.onclick=function(){var f=a.files[+b.getAttribute("data-rf")];f.slots.splice(+b.getAttribute("data-rs"),1);f.slots.forEach(function(s,i){s.n=i+1});renderAnalysis(a)}});
  each("a.reset",function(x){x.onclick=function(){delete a.files[+x.getAttribute("data-rf")].slots[+x.getAttribute("data-rs")].pick;renderAnalysis(a)}});pvRefresh();planSync(a)}
 /* couleur d'une ligne : choisie, sinon celle du modele, sinon (case libre, couleur en plus) celle que donne le profil */
-function slotCol(a,sl){if(sl.mix)return sl.mixCol||"#808080";return sl.pick||(sl.pad||sl.extra||sl.merged?((a.profiles[sl.base]||{}).fill||"#808080"):sl.color)}
+function slotCol(a,sl){if(sl.mix)return sl.mixCol||"#808080";return c7(sl.pick)||(sl.pad||sl.extra||sl.merged?((a.profiles[sl.base]||{}).fill||"#808080"):sl.color)}
+/* couleur complete (degrade compris, 0.13.0) : la tienne, celle du modele, sinon celle de la ligne */
+function slotFull(a,sl){if(sl.mix)return slotCol(a,sl);if(sl.pick)return sl.pick;if(!(sl.pad||sl.extra||sl.merged)&&sl.full)return sl.full;return slotCol(a,sl)}
 /* ---- melange (0.10.0) dans l'onglet : bouton « Melange » d'une couleur du modele, ligne faite en melange ---- */
 var MIX_ICON='<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="6" cy="8" r="4.3" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="10" cy="8" r="4.3" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>';
 /* couleur, fond et profil de chaque ligne en melange (ceux de son premier filament, comme Orca) */
@@ -15401,7 +18638,7 @@ function mixFree(a,f){return function(i){if(f.slots[i]&&f.slots[i].extra)f.slots
 function mixFor(a,fi,si,back){var f=a.files[fi],sl=f&&f.slots[si];if(!sl||!(isModel(sl)||sl.extra))return;mixRefresh(a);
  var list=[];f.slots.forEach(function(s,i){if(s.mix||s===sl)return;list.push({k:mixId(s),n:s.n,color:String(slotCol(a,s)).slice(0,7),name:mixNameOf(a,f,s),type:matOf(a,s)})});
  if(list.length<2)return;var pr=a.printer||{};
- var tg=sl.extra?sl.pick||(a.profiles[sl.base]||{}).fill:sl.pick||sl.color;
+ var tg=sl.extra?c7(sl.pick)||(a.profiles[sl.base]||{}).fill:c7(sl.pick)||sl.color;
  mixOpen({title:t("mix_title",mixNameOf(a,f,sl)),target:String(tg||"#808080").slice(0,7),tlabel:sl.extra?t("mix_want"):null,list:list,cur:sl.mix&&mixRowsOf(f,sl)?sl.mix:null,purge:(pr.kind||"tools")!="tools",back:back,
   ok:function(res){if(sl.mix)sl.mix=res;else mixPut(f,f.slots.indexOf(sl),res,mixFree(a,f));f.slots.forEach(function(s,i){s.n=i+1});renderAnalysis(a);
    var e=document.querySelector('button.mixsw[data-xf="'+fi+'"][data-xs="'+f.slots.indexOf(sl)+'"]');if(e)e.focus()}})}
@@ -15533,12 +18770,12 @@ var E=null;
 function editable(){var x=tplOf();return!!(x&&x===S.tpl&&S.choice=="saved")}
 function editOpen(focus){if(!editable())return;if(E&&E.d){editFocus(focus);return}
  E={wait:true,focus:focus||""};renderEdit();send({command:"edit_open"})}
-function editClose(){if(!E)return;E=null;palClose(false);renderEdit()}
+function editClose(){if(!E)return;E=null;cpkClose(false);renderEdit()}
 function editSlots(d){return d.profiles.filter(function(p){return p.group=="slot"})}
 function editLabel(d,i){return (d.kind=="tools"&&i<d.heads)?"T"+(i+1):String(i+1)}
 function editNozName(d,i){var nb=d.flows.length;return d.kind=="tools"?"T"+(i+1):nb==1?t("nozzle_card"):nb==2?t(i?"nozzle_right":"nozzle_left"):t("nozzle_n",i+1)}
 function editInit(d){var sel={heads:{},flows:{},process:d.process||"",bed:d.bed||""};
- editSlots(d).forEach(function(p,i){sel.heads[i]={pick:i,color:String(p.color||"#808080").slice(0,7).toUpperCase()}});
+ editSlots(d).forEach(function(p,i){sel.heads[i]={pick:i,color:cpkNorm(p.full||p.color)||"#808080"}});
  d.flows.forEach(function(f,i){sel.flows[i]=f||""});return sel}
 function flowOpts(d,i,cur){return d.flow_choices[i].map(function(c){return '<option value="'+esc(c)+'"'+(c==cur?' selected':'')+'>'+esc(flow(c))+'</option>'}).join("")}
 function editProfOpts(d,i,cur){var groups={slot:[],user:[],system:[],other:[]};
@@ -15552,7 +18789,7 @@ function processOpts(d,cur){var groups={slot:[],user:[],system:[],other:[]};
   return '<option value="'+esc(o.p.name)+'"'+(o.on?' selected':'')+'>'+esc(o.p.name)+'</option>'}).join("")+'</optgroup>'}).join("")}
 function bedOpts(d,cur){return d.beds.map(function(b){return '<option value="'+esc(b)+'"'+(b==cur?' selected':'')+'>'+esc(cap1(BEDS[b]?t(BEDS[b]):b))+'</option>'}).join("")}
 function renderEdit(){var ed=$("tplEdit"),rig=$("dlgRig"),btn=$("editTpl");if(!ed)return;
- var can=editable();if(E&&(!can||(E.d&&S.tpl&&E.d.key!=S.tpl.key))){E=null;palClose(false)}
+ var can=editable();if(E&&(!can||(E.d&&S.tpl&&E.d.key!=S.tpl.key))){E=null;cpkClose(false)}
  btn.classList.toggle("hidden",!can||!!E);rig.classList.toggle("hidden",!!(E&&(E.d||E.wait)));rig.classList.toggle("edok",can&&!E);
  ed.classList.toggle("hidden",!E);if(!E){ed.innerHTML="";return}
  if(!E.d){ed.innerHTML='<div class="edf">'+(E.err?'<div class="msg err"><i class="mk coral"></i><div class="grow">'+esc(E.err)+'</div></div>'
@@ -15561,7 +18798,7 @@ function renderEdit(){var ed=$("tplEdit"),rig=$("dlgRig"),btn=$("editTpl");if(!e
  var d=E.d,sel=E.sel,slots=editSlots(d),tools=d.kind=="tools",noz=tools&&d.flow_choices.some(function(c){return c.length}),
   h='<div class="edf"><div class="eg'+(noz?' n':'')+'"><span></span><span></span><span class="eh">'+esc(t("th_profile"))+'</span>'+(noz?'<span class="eh">'+esc(t("nozzle_card"))+'</span>':'');
  slots.forEach(function(p,i){var s=sel.heads[i];
-  h+='<span class="el">'+esc(editLabel(d,i))+'</span><input type="color" class="pick" data-eh="'+i+'" value="'+esc(s.color)+'" aria-label="'+esc(t("edit_color")+" "+editLabel(d,i))+'" title="'+esc(t("edit_color"))+'">'
+  h+='<span class="el">'+esc(editLabel(d,i))+'</span><input type="color" class="pick" data-eh="'+i+'"'+cpkAttrs(s.color)+' aria-label="'+esc(t("edit_color")+" "+editLabel(d,i))+'" title="'+esc(t("edit_color"))+'">'
    +'<select data-ep="'+i+'" aria-label="'+esc(t("th_profile")+" "+editLabel(d,i))+'">'+editProfOpts(d,i,s.pick)+'</select>';
   if(noz)h+=(i<d.flow_choices.length&&d.flow_choices[i].length)?'<select data-ef="'+i+'" aria-label="'+esc(t("nozzle_card")+" "+editLabel(d,i))+'">'+flowOpts(d,i,sel.flows[i])+'</select>':'<span></span>'});
  h+='</div><div class="ex2">';
@@ -15570,10 +18807,10 @@ function renderEdit(){var ed=$("tplEdit"),rig=$("dlgRig"),btn=$("editTpl");if(!e
  h+='<label for="edBed">'+esc(t("edit_bed"))+'</label><select id="edBed">'+bedOpts(d,sel.bed)+'</select></div>';
  h+='<div class="eft"><span class="muted small grow">'+esc(E.err||t("edit_hint"))+'</span><button id="edCancel">'+esc(t("cancel"))+'</button><button class="go" id="edSave">'+esc(E.saving?"…":t("edit_save"))+'</button></div></div>';
  ed.innerHTML=h;if(E.err)ed.querySelector(".eft .grow").className="err small grow";
- each("#tplEdit input.pick",function(inp){inp.onchange=function(){sel.heads[+inp.getAttribute("data-eh")].color=String(inp.value).toUpperCase()}});
+ each("#tplEdit input.pick",function(inp){inp.onchange=function(){sel.heads[+inp.getAttribute("data-eh")].color=cpkFull(inp)}});
  each("#tplEdit select[data-ep]",function(s){s.onchange=function(){var i=+s.getAttribute("data-ep"),p=d.profiles[+s.value];sel.heads[i].pick=+s.value;
   /* comme Orca : un profil choisi donne sa couleur a la bobine (sauf un profil sans couleur) */
-  if(p&&p.color){sel.heads[i].color=String(p.color).slice(0,7).toUpperCase();var c=document.querySelector('#tplEdit input.pick[data-eh="'+i+'"]');if(c)c.value=sel.heads[i].color}}});
+  if(p&&p.color){sel.heads[i].color=cpkNorm(p.full||p.color)||c7(p.color);var c=document.querySelector('#tplEdit input.pick[data-eh="'+i+'"]');if(c)cpkPut(c,sel.heads[i].color)}}});
  each("#tplEdit select[data-ef]",function(s){s.onchange=function(){sel.flows[+s.getAttribute("data-ef")]=s.value}});
  $("edProc").onchange=function(){sel.process=$("edProc").value};$("edBed").onchange=function(){sel.bed=$("edBed").value};
  $("edCancel").onclick=editClose;$("edSave").onclick=editSave;
@@ -15613,7 +18850,7 @@ function renderPmode(){each('input[name=pmode]',function(r){r.checked=r.value==S
 function renderMem(){var n=S.choices||0;$("memMsg").textContent=S.memForgot&&!n?t("mem_forgot"):(n?t("mem_count",n):"");$("forget").disabled=!n}
 function relabel(){statics();renderTpl();renderOpened();renderRecent();renderOut();renderPmode();renderMem();
  if(S.an)renderAnalysis(S.an);if(S.res)renderResult(S.res);if(V()=="busy")skeleton();renderHead()}
-orca.onMessage(function(m){if(!m||!m.command)return;if(m.token&&S.dead[m.token])return;
+orca.onMessage(function(m){if(!m||!m.command)return;if(m.command=="cpk"){cpkGot(m);return}if(m.token&&S.dead[m.token])return;
  if(m.command=="state"){$("ver").textContent="v"+m.version;S.tpl=m.saved;S.cur=m.current;S.printers=m.printers||[];if(!S.tpl)S.choice="current";else if(m.choice)S.choice=m.choice;
   if(m.lang_choice)S.langChoice=m.lang_choice;var nl=(m.lang&&L[m.lang])?m.lang:lang;lang=nl;
   S.opened=m.opened;if(m.cap!=null)$("capMsg").textContent=m.cap;if(m.out)S.out=m.out;if(m.panel)S.pmode=m.panel;if(m.choices!=null)S.choices=m.choices;relabel()}
@@ -15648,7 +18885,7 @@ $("forget").onclick=function(){S.memForgot=true;send({command:"forget_choices"})
 $("pshow").onclick=function(){send({command:"panel_show"});$("pshowMsg").textContent=t("pn_shown")};
 $("outDir").onkeydown=function(e){if(e.key=="Enter")$("outOk").click()};
 $("kofi").onclick=function(){var b=$("kofi");copy("https://ko-fi.com/dragg");b.textContent=t("copied");setTimeout(function(){b.textContent=t("copy_link")},1500)};
-$("lang").onchange=function(){var v=$("lang").value;S.langChoice=v;if(L[v]&&v!=lang){lang=v;relabel()}send({command:"lang",lang:v,nav:nav})};
+$("lang").onchange=function(){var v=$("lang").value;S.langChoice=v;cpkLang();if(L[v]&&v!=lang){lang=v;relabel()}send({command:"lang",lang:v,nav:nav})};
 /* ---- the hungry U1 ---- */
 var U={small:null,big:null,mini:null,on:false,t0:0,tm:[],smallLock:false},RM=!!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches);
 function u1New(box){var n=document.importNode($("u1t").content.firstElementChild,true);box.appendChild(n);return n}
@@ -15967,7 +19204,8 @@ function fromPlan(a,files){if(!a||!files||files.length!=a.files.length)return nu
   return{plates:pf.plates||a.files[fi].plates,slots:rows}});
  return ok?out:null}
 /* couleur d'une ligne : choisie, sinon celle du modele, sinon (case libre, couleur en plus) celle que donne le profil */
-function slotCol(a,s){if(s.mix)return s.mixCol||"#808080";if(s.pick)return s.pick;if(s.pad||s.extra||s.merged)return (a.profiles[s.base]||{}).fill||"#808080";return fil(a,s.src[0]).color}
+function slotCol(a,s){if(s.mix)return s.mixCol||"#808080";if(s.pick)return c7(s.pick);if(s.pad||s.extra||s.merged)return (a.profiles[s.base]||{}).fill||"#808080";return fil(a,s.src[0]).color}
+function slotFull(a,s){if(s.mix)return slotCol(a,s);if(s.pick)return s.pick;if(!(s.pad||s.extra||s.merged)&&fil(a,s.src[0]).full)return fil(a,s.src[0]).full;return slotCol(a,s)}
 /* ---- melange (0.10.0) dans le panneau, comme l'onglet ---- */
 var MIX_ICON='<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="6" cy="8" r="4.3" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="10" cy="8" r="4.3" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>';
 function mixRefreshP(){var a=P.an;if(!a)return;P.files.forEach(function(f){f.slots.forEach(function(s){if(!s.mix)return;var rows=mixRowsOf(f,s);s.mixBad=!rows;
@@ -15982,7 +19220,7 @@ function mixFreeP(a,f){return function(i){if(f.slots[i]&&f.slots[i].extra)f.slot
 function mixForP(fi,si,back){var a=P.an,f=P.files[fi],s=f&&f.slots[si];if(!s||!(isModelP(s)||s.extra))return;mixRefreshP();
  var list=[];f.slots.forEach(function(x,i){if(x.mix||x===s)return;list.push({k:mixId(x),n:i+1,color:String(slotCol(a,x)).slice(0,7),name:mixNameP(fi,x),type:matOfP(a,x)})});
  if(list.length<2)return;var pr=a.printer||{};
- var tg=s.extra?s.pick||(a.profiles[s.base]||{}).fill:s.pick||fil(a,s.src[0]).color;
+ var tg=s.extra?c7(s.pick)||(a.profiles[s.base]||{}).fill:c7(s.pick)||fil(a,s.src[0]).color;
  mixOpen({title:t("mix_title",mixNameP(fi,s)),target:String(tg||"#808080").slice(0,7),tlabel:s.extra?t("mix_want"):null,list:list,cur:s.mix&&mixRowsOf(f,s)?s.mix:null,purge:(pr.kind||"tools")!="tools",back:back,
   ok:function(res){if(s.mix)s.mix=res;else mixPut(f,f.slots.indexOf(s),res,mixFreeP(a,f));edited();
    var e=document.querySelector('#map button.mixsw[data-f="'+fi+'"][data-s="'+f.slots.indexOf(s)+'"]');if(e)e.focus()}})}
@@ -16045,7 +19283,7 @@ function rowsHtml(){var a=P.an,maxF=a.max_filaments||16,many=P.files.length>1,h=
    (pt.length?pt:m?[{src:s.src}]:[]).forEach(function(x){var b=fil(a,x.src[0]).base;if(b&&b!="?"&&p.base&&p.base!="?"&&p.base!=b&&wb.indexOf(b)<0)wb.push(b)});
    h+='<div class="r'+(free?' free':'')+'"><span class="num'+(free?' gr':'')+'">'+n+'</span>'
     +(s.pick&&!free?dot(mc)+'<i class="ar">→</i>':'')
-    +'<input type="color" class="pick" '+at+si+'" value="'+esc(col)+'" title="'+esc(t("pick_color"))+'" aria-label="'+esc(t("pick_color"))+' '+n+'">'
+    +'<input type="color" class="pick" '+at+si+'"'+cpkAttrs(slotFull(a,s))+' title="'+esc(t("pick_color"))+'" aria-label="'+esc(t("pick_color"))+' '+n+'">'
     +'<span class="nm">'+esc(free?t(s.pad?"pad_name":"extra_name"):s.merged?cap1(t("all_colors",s.merged)):cap1(m.name))+'</span>'
     +(s.pick?'<button class="rst" '+at+si+'" title="'+esc(t(free?"color_reset_prof":"color_reset"))+'" aria-label="'+esc(t(free?"color_reset_prof":"color_reset"))+'">↺</button>':'')
     +'<select '+at+si+'" aria-label="'+esc(t("th_profile"))+' '+n+'">'+profOpts(s.base)+mergeOptsP(fi,s)+'</select>'
@@ -16115,7 +19353,7 @@ function render(quiet){var v=P.v,a=P.an,say="",say2="",hint="";
  u1For(v,quiet)}
 function view(v,quiet){var was=P.v;P.v=v;document.body.setAttribute("data-v",v);render(quiet);if(was!=v&&v!="drag")send({command:"view",v:v})}
 /* ---- messages du plugin ---- */
-orca.onMessage(function(m){if(!m||!m.command)return;var c=m.command,v=P.v,mine=!!(m.token&&P.an&&m.token==P.an.token);
+orca.onMessage(function(m){if(!m||!m.command)return;if(m.command=="cpk"){cpkGot(m);return}if(m.command=="hello")cpkLang();var c=m.command,v=P.v,mine=!!(m.token&&P.an&&m.token==P.an.token);
  if(m.token&&P.dead[m.token])return;                 /* travail annule */
  if(c=="hello"){if(m.lang&&L[m.lang])lang=m.lang;if(m.mode)P.mode=m.mode;if(m.printer!=null)P.printer=m.printer;statics();render(true)}
  else if(c=="offer"){P.offer=m.file;if(v!="busy"&&v!="conv"&&!P.upId)view("offer",!!m.replay)}
@@ -16149,8 +19387,8 @@ $("map").addEventListener("change",function(e){var el=e.target;
  if(el.id=="oneCol"){if(P.v=="an"&&P.an){el.disabled=true;send({command:"replan",token:P.an.token,one_color:el.checked})}return}
  var s=slotAt(el);if(!s||P.v!="an")return;
  if(el.tagName=="SELECT"){var sv=String(el.value);if(sv.charAt(0)=="m")mergeP(P.an,P.files[+el.getAttribute("data-f")],+el.getAttribute("data-s"),+sv.slice(1));else s.base=+sv;edited()}
- else if(el.classList.contains("pick")){var v=String(el.value).toUpperCase(),was=s.pick;s.pick=null;
-  if(v!=String(slotCol(P.an,s)).slice(0,7).toUpperCase())s.pick=v;else if(!was)return;edited()}});
+ else if(el.classList.contains("pick")){var v=cpkFull(el),was=s.pick;s.pick=null;
+  if(v!=String(slotFull(P.an,s)).toUpperCase())s.pick=v;else if(!was)return;edited()}});
 $("map").addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("button");if(!b||P.v!="an")return;var fi=+b.getAttribute("data-f"),f=P.files[fi];if(!f)return;
  if(b.classList.contains("addc")){if(f.slots.length>=(P.an.max_filaments||16))return;f.slots.splice(mixStart(f),0,{src:[],base:nextBase(P.an,f),pick:null,pad:false,extra:true});edited()}
  else if(b.classList.contains("mxb")||b.classList.contains("mixsw")||b.classList.contains("mxe"))mixForP(fi,+b.getAttribute("data-s"),b);
@@ -16212,8 +19450,14 @@ def page_html(lang=None):
     """Page de l'onglet, avec tous les textes et la langue de depart."""
     lang = lang or current_language()
     texts = json.dumps(TEXTS).replace("</", "<\\/")
-    return _html_lang(PAGE, lang).replace("__TEXTS__", texts).replace("__LANG__", lang)
+    return (_html_lang(PAGE, lang).replace("__TEXTS__", texts).replace("__LANG__", lang)
+            .replace("__CPKDOC__", _cpk_doc_js()))
 
+
+
+def _cpk_doc_js():
+    """La page du selecteur d'Orca en texte JavaScript (pour le cadre)."""
+    return json.dumps(cpk_doc()).replace("</", "<\\/")
 
 def _page_part(start, end, keep_end=False):
     """Morceau de la page de l'onglet repris tel quel par le panneau (la U1, ses animations, la police)."""
@@ -16237,7 +19481,8 @@ def panel_html(lang=None):
             .replace("__PALCSS__", _page_part("/* palette (0.9.2) : debut */", "/* palette : fin */", True))
             .replace("__PALJS__", pal_js)
             .replace("__MIXCSS__", _page_part("/* melange (0.10.0) : debut */", "/* melange : fin */", True))
-            .replace("__MIXJS__", mix_js))
+            .replace("__MIXJS__", mix_js)
+            .replace("__CPKDOC__", _cpk_doc_js()))
 
 
 # Icone de l'onglet : la U1 en couleur (ses 4 tetes, un 3MF dans la bouche), dessinee pour les 20 px d'Orca.
@@ -16457,6 +19702,10 @@ class Converter:
                 self.start_replan(msg)
             elif cmd == "forget_choices":
                 self.forget_choices()
+            elif cmd == "cpk_open":
+                self.post(cpk_payload())
+            elif cmd in ("cpk_fav", "cpk_ui"):
+                cpk_save(msg)
             elif cmd == "convert":
                 self.start_convert(msg)
             elif cmd == "write":
@@ -17179,6 +20428,10 @@ class Panel:
                 if not path:
                     raise ConvertError(tr("err_gone"))
                 self.start({"path": path}, eaten=offer)
+            elif cmd == "cpk_open":
+                self.send(cpk_payload())
+            elif cmd in ("cpk_fav", "cpk_ui"):
+                cpk_save(msg)
             elif cmd == "later":
                 with self.lock:
                     self.offer, self.eaten, self.view = None, None, "rest"

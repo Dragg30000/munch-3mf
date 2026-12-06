@@ -1,11 +1,11 @@
-"""Verifie dans Chrome la palette de couleurs de la 0.9.2 (onglet et panneau de Preparer) avec les vrais messages du
-plugin (faux OrcaSlicer 2.5.1, le dragon MakerWorld) : un clic sur une pastille ouvre une palette de couleurs
-courantes au lieu du selecteur du systeme ; une couleur choisie change le filament comme avant (ligne « couleur
-changee », plan envoye, apercu repeint) ; « Personnalise… » ouvre le selecteur complet ; clavier (fleches, Echap),
-clic a cote, la palette reste dans la fenetre. Fait aussi 13_palette.png (pour docs/captures).
-Usage : python tests/ui/check_092.py [dossier_captures] [langues...]   (Node, playwright-core installe ici, Chrome)."""
+"""Verifie dans Chrome le selecteur de couleur d'Orca de la 0.13.0 (onglet et panneau de Preparer) avec les vrais
+messages du plugin (faux OrcaSlicer 2.5.1, le dragon MakerWorld) : un clic sur une pastille demande les textes au
+plugin puis ouvre la page du selecteur d'OrcaSlicer 2.5.3 dans un cadre ; textes d'Orca dans la langue ; une couleur
+de la liste puis OK change le filament comme avant (couleur changee, plan envoye) ; Degrade : la pastille montre le
+degrade et la couleur complete part au plugin ; Annuler, Echap, clic a cote ; couleur gardee (message au plugin) ;
+fenetre etroite du panneau. Fait aussi 13_palette.png (pour docs/captures, la page du selecteur).
+Usage : python tests/ui/check_0130.py [dossier_captures] [langues...]   (Node, playwright-core installe ici, Chrome)."""
 import importlib, json, os, shutil, subprocess, sys, tempfile
-from PIL import Image
 UI = os.path.dirname(os.path.abspath(__file__))
 TESTS = os.path.dirname(UI)
 sys.path.insert(0, TESTS)
@@ -48,14 +48,15 @@ def prepare(lang):
     return tmp, data
 
 
+
 if __name__ == "__main__":
-    out = sys.argv[1] if len(sys.argv) > 1 else tempfile.mkdtemp(prefix="mange3mf_092_")
+    out = sys.argv[1] if len(sys.argv) > 1 else tempfile.mkdtemp(prefix="munch_0130_")
     langs = sys.argv[2:] or ["fr", "en"]
     for lang in langs:
         tmp, data = prepare(lang)
+        m = sys.modules["mange_3mf_any"]
+        json.dump(m.cpk_payload(), open(os.path.join(data, "cpk.json"), "w"))
         d = os.path.join(out, lang)
-        subprocess.run(["node", os.path.join(UI, "render_092.js"), os.path.join(tmp, "page.html"), os.path.join(tmp, "panel.html"),
+        subprocess.run(["node", os.path.join(UI, "render_0130.js"), os.path.join(tmp, "page.html"), os.path.join(tmp, "panel.html"),
                         data, d], check=True, cwd=UI)
-        # 13_palette.png (pour docs/captures) : « Couleurs et filaments » de l'onglet, palette ouverte sur l'orange
-        Image.open(os.path.join(d, "onglet_palette.png")).convert("RGB").crop((645, 236, 1905, 905)).save(os.path.join(d, "13_palette.png"))
-        print("0.9.2 (%s) : palette de couleurs OK, captures dans %s" % (lang, d))
+        print("0.13.0 (%s) : captures dans %s" % (lang, d))

@@ -22,7 +22,7 @@ https://api.orcaslicer.com/api/v1/bundles/media/354a83f3-f914-46d5-a3a7-34df5739
 - 🧮 **Purge like Orca**: on printers with a color box or several nozzles, the purge between colors is computed from the model's colors, the way Orca does it.
 - 🧵 **Your filament presets**: each color gets the closest of your profiles, same material, or any of your Orca filament presets, with its own settings and its clean name. One profile can serve several colors: each filament keeps the model's color, or the one you pick.
 - 🧪 **Orca's system presets too**: besides your own profiles, each color's list offers the system presets Orca shows for your printer, grouped by brand. When none of your profiles has the model's material (PETG…), the best one is picked for you, with a warning to check it.
-- 👀 **See your colors before converting**: click a color swatch for 24 common filament colors (or **Custom…**), and the plate's thumbnail is repainted right away, shading kept. Click it to see it large and flip between **Model colors** and **Your colors**. No usable thumbnail in the 3MF? Munch-3MF draws the plate from the model's parts.
+- 👀 **See your colors before converting**: click a color swatch for **Orca's own color picker** *(new in 0.13: basic colors, Orca palette, RAL, saved colors, Solid / Gradient)*, and the plate's thumbnail is repainted right away, shading kept. Click it to see it large and flip between **Model colors** and **Your colors**. No usable thumbnail in the 3MF? Munch-3MF draws the plate from the model's parts.
 - 🔗 **Merge colors**: two colors you'll print from the same spool? Click **Merge** next to a color and pick the other one, or **Merge them** when two colors have the same color and material. **Split** undoes it.
 - ➕ **Extra colors**: add filaments the model doesn't use, with the color and profile you want, ready to paint or recolor a part in Orca.
 - 1️⃣ **All in one color**: a single spool? One tick puts every part and the painting on your filament.
@@ -71,5 +71,5 @@ L'onglet et le panneau parlent français quand Orca est en français, comme les 
 Beta, provided **as is, without any warranty** (GPL-3.0). **Use at your own risk**: always check the converted project before printing.
 Bêta fournie **telle quelle, sans garantie**. **À vos risques et périls** : vérifiez toujours le projet converti avant d'imprimer.
 
-🙏 Thanks to the **OrcaSlicer** team, to **Justin Hayes** for the FilamentMixer color model used by Orca's mixed filaments, and to **decay71** and the multiACE contributors.
+🙏 Thanks to the **OrcaSlicer** team (the color picker is Orca's own, AGPL-3.0), to **Justin Hayes** for the FilamentMixer color model used by Orca's mixed filaments, and to **decay71** and the multiACE contributors.
 — Dragg with his friend Claude
