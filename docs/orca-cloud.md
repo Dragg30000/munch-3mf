@@ -28,6 +28,7 @@ https://api.orcaslicer.com/api/v1/bundles/media/354a83f3-f914-46d5-a3a7-34df5739
 - 1️⃣ **All in one color**: a single spool? One tick puts every part and the painting on your filament.
 - 🧠 **Your choices remembered**: pick another profile for a color once, it comes back next time for the same color and material.
 - 🛟 **The author's supports, your call**: one tick keeps the author's supports; otherwise your settings decide.
+- 🎚️ **The author's quality, strength or speed** *(new in 0.12)*: one tick per tab of Orca's process keeps the author's layer height, walls and infill, or speeds, with a summary of theirs and yours. Speeds are never faster than your profile.
 - 🌍 **23 languages, all of Orca's**: English, French, German, Spanish, Italian, Chinese (simplified and traditional), Japanese, Korean, Russian, Ukrainian, Polish, Czech, Portuguese (Brazil), Dutch, Swedish, Turkish, Hungarian, Catalan, Basque, Lithuanian, Thai and Vietnamese. The tab and the panel follow Orca's language, or pick one in the tab. Translations by Claude: corrections are welcome on GitHub.
 - 😋 **A hungry U1**: drop a 3MF on the tab and she swallows it, chews during the analysis, then burps the model's colors. Files are signed with your printer's name: "… - P1S-by-Dragg.3mf".
 

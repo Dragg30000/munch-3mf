@@ -5,7 +5,7 @@
 # name = "Munch-3MF (Snapmaker U1)"
 # description = "Tab that converts any 3MF (MakerWorld / Bambu Studio, PrusaSlicer / Printables, Snapmaker Orca, other Orca forks) into an OrcaSlicer project for your printer (Snapmaker U1, Bambu Lab, Prusa, Flashforge, Creality, Anycubic, Elegoo, Qidi...): exactly the model's colors, painting and plates kept, with your own settings. In all 23 languages of OrcaSlicer."
 # author = "Dragg avec son ami Claude"
-# version = "0.11.0"
+# version = "0.12.0"
 # ///
 """Munch-3MF - convertit un 3MF d'un autre logiciel en projet OrcaSlicer pour ton imprimante.
 
@@ -59,7 +59,7 @@ try:
 except ImportError:  # tests hors d'OrcaSlicer
     orca = None
 
-VERSION = "0.11.0"
+VERSION = "0.12.0"
 PLUGIN_NAME = "Munch-3MF"
 
 # --------------------------------------------------------------------------- fichiers du 3MF
@@ -558,6 +558,18 @@ TEXTS = {
         "sup_objects": "supports sur certains objets",
         "sup_fil": "support en {1} {0}",
         "sup_iface": "interface en {1} {0}",
+        "auth_quality": "Garder la qualité de l'auteur",
+        "auth_strength": "Garder la solidité de l'auteur",
+        "auth_speed": "Garder la vitesse de l'auteur",
+        "auth_vs": "Auteur : {0} · toi : {1}.",
+        "auth_same": "Comme tes réglages : {0}.",
+        "auth_layer": "couche {0} mm",
+        "auth_walls": "{0} parois, remplissage {1} {2}",
+        "auth_speeds": "parois {0}, remplissage {1} mm/s",
+        "auth_speed_hint": "{0} Jamais plus vite que ton profil.",
+        "w_auth_width": "largeurs de ligne de l'auteur pas reprises : sa buse fait {0} mm, la tienne {1} mm",
+        "w_auth_layer": "hauteur de couche de l'auteur ({0} mm) hors des limites de ton imprimante : la tienne est gardée",
+        "w_auth_capped": "vitesse de l'auteur : {0} réglages plus rapides que ton profil, ramenés aux tiens",
         "err_prusa_sla": "projet PrusaSlicer pour une imprimante résine (SLA) : rien à convertir pour une "
                          "imprimante à filament",
         "w_prusa_keys": "Réglages par objet de PrusaSlicer non repris : {0}.",
@@ -946,6 +958,18 @@ TEXTS = {
         "sup_objects": "supports on some objects",
         "sup_fil": "{0} {1} support",
         "sup_iface": "{0} {1} interface",
+        "auth_quality": "Keep the author's quality",
+        "auth_strength": "Keep the author's strength",
+        "auth_speed": "Keep the author's speed",
+        "auth_vs": "Author: {0} · you: {1}.",
+        "auth_same": "Same as your settings: {0}.",
+        "auth_layer": "{0} mm layers",
+        "auth_walls": "{0} walls, {1} {2} infill",
+        "auth_speeds": "walls {0}, infill {1} mm/s",
+        "auth_speed_hint": "{0} Never faster than your profile.",
+        "w_auth_width": "author's line widths not used: their nozzle is {0} mm, yours {1} mm",
+        "w_auth_layer": "author's layer height ({0} mm) is outside your printer's limits: yours is kept",
+        "w_auth_capped": "author's speed: {0} settings faster than your profile, brought down to yours",
         "err_prusa_sla": "PrusaSlicer project for a resin (SLA) printer: nothing to convert for a filament printer",
         "w_prusa_keys": "PrusaSlicer per-object settings not carried over: {0}.",
         # 0.7.0
@@ -1329,6 +1353,18 @@ TEXTS = {
         "sup_objects": "Stützen an einigen Objekten",
         "sup_fil": "Stützen in {0} ({1})",
         "sup_iface": "Schnittstelle in {0} ({1})",
+        "auth_quality": "Qualität des Autors behalten",
+        "auth_strength": "Festigkeit des Autors behalten",
+        "auth_speed": "Geschwindigkeit des Autors behalten",
+        "auth_vs": "Autor: {0} · du: {1}.",
+        "auth_same": "Wie deine Einstellungen: {0}.",
+        "auth_layer": "Schicht {0} mm",
+        "auth_walls": "{0} Wände, Füllung {1} {2}",
+        "auth_speeds": "Wände {0}, Füllung {1} mm/s",
+        "auth_speed_hint": "{0} Nie schneller als dein Profil.",
+        "w_auth_width": "Linienbreiten des Autors nicht übernommen: seine Düse hat {0} mm, deine {1} mm",
+        "w_auth_layer": "Schichthöhe des Autors ({0} mm) außerhalb der Grenzen deines Druckers: deine bleibt",
+        "w_auth_capped": "Geschwindigkeit des Autors: {0} Einstellungen schneller als dein Profil, auf deine gesenkt",
         "err_prusa_sla": "PrusaSlicer-Projekt für einen Harzdrucker (SLA): nichts für einen Filamentdrucker umzuwandeln",
         "w_prusa_keys": "Objekteinstellungen von PrusaSlicer nicht übernommen: {0}.",
         # 0.7.0
@@ -1715,6 +1751,18 @@ TEXTS = {
         "sup_objects": "soportes en algunos objetos",
         "sup_fil": "soporte en {1} {0}",
         "sup_iface": "interfaz en {1} {0}",
+        "auth_quality": "Conservar la calidad del autor",
+        "auth_strength": "Conservar la resistencia del autor",
+        "auth_speed": "Conservar la velocidad del autor",
+        "auth_vs": "Autor: {0} · tú: {1}.",
+        "auth_same": "Igual que tus ajustes: {0}.",
+        "auth_layer": "capa {0} mm",
+        "auth_walls": "{0} perímetros, relleno {1} {2}",
+        "auth_speeds": "perímetros {0}, relleno {1} mm/s",
+        "auth_speed_hint": "{0} Nunca más rápido que tu perfil.",
+        "w_auth_width": "anchos de línea del autor no usados: su boquilla es de {0} mm, la tuya de {1} mm",
+        "w_auth_layer": "altura de capa del autor ({0} mm) fuera de los límites de tu impresora: se mantiene la tuya",
+        "w_auth_capped": "velocidad del autor: {0} ajustes más rápidos que tu perfil, bajados a los tuyos",
         "err_prusa_sla": "proyecto de PrusaSlicer para una impresora de resina (SLA): nada que convertir "
                          "para una impresora de filamento",
         "w_prusa_keys": "Ajustes por objeto de PrusaSlicer no conservados: {0}.",
@@ -2099,6 +2147,18 @@ TEXTS = {
         "sup_objects": "supporti su alcuni oggetti",
         "sup_fil": "supporto in {1} {0}",
         "sup_iface": "interfaccia in {1} {0}",
+        "auth_quality": "Mantieni la qualità dell'autore",
+        "auth_strength": "Mantieni la resistenza dell'autore",
+        "auth_speed": "Mantieni la velocità dell'autore",
+        "auth_vs": "Autore: {0} · tu: {1}.",
+        "auth_same": "Come le tue impostazioni: {0}.",
+        "auth_layer": "strato {0} mm",
+        "auth_walls": "{0} pareti, riempimento {1} {2}",
+        "auth_speeds": "pareti {0}, riempimento {1} mm/s",
+        "auth_speed_hint": "{0} Mai più veloce del tuo profilo.",
+        "w_auth_width": "larghezze di linea dell'autore non usate: il suo ugello è {0} mm, il tuo {1} mm",
+        "w_auth_layer": "altezza strato dell'autore ({0} mm) fuori dai limiti della tua stampante: resta la tua",
+        "w_auth_capped": "velocità dell'autore: {0} impostazioni più veloci del tuo profilo, riportate alle tue",
         "err_prusa_sla": "progetto PrusaSlicer per una stampante a resina (SLA): niente da convertire per "
                          "una stampante a filamento",
         "w_prusa_keys": "Impostazioni per oggetto di PrusaSlicer non riprese: {0}.",
@@ -2487,6 +2547,18 @@ TEXTS = {
         "sup_objects": "suports en alguns objectes",
         "sup_fil": "suport en {1} {0}",
         "sup_iface": "interfície en {1} {0}",
+        "auth_quality": "Conserva la qualitat de l'autor",
+        "auth_strength": "Conserva la resistència de l'autor",
+        "auth_speed": "Conserva la velocitat de l'autor",
+        "auth_vs": "Autor: {0} · tu: {1}.",
+        "auth_same": "Igual que els teus ajustos: {0}.",
+        "auth_layer": "capa {0} mm",
+        "auth_walls": "{0} perímetres, farciment {1} {2}",
+        "auth_speeds": "perímetres {0}, farciment {1} mm/s",
+        "auth_speed_hint": "{0} Mai més ràpid que el teu perfil.",
+        "w_auth_width": "amples de línia de l'autor no usats: el seu broquet és de {0} mm, el teu de {1} mm",
+        "w_auth_layer": "alçada de capa de l'autor ({0} mm) fora dels límits de la teva impressora: es manté la teva",
+        "w_auth_capped": "velocitat de l'autor: {0} ajustos més ràpids que el teu perfil, baixats als teus",
         "err_prusa_sla": "Projecte de PrusaSlicer per a una impressora de resina (SLA): res a convertir per a "
                          "una impressora de filament",
         "w_prusa_keys": "Configuració per objecte de PrusaSlicer no traslladada: {0}.",
@@ -2874,6 +2946,18 @@ TEXTS = {
         "sup_objects": "podpěry na některých objektech",
         "sup_fil": "podpěra {0} {1}",
         "sup_iface": "rozhraní {0} {1}",
+        "auth_quality": "Ponechat kvalitu autora",
+        "auth_strength": "Ponechat pevnost autora",
+        "auth_speed": "Ponechat rychlost autora",
+        "auth_vs": "Autor: {0} · ty: {1}.",
+        "auth_same": "Stejné jako tvá nastavení: {0}.",
+        "auth_layer": "vrstva {0} mm",
+        "auth_walls": "{0} stěny, výplň {1} {2}",
+        "auth_speeds": "stěny {0}, výplň {1} mm/s",
+        "auth_speed_hint": "{0} Nikdy rychleji než tvůj profil.",
+        "w_auth_width": "šířky linek autora nepoužity: jeho tryska má {0} mm, tvoje {1} mm",
+        "w_auth_layer": "výška vrstvy autora ({0} mm) je mimo limity tvé tiskárny: zůstává tvoje",
+        "w_auth_capped": "rychlost autora: {0} nastavení rychlejších než tvůj profil, snížena na tvoje",
         "err_prusa_sla": "Projekt PrusaSlicer pro pryskyřičnou (SLA) tiskárnu: pro tiskárnu s filamentem není "
                          "co převádět",
         "w_prusa_keys": "Nastavení objektů z PrusaSlicer, která se nepřenesla: {0}.",
@@ -3263,6 +3347,18 @@ TEXTS = {
         "sup_objects": "euskarriak objektu batzuetan",
         "sup_fil": "euskarria: {1} {0}",
         "sup_iface": "interfazea: {1} {0}",
+        "auth_quality": "Mantendu egilearen kalitatea",
+        "auth_strength": "Mantendu egilearen sendotasuna",
+        "auth_speed": "Mantendu egilearen abiadura",
+        "auth_vs": "Egilea: {0} · zu: {1}.",
+        "auth_same": "Zure ezarpenen berdina: {0}.",
+        "auth_layer": "geruza {0} mm",
+        "auth_walls": "{0} horma, betegarria {1} {2}",
+        "auth_speeds": "hormak {0}, betegarria {1} mm/s",
+        "auth_speed_hint": "{0} Inoiz ez zure profila baino azkarrago.",
+        "w_auth_width": "egilearen lerro-zabalerak ez dira erabili: haren toberak {0} mm ditu, zureak {1} mm",
+        "w_auth_layer": "egilearen geruza-altuera ({0} mm) zure inprimagailuaren mugetatik kanpo dago: zurea mantentzen da",
+        "w_auth_capped": "egilearen abiadura: zure profila baino azkarragoak diren {0} ezarpen, zureetara jaitsiak",
         "err_prusa_sla": "Erretxina-inprimagailu baterako (SLA) PrusaSlicer proiektua: ez dago ezer "
                          "bihurtzeko filamentu-inprimagailu baterako",
         "w_prusa_keys": "Eraman ez diren PrusaSlicerren objektu bakoitzeko ezarpenak: {0}.",
@@ -3658,6 +3754,18 @@ TEXTS = {
         "sup_objects": "támaszok néhány objektumon",
         "sup_fil": "{0} {1} támasz",
         "sup_iface": "{0} {1} támaszfelület",
+        "auth_quality": "A szerző minőségének megtartása",
+        "auth_strength": "A szerző szilárdságának megtartása",
+        "auth_speed": "A szerző sebességének megtartása",
+        "auth_vs": "Szerző: {0} · te: {1}.",
+        "auth_same": "Ugyanaz, mint a beállításaid: {0}.",
+        "auth_layer": "{0} mm-es réteg",
+        "auth_walls": "{0} fal, {1} {2} kitöltés",
+        "auth_speeds": "falak {0}, kitöltés {1} mm/s",
+        "auth_speed_hint": "{0} Soha nem gyorsabb a profilodnál.",
+        "w_auth_width": "a szerző vonalszélességei nincsenek átvéve: az ő fúvókája {0} mm, a tiéd {1} mm",
+        "w_auth_layer": "a szerző rétegmagassága ({0} mm) kívül esik a nyomtatód határain: a tiéd marad",
+        "w_auth_capped": "a szerző sebessége: {0} beállítás gyorsabb a profilodnál, a tiédre csökkentve",
         "err_prusa_sla": "PrusaSlicer-projekt gyantás (SLA) nyomtatóhoz: filamentes nyomtatóhoz nincs mit "
                          "átalakítani",
         "w_prusa_keys": "Át nem vitt PrusaSlicer objektumbeállítások: {0}.",
@@ -4045,6 +4153,18 @@ TEXTS = {
         "sup_objects": "一部のオブジェクトにサポート",
         "sup_fil": "{0} {1} のサポート",
         "sup_iface": "{0} {1} のサポート接触面",
+        "auth_quality": "作者の品質を残す",
+        "auth_strength": "作者の強度を残す",
+        "auth_speed": "作者の速度を残す",
+        "auth_vs": "作者：{0} · あなた：{1}。",
+        "auth_same": "あなたの設定と同じ：{0}。",
+        "auth_layer": "積層 {0} mm",
+        "auth_walls": "壁 {0}、インフィル {1} {2}",
+        "auth_speeds": "壁 {0}、インフィル {1} mm/s",
+        "auth_speed_hint": "{0}あなたのプロファイルより速くはしません。",
+        "w_auth_width": "作者の線幅は使いません：作者のノズルは {0} mm、あなたは {1} mm",
+        "w_auth_layer": "作者の積層ピッチ（{0} mm）はプリンターの範囲外のため、あなたの値を使います",
+        "w_auth_capped": "作者の速度：{0} 個の設定があなたのプロファイルより速いため、あなたの値に合わせました",
         "err_prusa_sla": "レジン（SLA）プリンター用の PrusaSlicer プロジェクト：フィラメントプリンター用に変換"
                          "するものはありません",
         "w_prusa_keys": "引き継がれない PrusaSlicer のオブジェクト設定：{0}。",
@@ -4428,6 +4548,18 @@ TEXTS = {
         "sup_objects": "일부 객체에 서포트",
         "sup_fil": "{0} {1} 서포트",
         "sup_iface": "{0} {1} 서포트 접점",
+        "auth_quality": "제작자의 품질 유지",
+        "auth_strength": "제작자의 강도 유지",
+        "auth_speed": "제작자의 속도 유지",
+        "auth_vs": "제작자: {0} · 나: {1}.",
+        "auth_same": "내 설정과 같음: {0}.",
+        "auth_layer": "레이어 {0} mm",
+        "auth_walls": "벽 {0}개, 내부 채움 {1} {2}",
+        "auth_speeds": "벽 {0}, 내부 채움 {1} mm/s",
+        "auth_speed_hint": "{0} 내 프로필보다 빠르게 하지 않습니다.",
+        "w_auth_width": "제작자의 선 너비는 사용하지 않음: 제작자 노즐 {0} mm, 내 노즐 {1} mm",
+        "w_auth_layer": "제작자의 레이어 높이({0} mm)가 프린터 범위를 벗어나 내 값을 유지합니다",
+        "w_auth_capped": "제작자의 속도: 내 프로필보다 빠른 설정 {0}개를 내 값으로 낮췄습니다",
         "err_prusa_sla": "레진(SLA) 프린터용 PrusaSlicer 프로젝트: 필라멘트 프린터용으로 변환할 것이 없습니다",
         "w_prusa_keys": "옮겨지지 않은 PrusaSlicer 객체 설정: {0}.",
         "need_tpl": "내 설정이 필요해요: Orca에서 프린터와 프로필을 고른 다음 “Orca의 현재 설정 저장”을 클릭하"
@@ -4812,6 +4944,18 @@ TEXTS = {
         "sup_objects": "atramos kai kuriems objektams",
         "sup_fil": "atramos: {1}, {0}",
         "sup_iface": "atramų sąsaja: {1}, {0}",
+        "auth_quality": "Palikti autoriaus kokybę",
+        "auth_strength": "Palikti autoriaus tvirtumą",
+        "auth_speed": "Palikti autoriaus greitį",
+        "auth_vs": "Autorius: {0} · tu: {1}.",
+        "auth_same": "Kaip tavo nustatymai: {0}.",
+        "auth_layer": "sluoksnis {0} mm",
+        "auth_walls": "{0} sienelės, užpildas {1} {2}",
+        "auth_speeds": "sienelės {0}, užpildas {1} mm/s",
+        "auth_speed_hint": "{0} Niekada ne greičiau nei tavo profilis.",
+        "w_auth_width": "autoriaus linijų pločiai nenaudojami: jo antgalis {0} mm, tavo {1} mm",
+        "w_auth_layer": "autoriaus sluoksnio aukštis ({0} mm) už tavo spausdintuvo ribų: paliekamas tavo",
+        "w_auth_capped": "autoriaus greitis: {0} nustatymai greitesni nei tavo profilis, sumažinti iki tavo",
         "err_prusa_sla": "PrusaSlicer projektas dervos (SLA) spausdintuvui: gijiniam spausdintuvui nėra ko "
                          "konvertuoti",
         "w_prusa_keys": "Neperkelti PrusaSlicer objektų nustatymai: {0}.",
@@ -5201,6 +5345,18 @@ TEXTS = {
         "sup_objects": "supports op sommige objecten",
         "sup_fil": "support {0} {1}",
         "sup_iface": "interface {0} {1}",
+        "auth_quality": "De kwaliteit van de maker houden",
+        "auth_strength": "De sterkte van de maker houden",
+        "auth_speed": "De snelheid van de maker houden",
+        "auth_vs": "Maker: {0} · jij: {1}.",
+        "auth_same": "Zoals jouw instellingen: {0}.",
+        "auth_layer": "laag {0} mm",
+        "auth_walls": "{0} wanden, vulling {1} {2}",
+        "auth_speeds": "wanden {0}, vulling {1} mm/s",
+        "auth_speed_hint": "{0} Nooit sneller dan jouw profiel.",
+        "w_auth_width": "lijnbreedtes van de maker niet gebruikt: zijn spuitmond is {0} mm, de jouwe {1} mm",
+        "w_auth_layer": "laaghoogte van de maker ({0} mm) buiten de grenzen van je printer: de jouwe blijft",
+        "w_auth_capped": "snelheid van de maker: {0} instellingen sneller dan jouw profiel, verlaagd naar de jouwe",
         "err_prusa_sla": "PrusaSlicer-project voor een harsprinter (SLA): niets te converteren voor een "
                          "filamentprinter",
         "w_prusa_keys": "Objectinstellingen van PrusaSlicer niet overgenomen: {0}.",
@@ -5588,6 +5744,18 @@ TEXTS = {
         "sup_objects": "podpory na niektórych obiektach",
         "sup_fil": "podpora {0} {1}",
         "sup_iface": "interfejs {0} {1}",
+        "auth_quality": "Zachowaj jakość autora",
+        "auth_strength": "Zachowaj wytrzymałość autora",
+        "auth_speed": "Zachowaj prędkość autora",
+        "auth_vs": "Autor: {0} · ty: {1}.",
+        "auth_same": "Jak twoje ustawienia: {0}.",
+        "auth_layer": "warstwa {0} mm",
+        "auth_walls": "{0} ścianki, wypełnienie {1} {2}",
+        "auth_speeds": "ścianki {0}, wypełnienie {1} mm/s",
+        "auth_speed_hint": "{0} Nigdy szybciej niż twój profil.",
+        "w_auth_width": "szerokości linii autora nieużyte: jego dysza ma {0} mm, twoja {1} mm",
+        "w_auth_layer": "wysokość warstwy autora ({0} mm) poza limitami twojej drukarki: zostaje twoja",
+        "w_auth_capped": "prędkość autora: {0} ustawień szybszych niż twój profil, zmniejszonych do twoich",
         "err_prusa_sla": "Projekt PrusaSlicer dla drukarki żywicznej (SLA): nie ma czego konwertować dla "
                          "drukarki z filamentem",
         "w_prusa_keys": "Nieprzeniesione ustawienia obiektów z PrusaSlicer: {0}.",
@@ -5973,6 +6141,18 @@ TEXTS = {
         "sup_objects": "suportes em alguns objetos",
         "sup_fil": "suporte {0} {1}",
         "sup_iface": "interface {0} {1}",
+        "auth_quality": "Manter a qualidade do autor",
+        "auth_strength": "Manter a resistência do autor",
+        "auth_speed": "Manter a velocidade do autor",
+        "auth_vs": "Autor: {0} · você: {1}.",
+        "auth_same": "Igual às suas configurações: {0}.",
+        "auth_layer": "camada {0} mm",
+        "auth_walls": "{0} paredes, preenchimento {1} {2}",
+        "auth_speeds": "paredes {0}, preenchimento {1} mm/s",
+        "auth_speed_hint": "{0} Nunca mais rápido que o seu perfil.",
+        "w_auth_width": "larguras de linha do autor não usadas: o bico dele é {0} mm, o seu {1} mm",
+        "w_auth_layer": "altura de camada do autor ({0} mm) fora dos limites da sua impressora: a sua é mantida",
+        "w_auth_capped": "velocidade do autor: {0} configurações mais rápidas que o seu perfil, reduzidas às suas",
         "err_prusa_sla": "Projeto PrusaSlicer para impressora de resina (SLA): nada a converter para uma "
                          "impressora de filamento",
         "w_prusa_keys": "Configurações por objeto do PrusaSlicer não transferidas: {0}.",
@@ -6357,6 +6537,18 @@ TEXTS = {
         "sup_objects": "поддержки на некоторых объектах",
         "sup_fil": "поддержка {0} {1}",
         "sup_iface": "интерфейс {0} {1}",
+        "auth_quality": "Оставить качество автора",
+        "auth_strength": "Оставить прочность автора",
+        "auth_speed": "Оставить скорость автора",
+        "auth_vs": "Автор: {0} · ты: {1}.",
+        "auth_same": "Как в твоих настройках: {0}.",
+        "auth_layer": "слой {0} мм",
+        "auth_walls": "{0} стенки, заполнение {1} {2}",
+        "auth_speeds": "стенки {0}, заполнение {1} мм/с",
+        "auth_speed_hint": "{0} Никогда не быстрее твоего профиля.",
+        "w_auth_width": "ширина линий автора не взята: его сопло {0} мм, твоё {1} мм",
+        "w_auth_layer": "высота слоя автора ({0} мм) вне пределов твоего принтера: оставлена твоя",
+        "w_auth_capped": "скорость автора: {0} настроек быстрее твоего профиля, снижены до твоих",
         "err_prusa_sla": "Проект PrusaSlicer для фотополимерного (SLA) принтера: для принтера с филаментом "
                          "конвертировать нечего",
         "w_prusa_keys": "Не перенесены настройки объектов PrusaSlicer: {0}.",
@@ -6740,6 +6932,18 @@ TEXTS = {
         "sup_objects": "support på vissa objekt",
         "sup_fil": "support {0} {1}",
         "sup_iface": "gränssnitt {0} {1}",
+        "auth_quality": "Behåll upphovspersonens kvalitet",
+        "auth_strength": "Behåll upphovspersonens hållfasthet",
+        "auth_speed": "Behåll upphovspersonens hastighet",
+        "auth_vs": "Upphovsperson: {0} · du: {1}.",
+        "auth_same": "Som dina inställningar: {0}.",
+        "auth_layer": "lager {0} mm",
+        "auth_walls": "{0} väggar, fyllning {1} {2}",
+        "auth_speeds": "väggar {0}, fyllning {1} mm/s",
+        "auth_speed_hint": "{0} Aldrig snabbare än din profil.",
+        "w_auth_width": "upphovspersonens linjebredder används inte: dennes munstycke är {0} mm, ditt {1} mm",
+        "w_auth_layer": "upphovspersonens lagerhöjd ({0} mm) ligger utanför skrivarens gränser: din behålls",
+        "w_auth_capped": "upphovspersonens hastighet: {0} inställningar snabbare än din profil, sänkta till dina",
         "err_prusa_sla": "PrusaSlicer-projekt för en resinskrivare (SLA): inget att konvertera för en "
                          "filamentskrivare",
         "w_prusa_keys": "PrusaSlicer-inställningar per objekt som inte förs över: {0}.",
@@ -7114,6 +7318,18 @@ TEXTS = {
         "sup_objects": "ส่วนรองรับบนบางออบเจ็กต์",
         "sup_fil": "ส่วนรองรับ {1} สี{0}",
         "sup_iface": "ผิวสัมผัสส่วนรองรับ {1} สี{0}",
+        "auth_quality": "คงคุณภาพของผู้สร้างไว้",
+        "auth_strength": "คงความแข็งแรงของผู้สร้างไว้",
+        "auth_speed": "คงความเร็วของผู้สร้างไว้",
+        "auth_vs": "ผู้สร้าง: {0} · คุณ: {1}",
+        "auth_same": "เหมือนการตั้งค่าของคุณ: {0}",
+        "auth_layer": "ชั้น {0} มม.",
+        "auth_walls": "ผนัง {0} ชั้น ไส้ใน {1} {2}",
+        "auth_speeds": "ผนัง {0} ไส้ใน {1} มม./วินาที",
+        "auth_speed_hint": "{0} ไม่เร็วกว่าโปรไฟล์ของคุณ",
+        "w_auth_width": "ไม่ใช้ความกว้างเส้นของผู้สร้าง: หัวฉีดของผู้สร้าง {0} มม. ของคุณ {1} มม.",
+        "w_auth_layer": "ความสูงชั้นของผู้สร้าง ({0} มม.) เกินขีดจำกัดของเครื่องพิมพ์ของคุณ: ใช้ค่าของคุณ",
+        "w_auth_capped": "ความเร็วของผู้สร้าง: {0} ค่าที่เร็วกว่าโปรไฟล์ของคุณ ถูกลดลงเท่าค่าของคุณ",
         "err_prusa_sla": "โปรเจกต์ PrusaSlicer สำหรับเครื่องพิมพ์เรซิน (SLA): ไม่มีอะไรให้แปลงสำหรับเครื่องพิมพ์เส้นพลาสติก",
         "w_prusa_keys": "การตั้งค่าต่อออบเจ็กต์ของ PrusaSlicer ที่ไม่ได้นำมาด้วย: {0}",
         "need_tpl": "ฉันต้องการการตั้งค่าของคุณ: เลือกเครื่องพิมพ์และโปรไฟล์ของคุณใน Orca แล้วคลิก “บันทึกการตั้งค่าปัจจุบันของ Orca”",
@@ -7493,6 +7709,18 @@ TEXTS = {
         "sup_objects": "bazı nesnelerde destek",
         "sup_fil": "destek {0} {1}",
         "sup_iface": "arayüz {0} {1}",
+        "auth_quality": "Yazarın kalitesini koru",
+        "auth_strength": "Yazarın dayanıklılığını koru",
+        "auth_speed": "Yazarın hızını koru",
+        "auth_vs": "Yazar: {0} · sen: {1}.",
+        "auth_same": "Senin ayarlarınla aynı: {0}.",
+        "auth_layer": "{0} mm katman",
+        "auth_walls": "{0} duvar, dolgu {1} {2}",
+        "auth_speeds": "duvarlar {0}, dolgu {1} mm/s",
+        "auth_speed_hint": "{0} Asla profilinden hızlı değil.",
+        "w_auth_width": "yazarın çizgi genişlikleri kullanılmadı: onun nozulu {0} mm, seninki {1} mm",
+        "w_auth_layer": "yazarın katman yüksekliği ({0} mm) yazıcının sınırları dışında: seninki korundu",
+        "w_auth_capped": "yazarın hızı: profilinden hızlı {0} ayar seninkine düşürüldü",
         "err_prusa_sla": "Reçine (SLA) yazıcı için PrusaSlicer projesi: filament yazıcısı için dönüştürülecek "
                          "bir şey yok",
         "w_prusa_keys": "Aktarılmayan PrusaSlicer nesne ayarları: {0}.",
@@ -7878,6 +8106,18 @@ TEXTS = {
         "sup_objects": "підтримки на деяких об'єктах",
         "sup_fil": "підтримка {0} {1}",
         "sup_iface": "інтерфейс {0} {1}",
+        "auth_quality": "Залишити якість автора",
+        "auth_strength": "Залишити міцність автора",
+        "auth_speed": "Залишити швидкість автора",
+        "auth_vs": "Автор: {0} · ти: {1}.",
+        "auth_same": "Як у твоїх налаштуваннях: {0}.",
+        "auth_layer": "шар {0} мм",
+        "auth_walls": "{0} стінки, заповнення {1} {2}",
+        "auth_speeds": "стінки {0}, заповнення {1} мм/с",
+        "auth_speed_hint": "{0} Ніколи не швидше за твій профіль.",
+        "w_auth_width": "ширину ліній автора не взято: його сопло {0} мм, твоє {1} мм",
+        "w_auth_layer": "висота шару автора ({0} мм) поза межами твого принтера: залишено твою",
+        "w_auth_capped": "швидкість автора: {0} налаштувань швидших за твій профіль, знижено до твоїх",
         "err_prusa_sla": "Проєкт PrusaSlicer для фотополімерного (SLA) принтера: для принтера з філаментом "
                          "конвертувати нічого",
         "w_prusa_keys": "Не перенесено налаштування об'єктів PrusaSlicer: {0}.",
@@ -8261,6 +8501,18 @@ TEXTS = {
         "sup_objects": "support trên một số đối tượng",
         "sup_fil": "support bằng {1} {0}",
         "sup_iface": "lớp tiếp xúc bằng {1} {0}",
+        "auth_quality": "Giữ chất lượng của tác giả",
+        "auth_strength": "Giữ độ bền của tác giả",
+        "auth_speed": "Giữ tốc độ của tác giả",
+        "auth_vs": "Tác giả: {0} · bạn: {1}.",
+        "auth_same": "Giống cài đặt của bạn: {0}.",
+        "auth_layer": "lớp {0} mm",
+        "auth_walls": "{0} vách, độ điền {1} {2}",
+        "auth_speeds": "vách {0}, độ điền {1} mm/s",
+        "auth_speed_hint": "{0} Không bao giờ nhanh hơn hồ sơ của bạn.",
+        "w_auth_width": "không dùng độ rộng đường của tác giả: đầu phun của họ {0} mm, của bạn {1} mm",
+        "w_auth_layer": "chiều cao lớp của tác giả ({0} mm) nằm ngoài giới hạn máy in của bạn: giữ giá trị của bạn",
+        "w_auth_capped": "tốc độ của tác giả: {0} cài đặt nhanh hơn hồ sơ của bạn, đã hạ xuống bằng của bạn",
         "err_prusa_sla": "Dự án PrusaSlicer cho máy in resin (SLA): không có gì để chuyển đổi cho máy in "
                          "filament",
         "w_prusa_keys": "Thiết lập theo đối tượng của PrusaSlicer không được chuyển sang: {0}.",
@@ -8633,6 +8885,18 @@ TEXTS = {
         "sup_objects": "部分对象有支撑",
         "sup_fil": "{0} {1} 支撑",
         "sup_iface": "{0} {1} 支撑面",
+        "auth_quality": "保留作者的质量设置",
+        "auth_strength": "保留作者的强度设置",
+        "auth_speed": "保留作者的速度设置",
+        "auth_vs": "作者：{0} · 你：{1}。",
+        "auth_same": "与你的设置相同：{0}。",
+        "auth_layer": "层高 {0} mm",
+        "auth_walls": "{0} 层墙，填充 {1} {2}",
+        "auth_speeds": "墙 {0}，填充 {1} mm/s",
+        "auth_speed_hint": "{0}绝不比你的配置更快。",
+        "w_auth_width": "未采用作者的线宽：作者喷嘴 {0} mm，你的 {1} mm",
+        "w_auth_layer": "作者的层高（{0} mm）超出你打印机的范围：保留你的",
+        "w_auth_capped": "作者的速度：{0} 项设置比你的配置更快，已降至你的数值",
         "err_prusa_sla": "用于树脂（SLA）打印机的 PrusaSlicer 项目：没有可为耗材打印机转换的内容",
         "w_prusa_keys": "未迁移的 PrusaSlicer 对象设置：{0}。",
         "need_tpl": "我需要你的设置：在 Orca 中选择你的打印机和预设，然后点击“保存 Orca 当前设置”。",
@@ -9000,6 +9264,18 @@ TEXTS = {
         "sup_objects": "部分物件有支撐",
         "sup_fil": "{0} {1} 支撐",
         "sup_iface": "{0} {1} 支撐面",
+        "auth_quality": "保留作者的品質設定",
+        "auth_strength": "保留作者的強度設定",
+        "auth_speed": "保留作者的速度設定",
+        "auth_vs": "作者：{0} · 你：{1}。",
+        "auth_same": "與你的設定相同：{0}。",
+        "auth_layer": "層高 {0} mm",
+        "auth_walls": "{0} 層牆，填充 {1} {2}",
+        "auth_speeds": "牆 {0}，填充 {1} mm/s",
+        "auth_speed_hint": "{0}絕不比你的設定檔更快。",
+        "w_auth_width": "未採用作者的線寬：作者噴嘴 {0} mm，你的 {1} mm",
+        "w_auth_layer": "作者的層高（{0} mm）超出你印表機的範圍：保留你的",
+        "w_auth_capped": "作者的速度：{0} 項設定比你的設定檔更快，已降至你的數值",
         "err_prusa_sla": "用於樹脂（SLA）印表機的 PrusaSlicer 專案：沒有可為線材印表機轉換的內容",
         "w_prusa_keys": "沒有轉移的 PrusaSlicer 物件設定：{0}。",
         "need_tpl": "我需要你的設定：在 Orca 中選擇你的印表機和預設，然後點「儲存 Orca 目前的設定」。",
@@ -9567,6 +9843,7 @@ class Source3MF:
         self.nameset = set(self.names)
         self.origin = None          # "prusa" ou "plain" : projet relu comme un projet Orca (voir plus bas)
         self.keep_supports = False  # garder les supports de l'auteur (ses filaments comptent alors)
+        self.keep_author = []       # onglets Qualite / Solidite / Vitesse de l'auteur gardes (0.12.0)
         pre = []
         if PRUSA_CFG in self.nameset:
             data, pre = prusa_to_orca(self.zip, self.names)
@@ -10846,6 +11123,13 @@ _PRUSA_KEYS = {"layer_height": "layer_height", "perimeters": "wall_loops", "top_
                "wipe_into_infill": "flush_into_infill", "wipe_into_objects": "flush_into_objects"}
 # types de code par hauteur : PrusaSlicer (0 couleur, 1 pause, 2 perso, 3 modele, 4 outil) -> Orca
 _PRUSA_GCODE_TYPES = {0: 0, 1: 1, 2: 4, 3: 3, 4: 2}
+# motifs de remplissage : PrusaSlicer -> Orca (meme nom sauf rectiligne et etoiles)
+_PRUSA_PATTERNS = {"rectilinear": "zig-zag", "alignedrectilinear": "alignedrectilinear", "grid": "grid",
+                   "triangles": "triangles", "stars": "tri-hexagon", "cubic": "cubic", "line": "line",
+                   "concentric": "concentric", "honeycomb": "honeycomb", "3dhoneycomb": "3dhoneycomb",
+                   "gyroid": "gyroid", "hilbertcurve": "hilbertcurve", "archimedeanchords": "archimedeanchords",
+                   "octagramspiral": "octagramspiral", "adaptivecubic": "adaptivecubic", "supportcubic": "supportcubic",
+                   "lightning": "lightning"}
 _MODEL_HEAD = ('<?xml version="1.0" encoding="UTF-8"?>\n<model unit="millimeter" xml:lang="en-US" '
                'xmlns="http://schemas.microsoft.com/3dmanufacturing/core/2015/02" '
                'xmlns:BambuStudio="http://schemas.bambulab.com/package/2021" '
@@ -10937,6 +11221,26 @@ def _prusa_project_config(pcfg):
                      ("raft_layers", "raft_layers")):
             if pcfg.get(a) not in (None, ""):
                 cfg[b] = pcfg[a]
+    # qualite et solidite de l'auteur (0.12.0), pour « Garder la qualite / la solidite de l'auteur » ; ses
+    # vitesses (souvent en % ou automatiques dans PrusaSlicer) ne se traduisent pas : pas de case Vitesse
+    for a, b in (("layer_height", "layer_height"), ("perimeters", "wall_loops"), ("top_solid_layers", "top_shell_layers"),
+                 ("bottom_solid_layers", "bottom_shell_layers"), ("fill_density", "sparse_infill_density"),
+                 ("top_solid_min_thickness", "top_shell_thickness"), ("bottom_solid_min_thickness", "bottom_shell_thickness")):
+        if pcfg.get(a) not in (None, ""):
+            cfg[b] = pcfg[a]
+    fl = pcfg.get("first_layer_height", "")
+    if fl and not fl.endswith("%"):
+        cfg["initial_layer_print_height"] = fl
+    pat = _PRUSA_PATTERNS.get(pcfg.get("fill_pattern", ""))
+    if pat:
+        cfg["sparse_infill_pattern"] = pat
+    seam = {"aligned": "aligned", "nearest": "nearest", "rear": "back", "random": "random"}.get(pcfg.get("seam_position", ""))
+    if seam:
+        cfg["seam_position"] = seam
+    if "ironing" in pcfg:
+        on = pcfg["ironing"] in ("1", "true")
+        cfg["ironing_type"] = ({"top": "top", "topmost": "topmost", "solid": "solid"}.get(pcfg.get("ironing_type", ""), "top")
+                               if on else "no ironing")
     return cfg
 
 
@@ -11618,6 +11922,242 @@ def copy_author_supports(src_cfg, cfg, mapping):
         cfg[key] = value
 
 
+# --------------------------------------------------------------------------- reglages de l'auteur (0.12.0)
+# Les onglets Qualite, Solidite et Vitesse du profil d'impression d'Orca (Tab.cpp, TabPrint::build,
+# OrcaSlicer 2.5.3 et suivants) : l'utilisateur peut garder ceux de l'auteur du 3MF a la place des siens.
+AUTHOR_GROUPS = ("quality", "strength", "speed")
+AUTHOR_KEYS = {
+    "quality": (
+    "layer_height", "initial_layer_print_height", "enable_mixed_color_sublayer", "line_width",
+    "initial_layer_line_width", "outer_wall_line_width", "inner_wall_line_width", "top_surface_line_width",
+    "sparse_infill_line_width", "internal_solid_infill_line_width", "support_line_width", "bridge_line_width",
+    "seam_position", "staggered_inner_seams", "seam_gap", "seam_slope_type", "seam_slope_conditional",
+    "scarf_angle_threshold", "scarf_overhang_threshold", "scarf_joint_speed", "seam_slope_start_height",
+    "seam_slope_entire_loop", "seam_slope_min_length", "seam_slope_steps", "scarf_joint_flow_ratio",
+    "seam_slope_inner_walls", "role_based_wipe_speed", "wipe_speed", "wipe_on_loops", "wipe_inward",
+    "wipe_inward_distance", "wipe_before_external_loop", "slice_closing_radius", "resolution",
+    "enable_arc_fitting", "xy_hole_compensation", "xy_contour_compensation", "elefant_foot_compensation",
+    "elefant_foot_layers_density", "elefant_foot_compensation_layers", "precise_outer_wall",
+    "precise_z_height", "hole_to_polyhole", "hole_to_polyhole_threshold", "hole_to_polyhole_twisted",
+    "hole_to_polyhole_max_edges", "ironing_type", "ironing_pattern", "ironing_flow", "ironing_spacing",
+    "ironing_inset", "ironing_angle", "ironing_angle_fixed", "zaa_enabled", "zaa_minimize_perimeter_height",
+    "zaa_min_z", "zaa_dont_alternate_fill_direction", "ironing_expansion", "wall_generator",
+    "wall_transition_angle", "wall_transition_filter_deviation", "wall_transition_length",
+    "wall_distribution_count", "initial_layer_min_bead_width", "min_bead_width", "min_feature_size",
+    "min_length_factor", "wall_maximum_resolution", "wall_maximum_deviation", "wall_sequence",
+    "is_infill_first", "wall_direction", "print_flow_ratio", "top_solid_infill_flow_ratio",
+    "bottom_solid_infill_flow_ratio", "set_other_flow_ratios", "first_layer_flow_ratio",
+    "outer_wall_flow_ratio", "inner_wall_flow_ratio", "overhang_flow_ratio", "sparse_infill_flow_ratio",
+    "internal_solid_infill_flow_ratio", "gap_fill_flow_ratio", "support_flow_ratio",
+    "support_interface_flow_ratio", "only_one_wall_first_layer", "only_one_wall_top", "min_width_top_surface",
+    "reduce_crossing_wall", "max_travel_detour_distance", "small_area_infill_flow_compensation",
+    "small_area_infill_flow_compensation_model", "bridge_flow", "internal_bridge_flow", "bridge_density",
+    "internal_bridge_density", "thick_bridges", "thick_internal_bridges", "enable_extra_bridge_layer",
+    "dont_filter_internal_bridges", "counterbore_hole_bridging", "detect_overhang_wall",
+    "unsupported_wall_last", "make_overhang_printable", "make_overhang_printable_angle",
+    "make_overhang_printable_hole_size", "extra_perimeters_on_overhangs", "overhang_reverse",
+    "overhang_reverse_internal_only", "overhang_reverse_threshold", "retract_after_outer_wall"),
+    "strength": (
+    "wall_loops", "alternate_extra_wall", "detect_thin_wall", "top_shell_layers", "top_shell_thickness",
+    "top_color_penetration_layers", "top_surface_density", "top_surface_pattern", "top_surface_fill_order",
+    "top_layer_direction", "top_surface_expansion", "top_surface_expansion_margin",
+    "top_surface_expansion_direction", "bottom_shell_layers", "bottom_shell_thickness",
+    "bottom_color_penetration_layers", "bottom_surface_density", "bottom_surface_pattern",
+    "bottom_surface_fill_order", "bottom_layer_direction", "center_of_surface_pattern",
+    "top_bottom_infill_wall_overlap", "sparse_infill_density", "fill_multiline", "sparse_infill_pattern",
+    "adaptive_infill_mode", "adaptive_infill_interior_density", "adaptive_infill_gradient", "gyroid_optimized",
+    "sparse_infill_smooth_factor", "infill_direction", "sparse_infill_rotate_template", "skin_infill_density",
+    "skeleton_infill_density", "infill_lock_depth", "skin_infill_depth", "skin_infill_line_width",
+    "skeleton_infill_line_width", "symmetric_infill_y_axis", "infill_complete_top", "infill_shift_step",
+    "lateral_lattice_angle_1", "lateral_lattice_angle_2", "infill_overhang_angle", "lightning_overhang_angle",
+    "lightning_prune_angle", "lightning_straightening_angle", "infill_anchor_max", "infill_anchor",
+    "internal_solid_infill_pattern", "solid_infill_direction", "solid_infill_rotate_template",
+    "gap_fill_target", "filter_out_gap_fill", "separated_infills", "infill_wall_overlap",
+    "align_infill_direction_to_model", "extra_solid_infills", "bridge_angle", "internal_bridge_angle",
+    "relative_bridge_angle", "minimum_sparse_infill_area", "infill_combination",
+    "infill_combination_max_layer_height", "detect_narrow_internal_solid_infill",
+    "ensure_vertical_shell_thickness", "sparse_infill_strategy"),
+    "speed": (
+    "initial_layer_speed", "initial_layer_infill_speed", "initial_layer_travel_speed", "slow_down_layers",
+    "outer_wall_speed", "inner_wall_speed", "small_perimeter_speed", "small_perimeter_threshold",
+    "sparse_infill_speed", "internal_solid_infill_speed", "top_surface_speed", "gap_infill_speed",
+    "ironing_speed", "support_speed", "support_interface_speed", "small_support_perimeter_speed",
+    "small_support_perimeter_threshold", "enable_overhang_speed", "slowdown_for_curled_perimeters",
+    "overhang_1_4_speed", "overhang_2_4_speed", "overhang_3_4_speed", "overhang_4_4_speed", "bridge_speed",
+    "internal_bridge_speed", "travel_speed", "default_acceleration", "outer_wall_acceleration",
+    "inner_wall_acceleration", "bridge_acceleration", "sparse_infill_acceleration",
+    "internal_solid_infill_acceleration", "initial_layer_acceleration", "initial_layer_travel_acceleration",
+    "top_surface_acceleration", "travel_acceleration", "accel_to_decel_enable", "accel_to_decel_factor",
+    "default_junction_deviation", "default_jerk", "outer_wall_jerk", "inner_wall_jerk", "infill_jerk",
+    "top_surface_jerk", "initial_layer_jerk", "initial_layer_travel_jerk", "travel_jerk",
+    "max_volumetric_extrusion_rate_slope", "max_volumetric_extrusion_rate_slope_segment_length",
+    "extrusion_rate_smoothing_external_perimeter_only", "enable_volumetric_speeds",
+    "initial_layer_volumetric_flow", "initial_layer_infill_volumetric_flow", "outer_wall_volumetric_flow",
+    "inner_wall_volumetric_flow", "sparse_infill_volumetric_flow", "internal_solid_infill_volumetric_flow",
+    "top_surface_volumetric_flow", "gap_infill_volumetric_flow", "support_volumetric_flow",
+    "support_interface_volumetric_flow", "bridge_volumetric_flow", "internal_bridge_volumetric_flow"),
+}
+# Ce qui depend de l'imprimante et pas du modele : jamais repris de l'auteur.
+_AUTHOR_SKIP = {"enable_mixed_color_sublayer", "elefant_foot_compensation", "elefant_foot_layers_density",
+                "elefant_foot_compensation_layers", "enable_arc_fitting"}
+# Vitesses, accelerations, jerks, debits : jamais plus que ton profil (« plafonner aux tiennes »).
+_AUTHOR_CAP_SUFFIX = ("_speed", "_acceleration", "_jerk", "_volumetric_flow")
+_AUTHOR_CAP_KEYS = {"default_junction_deviation"}
+
+
+def author_choice(value):
+    """Choix enregistre ou envoye par la page -> liste des groupes gardes, dans l'ordre."""
+    if isinstance(value, str):
+        value = [value]
+    if not isinstance(value, (list, tuple, set)):
+        return []
+    return [g for g in AUTHOR_GROUPS if g in value]
+
+
+def _num(value):
+    try:
+        return float(str(value).strip())
+    except (TypeError, ValueError):
+        return None
+
+
+def _flat(cfg, key):
+    """Valeur d'un reglage du traitement en texte (premiere valeur d'une liste)."""
+    return _cfg_str(cfg or {}, key).strip()
+
+
+def _capped(key, value, mine):
+    """Valeur de l'auteur plafonnee a la tienne (vitesses...) ; une liste se plafonne valeur par valeur.
+    Retourne (valeur, plafonnee ?)."""
+    if not (key.endswith(_AUTHOR_CAP_SUFFIX) or key in _AUTHOR_CAP_KEYS):
+        return value, False
+    a = value if isinstance(value, list) else [value]
+    m = mine if isinstance(mine, list) else [mine]
+    out, cut = [], False
+    for i, v in enumerate(a):
+        w = m[i] if i < len(m) else (m[-1] if m else None)
+        x, y = _num(v), _num(w)
+        if x is None or y is None:          # pourcentage, vide... : celui de l'auteur
+            out.append(v)
+        elif x <= 0 or y <= 0:              # 0 veut souvent dire « automatique » : le tien
+            out.append(w)
+            cut = cut or (x != y)
+        elif x > y:
+            out.append(w)
+            cut = True
+        else:
+            out.append(v)
+    return (out if isinstance(value, list) else out[0]), cut
+
+
+def _same_shape(value, like):
+    """Valeur de l'auteur sous la forme du reglage du projet converti (texte ou liste)."""
+    if isinstance(like, list) and not isinstance(value, list):
+        return [str(value)] * max(1, len(like))
+    if not isinstance(like, list) and isinstance(value, list):
+        return str(value[0]) if value else ""
+    return value
+
+
+def _nozzle(cfg):
+    return _num((_cfg_list(cfg or {}, "nozzle_diameter") or [""])[0])
+
+
+def _layer_limits(cfg):
+    """(plus petite, plus grande) hauteur de couche permise par l'imprimante, ou (None, None)."""
+    lo = [x for x in (_num(v) for v in _cfg_list(cfg or {}, "min_layer_height")) if x is not None and x > 0]
+    hi = [x for x in (_num(v) for v in _cfg_list(cfg or {}, "max_layer_height")) if x is not None and x > 0]
+    return (max(lo) if lo else None), (min(hi) if hi else None)
+
+
+def author_available(src, template):
+    """Groupes que le 3MF de l'auteur a vraiment (au moins un reglage que tes reglages ont aussi)."""
+    cfg, mine = src.config or {}, template.config or {}
+    if "layer_height" not in cfg and "wall_loops" not in cfg:
+        return []
+    return [g for g in AUTHOR_GROUPS if any(k in cfg and k in mine and k not in _AUTHOR_SKIP for k in AUTHOR_KEYS[g])]
+
+
+def _pattern(value):
+    v = (value or "").strip()
+    names = {"gyroid": "Gyroid", "grid": "Grid", "cubic": "Cubic", "adaptivecubic": "Adaptive Cubic",
+             "lightning": "Lightning", "honeycomb": "Honeycomb", "3dhoneycomb": "3D Honeycomb",
+             "crosshatch": "Cross Hatch", "zig-zag": "Rectilinear", "rectilinear": "Rectilinear",
+             "alignedrectilinear": "Aligned Rectilinear", "line": "Line", "triangles": "Triangles",
+             "tri-hexagon": "Tri-hexagon", "supportcubic": "Support Cubic", "quartercubic": "Quarter Cubic",
+             "concentric": "Concentric", "hilbertcurve": "Hilbert Curve", "archimedeanchords": "Archimedean Chords",
+             "octagramspiral": "Octagram Spiral", "lateral-lattice": "Lateral Lattice", "lateral-honeycomb": "Lateral Honeycomb",
+             "crossZag": "Cross Zag", "lockedzag": "Locked Zag", "tpmsd": "TPMS-D", "tpmsfk": "TPMS-FK"}
+    return names.get(v, v.capitalize())
+
+
+def _short(value):
+    x = _num(value)
+    return (("%.2f" % x).rstrip("0").rstrip(".") if x is not None else (value or "?"))
+
+
+def _author_summary(group, cfg):
+    if group == "quality":
+        return tr("auth_layer", _short(_flat(cfg, "layer_height")))
+    if group == "strength":
+        dens = _flat(cfg, "sparse_infill_density") or "?"
+        return tr("auth_walls", _flat(cfg, "wall_loops") or "?", dens, _pattern(_flat(cfg, "sparse_infill_pattern")))
+    return tr("auth_speeds", _short(_flat(cfg, "outer_wall_speed")), _short(_flat(cfg, "sparse_infill_speed")))
+
+
+def author_info(src, template):
+    """Ce que l'onglet et le panneau montrent des reglages de l'auteur (None si le 3MF n'en a pas) :
+    {"keep": [...], "groups": [{"id", "text"}]}."""
+    have = author_available(src, template)
+    if not have:
+        return None
+    groups = []
+    for g in have:
+        a, m = _author_summary(g, src.config or {}), _author_summary(g, template.config or {})
+        text = tr("auth_same", a) if str(a) == str(m) else tr("auth_vs", a, m)
+        if g == "speed":
+            text = tr("auth_speed_hint", text)
+        groups.append({"id": g, "text": text})
+    return {"keep": [g for g in author_choice(src.keep_author) if g in have], "groups": groups}
+
+
+def copy_author_settings(src_cfg, cfg, groups, report=None):
+    """Reglages Qualite / Solidite / Vitesse de l'auteur dans les reglages du projet converti. Ce qui
+    depend de l'imprimante ne vient pas de l'auteur ; vitesses jamais plus rapides que les tiennes ;
+    largeurs de ligne en mm seulement avec la meme buse ; hauteur de couche dans les limites de ta buse."""
+    src_cfg = src_cfg or {}
+    warns = report["warnings"] if isinstance(report, dict) else []
+    na, nm = _nozzle(src_cfg), _nozzle(cfg)
+    same_nozzle = na is not None and nm is not None and abs(na - nm) < 1e-6
+    lo, hi = _layer_limits(cfg)
+    capped = 0
+    told_width = told_layer = False
+    for g in author_choice(groups):
+        for key in AUTHOR_KEYS[g]:
+            if key in _AUTHOR_SKIP or key not in src_cfg or key not in cfg:
+                continue
+            value = _same_shape(src_cfg[key], cfg[key])
+            if key == "line_width" or key.endswith("_line_width"):
+                if not same_nozzle and not str(_flat({key: value}, key)).endswith("%"):
+                    if not told_width and str(_flat({key: value}, key)) != str(_flat(cfg, key)):
+                        told_width = True
+                        warns.append(tr("w_auth_width", _short(na) if na else "?", _short(nm) if nm else "?"))
+                    continue
+            if key in ("layer_height", "initial_layer_print_height"):
+                x = _num(_flat({key: value}, key))
+                if x is None or x <= 0 or (lo is not None and x < lo - 1e-9) or (hi is not None and x > hi + 1e-9):
+                    if not told_layer:
+                        told_layer = True
+                        warns.append(tr("w_auth_layer", _short(_flat({key: value}, key))))
+                    continue
+            value, cut = _capped(key, value, cfg[key])
+            capped += 1 if cut else 0
+            cfg[key] = value
+    if capped:
+        warns.append(tr("w_auth_capped", capped))
+    return cfg
+
+
 # --------------------------------------------------------------------------- construction du 3MF converti
 
 def _plate_shift(src, template, plate, dest_index, dest_cols):
@@ -12108,7 +12648,7 @@ def slot_mapping(slots):
     return {int(idx): j + 1 for j, s in enumerate(slots) for idx in s["src"]}
 
 
-def build_output(src, template, group, slots, report, keep_supports=False):
+def build_output(src, template, group, slots, report, keep_supports=False, keep_author=None):
     """Construit le 3MF converti pour un groupe de plaques. slots : filaments du projet converti
     (voir plan_file) ; keep_supports : reglages de supports de l'auteur. Retourne les octets du fichier."""
     plates = [src.plates[i] for i in group]
@@ -12212,6 +12752,8 @@ def build_output(src, template, group, slots, report, keep_supports=False):
     cfg = build_project_config(template, cfg_slots)
     if keep_supports:
         copy_author_supports(src.config, cfg, mapping)
+    if keep_author:
+        copy_author_settings(src.config, cfg, keep_author, report)
     # tour d'essuyage : a la place choisie par l'auteur, deplacee comme les pieces
     sx_list, sy_list = _cfg_list(src.config, "wipe_tower_x"), _cfg_list(src.config, "wipe_tower_y")
     tx_list, ty_list = _cfg_list(cfg, "wipe_tower_x") or ["15"], _cfg_list(cfg, "wipe_tower_y") or ["220"]
@@ -12890,12 +13432,14 @@ def _check_source(src):
         raise ConvertError(tr("err_no_part"))
 
 
-def analyze(src, template, one_per_plate=False, with_thumbs=True, choices=None, supports=False, one_color=False):
+def analyze(src, template, one_per_plate=False, with_thumbs=True, choices=None, supports=False, one_color=False,
+            author=None):
     """Resultat d'analyse pour l'interface : source, plaques, fichiers prevus, alertes. choices : memoire
     des choix ; supports : garder les supports de l'auteur ; one_color : tout sur une bobine. Les profils
     d'Orca d'une matiere qui te manque sont ajoutes a template.presets."""
     _check_source(src)
     src.set_supports(supports)
+    src.keep_author = author_choice(author)
     missing = missing_materials(src, template)
     added = template.add_system(missing)
     plan = make_plan(src, template, one_per_plate, choices, one_color)
@@ -12969,6 +13513,7 @@ def analyze(src, template, one_per_plate=False, with_thumbs=True, choices=None, 
         "max_filaments": MAX_PAINT_FILAMENTS,
         "warnings": warnings,
         "supports": supports_info(src, src.keep_supports),
+        "author": author_info(src, template),
     }
 
 
@@ -13061,7 +13606,8 @@ def convert(src, template, files, progress=None):
                 if want != "?" and have != "?" and want != have and want not in told:
                     told.add(want)
                     report["warnings"].append(tr("w_material", j + 1, color_name(fl["color"]), want, name or "?", have))
-        data = build_output(src, template, f["plates"], f["slots"], report, keep_supports=src.keep_supports)
+        data = build_output(src, template, f["plates"], f["slots"], report, keep_supports=src.keep_supports,
+                            keep_author=src.keep_author)
         results.append({"name": output_name(src, plates, multiple, out_tag(template)), "data": data,
                         "plates": [p.id for p in plates], "map": slot_mapping(f["slots"]),
                         "filaments": len(f["slots"]),
@@ -13857,7 +14403,7 @@ main{flex:1;display:grid;grid-template-columns:minmax(300px,420px) minmax(0,1fr)
 .notes{display:flex;flex-direction:column;gap:8px}
 .notes div{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;line-height:1.45}.notes .mk{margin-top:5px}
 .check{display:flex;gap:10px;align-items:flex-start;font-size:14px;cursor:pointer}
-.check input{width:18px;height:18px;margin:1px 0 0;accent-color:var(--teal)}.check small{display:block;color:var(--muted);font-size:12.5px}
+.check input{width:18px;height:18px;margin:1px 0 0;flex:none;accent-color:var(--teal)}.check small{display:block;color:var(--muted);font-size:12.5px}
 .grp h3{margin:0 0 6px;font-size:16px}.grp h3 span{font-family:system-ui;font-weight:400;font-size:13px;color:var(--muted);letter-spacing:0}
 .th,.tr{display:grid;grid-template-columns:28px minmax(0,1fr) 70px minmax(0,1fr);gap:12px;align-items:center}
 .th{color:var(--muted);font-size:12.5px;padding-bottom:6px;border-bottom:1px solid var(--edge)}
@@ -14182,6 +14728,10 @@ function spool(c){c=String(c||"#808080").slice(0,7);var d=dark(c),h='<svg class=
  return h+'</g><circle cx="20" cy="20" r="7.4" fill="#141518"/><circle cx="20" cy="20" r="2.5" fill="#3D4046"/>'
   +(d?'<circle cx="20" cy="20" r="18.5" fill="none" stroke="rgba(255,255,255,.2)" stroke-width="1"/>':'')+'</svg>'}
 function cap1(s){s=String(s||"");return s.charAt(0).toUpperCase()+s.slice(1)}
+/* reglages de l'auteur (0.12.0) : une case par onglet d'Orca (Qualite, Solidite, Vitesse) */
+function authHtml(a,cls){var au=a.author;if(!au||!au.groups)return "";var nm={quality:t("auth_quality"),strength:t("auth_strength"),speed:t("auth_speed")};
+ return au.groups.map(function(g){return '<label class="'+cls+'"><input type="checkbox" class="keepAuth" data-g="'+g.id+'"'+((au.keep||[]).indexOf(g.id)>=0?' checked':'')+'><span>'+esc(nm[g.id]||g.id)+'<small>'+esc(g.text)+'</small></span></label>'}).join("")}
+function authPicked(root){var g=[];Array.prototype.forEach.call(root.querySelectorAll("input.keepAuth"),function(x){if(x.checked)g.push(x.getAttribute("data-g"))});return g}
 /* fin de phrase entre deux textes : « . » (« 。 » en chinois et en japonais, une espace en thai) */
 function stop(){return /^(ja|zh)/.test(lang)?"\u3002":lang=="th"?" ":". "}
 /* ---- apercu des couleurs (0.9.0) : debut (repris tel quel par le panneau de Preparer) ----
@@ -14787,7 +15337,8 @@ function renderAnalysis(a,fresh){S.an=a;S.token=a.token;if(a.one_per_plate!=null
  var sup=a.supports;
  $("opWrap").innerHTML=(a.plates.length>1?'<label class="check"><input type="checkbox" id="onePer"'+(S.onePer?" checked":"")+'><span>'+esc(t("one_per_plate"))+'<small>'+esc(t("one_per_hint",a.plates.length))+'</small></span></label>':'')
   +(oneColOk(a)?'<label class="check"><input type="checkbox" id="oneCol"'+(a.one_color?" checked":"")+'><span>'+esc(t("one_color"))+'<small>'+esc(t("one_color_hint"))+'</small></span></label>':'')
-  +(sup?'<label class="check"><input type="checkbox" id="keepSup"'+(sup.keep?" checked":"")+'><span>'+esc(t("sup_keep"))+'<small>'+esc(cap1(sup.desc.join(", "))+stop()+t("sup_hint"))+'</small></span></label>':'');
+  +(sup?'<label class="check"><input type="checkbox" id="keepSup"'+(sup.keep?" checked":"")+'><span>'+esc(t("sup_keep"))+'<small>'+esc(cap1(sup.desc.join(", "))+stop()+t("sup_hint"))+'</small></span></label>':'')
+  +authHtml(a,"check");
  $("dest").innerHTML=esc(a.files.length>1?t("created_n",a.dest_hint):t("created_1",a.dest_hint));
  var cv=$("convert");cv.textContent=a.files.length>1?t("convert_n",a.files.length):t("convert");cv.disabled=!!a.not_ready;
  memMerges(a);if(V()=="an")renderHead();if(fresh)top();
@@ -14795,6 +15346,9 @@ function renderAnalysis(a,fresh){S.an=a;S.token=a.token;if(a.one_per_plate!=null
  /* supports de l'auteur : nouvelle analyse, tes choix restent (le plugin les reporte, « kept ») */
  var oc=$("oneCol");if(oc)oc.onchange=function(){oc.disabled=true;send({command:"replan",token:S.token,template:S.choice,one_per_plate:S.onePer,one_color:oc.checked})};
  var ks=$("keepSup");if(ks)ks.onchange=function(){ks.disabled=true;send({command:"replan",token:S.token,template:S.choice,one_per_plate:S.onePer,supports:ks.checked})};
+ /* reglages de l'auteur (0.12.0) : nouvelle analyse, tes choix restent, choix retenu */
+ each("#opWrap input.keepAuth",function(c){c.onchange=function(){var g=authPicked($("opWrap"));each("#opWrap input.keepAuth",function(x){x.disabled=true});
+  send({command:"replan",token:S.token,template:S.choice,one_per_plate:S.onePer,author:g})}});
  each("select[data-f]",function(sel){sel.onchange=function(){var f=a.files[+sel.getAttribute("data-f")],si=+sel.getAttribute("data-s"),v=String(sel.value);
   if(v.charAt(0)=="m")mergeRows(a,f,si,+v.slice(1));else f.slots[si].base=+v;renderAnalysis(a)}});
  each("button.mrg",function(b){b.onclick=function(){mergeRows(a,a.files[+b.getAttribute("data-mf")],+b.getAttribute("data-mj"),+b.getAttribute("data-mi"));renderAnalysis(a)}});
@@ -15296,6 +15850,10 @@ function esc(x){var d=document.createElement("span");d.textContent=x==null?"":St
 function send(m){orca.postMessage(m)}
 function show(id,on){$(id).classList.toggle("hidden",!on)}
 function cap1(s){s=String(s||"");return s.charAt(0).toUpperCase()+s.slice(1)}
+/* reglages de l'auteur (0.12.0) : une case par onglet d'Orca (Qualite, Solidite, Vitesse) */
+function authHtml(a,cls){var au=a.author;if(!au||!au.groups)return "";var nm={quality:t("auth_quality"),strength:t("auth_strength"),speed:t("auth_speed")};
+ return au.groups.map(function(g){return '<label class="'+cls+'"><input type="checkbox" class="keepAuth" data-g="'+g.id+'"'+((au.keep||[]).indexOf(g.id)>=0?' checked':'')+'><span>'+esc(nm[g.id]||g.id)+'<small>'+esc(g.text)+'</small></span></label>'}).join("")}
+function authPicked(root){var g=[];Array.prototype.forEach.call(root.querySelectorAll("input.keepAuth"),function(x){if(x.checked)g.push(x.getAttribute("data-g"))});return g}
 function stop(){return /^(ja|zh)/.test(lang)?"\u3002":lang=="th"?" ":". "}
 __PVJS__
 __PALJS__
@@ -15506,6 +16064,7 @@ function rowsHtml(){var a=P.an,maxF=a.max_filaments||16,many=P.files.length>1,h=
   h+='<button class="addc" data-f="'+fi+'"'+(full?' disabled':'')+'>'+esc(t("add_color"))+'</button>'+(full?'<div class="full">'+esc(t("max_colors",maxF))+'</div>':'')});
  if(a.one_color||(a.printer&&a.printer.kind=="single"&&a.filaments.length>1))h+='<label class="sup"><input type="checkbox" id="oneCol"'+(a.one_color?' checked':'')+'><span>'+esc(t("one_color"))+'<small>'+esc(t("one_color_hint"))+'</small></span></label>';
  var sup=a.supports;if(sup)h+='<label class="sup"><input type="checkbox" id="keepSup"'+(sup.keep?' checked':'')+'><span>'+esc(t("sup_keep"))+'<small>'+esc(cap1(sup.desc.join(", "))+stop()+t("sup_hint"))+'</small></span></label>';
+ h+=authHtml(a,"sup");
  return h}
 /* ligne faite en melange : sa pastille (ou « modifier ») rouvre la fenetre, « defaire » la rend a son filament */
 function mixRowP(fi,s,si){var a=P.an,f=P.files[fi],n=si+1,rows=mixRowsOf(f,s),p=a.profiles[s.base]||{},at='data-f="'+fi+'" data-s="'+si+'"',pt=ptsOf(fi,s),h="";
@@ -15585,6 +16144,8 @@ function slotAt(el){var f=P.files[+el.getAttribute("data-f")];return f&&f.slots[
 function edited(){render(true);send({command:"plan",token:P.an.token,files:planOf()})}
 $("map").addEventListener("change",function(e){var el=e.target;
  if(el.id=="keepSup"){if(P.v=="an"&&P.an){el.disabled=true;send({command:"replan",token:P.an.token,supports:el.checked})}return}
+ if(el.classList.contains("keepAuth")){if(P.v=="an"&&P.an){var g=authPicked($("map"));Array.prototype.forEach.call($("map").querySelectorAll("input.keepAuth"),function(x){x.disabled=true});
+  send({command:"replan",token:P.an.token,author:g})}return}
  if(el.id=="oneCol"){if(P.v=="an"&&P.an){el.disabled=true;send({command:"replan",token:P.an.token,one_color:el.checked})}return}
  var s=slotAt(el);if(!s||P.v!="an")return;
  if(el.tagName=="SELECT"){var sv=String(el.value);if(sv.charAt(0)=="m")mergeP(P.an,P.files[+el.getAttribute("data-f")],+el.getAttribute("data-s"),+sv.slice(1));else s.base=+sv;edited()}
@@ -16106,6 +16667,7 @@ class Converter:
         mono = bool(msg.get("one_color"))
         choices = load_choices()
         keep = load_options().get("supports") == "model"
+        author = author_choice(load_options().get("author"))
         with self.lock:
             self.counter += 1
             token = "a%d" % self.counter
@@ -16127,7 +16689,7 @@ class Converter:
             ok = False
             try:
                 src = Source3MF(data, name, path)
-                res = analyze(src, template, one, choices=choices, supports=keep, one_color=mono)
+                res = analyze(src, template, one, choices=choices, supports=keep, one_color=mono, author=author)
                 with self.lock:
                     job = self.jobs.get(token)
                     if job is None:         # annulee, ou remplacee par un autre 3MF
@@ -16230,13 +16792,23 @@ class Converter:
                 log_error("options : %s" % e)
         else:
             keep = options.get("supports") == "model"
-        # supports gardes ou non : tes choix (profils, couleurs, couleurs en plus) restent
+        # reglages de l'auteur (0.12.0) : retenus pour les fois suivantes, comme les supports
+        if "author" in msg:
+            author = author_choice(msg.get("author"))
+            options["author"] = author
+            try:
+                save_options(options)
+            except Exception as e:
+                log_error("options : %s" % e)
+        else:
+            author = author_choice(options.get("author"))
+        # supports ou reglages de l'auteur gardes ou non : tes choix (profils, couleurs, couleurs en plus) restent
         old = None
-        if ("supports" in msg and one == bool(job.get("one")) and mono == bool(job.get("mono"))
+        if (("supports" in msg or "author" in msg) and one == bool(job.get("one")) and mono == bool(job.get("mono"))
                 and choice == job.get("template") and job.get("profiles")):
             old = job.get("plan") or [{"plates": f["plates"], "slots": [{"src": s["src"], "base": s["base"]} for s in f["slots"]]}
                                       for f in job.get("files") or []]
-        res = analyze(job["src"], template, one, choices=load_choices(), supports=keep, one_color=mono)
+        res = analyze(job["src"], template, one, choices=load_choices(), supports=keep, one_color=mono, author=author)
         if old:
             carry_choices(old, job["profiles"], res["profiles"], res["files"])
             res["kept"] = True
@@ -16626,6 +17198,8 @@ class Panel:
                 for k in ("supports", "one_color"):
                     if k in msg:
                         again[k] = bool(msg.get(k))
+                if "author" in msg:
+                    again["author"] = author_choice(msg.get("author"))
                 conv.start_replan(again)
             elif cmd == "panel_mode":
                 conv.choose_panel_mode(msg.get("mode"))

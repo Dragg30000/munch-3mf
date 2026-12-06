@@ -21,6 +21,7 @@ TESTS = [
     ("test_palette.py", "palette de couleurs : la même dans l'onglet et le panneau, couleurs, texte dans les 23 langues"),
     ("test_mix.py", "mélange de filaments : calcul d'Orca, plan, réglages écrits, règles d'Orca, refus, onglet et panneau"),
     ("test_edit.py", "réglages modifiés dans la fenêtre : buse, filament et couleur des têtes, profil d'impression, plaque"),
+    ("test_author.py", "réglages de l'auteur : Qualité, Solidité, Vitesse gardées au choix, vitesses plafonnées, PrusaSlicer"),
 ]
 
 SAMPLES = os.path.join(HERE, "samples")
