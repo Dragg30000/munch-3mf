@@ -5,7 +5,7 @@
 # name = "Munch-3MF (Snapmaker U1)"
 # description = "Tab that converts any 3MF (MakerWorld / Bambu Studio, PrusaSlicer / Printables, Snapmaker Orca, other Orca forks) into an OrcaSlicer project for your printer (Snapmaker U1, Bambu Lab, Prusa, Flashforge, Creality, Anycubic, Elegoo, Qidi...): exactly the model's colors, painting and plates kept, with your own settings. In all 23 languages of OrcaSlicer."
 # author = "Dragg avec son ami Claude"
-# version = "0.14.0"
+# version = "0.14.1"
 # ///
 """Munch-3MF - convertit un 3MF d'un autre logiciel en projet OrcaSlicer pour ton imprimante.
 
@@ -60,7 +60,7 @@ try:
 except ImportError:  # tests hors d'OrcaSlicer
     orca = None
 
-VERSION = "0.14.0"
+VERSION = "0.14.1"
 PLUGIN_NAME = "Munch-3MF"
 
 # --------------------------------------------------------------------------- fichiers du 3MF
@@ -9701,6 +9701,34 @@ TEXTS_0140 = {
 }
 for _lc, _lt in TEXTS_0140.items():
     TEXTS[_lc].update(_lt)
+# 0.14.1 : ou va le fichier converti, dit clairement (issue #1)
+TEXTS_0141 = {
+    'fr': {'out_note': "Marche quand le 3MF est ouvert dans Orca (glissé sur le plateau ou Fichier › Ouvrir, puis « Le manger ») ou quand tu colles son chemin. Un fichier glissé sur Munch-3MF arrive sans son dossier : il va dans Téléchargements. Hors de Téléchargements, il faut aussi l'accès complet au plugin dans Orca.", 'dest_drop': "dans Téléchargements (un fichier glissé sur Munch-3MF arrive sans son dossier : glisse-le plutôt sur le plateau d'Orca, ou colle son chemin)", 'res_drop': "Enregistré dans Téléchargements : un fichier glissé sur Munch-3MF ou choisi avec Parcourir arrive sans son dossier. Pour l'avoir à côté du 3MF d'origine, glisse-le sur le plateau d'Orca ou colle son chemin.", 'res_denied': "Enregistré dans Téléchargements : Orca n'a pas laissé Munch-3MF écrire dans {0}. Donne l'accès complet au plugin dans Orca, ou choisis un autre dossier dans les Réglages."},
+    'en': {'out_note': 'Works when the 3MF is opened in Orca (dropped on the plate or File › Open, then “Eat it”) or when you paste its path. A file dropped on Munch-3MF comes without its folder: it goes to Downloads. Outside Downloads, the plugin also needs full access in Orca.', 'dest_drop': "in Downloads (a file dropped on Munch-3MF comes without its folder: drop it on Orca's plate instead, or paste its path)", 'res_drop': "Saved in Downloads: a file dropped on Munch-3MF or chosen with Browse comes without its folder. To get it next to the original 3MF, drop it on Orca's plate or paste its path.", 'res_denied': 'Saved in Downloads: Orca did not let Munch-3MF write to {0}. Give the plugin full access in Orca, or pick another folder in Settings.'},
+    'de': {'out_note': 'Funktioniert, wenn das 3MF in Orca geöffnet ist (auf die Platte gezogen oder Datei › Öffnen, dann „Fressen“) oder wenn du seinen Pfad einfügst. Eine auf Munch-3MF gezogene Datei kommt ohne ihren Ordner: Sie landet in Downloads. Außerhalb von Downloads braucht das Plugin in Orca außerdem vollen Zugriff.', 'dest_drop': 'in Downloads (eine auf Munch-3MF gezogene Datei kommt ohne ihren Ordner: zieh sie lieber auf die Platte von Orca oder füge ihren Pfad ein)', 'res_drop': 'In Downloads gespeichert: Eine auf Munch-3MF gezogene oder mit Durchsuchen gewählte Datei kommt ohne ihren Ordner. Damit sie neben dem Original-3MF landet, zieh sie auf die Platte von Orca oder füge ihren Pfad ein.', 'res_denied': 'In Downloads gespeichert: Orca hat Munch-3MF nicht in {0} schreiben lassen. Gib dem Plugin in Orca vollen Zugriff oder wähle in den Einstellungen einen anderen Ordner.'},
+    'es': {'out_note': 'Funciona cuando el 3MF está abierto en Orca (arrastrado a la placa o Archivo › Abrir, y luego «Cómetelo») o cuando pegas su ruta. Un archivo arrastrado a Munch-3MF llega sin su carpeta: va a Descargas. Fuera de Descargas, el plugin también necesita acceso completo en Orca.', 'dest_drop': 'en Descargas (un archivo arrastrado a Munch-3MF llega sin su carpeta: arrástralo mejor a la placa de Orca o pega su ruta)', 'res_drop': 'Guardado en Descargas: un archivo arrastrado a Munch-3MF o elegido con Examinar llega sin su carpeta. Para tenerlo junto al 3MF original, arrástralo a la placa de Orca o pega su ruta.', 'res_denied': 'Guardado en Descargas: Orca no dejó a Munch-3MF escribir en {0}. Da acceso completo al plugin en Orca o elige otra carpeta en los Ajustes.'},
+    'it': {'out_note': "Funziona quando il 3MF è aperto in Orca (trascinato sul piatto o File › Apri, poi «Mangialo») o quando incolli il suo percorso. Un file trascinato su Munch-3MF arriva senza la sua cartella: va in Download. Fuori da Download, il plugin ha bisogno anche dell'accesso completo in Orca.", 'dest_drop': 'in Download (un file trascinato su Munch-3MF arriva senza la sua cartella: trascinalo piuttosto sul piatto di Orca o incolla il suo percorso)', 'res_drop': 'Salvato in Download: un file trascinato su Munch-3MF o scelto con Sfoglia arriva senza la sua cartella. Per averlo accanto al 3MF originale, trascinalo sul piatto di Orca o incolla il suo percorso.', 'res_denied': "Salvato in Download: Orca non ha permesso a Munch-3MF di scrivere in {0}. Dai al plugin l'accesso completo in Orca o scegli un'altra cartella nelle Impostazioni."},
+    'ca': {'out_note': "Funciona quan el 3MF és obert a Orca (arrossegat a la placa o Fitxer › Obre, i després «Menja-te'l») o quan n'enganxes el camí. Un fitxer arrossegat a Munch-3MF arriba sense la seva carpeta: va a Baixades. Fora de Baixades, el connector també necessita accés complet a Orca.", 'dest_drop': "a Baixades (un fitxer arrossegat a Munch-3MF arriba sense la seva carpeta: arrossega'l millor a la placa d'Orca o enganxa'n el camí)", 'res_drop': "Desat a Baixades: un fitxer arrossegat a Munch-3MF o triat amb Navega arriba sense la seva carpeta. Per tenir-lo al costat del 3MF original, arrossega'l a la placa d'Orca o enganxa'n el camí.", 'res_denied': 'Desat a Baixades: Orca no ha deixat que Munch-3MF escrigui a {0}. Dona accés complet al connector a Orca o tria una altra carpeta a la Configuració.'},
+    'cs': {'out_note': 'Funguje, když je 3MF otevřený v Orce (přetažený na podložku nebo Soubor › Otevřít, pak „Sníst“), nebo když vložíš jeho cestu. Soubor přetažený na Munch-3MF přijde bez své složky: jde do Stažených souborů. Mimo Stažené soubory potřebuje plugin v Orce také plný přístup.', 'dest_drop': 'do Stažených souborů (soubor přetažený na Munch-3MF přijde bez své složky: přetáhni ho raději na podložku Orcy, nebo vlož jeho cestu)', 'res_drop': 'Uloženo do Stažených souborů: soubor přetažený na Munch-3MF nebo vybraný tlačítkem Procházet přijde bez své složky. Aby byl vedle původního 3MF, přetáhni ho na podložku Orcy nebo vlož jeho cestu.', 'res_denied': 'Uloženo do Stažených souborů: Orca nedovolila Munch-3MF zapisovat do {0}. Dej pluginu v Orce plný přístup, nebo v Nastavení vyber jinou složku.'},
+    'eu': {'out_note': '3MF-a Orcan irekita dagoenean funtzionatzen du (plakara arrastatuta edo Fitxategia › Ireki, eta gero «Jan») edo bere bidea itsasten duzunean. Munch-3MF-ra arrastatutako fitxategia bere karpetarik gabe iristen da: Deskargak karpetara doa. Deskargak karpetatik kanpo, pluginak sarbide osoa ere behar du Orcan.', 'dest_drop': 'Deskargak karpetan (Munch-3MF-ra arrastatutako fitxategia bere karpetarik gabe iristen da: arrastatu hobeto Orcaren plakara, edo itsatsi bere bidea)', 'res_drop': 'Deskargak karpetan gordeta: Munch-3MF-ra arrastatutako edo Arakatu-rekin aukeratutako fitxategia bere karpetarik gabe iristen da. Jatorrizko 3MF-aren ondoan izateko, arrastatu Orcaren plakara edo itsatsi bere bidea.', 'res_denied': 'Deskargak karpetan gordeta: Orcak ez dio utzi Munch-3MF-ri {0} karpetan idazten. Eman sarbide osoa pluginari Orcan, edo aukeratu beste karpeta bat Ezarpenetan.'},
+    'hu': {'out_note': 'Akkor működik, ha a 3MF meg van nyitva az Orcában (a tálcára húzva vagy Fájl › Megnyitás, majd „Edd meg”), vagy ha beilleszted az útvonalát. A Munch-3MF-re húzott fájl a mappája nélkül érkezik: a Letöltésekbe kerül. A Letöltéseken kívül a bővítménynek teljes hozzáférés is kell az Orcában.', 'dest_drop': 'a Letöltések mappába (a Munch-3MF-re húzott fájl a mappája nélkül érkezik: húzd inkább az Orca tálcájára, vagy illeszd be az útvonalát)', 'res_drop': 'Mentve a Letöltések mappába: a Munch-3MF-re húzott vagy a Tallózással kiválasztott fájl a mappája nélkül érkezik. Ha az eredeti 3MF mellé szeretnéd, húzd az Orca tálcájára, vagy illeszd be az útvonalát.', 'res_denied': 'Mentve a Letöltések mappába: az Orca nem engedte, hogy a Munch-3MF ide írjon: {0}. Adj teljes hozzáférést a bővítménynek az Orcában, vagy válassz másik mappát a Beállításokban.'},
+    'ja': {'out_note': '3MF を Orca で開いている場合（プレートにドラッグ、または「ファイル › 開く」のあと「食べる」）か、パスを貼り付けた場合に使えます。Munch-3MF にドラッグしたファイルはフォルダーの情報なしで届くため、ダウンロードに保存されます。ダウンロード以外では、Orca でプラグインにフルアクセスも必要です。', 'dest_drop': 'ダウンロードに（Munch-3MF にドラッグしたファイルはフォルダーの情報なしで届きます。Orca のプレートにドラッグするか、パスを貼り付けてください）', 'res_drop': 'ダウンロードに保存しました。Munch-3MF にドラッグした、または「参照」で選んだファイルはフォルダーの情報なしで届きます。元の 3MF の隣に置くには、Orca のプレートにドラッグするかパスを貼り付けてください。', 'res_denied': 'ダウンロードに保存しました。Orca が Munch-3MF に {0} への書き込みを許可しませんでした。Orca でプラグインにフルアクセスを与えるか、設定で別のフォルダーを選んでください。'},
+    'ko': {'out_note': '3MF가 Orca에서 열려 있을 때(플레이트에 끌어다 놓거나 파일 › 열기 후 “먹기”) 또는 경로를 붙여넣었을 때 작동합니다. Munch-3MF에 끌어다 놓은 파일은 폴더 정보 없이 들어오므로 다운로드 폴더로 갑니다. 다운로드 폴더 밖이라면 Orca에서 플러그인에 전체 접근 권한도 줘야 합니다.', 'dest_drop': '다운로드 폴더에(Munch-3MF에 끌어다 놓은 파일은 폴더 정보 없이 들어옵니다. Orca 플레이트에 끌어다 놓거나 경로를 붙여넣으세요)', 'res_drop': '다운로드 폴더에 저장했습니다. Munch-3MF에 끌어다 놓거나 찾아보기로 고른 파일은 폴더 정보 없이 들어옵니다. 원래 3MF 옆에 두려면 Orca 플레이트에 끌어다 놓거나 경로를 붙여넣으세요.', 'res_denied': '다운로드 폴더에 저장했습니다. Orca가 Munch-3MF의 {0} 쓰기를 허용하지 않았습니다. Orca에서 플러그인에 전체 접근 권한을 주거나 설정에서 다른 폴더를 고르세요.'},
+    'lt': {'out_note': 'Veikia, kai 3MF atidarytas Orca (nutemptas ant plokštės arba Failas › Atidaryti, tada „Suvalgyk“) arba kai įklijuoji jo kelią. Ant Munch-3MF nutemptas failas atkeliauja be savo aplanko: jis keliauja į Atsisiuntimus. Už Atsisiuntimų ribų įskiepiui Orca taip pat reikia visiškos prieigos.', 'dest_drop': 'į Atsisiuntimus (ant Munch-3MF nutemptas failas atkeliauja be savo aplanko: geriau nutempk jį ant Orca plokštės arba įklijuok jo kelią)', 'res_drop': 'Išsaugota Atsisiuntimuose: ant Munch-3MF nutemptas ar mygtuku Naršyti pasirinktas failas atkeliauja be savo aplanko. Kad jis būtų šalia originalaus 3MF, nutempk jį ant Orca plokštės arba įklijuok jo kelią.', 'res_denied': 'Išsaugota Atsisiuntimuose: Orca neleido Munch-3MF rašyti į {0}. Suteik įskiepiui visišką prieigą Orca arba Nustatymuose pasirink kitą aplanką.'},
+    'nl': {'out_note': 'Werkt als de 3MF in Orca geopend is (op de plaat gesleept of Bestand › Openen, dan „Opeten”) of als je het pad plakt. Een bestand dat je op Munch-3MF sleept, komt zonder zijn map: het gaat naar Downloads. Buiten Downloads heeft de plug-in in Orca ook volledige toegang nodig.', 'dest_drop': 'in Downloads (een bestand dat je op Munch-3MF sleept, komt zonder zijn map: sleep het liever op de plaat van Orca, of plak het pad)', 'res_drop': 'Opgeslagen in Downloads: een bestand dat je op Munch-3MF sleept of met Bladeren kiest, komt zonder zijn map. Sleep het op de plaat van Orca of plak het pad om het naast de originele 3MF te krijgen.', 'res_denied': 'Opgeslagen in Downloads: Orca liet Munch-3MF niet schrijven in {0}. Geef de plug-in volledige toegang in Orca, of kies een andere map in Instellingen.'},
+    'pl': {'out_note': 'Działa, gdy 3MF jest otwarty w Orce (przeciągnięty na płytę lub Plik › Otwórz, potem „Zjedz go”) albo gdy wkleisz jego ścieżkę. Plik przeciągnięty na Munch-3MF przychodzi bez swojego folderu: trafia do Pobranych. Poza Pobranymi wtyczka potrzebuje też pełnego dostępu w Orce.', 'dest_drop': 'do Pobranych (plik przeciągnięty na Munch-3MF przychodzi bez swojego folderu: przeciągnij go raczej na płytę Orki albo wklej jego ścieżkę)', 'res_drop': 'Zapisano w Pobranych: plik przeciągnięty na Munch-3MF lub wybrany przyciskiem Przeglądaj przychodzi bez swojego folderu. Aby był obok oryginalnego 3MF, przeciągnij go na płytę Orki albo wklej jego ścieżkę.', 'res_denied': 'Zapisano w Pobranych: Orca nie pozwoliła Munch-3MF zapisać w {0}. Daj wtyczce pełny dostęp w Orce lub wybierz inny folder w Ustawieniach.'},
+    'pt': {'out_note': 'Funciona quando o 3MF está aberto no Orca (arrastado para a placa ou Arquivo › Abrir, depois “Comer”) ou quando você cola o caminho. Um arquivo arrastado para o Munch-3MF chega sem a sua pasta: vai para Downloads. Fora de Downloads, o plugin também precisa de acesso total no Orca.', 'dest_drop': 'em Downloads (um arquivo arrastado para o Munch-3MF chega sem a sua pasta: arraste-o para a placa do Orca ou cole o caminho)', 'res_drop': 'Salvo em Downloads: um arquivo arrastado para o Munch-3MF ou escolhido com Procurar chega sem a sua pasta. Para tê-lo ao lado do 3MF original, arraste-o para a placa do Orca ou cole o caminho.', 'res_denied': 'Salvo em Downloads: o Orca não deixou o Munch-3MF gravar em {0}. Dê acesso total ao plugin no Orca ou escolha outra pasta nas Configurações.'},
+    'ru': {'out_note': 'Работает, когда 3MF открыт в Orca (перетащен на стол или Файл › Открыть, затем «Съесть»), или когда ты вставляешь его путь. Файл, перетащенный на Munch-3MF, приходит без своей папки и попадает в «Загрузки». Вне «Загрузок» плагину также нужен полный доступ в Orca.', 'dest_drop': 'в «Загрузки» (файл, перетащенный на Munch-3MF, приходит без своей папки: лучше перетащи его на стол Orca или вставь его путь)', 'res_drop': 'Сохранено в «Загрузки»: файл, перетащенный на Munch-3MF или выбранный кнопкой «Обзор», приходит без своей папки. Чтобы он оказался рядом с исходным 3MF, перетащи его на стол Orca или вставь его путь.', 'res_denied': 'Сохранено в «Загрузки»: Orca не разрешила Munch-3MF записать в {0}. Дай плагину полный доступ в Orca или выбери другую папку в настройках.'},
+    'sv': {'out_note': 'Fungerar när 3MF-filen är öppnad i Orca (dragen till plattan eller Arkiv › Öppna, sedan ”Ät den”) eller när du klistrar in sökvägen. En fil som dras till Munch-3MF kommer utan sin mapp: den hamnar i Hämtade filer. Utanför Hämtade filer behöver tillägget också full åtkomst i Orca.', 'dest_drop': 'i Hämtade filer (en fil som dras till Munch-3MF kommer utan sin mapp: dra den hellre till Orcas platta eller klistra in sökvägen)', 'res_drop': 'Sparad i Hämtade filer: en fil som dras till Munch-3MF eller väljs med Bläddra kommer utan sin mapp. Dra den till Orcas platta eller klistra in sökvägen för att få den bredvid original-3MF:en.', 'res_denied': 'Sparad i Hämtade filer: Orca lät inte Munch-3MF skriva i {0}. Ge tillägget full åtkomst i Orca eller välj en annan mapp i Inställningar.'},
+    'th': {'out_note': 'ใช้ได้เมื่อเปิด 3MF ใน Orca (ลากไปวางบนเพลตหรือ ไฟล์ › เปิด แล้วกด “กินเลย”) หรือเมื่อวางพาธ ไฟล์ที่ลากมาวางบน Munch-3MF จะมาโดยไม่มีโฟลเดอร์ จึงไปอยู่ในดาวน์โหลด นอกโฟลเดอร์ดาวน์โหลด ปลั๊กอินต้องได้สิทธิ์เข้าถึงเต็มรูปแบบใน Orca ด้วย', 'dest_drop': 'ในดาวน์โหลด (ไฟล์ที่ลากมาวางบน Munch-3MF จะมาโดยไม่มีโฟลเดอร์: ลากไปวางบนเพลตของ Orca แทน หรือวางพาธ)', 'res_drop': 'บันทึกในดาวน์โหลดแล้ว: ไฟล์ที่ลากมาวางบน Munch-3MF หรือเลือกด้วย เรียกดู จะมาโดยไม่มีโฟลเดอร์ หากต้องการให้อยู่ข้าง 3MF ต้นฉบับ ให้ลากไปวางบนเพลตของ Orca หรือวางพาธ', 'res_denied': 'บันทึกในดาวน์โหลดแล้ว: Orca ไม่อนุญาตให้ Munch-3MF เขียนลงใน {0} ให้สิทธิ์เข้าถึงเต็มรูปแบบแก่ปลั๊กอินใน Orca หรือเลือกโฟลเดอร์อื่นในการตั้งค่า'},
+    'tr': {'out_note': "3MF Orca'da açıkken (plakaya sürüklenmiş ya da Dosya › Aç, ardından “Ye”) ya da yolunu yapıştırdığında çalışır. Munch-3MF'ye sürüklenen dosya klasörü olmadan gelir: İndirilenler'e gider. İndirilenler dışında eklentinin Orca'da tam erişime de ihtiyacı vardır.", 'dest_drop': "İndirilenler'e (Munch-3MF'ye sürüklenen dosya klasörü olmadan gelir: onu Orca'nın plakasına sürükle ya da yolunu yapıştır)", 'res_drop': "İndirilenler'e kaydedildi: Munch-3MF'ye sürüklenen ya da Gözat ile seçilen dosya klasörü olmadan gelir. Orijinal 3MF'nin yanında olması için onu Orca'nın plakasına sürükle ya da yolunu yapıştır.", 'res_denied': "İndirilenler'e kaydedildi: Orca, Munch-3MF'nin {0} klasörüne yazmasına izin vermedi. Eklentiye Orca'da tam erişim ver ya da Ayarlar'da başka bir klasör seç."},
+    'uk': {'out_note': "Працює, коли 3MF відкритий в Orca (перетягнутий на стіл або Файл › Відкрити, потім «З'їсти»), або коли ти вставляєш його шлях. Файл, перетягнутий на Munch-3MF, приходить без своєї теки й потрапляє в «Завантаження». Поза «Завантаженнями» плагіну також потрібен повний доступ в Orca.", 'dest_drop': 'у «Завантаження» (файл, перетягнутий на Munch-3MF, приходить без своєї теки: краще перетягни його на стіл Orca або встав його шлях)', 'res_drop': 'Збережено в «Завантаження»: файл, перетягнутий на Munch-3MF або вибраний кнопкою «Огляд», приходить без своєї теки. Щоб він був поруч із вихідним 3MF, перетягни його на стіл Orca або встав його шлях.', 'res_denied': 'Збережено в «Завантаження»: Orca не дозволила Munch-3MF записати в {0}. Дай плагіну повний доступ в Orca або вибери іншу теку в налаштуваннях.'},
+    'vi': {'out_note': 'Hoạt động khi 3MF được mở trong Orca (kéo thả lên bàn in hoặc Tệp › Mở, rồi “Ăn đi”) hoặc khi bạn dán đường dẫn. Tệp kéo thả vào Munch-3MF đến mà không có thư mục: nó vào Tải về. Ngoài thư mục Tải về, plugin còn cần quyền truy cập đầy đủ trong Orca.', 'dest_drop': 'trong Tải về (tệp kéo thả vào Munch-3MF đến mà không có thư mục: hãy kéo thả lên bàn in của Orca, hoặc dán đường dẫn)', 'res_drop': 'Đã lưu vào Tải về: tệp kéo thả vào Munch-3MF hoặc chọn bằng Duyệt đến mà không có thư mục. Để có tệp bên cạnh 3MF gốc, hãy kéo thả lên bàn in của Orca hoặc dán đường dẫn.', 'res_denied': 'Đã lưu vào Tải về: Orca không cho Munch-3MF ghi vào {0}. Hãy cấp cho plugin quyền truy cập đầy đủ trong Orca, hoặc chọn thư mục khác trong Cài đặt.'},
+    'zh_CN': {'out_note': '当 3MF 在 Orca 中打开时（拖到打印板上或“文件 › 打开”，然后“吃掉它”），或粘贴其路径时可用。拖到 Munch-3MF 上的文件不带文件夹信息，会放到“下载”。在“下载”之外，插件还需要在 Orca 中获得完全访问权限。', 'dest_drop': '在“下载”中（拖到 Munch-3MF 上的文件不带文件夹信息：请改为拖到 Orca 的打印板上，或粘贴其路径）', 'res_drop': '已保存到“下载”：拖到 Munch-3MF 上或用“浏览”选择的文件不带文件夹信息。要放在原 3MF 旁边，请把它拖到 Orca 的打印板上，或粘贴其路径。', 'res_denied': '已保存到“下载”：Orca 不允许 Munch-3MF 写入 {0}。请在 Orca 中给插件完全访问权限，或在设置中选择其他文件夹。'},
+    'zh_TW': {'out_note': '當 3MF 在 Orca 中開啟時（拖到列印板上或「檔案 › 開啟」，然後「吃掉它」），或貼上其路徑時可用。拖到 Munch-3MF 上的檔案不帶資料夾資訊，會放到「下載」。在「下載」之外，外掛還需要在 Orca 中取得完整存取權限。', 'dest_drop': '在「下載」中（拖到 Munch-3MF 上的檔案不帶資料夾資訊：請改為拖到 Orca 的列印板上，或貼上其路徑）', 'res_drop': '已儲存到「下載」：拖到 Munch-3MF 上或用「瀏覽」選擇的檔案不帶資料夾資訊。要放在原 3MF 旁邊，請把它拖到 Orca 的列印板上，或貼上其路徑。', 'res_denied': '已儲存到「下載」：Orca 不允許 Munch-3MF 寫入 {0}。請在 Orca 中給外掛完整存取權限，或在設定中選擇其他資料夾。'},
+}
+for _lc, _lt in TEXTS_0141.items():
+    TEXTS[_lc].update(_lt)
 DEFAULT_LANG = "en"
 # noms de langue de Windows (« French_France », « Chinese (Simplified)_China »...)
 _LANG_WORDS = {"french": "fr", "english": "en", "german": "de", "deutsch": "de", "spanish": "es",
@@ -17513,6 +17541,15 @@ def output_choice(options=None):
     return mode, str(o.get("out_dir") or "")
 
 
+def output_reason(source_path, options=None):
+    """0.14.1 : « drop » quand « a cote du 3MF d'origine » est choisi mais que le 3MF est arrive sans son chemin
+    (glisse, ou choisi avec Parcourir : la page n'en connait que le contenu) ; sinon ""."""
+    mode, folder = output_choice(options)
+    if mode == "beside" and not source_path:
+        return "drop"
+    return ""
+
+
 def output_folder(source_path, options=None):
     """Dossier des fichiers convertis selon le choix de l'utilisateur."""
     mode, folder = output_choice(options)
@@ -18328,6 +18365,8 @@ footer{padding:10px 24px;min-height:56px}
 #dlg>div,#pvDlg>div,.mixd,.evod{border-radius:12px;border-color:#35383D;background:var(--card)}
 .evol input,.evol textarea,.evod button{border-radius:8px}.evod button{height:34px}.evol input{height:34px}
 .evod button.go{background:var(--teal);color:#0E2B28;border:0;font-weight:700}
+.g.g1{flex-direction:column;align-items:stretch;gap:10px}
+.g.g1 .file code{flex:1;min-width:0}
 /* dessin 0.69 : fin */
 .u1{display:block;height:auto}.u1 *{transform-box:fill-box}
 .u1 .u-bd{animation:u-bob 3s ease-in-out infinite}.u1 .u-ey{transform-origin:50% 50%;animation:u-blink 4.2s infinite}
@@ -18407,6 +18446,7 @@ footer{padding:10px 24px;min-height:56px}
    <div class="sec" style="margin-top:6px"><h2 data-t="out_h" style="font-size:17px"></h2></div>
    <div class="out">
     <label><input type="radio" name="out" value="beside"><span data-t="out_beside"></span></label>
+    <span class="muted small" data-t="out_note" style="margin:-2px 0 4px 26px;display:block"></span>
     <label><input type="radio" name="out" value="downloads"><span data-t="out_downloads"></span></label>
     <label><input type="radio" name="out" value="folder"><span data-t="out_folder"></span></label>
     <div class="row"><input type="text" id="outDir" data-tp="out_ph"><button id="outOk" data-t="out_ok"></button></div>
@@ -19366,7 +19406,7 @@ $("convert").onclick=function(){var a=S.an;if(S.busy||!a)return;S.busy=true;S.co
  send({command:"convert",token:S.token,template:S.choice,files:planOf(a)})};
 /* ---- result: open it in Orca in 3 steps ---- */
 function renderResult(r){S.res=r;var c=S.copied,h='<div class="gest">';
- h+='<div class="g'+(c?' done':' on')+'"><div class="hd"><span class="num'+(c?' gr':' teal')+'">'+(c?'✓':'1')+'</span><span class="h">'+esc(t("step_copy"))+'</span></div>';
+ h+='<div class="g g1'+(c?' done':' on')+'"><div class="hd"><span class="num'+(c?' gr':' teal')+'">'+(c?'✓':'1')+'</span><span class="h">'+esc(t("step_copy"))+'</span></div>';
  r.files.forEach(function(f){h+='<div class="file"><code>'+esc(f.path)+'</code><button class="'+(c?'':'go')+'" data-c="'+esc(f.path)+'">'+esc(t("copy_path"))+'</button></div>'+(f.warnings.length?'<div class="notes">'+f.warnings.map(function(w){return '<div><i class="mk"></i><span>'+esc(w)+'</span></div>'}).join("")+'</div>':'')});
  h+='</div><div class="g'+(c?' on':'')+'"><div class="hd"><span class="num'+(c?' teal':' gr')+'">2</span><b>'+esc(t("step_open"))+'</b><span class="k"><kbd>Ctrl</kbd>+<kbd>O</kbd></span></div></div>';
  h+='<div class="g"><div class="hd"><span class="num gr">3</span><b>'+esc(t("step_paste"))+'</b><span class="k"><kbd>Ctrl</kbd>+<kbd>V</kbd> <kbd>'+esc(t("key_enter"))+'</kbd></span></div></div></div>';
@@ -20287,6 +20327,8 @@ class Converter:
         return template.attach(read_filament_presets(template))
 
     def dest_hint(self, path):
+        if output_reason(path) == "drop":
+            return tr("dest_drop")
         return tr("dest_in", _short_folder(output_folder(path)))
 
     def choose_output(self, mode, folder):
@@ -20840,14 +20882,30 @@ class Converter:
         if not results or not job:
             raise ConvertError(tr("err_nothing"))
         folder = output_folder(job["path"])
+        where = tr("res_drop") if output_reason(job["path"]) == "drop" else ""
         files = []
         for r in results:
             path = _free_path(os.path.join(folder, r["name"]))
-            with open(path, "wb") as f:
-                f.write(r["data"])
+            try:
+                with open(path, "wb") as f:
+                    f.write(r["data"])
+            except OSError as e:
+                # 0.14.1 (issue #1) : Orca n'a pas donne l'acces complet au plugin -> Telechargements, et on le dit
+                dl = downloads_dir()
+                if os.path.normcase(os.path.abspath(folder)) == os.path.normcase(os.path.abspath(dl)):
+                    raise
+                log_error("ecriture refusee dans %s : %s" % (folder, e))
+                where = tr("res_denied", folder)
+                folder = dl
+                path = _free_path(os.path.join(folder, r["name"]))
+                with open(path, "wb") as f:
+                    f.write(r["data"])
             files.append({"name": os.path.basename(path), "path": path, "plates": r["plates"],
                           "filaments": r["filaments"], "colors": r["colors"],
                           "warnings": r["report"]["warnings"]})
+        if where:
+            for f in files:
+                f["warnings"] = [where] + list(f["warnings"])
         self.send_state()
         self.post({"command": "result", "files": files, "token": token})
 

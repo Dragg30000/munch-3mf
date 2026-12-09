@@ -202,7 +202,7 @@ tab.on_message({"command": "lang", "lang": "en"})
 got = p.posts[n:]
 ok(got and got[0]["command"] == "hello" and got[0]["lang"] == "en", "bonjour en anglais")
 rel = [x for x in got if x.get("relabel") and x["command"] == "analysis"]
-ok(rel and rel[0]["token"] == an2["token"] and rel[0]["dest_hint"] == "in Downloads", "analyse du panneau retraduite : %s" % (rel[0]["dest_hint"] if rel else None))
+ok(rel and rel[0]["token"] == an2["token"] and rel[0]["dest_hint"] == m.TEXTS["en"]["dest_drop"], "analyse du panneau retraduite : %s" % (rel[0]["dest_hint"] if rel else None))
 ok('<html lang="en">' in m.panel_html() and 'var lang="en"' in m.panel_html(), "page du panneau en anglais")
 tab.on_message({"command": "lang", "lang": "auto"})
 ok(p.posts[-1]["command"] in ("hello", "analysis", "result") and [x for x in p.posts if x["command"] == "hello"][-1]["lang"] == "fr", "retour au francais")

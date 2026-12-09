@@ -1,5 +1,14 @@
 # Historique des versions — Munch-3MF (anciennement Mange-3MF)
 
+## 0.14.1 — 09/12/2026
+
+- **« À côté du 3MF d'origine » expliqué** (issue #1, signalée par jbat66 : le fichier converti arrivait toujours dans Téléchargements). Deux causes, maintenant dites clairement :
+  - un 3MF **glissé** ou choisi avec **Parcourir** arrive sans son dossier (la page n'en connaît que le contenu) : l'analyse dit déjà « dans Téléchargements » avec la raison, et le résultat le redit, avec l'astuce : le glisser sur le plateau d'Orca (puis « Le manger » dans le panneau) ou coller son chemin ;
+  - un dossier où **Orca ne laisse pas écrire** le plugin (pas d'accès complet) : avant, l'écriture échouait ; maintenant le fichier est enregistré dans Téléchargements et le message nomme le dossier refusé, avec la solution (accès complet au plugin dans Orca, ou un autre dossier dans les Réglages).
+  - Dans la fenêtre Réglages, une note sous « à côté du 3MF d'origine » l'explique d'avance : ça marche depuis Orca (3MF ouvert, puis « Le manger ») ou avec un chemin collé, pas avec un fichier glissé sur Munch-3MF.
+- Résultat : après « Copier le chemin », l'étape 1 reste en colonne (le chemin et un message ne se serrent plus côte à côte).
+- 4 textes de plus dans les 23 langues. Tests : `test_0141.py` (nouveau).
+
 ## 0.14.0 — 09/12/2026
 
 - **Refonte graphique, au style de multiACE Bridge (maquette 0.69 « une seule interface »)** (demandé par Dragg : « je suis en train de faire une refonte graphique sur le bridge, propose-moi quelque chose de similaire, simple et rapide ») : mêmes polices que Bridge (MB Display pour les titres, MB Text pour le texte : Hubot Sans et Mona Sans de GitHub, licence SIL OFL 1.1, voir `OFL.txt`), mêmes couleurs, chaque colonne de l'onglet dans une carte (coins de 12 px), lignes en tuiles, boutons de 34 px aux coins de 8 px, sélection en vert foncé bordé de teal, texte de 13 px et chiffres alignés, têtes en tuiles comme dans Bridge. La U1, ses animations et toutes les actions restent les mêmes. L'ancienne police des titres (Inter Display) est retirée.
