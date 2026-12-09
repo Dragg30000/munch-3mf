@@ -250,6 +250,7 @@ Mixed colors (Snapmaker Orca Full Spectrum, Orca mixed filaments) become plain c
 
 ## 7. Known limits
 
+- **Version 0.14.0**: a new look, the same as multiACE Bridge (fonts, cards, colors), the state next to the name (*hungry*, *chewing*, *your colours*, *project ready*) and a **Suggest an improvement** button (it opens a pre-filled GitHub issue that you send yourself); 332 end-to-end conversions tested on 83 printers.
 - **Version 0.13.1**: checked against the code and profiles of OrcaSlicer 2.5.3; tested outside OrcaSlicer, with the real printer profiles of 76 printers from Orca 2.5.3 (Bambu Lab, Prusa, Flashforge, Creality, Qidi, Anycubic, Elegoo, Snapmaker, UltiMaker, Raise3D, Voron, RatRig, Sovol…) (a real MakerWorld 3MF, a real PrusaSlicer project, Bambu Studio, PrusaSlicer, Snapmaker Orca and CAD projects built for the tests, Orca 2.5.1-style settings and presets with nozzle variants, a fake OrcaSlicer, the tab and the panel rendered in Chrome in English and French, the tab also in Russian, Japanese, Chinese, Thai, Lithuanian and Hungarian). The 0.7.2 translations have not been proofread by native speakers yet (since 0.7.3, Orca's tabs and menu carry the names of Orca's own translation). Version 0.4.0 has run in a real Orca 2.5.1 (tab, analysis, clean profile names); so has 0.5.0 (new interface, analysis, profile choice), then the Prepare panel. Conversion with more than 4 filaments, and for printers other than the U1, are still to be tried on a real printer: feedback is welcome. Bambu Lab H3C and P3C: ready when Orca has their profiles.
 - **PrusaSlicer** projects: uncommon per-object settings (fuzzy skin…) are not carried over, a warning names them; resin (SLA) projects are refused. The PrusaSlicer conversion is still to be tried in a real Orca.
 - **Already sliced** files (`.gcode.3mf`, `.bgcode`): refused, they don't contain the model.
@@ -295,6 +296,7 @@ Mixed colors (Snapmaker Orca Full Spectrum, Orca mixed filaments) become plain c
 | `docs/visuals/logo/` | The logo: icon (SVG, 512 px PNG), mascot without background, wide logo for dark or light backgrounds, tab icon. |
 | `tests/` | Automated tests (without Orca): `python tests/run_all.py`. See [tests/README.md](tests/README.md) (in French). |
 | `LICENSE` | GPL-3.0 license. |
+| `OFL.txt` | License of the interface fonts (Hubot Sans and Mona Sans by GitHub, SIL OFL 1.1). |
 
 ## 10. Support the project
 

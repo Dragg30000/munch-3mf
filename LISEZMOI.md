@@ -264,6 +264,7 @@ Les couleurs mélangées (Full Spectrum de Snapmaker Orca, filaments mixtes d'Or
 
 ## 7. Limites connues
 
+- **Version 0.14.0** : nouveau dessin, le même que multiACE Bridge (polices, cartes, couleurs), l'état à côté du nom (*a faim*, *mâche*, *tes couleurs*, *projet prêt*) et un bouton **Proposer une évolution** (il ouvre une issue GitHub déjà remplie, tu l'envoies toi-même) ; 332 conversions de bout en bout testées sur 83 imprimantes.
 - **Version 0.13.1** : vérifiée avec le code et les profils d'OrcaSlicer 2.5.3 ; testée hors d'OrcaSlicer, avec les vrais profils de 76 imprimantes d'Orca 2.5.3 (Bambu Lab, Prusa, Flashforge, Creality, Qidi, Anycubic, Elegoo, Snapmaker, UltiMaker, Raise3D, Voron, RatRig, Sovol…) (vrai 3MF MakerWorld, vrai projet PrusaSlicer, projets Bambu Studio, PrusaSlicer, Snapmaker Orca et CAO fabriqués pour les tests, réglages et préréglages façon Orca 2.5.1 avec variantes de buse, faux OrcaSlicer, onglet et panneau rendus dans Chrome en français et en anglais, l'onglet aussi en russe, japonais, chinois, thaï, lituanien et hongrois). Les traductions de la 0.7.2 n'ont pas encore été relues par des gens qui parlent ces langues (les noms des onglets et du menu d'Orca sont ceux de sa traduction depuis la 0.7.3). La 0.4.0 a tourné dans un vrai Orca 2.5.1 (onglet, analyse, noms de profils propres) ; la 0.5.0 aussi (nouvelle interface, analyse, choix des profils), puis le panneau de Préparer. La conversion à plus de 4 filaments, et pour les imprimantes autres que la U1, restent à essayer sur une vraie imprimante : les retours sont bienvenus. Bambu Lab H3C et P3C : prêtes quand Orca aura leurs profils.
 - Projets **PrusaSlicer** : les réglages par objet peu courants (peau floue…) ne sont pas repris, une alerte les nomme ; les projets pour imprimante résine (SLA) sont refusés. La conversion PrusaSlicer reste à essayer dans un vrai Orca.
 - Fichiers **déjà tranchés** (`.gcode.3mf`, `.bgcode`) : refusés, ils ne contiennent pas le modèle.
@@ -309,6 +310,7 @@ Les couleurs mélangées (Full Spectrum de Snapmaker Orca, filaments mixtes d'Or
 | `docs/visuals/logo/` | Le logo : icône (SVG, PNG 512), mascotte sans fond, logo en largeur pour fond sombre ou clair, icône de l'onglet. |
 | `tests/` | Tests automatiques (sans Orca) : `python tests/run_all.py`. Voir [tests/README.md](tests/README.md). |
 | `LICENSE` | Licence GPL-3.0. |
+| `OFL.txt` | Licence des polices de l'interface (Hubot Sans et Mona Sans de GitHub, SIL OFL 1.1). |
 
 ## 10. Soutenir le projet
 

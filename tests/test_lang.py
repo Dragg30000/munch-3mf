@@ -130,8 +130,8 @@ for lang in langs:
     texts = json.loads(blob)
     ok("</" not in blob and set(texts) == set(langs) and all(used <= set(texts[x]) for x in texts),
        "  ses textes dans chaque langue (%d)" % len(texts[lang]))
-ok(m.panel_html("en").count('<template id="u1t">') == 1 and m.panel_html("en").count("@font-face") == 1,
-   "la U1 et la police de l'onglet, une fois")
+ok(m.panel_html("en").count('<template id="u1t">') == 1 and m.panel_html("en").count("@font-face") == 2,
+   "la U1 et les deux polices de l'onglet (0.14.0 : MB Display et MB Text), une fois")
 
 print("== langue d'Orca ou du systeme")
 for code_, want in (("fr_FR", "fr"), ("fr-CA", "fr"), ("FR", "fr"), ("French_France", "fr"), ("fr_FR.UTF-8", "fr"),
