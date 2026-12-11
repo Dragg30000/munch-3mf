@@ -15,7 +15,8 @@ for (const f of ['1_reglages_et_fichiers.png', '2_analyse.png', '3_resultat.png'
                  '7a_prusa.png', '7b_profils.png', '7c_supports.png',                       // 7* : check_060.py
                  '9_reglages_imprimantes.png', '11_carte_u1.png', '11_carte_p1s.png', '11_carte_h2d.png',
                  '11_carte_xl.png', '11_carte_mini.png',                                    // 9, 11 : check_070.py
-                 '16_melange_fenetre.png', '16_melange_lignes.png'])                        // 16 : make_mix_visual.py
+                 '16_melange_fenetre.png', '16_melange_lignes.png',                         // 16 : make_mix_visual.py
+                 '20_numeros.png'])                                                         // 20 : check_0150.py (en)
   fs.copyFileSync(path.join(ROOT, 'docs', 'captures', 'en', f), path.join(HERE, 'assets', f));
 fs.copyFileSync(path.join(ROOT, 'docs', 'captures', '1_reglages_et_fichiers.png'), path.join(HERE, 'assets', 'fr_1_reglages_et_fichiers.png'));
 
@@ -143,7 +144,7 @@ function crop(file, x, y, w, h, width) {   // morceau d'une capture, affiche a l
 <img src="assets/${file}" style="position:absolute;left:${-x * s}px;top:${-y * s}px;width:${imgW[file] * s}px;max-width:none"></div>`;
 }
 const imgW = { '16_melange_lignes.png': 1247, '1_reglages_et_fichiers.png': 1920, 'fr_1_reglages_et_fichiers.png': 1920, '2_analyse.png': 1920, '3_resultat.png': 1920, '5_reglages.png': 1920,
-               '6_panneau.png': 2236, '9_reglages_imprimantes.png': 1920 };
+               '6_panneau.png': 2236, '9_reglages_imprimantes.png': 1920, '20_numeros.png': 1920 };
 
 function colorsPage() {
   return shot('Exactly the model’s colors',
@@ -225,6 +226,16 @@ ${step(2, 'Mixes go last, like in Orca', crop('16_melange_lignes.png', 0, 0, 680
 .shot img{display:block;width:100%}`);
 }
 
+// ---- 9. numero de chaque filament (0.15.0, capture de check_0150.py : la grille ouverte sur le rose)
+function numbersPage() {
+  return shot('Your filament numbers.',
+    'Click a color’s number and pick another one: each color lands on your slot (a BMCU, a fixed spool order…). Two colors swap; painting, plates and purge follow.',
+    `<div class="shot">${crop('20_numeros.png', 845, 375, 1025, 870, 1060)}</div>`,
+    `.right{left:700px;right:70px}
+.shot{border-radius:14px;overflow:hidden;border:1px solid #2c3747;background:#1c1d20;box-shadow:0 30px 70px rgba(0,0,0,.45)}
+.shot img{display:block;width:100%}`);
+}
+
 // ---- GitHub : banniere du README et apercu social
 function banner(w, h) {
   const sz = h >= 600 ? 78 : 118;
@@ -261,6 +272,7 @@ ${big ? '<p class="foot">Free plugin for OrcaSlicer 2.5:<br>Snapmaker U1, Bambu 
     ['06_new', newPage(), 1920, 1080, 'jpeg'],
     ['07_printers', printersPage(), 1920, 1080, 'jpeg'],
     ['08_mix', mixPage(), 1920, 1080, 'jpeg'],
+    ['09_numbers', numbersPage(), 1920, 1080, 'jpeg'],
     ['github_banner', banner(1760, 520), 1760, 520, 'png'],
     ['github_social_preview', banner(1280, 640), 1280, 640, 'png'],
   ];

@@ -36,6 +36,8 @@ https://api.orcaslicer.com/api/v1/bundles/media/354a83f3-f914-46d5-a3a7-34df5739
 
 ![Missing a color? Mix it: orange from red + yellow](visuals/08_mix.jpg){align=center}
 
+![Your filament numbers: click a color's number, pick your slot](visuals/09_numbers.jpg){align=center}
+
 ![Every printer in Orca: tool changers, one nozzle with a color box, several nozzles, a single spool](visuals/07_printers.jpg){align=center}
 
 ![The analysis: one filament per color of the model](visuals/02_colors.jpg){align=center}
