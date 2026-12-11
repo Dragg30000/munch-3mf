@@ -1,5 +1,11 @@
 # Historique des versions — Munch-3MF (anciennement Mange-3MF)
 
+## 0.15.1 — 11/12/2026
+
+- Publication de la 0.15.0 sur Orca Cloud refusée : la description dépassait 10 000 caractères une fois les liens des images complétés par Orca Cloud. Description raccourcie (langues, mélange, profils), même contenu ; rien ne change dans le plugin.
+- Description Orca Cloud : image « Your filament numbers » (`docs/visuals/09_numbers.jpg`).
+- Test : la description reste sous 9 800 caractères avec les liens complets (`test_0150.py`).
+
 ## 0.15.0 — 11/12/2026
 
 - **Choisis le numéro de chaque filament** (issue #2, meowmix0315 : U1 + BMCU, où chaque numéro est un emplacement fixe). Clique le numéro d'une couleur (onglet ou panneau) : une petite grille des numéros s'ouvre, avec la couleur de chacun. Un numéro pris : les deux couleurs s'échangent. Un numéro plus loin : des cases libres sont ajoutées entre. La peinture, les pièces, les plaques et la purge suivent ; les filaments mélangés restent après les vrais, comme Orca le veut. Échap ou un clic à côté ferme la grille.
