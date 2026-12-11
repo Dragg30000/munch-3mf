@@ -5,7 +5,7 @@
 # name = "Munch-3MF (Snapmaker U1)"
 # description = "Tab that converts any 3MF (MakerWorld / Bambu Studio, PrusaSlicer / Printables, Snapmaker Orca, other Orca forks) into an OrcaSlicer project for your printer (Snapmaker U1, Bambu Lab, Prusa, Flashforge, Creality, Anycubic, Elegoo, Qidi...): exactly the model's colors, painting and plates kept, with your own settings. In all 23 languages of OrcaSlicer."
 # author = "Dragg avec son ami Claude"
-# version = "0.14.1"
+# version = "0.15.0"
 # ///
 """Munch-3MF - convertit un 3MF d'un autre logiciel en projet OrcaSlicer pour ton imprimante.
 
@@ -60,7 +60,7 @@ try:
 except ImportError:  # tests hors d'OrcaSlicer
     orca = None
 
-VERSION = "0.14.1"
+VERSION = "0.15.0"
 PLUGIN_NAME = "Munch-3MF"
 
 # --------------------------------------------------------------------------- fichiers du 3MF
@@ -9729,6 +9729,9 @@ TEXTS_0141 = {
 }
 for _lc, _lt in TEXTS_0141.items():
     TEXTS[_lc].update(_lt)
+# 0.15.0 : numero du filament au choix (issue #2)
+for _lc, _lt in {'fr': "Numéro du filament : choisis-le pour qu'il corresponde à ton emplacement (échange avec celui qui l'a)", 'en': 'Filament number: pick it to match your slot (swaps with the one that has it)', 'de': 'Filamentnummer: wähle sie passend zu deinem Platz (tauscht mit dem, der sie hat)', 'es': 'Número de filamento: elígelo para que coincida con tu ranura (se intercambia con el que lo tiene)', 'it': 'Numero del filamento: sceglilo in base al tuo slot (si scambia con quello che lo ha)', 'ca': "Número de filament: tria'l perquè coincideixi amb la teva ranura (s'intercanvia amb el que el té)", 'cs': 'Číslo filamentu: vyber ho podle své pozice (prohodí se s tím, kdo ho má)', 'eu': 'Harizpiaren zenbakia: aukeratu zure zirrikituarekin bat etor dadin (duenarekin trukatzen da)', 'hu': 'Filament száma: válaszd a helyedhez igazítva (cserél azzal, akié most)', 'ja': 'フィラメント番号：スロットに合わせて選んでください（その番号の色と入れ替わります）', 'ko': '필라멘트 번호: 슬롯에 맞게 고르세요(그 번호를 가진 색과 서로 바뀝니다)', 'lt': 'Gijos numeris: pasirink jį pagal savo vietą (susikeičia su tuo, kuris jį turi)', 'nl': 'Filamentnummer: kies het passend bij je slot (wisselt met het filament dat het heeft)', 'pl': 'Numer filamentu: wybierz go zgodnie ze swoim slotem (zamienia się z tym, który go ma)', 'pt': 'Número do filamento: escolha para combinar com seu slot (troca com o que tem esse número)', 'ru': 'Номер филамента: выбери его по своему слоту (меняется местами с тем, у кого он сейчас)', 'sv': 'Filamentnummer: välj det så att det stämmer med din plats (byter med den som har det)', 'th': 'หมายเลขฟิลาเมนต์: เลือกให้ตรงกับช่องของคุณ (สลับกับสีที่ใช้หมายเลขนั้นอยู่)', 'tr': 'Filament numarası: yuvana uyacak şekilde seç (o numaradakiyle yer değiştirir)', 'uk': 'Номер філаменту: вибери його відповідно до свого слота (міняється з тим, у кого він зараз)', 'vi': 'Số filament: chọn cho khớp với khe của bạn (đổi chỗ với màu đang giữ số đó)', 'zh_CN': '耗材编号：按你的料位选择（与占用该编号的颜色互换）', 'zh_TW': '線材編號：依你的料位選擇（與占用該編號的顏色互換）'}.items():
+    TEXTS[_lc]["num_pick"] = _lt
 DEFAULT_LANG = "en"
 # noms de langue de Windows (« French_France », « Chinese (Simplified)_China »...)
 _LANG_WORDS = {"french": "fr", "english": "en", "german": "de", "deutsch": "de", "spanish": "es",
@@ -10886,6 +10889,41 @@ def strip_project_suffix(name):
     return name
 
 
+def _preset_raw(preset):
+    raw = {}
+    for key in preset.config_keys():
+        try:
+            value = preset.config_value(key)
+        except Exception:
+            continue
+        if value is not None:
+            raw[key] = str(value)
+    return raw
+
+
+def _add_inherited(raw, coll, name, depth=8):
+    """0.15.0 (issue #3) : Orca ne donne parfois au plugin que les reglages ecrits dans le prereglage lui-meme
+    (config_keys : « keys set on this preset's own configuration »), pas ceux herites de son parent. On complete
+    avec le parent, le grand-parent..., sans jamais remplacer une valeur du prereglage. Le nom du parent reste
+    celui du prereglage (« inherits »)."""
+    seen = {name}
+    parent = _unescape_cstyle(raw.get("inherits") or "").strip().strip('"')
+    while parent and parent not in seen and depth > 0:
+        seen.add(parent)
+        depth -= 1
+        try:
+            p = coll.find_preset(parent)
+        except Exception:
+            p = None
+        if p is None:
+            break
+        praw = _preset_raw(p)
+        for k, v in praw.items():
+            if k not in raw and k not in ("inherits", "name", "setting_id", "filament_settings_id"):
+                raw[k] = v
+        parent = _unescape_cstyle(praw.get("inherits") or "").strip().strip('"')
+
+
 class FilamentPreset:
     """Un prereglage de filament d'Orca : son nom et ses valeurs telles qu'Orca les ecrit."""
     SCALARS = ("inherits", "filament_id", "compatible_printers_condition", "compatible_prints_condition")
@@ -10901,15 +10939,10 @@ class FilamentPreset:
         self._cache = {}
 
     @classmethod
-    def read(cls, preset, other=False):
-        raw = {}
-        for key in preset.config_keys():
-            try:
-                value = preset.config_value(key)
-            except Exception:
-                continue
-            if value is not None:
-                raw[key] = str(value)
+    def read(cls, preset, other=False, coll=None):
+        raw = _preset_raw(preset)
+        if coll is not None:
+            _add_inherited(raw, coll, preset.name)
         return cls(preset.name, raw, other)
 
     @classmethod
@@ -10984,7 +11017,7 @@ def read_filament_presets(template):
         try:
             p = coll.find_preset(clean) if clean else None
             if p is not None and not p.is_project_embedded and not p.is_default:
-                out["slots"][s] = FilamentPreset.read(p)
+                out["slots"][s] = FilamentPreset.read(p, coll=coll)
                 out["slots"][s].user = bool(p.is_user())
         except Exception as e:
             log_error("prereglage %s : %s" % (clean, e))
@@ -10994,7 +11027,7 @@ def read_filament_presets(template):
             p = coll.preset(i)
             if p.is_default or p.is_project_embedded or not p.is_user() or p.name in taken:
                 continue
-            out["user"].append(FilamentPreset.read(p, other=bool(same_printer and not p.is_compatible)))
+            out["user"].append(FilamentPreset.read(p, other=bool(same_printer and not p.is_compatible), coll=coll))
         except Exception as e:
             log_error("prereglage %d : %s" % (i, e))
     out["user"].sort(key=lambda p: (p.other, p.name.lower()))
@@ -11063,7 +11096,7 @@ def hydrate_presets(template, files):
         q = coll.find_preset(p.name)
         if q is None:
             raise ConvertError(tr("err_system_gone", p.name))
-        full = FilamentPreset.read(q)
+        full = FilamentPreset.read(q, coll=coll)
         full.system = True
         template.presets[j] = full
 
@@ -17837,7 +17870,7 @@ def edit_heads(template, picks):
             q = coll.find_preset(preset.name)
             if q is None:
                 raise ConvertError(tr("err_edit_gone", preset.name))
-            full = FilamentPreset.read(q)
+            full = FilamentPreset.read(q, coll=coll)
             full.system = True
             preset = full
         heads[i] = {"base": i, "preset": preset, "color": color or preset.color}
@@ -18282,7 +18315,7 @@ main{grid-template-columns:minmax(280px,380px) minmax(0,1fr)}
 .th{font-size:11.5px;text-transform:none;border-bottom-color:var(--rule)}
 .tr{padding:6px 0;border-bottom-color:var(--rule)}
 .tr .cn .sub,.tr .pl{font-size:12px}
-.prof .mgb,.prof .mxb,button.rmc{width:30px}
+.prof .mgb,.prof .mxb,button.rmc{min-width:34px}
 .check{font-size:13px}.check input{width:16px;height:16px}.check small{font-size:12px}
 .notes div{font-size:12.5px}
 .warn{font-size:11.5px}
@@ -18367,6 +18400,12 @@ footer{padding:10px 24px;min-height:56px}
 .evod button.go{background:var(--teal);color:#0E2B28;border:0;font-weight:700}
 .g.g1{flex-direction:column;align-items:stretch;gap:10px}
 .g.g1 .file code{flex:1;min-width:0}
+button.numb{cursor:pointer;border:0;padding:0 6px;width:auto;flex:none;font:inherit;font-weight:700;position:relative}button.numb:hover{outline:1px solid var(--teal)}
+.numpop{position:fixed;z-index:1200;background:#222428;border:1px solid #35383D;border-radius:10px;padding:8px;box-shadow:0 14px 40px rgba(0,0,0,.55);max-width:280px;font:12px/1.35 var(--mona,system-ui);color:#E9EAEC}
+.numpop .nph{color:#9A9EA6;margin:0 2px 6px;font-size:11.5px}.numpop .npg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+.numpop button{display:flex;align-items:center;justify-content:center;gap:5px;width:auto;height:30px;padding:0 6px;border-radius:7px;border:1px solid #35383D;background:#26282C;color:#E9EAEC;font:700 12px var(--hubot,system-ui);cursor:pointer}
+.numpop button:hover{border-color:#4C5057;background:#2E3035}.numpop button.on{background:#183331;border-color:var(--teal,#22B3A5)}.numpop button.nw{color:#9A9EA6}
+.numpop i{width:10px;height:10px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(255,255,255,.25)}.numpop i.e{box-shadow:inset 0 0 0 1px #4C5057}
 /* dessin 0.69 : fin */
 .u1{display:block;height:auto}.u1 *{transform-box:fill-box}
 .u1 .u-bd{animation:u-bob 3s ease-in-out infinite}.u1 .u-ey{transform-origin:50% 50%;animation:u-blink 4.2s infinite}
@@ -18782,6 +18821,34 @@ function evoOpen(){var w=document.getElementById("evo");window.evoBack=document.
 function evoDone(m){var w=document.getElementById("evo");if(!w||w.hidden)return;var g=document.getElementById("evoGo");if(g)g.disabled=false;
  if(m.ok)evoMsg("ok",esc(t("evo_opened")));else evoMsg("err",esc(t("evo_fail"))+"<code>"+esc(m.url||"")+"</code>")}
 /* ---- evolution : fin ---- */
+/* ---- numero du filament (0.15.0, issue #2) : debut ---- */
+function numSwap(a,f,sl,k){var ph=f.slots.filter(function(s){return!s.mix}),i=ph.indexOf(sl);if(i<0||!(k>=1)||k==i+1)return false;
+ var pr=a.printer||{},hd=pr.positions||pr.heads||4,last=f.slots.indexOf(ph[ph.length-1]);
+ while(ph.length<k){var o={src:[],base:ph.length<hd?ph.length:0,pad:true};f.slots.splice(++last,0,o);ph.push(o)}
+ var tg=ph[k-1],x=f.slots.indexOf(sl),y=f.slots.indexOf(tg);f.slots[x]=tg;f.slots[y]=sl;f.slots.forEach(function(s,j){s.n=j+1});return true}
+function numSel(a,f,sl,fi,si,free,n){if(a.one_color)return'<span class="num'+(free?' gr':'')+'">'+n+'</span>';
+ return'<button type="button" class="num numb'+(free?' gr':'')+'" data-nf="'+fi+'" data-ns="'+si+'" title="'+esc(t("num_pick"))+'" aria-label="'+esc(t("num_pick"))+' ('+n+')" aria-haspopup="true">'+n+'</button>'}
+function numClose(){var p=document.getElementById("numPop");if(p)p.remove()}
+function numOpen(btn){numClose();var c=numCtx(+btn.getAttribute("data-nf"));if(!c)return;var f=c.f,sl=f.slots[+btn.getAttribute("data-ns")];if(!sl)return;
+ var ph=f.slots.filter(function(s){return!s.mix}),mx=f.slots.length-ph.length,max=Math.max(ph.length,(c.a.max_filaments||16)-mx),cur=ph.indexOf(sl)+1;
+ var d=document.createElement("div");d.id="numPop";d.className="numpop";d.setAttribute("role","menu");
+ var h='<div class="nph">'+esc(t("num_pick"))+'</div><div class="npg">';
+ for(var k=1;k<=max;k++){var o=ph[k-1],col=o&&!o.mix?String(slotCol(c.a,o)||"").slice(0,7):"";
+  h+='<button type="button" role="menuitem" data-k="'+k+'" class="'+(k==cur?'on':'')+(o?'':' nw')+'"><b>'+k+'</b>'+(col?'<i style="background:'+esc(col)+'"></i>':'<i class="e"></i>')+'</button>'}
+ d.innerHTML=h+'</div>';document.body.appendChild(d);
+ var r=btn.getBoundingClientRect(),w=d.offsetWidth,hh=d.offsetHeight,x=Math.max(6,Math.min(r.left,innerWidth-w-6)),y=r.bottom+4;if(y+hh>innerHeight-6)y=Math.max(6,r.top-hh-4);
+ d.style.left=x+"px";d.style.top=y+"px";
+ d.addEventListener("click",function(e){var b=e.target.closest("button[data-k]");if(!b)return;e.stopPropagation();numClose();if(numSwap(c.a,f,sl,+b.getAttribute("data-k")))numAfter()});
+ var on=d.querySelector("button.on")||d.querySelector("button");if(on)on.focus()}
+document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("button.numb");
+ if(b){e.preventDefault();e.stopPropagation();var o=document.getElementById("numPop");if(o&&o._b===b){numClose();return}numOpen(b);var p=document.getElementById("numPop");if(p)p._b=b;return}
+ if(!(e.target.closest&&e.target.closest("#numPop")))numClose()},true);
+document.addEventListener("keydown",function(e){if(e.key=="Escape"&&document.getElementById("numPop")){e.preventDefault();e.stopImmediatePropagation();numClose()}},true);
+window.addEventListener("resize",numClose);
+/* ---- numero du filament : fin ---- */
+function numCtx(fi){var a=S.an;return a&&a.files[fi]?{a:a,f:a.files[fi]}:null}
+function numAfter(){renderAnalysis(S.an)}
+
 
 /* ---- melange (0.10.0) : debut (reprise telle quelle par le panneau de Preparer) ----
    « Melange » sur une couleur du modele : la faire avec 2 ou 3 de tes filaments, en couches qui alternent (les
@@ -19208,7 +19275,7 @@ function renderAnalysis(a,fresh){S.an=a;S.token=a.token;if(a.one_per_plate!=null
    if(sl.pick)extra.push('<span class="changed">'+esc(t("color_changed"))+'</span> (<a class="reset" data-rf="'+fi+'" data-rs="'+si+'">'+esc(t(free?"color_reset_prof":"color_reset"))+'</a>)');
    var us=mixUsers(f,sl);if(us.length)extra.push(esc(t("mix_used",us.map(function(x){return x.n}).join(", "))));
    var nm=free?t(sl.pad?"pad_name":"extra_name"):sl.merged?t("all_colors",sl.merged):sl.name,sub=free?t(sl.pad?"pad_sub":"extra_sub"):sl.merged?t("all_colors_sub"):[sl.type,sl.preset].filter(Boolean).join(", ");
-   h+='<div class="tr'+(sl.pad?' pad':'')+(sl.extra?' ex':'')+'"><span class="num'+(free?' gr':'')+'">'+sl.n+'</span><div class="cn"><input type="color" class="pick" data-cf="'+fi+'" data-cs="'+si+'"'+cpkAttrs(slotFull(a,sl))+' title="'+esc(t("pick_color"))+'"><div class="tx"><div><b>'+esc(nm)+'</b> <span class="sub">'+esc(sub)+'</span></div>'+mg+(extra.length?'<div class="sub">'+extra.join(", ")+'</div>':'')+'</div></div>'
+   h+='<div class="tr'+(sl.pad?' pad':'')+(sl.extra?' ex':'')+'">'+numSel(a,f,sl,fi,si,free,sl.n)+'<div class="cn"><input type="color" class="pick" data-cf="'+fi+'" data-cs="'+si+'"'+cpkAttrs(slotFull(a,sl))+' title="'+esc(t("pick_color"))+'"><div class="tx"><div><b>'+esc(nm)+'</b> <span class="sub">'+esc(sub)+'</span></div>'+mg+(extra.length?'<div class="sub">'+extra.join(", ")+'</div>':'')+'</div></div>'
     +'<span class="pl">'+(free?'—':esc(platesOf(ps,sl).join(", ")))+'</span><div><div class="prof"><select data-f="'+fi+'" data-s="'+si+'" aria-label="'+esc(t("th_profile"))+'">'+profOpts(sl.base)+mergeOpts(a,f,sl)+'</select>'
     +(canMerge(a,f,sl)?'<button class="mgb'+(S.mgOpen==fi+":"+si?' on':'')+'" data-mf="'+fi+'" data-ms="'+si+'" title="'+esc(t("merge_btn_t"))+'" aria-label="'+esc(t("merge_btn_t"))+'" aria-expanded="'+(S.mgOpen==fi+":"+si)+'">'+MERGE_ICON+'<span>'+esc(t("merge_btn"))+'</span></button>':'')
     +(canMix(a,f,sl)?'<button class="mxb" data-xf="'+fi+'" data-xs="'+si+'" title="'+esc(t("mix_btn_t"))+'" aria-label="'+esc(t("mix_btn_t"))+'">'+MIX_ICON+'<span>'+esc(t("mix_btn"))+'</span></button>':'')
@@ -19264,7 +19331,8 @@ function renderAnalysis(a,fresh){S.an=a;S.token=a.token;if(a.one_per_plate!=null
  each("a.mxu",function(x){x.onclick=function(){var fi=+x.getAttribute("data-xf"),f=a.files[fi],si=+x.getAttribute("data-xs"),sl=f.slots[si],at=sl&&atomOf(f,sl);
   mixOut(f,si,at?at.home:0,at?at.base:null);f.slots.forEach(function(s,i){s.n=i+1});renderAnalysis(a);var nb=document.querySelector('button.mxb[data-xf="'+fi+'"][data-xs="'+f.slots.indexOf(sl)+'"]');if(nb)nb.focus()}});
  each("button.rmc",function(b){b.onclick=function(){var f=a.files[+b.getAttribute("data-rf")];f.slots.splice(+b.getAttribute("data-rs"),1);f.slots.forEach(function(s,i){s.n=i+1});renderAnalysis(a)}});
- each("a.reset",function(x){x.onclick=function(){delete a.files[+x.getAttribute("data-rf")].slots[+x.getAttribute("data-rs")].pick;renderAnalysis(a)}});pvRefresh();planSync(a)}
+ each("a.reset",function(x){x.onclick=function(){delete a.files[+x.getAttribute("data-rf")].slots[+x.getAttribute("data-rs")].pick;renderAnalysis(a)}});
+pvRefresh();planSync(a)}
 /* couleur d'une ligne : choisie, sinon celle du modele, sinon (case libre, couleur en plus) celle que donne le profil */
 function slotCol(a,sl){if(sl.mix)return sl.mixCol||"#808080";return c7(sl.pick)||(sl.pad||sl.extra||sl.merged?((a.profiles[sl.base]||{}).fill||"#808080"):sl.color)}
 /* couleur complete (degrade compris, 0.13.0) : la tienne, celle du modele, sinon celle de la ligne */
@@ -19724,6 +19792,13 @@ select{border-radius:5px;background:var(--tray)}
 button.txt{width:auto;height:auto;border:0;padding:2px 0;background:none;color:var(--muted);font-weight:520;text-decoration:underline;text-decoration-color:#55585F;text-underline-offset:3px}
 button.txt:hover:not(:disabled){background:none;color:var(--fg)}
 #evoP{margin-top:-2px}
+button.numb{cursor:pointer;border:0;padding:0 6px;width:auto;flex:none;font:inherit;font-weight:700;position:relative}button.numb:hover{outline:1px solid var(--teal)}
+.numpop{position:fixed;z-index:1200;background:#222428;border:1px solid #35383D;border-radius:10px;padding:8px;box-shadow:0 14px 40px rgba(0,0,0,.55);max-width:280px;font:12px/1.35 var(--mona,system-ui);color:#E9EAEC}
+.numpop .nph{color:#9A9EA6;margin:0 2px 6px;font-size:11.5px}.numpop .npg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+.numpop button{display:flex;align-items:center;justify-content:center;gap:5px;width:auto;height:30px;padding:0 6px;border-radius:7px;border:1px solid #35383D;background:#26282C;color:#E9EAEC;font:700 12px var(--hubot,system-ui);cursor:pointer}
+.numpop button:hover{border-color:#4C5057;background:#2E3035}.numpop button.on{background:#183331;border-color:var(--teal,#22B3A5)}.numpop button.nw{color:#9A9EA6}
+.numpop i{width:10px;height:10px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(255,255,255,.25)}.numpop i.e{box-shadow:inset 0 0 0 1px #4C5057}
+
 #pmode.hidden+#evoP{display:none!important}
 .card{background:#222428;border-radius:12px}
 button{height:34px;border-radius:8px;background:#26282C;border-color:#35383D}
@@ -19788,6 +19863,9 @@ function stop(){return /^(ja|zh)/.test(lang)?"\u3002":lang=="th"?" ":". "}
 __PVJS__
 __PALJS__
 __EVOJS__
+__NUMJS__
+function numCtx(fi){return P.an&&P.files[fi]?{a:P.an,f:P.files[fi]}:null}
+function numAfter(){edited()}
 __MIXJS__
 /* mot apres un nombre : 0 apres 1, 1 apres 2 a 4 (russe, ukrainien, polonais, tcheque, lituanien), 2 sinon */
 function pform(n){var a=n%10,b=n%100;
@@ -19975,7 +20053,7 @@ function rowsHtml(){var a=P.an,maxF=a.max_filaments||16,many=P.files.length>1,h=
    var m=free?null:fil(a,s.src[0]),mc=m?String(m.color||"#808080").slice(0,7):"",col=String(slotCol(a,s)).slice(0,7);
    var pt=free?[]:ptsOf(fi,s),wb=[],mem=!free&&memOf(af,s);
    (pt.length?pt:m?[{src:s.src}]:[]).forEach(function(x){var b=fil(a,x.src[0]).base;if(b&&b!="?"&&p.base&&p.base!="?"&&p.base!=b&&wb.indexOf(b)<0)wb.push(b)});
-   h+='<div class="r'+(free?' free':'')+'"><span class="num'+(free?' gr':'')+'">'+n+'</span>'
+   h+='<div class="r'+(free?' free':'')+'">'+numSel(a,f,s,fi,si,free,n)
     +(s.pick&&!free?dot(mc)+'<i class="ar">→</i>':'')
     +'<input type="color" class="pick" '+at+si+'"'+cpkAttrs(slotFull(a,s))+' title="'+esc(t("pick_color"))+'" aria-label="'+esc(t("pick_color"))+' '+n+'">'
     +'<span class="nm">'+esc(free?t(s.pad?"pad_name":"extra_name"):s.merged?cap1(t("all_colors",s.merged)):cap1(m.name))+'</span>'
@@ -20209,7 +20287,7 @@ def panel_html(lang=None):
     pal_js = _page_part("/* ---- palette (0.9.2) : debut", "/* ---- palette : fin ---- */", True)
     mix_js = _page_part("/* ---- melange (0.10.0) : debut", "/* ---- melange : fin ---- */", True)
     evo_js = _page_part("/* ---- evolution (0.14.0) : debut", "/* ---- evolution : fin ---- */", True)
-    keys = set(re.findall(r'"(\w+)"', PANEL_PAGE + pal_js + mix_js + evo_js)) & set(TEXTS[DEFAULT_LANG])
+    keys = set(re.findall(r'"(\w+)"', PANEL_PAGE + pal_js + mix_js + evo_js + _page_part("/* ---- numero du filament (0.15.0, issue #2) : debut", "/* ---- numero du filament : fin ---- */", True))) & set(TEXTS[DEFAULT_LANG])
     texts = json.dumps({code: {k: v for k, v in t.items() if k in keys} for code, t in TEXTS.items()})
     return (_html_lang(PANEL_PAGE, lang or current_language()).replace("__TEXTS__", texts.replace("</", "<\\/"))
             .replace("__LANG__", lang or current_language())
@@ -20223,6 +20301,7 @@ def panel_html(lang=None):
             .replace("__MIXJS__", mix_js)
             .replace("__EVOCSS__", _page_part("/* evolution (0.14.0) : debut */", "/* evolution : fin */", True))
             .replace("__EVOJS__", evo_js)
+            .replace("__NUMJS__", _page_part("/* ---- numero du filament (0.15.0, issue #2) : debut", "/* ---- numero du filament : fin ---- */", True))
             .replace("__CPKDOC__", _cpk_doc_js()))
 
 

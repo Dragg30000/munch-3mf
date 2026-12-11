@@ -1,5 +1,12 @@
 # Historique des versions — Munch-3MF (anciennement Mange-3MF)
 
+## 0.15.0 — 11/12/2026
+
+- **Choisis le numéro de chaque filament** (issue #2, meowmix0315 : U1 + BMCU, où chaque numéro est un emplacement fixe). Clique le numéro d'une couleur (onglet ou panneau) : une petite grille des numéros s'ouvre, avec la couleur de chacun. Un numéro pris : les deux couleurs s'échangent. Un numéro plus loin : des cases libres sont ajoutées entre. La peinture, les pièces, les plaques et la purge suivent ; les filaments mélangés restent après les vrais, comme Orca le veut. Échap ou un clic à côté ferme la grille.
+- **Tous les réglages du profil de filament choisi** (issue #3, meowmix0315 : seule une partie des réglages passait). Orca ne donne parfois au plugin que les réglages écrits dans le profil lui-même, pas ceux qu'il hérite de son profil parent : Munch-3MF complète maintenant chaque profil avec son parent, son grand-parent…, sans jamais remplacer une valeur du profil. Températures, ventilation, rétraction, plateau… viennent donc tous du profil choisi, et plus de la tête de tes réglages mémorisés.
+- Boutons « Fusionner » et « Mélange » : leur texte ne déborde plus quand la fenêtre est large (bug du dessin 0.14).
+- 1 texte de plus dans les 23 langues. Tests : `test_0150.py` (nouveau) ; dans Chrome, `check_0150.py` (nouveau : numéros dans l'onglet et le panneau, plans convertis pour de vrai).
+
 ## 0.14.1 — 09/12/2026
 
 - **« À côté du 3MF d'origine » expliqué** (issue #1, signalée par jbat66 : le fichier converti arrivait toujours dans Téléchargements). Deux causes, maintenant dites clairement :
