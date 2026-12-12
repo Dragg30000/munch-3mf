@@ -21,6 +21,7 @@ TESTS = [
     ("test_picker.py", "sélecteur de couleur d'Orca : couleurs complètes (dégradé, transparence), textes d'Orca, page, conversion"),
     ("test_mix.py", "mélange de filaments : calcul d'Orca, plan, réglages écrits, règles d'Orca, refus, onglet et panneau"),
     ("test_edit.py", "réglages modifiés dans la fenêtre : buse, filament et couleur des têtes, profil d'impression, plaque"),
+    ("test_0152.py", "0.15.2 : mots de Bambu Studio traduits pour OrcaSlicer (coque verticale, supports organiques, motifs), sans equivalent : le tien"),
     ("test_0150.py", "0.15.0 : un prereglage de filament garde tous ses reglages (parent, grand-parent) dans le projet (issue #3)"),
     ("test_0141.py", "0.14.1 : « à côté du 3MF d'origine » : fichier glissé ou dossier refusé par Orca → Téléchargements, et c'est dit (issue #1)"),
     ("test_0140.py", "0.14.0 : « Proposer une évolution » (lien GitHub) et conversion de bout en bout sur toutes les imprimantes connues"),

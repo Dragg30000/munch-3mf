@@ -264,6 +264,7 @@ Les couleurs mélangées (Full Spectrum de Snapmaker Orca, filaments mixtes d'Or
 
 ## 7. Limites connues
 
+- **Version 0.15.2** : plus de message « La configuration peut être générée par une version plus récente d'Orca Slicer » à l'ouverture d'un fichier converti depuis Bambu Studio : les mots de Bambu Studio qu'Orca ne connaît pas sont traduits (épaisseur de la coque verticale, supports arbre organique, treillis 2D…), donc tu as les vrais réglages de l'auteur et pas ceux qu'Orca mettait par défaut.
 - **Version 0.15.0** : choisis le **numéro de chaque filament** (clic sur le numéro d'une couleur, pour suivre tes emplacements, un BMCU par exemple) ; le profil de filament choisi apporte **tous** ses réglages, ceux hérités de son parent compris.
 - **Version 0.14.1** : l'endroit où va le fichier converti est toujours dit : un fichier glissé arrive sans son dossier (il va dans Téléchargements, colle son chemin pour l'avoir à côté) ; un dossier où Orca ne laisse pas écrire le plugin renvoie aussi vers Téléchargements, avec la raison.
 - **Version 0.14.0** : nouveau dessin, le même que multiACE Bridge (polices, cartes, couleurs), l'état à côté du nom (*a faim*, *mâche*, *tes couleurs*, *projet prêt*) et un bouton **Proposer une évolution** (il ouvre une issue GitHub déjà remplie, tu l'envoies toi-même) ; 332 conversions de bout en bout testées sur 83 imprimantes.

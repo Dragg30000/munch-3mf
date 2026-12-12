@@ -5,7 +5,7 @@
 # name = "Munch-3MF (Snapmaker U1)"
 # description = "Tab that converts any 3MF (MakerWorld / Bambu Studio, PrusaSlicer / Printables, Snapmaker Orca, other Orca forks) into an OrcaSlicer project for your printer (Snapmaker U1, Bambu Lab, Prusa, Flashforge, Creality, Anycubic, Elegoo, Qidi...): exactly the model's colors, painting and plates kept, with your own settings. In all 23 languages of OrcaSlicer."
 # author = "Dragg avec son ami Claude"
-# version = "0.15.1"
+# version = "0.15.2"
 # ///
 """Munch-3MF - convertit un 3MF d'un autre logiciel en projet OrcaSlicer pour ton imprimante.
 
@@ -60,7 +60,7 @@ try:
 except ImportError:  # tests hors d'OrcaSlicer
     orca = None
 
-VERSION = "0.15.1"
+VERSION = "0.15.2"
 PLUGIN_NAME = "Munch-3MF"
 
 # --------------------------------------------------------------------------- fichiers du 3MF
@@ -570,6 +570,7 @@ TEXTS = {
         "w_auth_width": "largeurs de ligne de l'auteur pas reprises : sa buse fait {0} mm, la tienne {1} mm",
         "w_auth_layer": "hauteur de couche de l'auteur ({0} mm) hors des limites de ton imprimante : la tienne est gardée",
         "w_auth_capped": "vitesse de l'auteur : {0} réglages plus rapides que ton profil, ramenés aux tiens",
+        "w_word": "réglage sans équivalent dans OrcaSlicer : {0} ; c'est le tien qui reste",
         "err_prusa_sla": "projet PrusaSlicer pour une imprimante résine (SLA) : rien à convertir pour une "
                          "imprimante à filament",
         "w_prusa_keys": "Réglages par objet de PrusaSlicer non repris : {0}.",
@@ -969,6 +970,7 @@ TEXTS = {
         "w_auth_width": "author's line widths not used: their nozzle is {0} mm, yours {1} mm",
         "w_auth_layer": "author's layer height ({0} mm) is outside your printer's limits: yours is kept",
         "w_auth_capped": "author's speed: {0} settings faster than your profile, brought down to yours",
+        "w_word": "setting with no OrcaSlicer equivalent: {0}; yours is kept",
         "err_prusa_sla": "PrusaSlicer project for a resin (SLA) printer: nothing to convert for a filament printer",
         "w_prusa_keys": "PrusaSlicer per-object settings not carried over: {0}.",
         # 0.7.0
@@ -1363,6 +1365,7 @@ TEXTS = {
         "w_auth_width": "Linienbreiten des Autors nicht übernommen: seine Düse hat {0} mm, deine {1} mm",
         "w_auth_layer": "Schichthöhe des Autors ({0} mm) außerhalb der Grenzen deines Druckers: deine bleibt",
         "w_auth_capped": "Geschwindigkeit des Autors: {0} Einstellungen schneller als dein Profil, auf deine gesenkt",
+        "w_word": "Einstellung ohne Entsprechung in OrcaSlicer: {0}; deine bleibt",
         "err_prusa_sla": "PrusaSlicer-Projekt für einen Harzdrucker (SLA): nichts für einen Filamentdrucker umzuwandeln",
         "w_prusa_keys": "Objekteinstellungen von PrusaSlicer nicht übernommen: {0}.",
         # 0.7.0
@@ -1760,6 +1763,7 @@ TEXTS = {
         "w_auth_width": "anchos de línea del autor no usados: su boquilla es de {0} mm, la tuya de {1} mm",
         "w_auth_layer": "altura de capa del autor ({0} mm) fuera de los límites de tu impresora: se mantiene la tuya",
         "w_auth_capped": "velocidad del autor: {0} ajustes más rápidos que tu perfil, bajados a los tuyos",
+        "w_word": "ajuste sin equivalente en OrcaSlicer: {0}; se mantiene el tuyo",
         "err_prusa_sla": "proyecto de PrusaSlicer para una impresora de resina (SLA): nada que convertir "
                          "para una impresora de filamento",
         "w_prusa_keys": "Ajustes por objeto de PrusaSlicer no conservados: {0}.",
@@ -2155,6 +2159,7 @@ TEXTS = {
         "w_auth_width": "larghezze di linea dell'autore non usate: il suo ugello è {0} mm, il tuo {1} mm",
         "w_auth_layer": "altezza strato dell'autore ({0} mm) fuori dai limiti della tua stampante: resta la tua",
         "w_auth_capped": "velocità dell'autore: {0} impostazioni più veloci del tuo profilo, riportate alle tue",
+        "w_word": "impostazione senza equivalente in OrcaSlicer: {0}; resta la tua",
         "err_prusa_sla": "progetto PrusaSlicer per una stampante a resina (SLA): niente da convertire per "
                          "una stampante a filamento",
         "w_prusa_keys": "Impostazioni per oggetto di PrusaSlicer non riprese: {0}.",
@@ -2554,6 +2559,7 @@ TEXTS = {
         "w_auth_width": "amples de línia de l'autor no usats: el seu broquet és de {0} mm, el teu de {1} mm",
         "w_auth_layer": "alçada de capa de l'autor ({0} mm) fora dels límits de la teva impressora: es manté la teva",
         "w_auth_capped": "velocitat de l'autor: {0} ajustos més ràpids que el teu perfil, baixats als teus",
+        "w_word": "ajust sense equivalent a OrcaSlicer: {0}; es manté el teu",
         "err_prusa_sla": "Projecte de PrusaSlicer per a una impressora de resina (SLA): res a convertir per a "
                          "una impressora de filament",
         "w_prusa_keys": "Configuració per objecte de PrusaSlicer no traslladada: {0}.",
@@ -2952,6 +2958,7 @@ TEXTS = {
         "w_auth_width": "šířky linek autora nepoužity: jeho tryska má {0} mm, tvoje {1} mm",
         "w_auth_layer": "výška vrstvy autora ({0} mm) je mimo limity tvé tiskárny: zůstává tvoje",
         "w_auth_capped": "rychlost autora: {0} nastavení rychlejších než tvůj profil, snížena na tvoje",
+        "w_word": "nastavení bez obdoby v OrcaSliceru: {0}; zůstává tvoje",
         "err_prusa_sla": "Projekt PrusaSlicer pro pryskyřičnou (SLA) tiskárnu: pro tiskárnu s filamentem není "
                          "co převádět",
         "w_prusa_keys": "Nastavení objektů z PrusaSlicer, která se nepřenesla: {0}.",
@@ -3352,6 +3359,7 @@ TEXTS = {
         "w_auth_width": "egilearen lerro-zabalerak ez dira erabili: haren toberak {0} mm ditu, zureak {1} mm",
         "w_auth_layer": "egilearen geruza-altuera ({0} mm) zure inprimagailuaren mugetatik kanpo dago: zurea mantentzen da",
         "w_auth_capped": "egilearen abiadura: zure profila baino azkarragoak diren {0} ezarpen, zureetara jaitsiak",
+        "w_word": "OrcaSlicer-en baliokiderik gabeko ezarpena: {0}; zurea mantentzen da",
         "err_prusa_sla": "Erretxina-inprimagailu baterako (SLA) PrusaSlicer proiektua: ez dago ezer "
                          "bihurtzeko filamentu-inprimagailu baterako",
         "w_prusa_keys": "Eraman ez diren PrusaSlicerren objektu bakoitzeko ezarpenak: {0}.",
@@ -3758,6 +3766,7 @@ TEXTS = {
         "w_auth_width": "a szerző vonalszélességei nincsenek átvéve: az ő fúvókája {0} mm, a tiéd {1} mm",
         "w_auth_layer": "a szerző rétegmagassága ({0} mm) kívül esik a nyomtatód határain: a tiéd marad",
         "w_auth_capped": "a szerző sebessége: {0} beállítás gyorsabb a profilodnál, a tiédre csökkentve",
+        "w_word": "OrcaSlicerben nincs megfelelője ennek a beállításnak: {0}; a tiéd marad",
         "err_prusa_sla": "PrusaSlicer-projekt gyantás (SLA) nyomtatóhoz: filamentes nyomtatóhoz nincs mit "
                          "átalakítani",
         "w_prusa_keys": "Át nem vitt PrusaSlicer objektumbeállítások: {0}.",
@@ -4156,6 +4165,7 @@ TEXTS = {
         "w_auth_width": "作者の線幅は使いません：作者のノズルは {0} mm、あなたは {1} mm",
         "w_auth_layer": "作者の積層ピッチ（{0} mm）はプリンターの範囲外のため、あなたの値を使います",
         "w_auth_capped": "作者の速度：{0} 個の設定があなたのプロファイルより速いため、あなたの値に合わせました",
+        "w_word": "OrcaSlicer に同等のものがない設定：{0}。あなたの値のままです",
         "err_prusa_sla": "レジン（SLA）プリンター用の PrusaSlicer プロジェクト：フィラメントプリンター用に変換"
                          "するものはありません",
         "w_prusa_keys": "引き継がれない PrusaSlicer のオブジェクト設定：{0}。",
@@ -4550,6 +4560,7 @@ TEXTS = {
         "w_auth_width": "제작자의 선 너비는 사용하지 않음: 제작자 노즐 {0} mm, 내 노즐 {1} mm",
         "w_auth_layer": "제작자의 레이어 높이({0} mm)가 프린터 범위를 벗어나 내 값을 유지합니다",
         "w_auth_capped": "제작자의 속도: 내 프로필보다 빠른 설정 {0}개를 내 값으로 낮췄습니다",
+        "w_word": "OrcaSlicer에 해당 항목이 없는 설정: {0}. 내 값을 유지합니다",
         "err_prusa_sla": "레진(SLA) 프린터용 PrusaSlicer 프로젝트: 필라멘트 프린터용으로 변환할 것이 없습니다",
         "w_prusa_keys": "옮겨지지 않은 PrusaSlicer 객체 설정: {0}.",
         "need_tpl": "내 설정이 필요해요: Orca에서 프린터와 프로필을 고른 다음 “Orca의 현재 설정 저장”을 클릭하"
@@ -4945,6 +4956,7 @@ TEXTS = {
         "w_auth_width": "autoriaus linijų pločiai nenaudojami: jo antgalis {0} mm, tavo {1} mm",
         "w_auth_layer": "autoriaus sluoksnio aukštis ({0} mm) už tavo spausdintuvo ribų: paliekamas tavo",
         "w_auth_capped": "autoriaus greitis: {0} nustatymai greitesni nei tavo profilis, sumažinti iki tavo",
+        "w_word": "nustatymas be atitikmens OrcaSlicer: {0}; paliekamas tavo",
         "err_prusa_sla": "PrusaSlicer projektas dervos (SLA) spausdintuvui: gijiniam spausdintuvui nėra ko "
                          "konvertuoti",
         "w_prusa_keys": "Neperkelti PrusaSlicer objektų nustatymai: {0}.",
@@ -5345,6 +5357,7 @@ TEXTS = {
         "w_auth_width": "lijnbreedtes van de maker niet gebruikt: zijn spuitmond is {0} mm, de jouwe {1} mm",
         "w_auth_layer": "laaghoogte van de maker ({0} mm) buiten de grenzen van je printer: de jouwe blijft",
         "w_auth_capped": "snelheid van de maker: {0} instellingen sneller dan jouw profiel, verlaagd naar de jouwe",
+        "w_word": "instelling zonder tegenhanger in OrcaSlicer: {0}; de jouwe blijft",
         "err_prusa_sla": "PrusaSlicer-project voor een harsprinter (SLA): niets te converteren voor een "
                          "filamentprinter",
         "w_prusa_keys": "Objectinstellingen van PrusaSlicer niet overgenomen: {0}.",
@@ -5743,6 +5756,7 @@ TEXTS = {
         "w_auth_width": "szerokości linii autora nieużyte: jego dysza ma {0} mm, twoja {1} mm",
         "w_auth_layer": "wysokość warstwy autora ({0} mm) poza limitami twojej drukarki: zostaje twoja",
         "w_auth_capped": "prędkość autora: {0} ustawień szybszych niż twój profil, zmniejszonych do twoich",
+        "w_word": "ustawienie bez odpowiednika w OrcaSlicer: {0}; zostaje twoje",
         "err_prusa_sla": "Projekt PrusaSlicer dla drukarki żywicznej (SLA): nie ma czego konwertować dla "
                          "drukarki z filamentem",
         "w_prusa_keys": "Nieprzeniesione ustawienia obiektów z PrusaSlicer: {0}.",
@@ -6139,6 +6153,7 @@ TEXTS = {
         "w_auth_width": "larguras de linha do autor não usadas: o bico dele é {0} mm, o seu {1} mm",
         "w_auth_layer": "altura de camada do autor ({0} mm) fora dos limites da sua impressora: a sua é mantida",
         "w_auth_capped": "velocidade do autor: {0} configurações mais rápidas que o seu perfil, reduzidas às suas",
+        "w_word": "configuração sem equivalente no OrcaSlicer: {0}; a sua é mantida",
         "err_prusa_sla": "Projeto PrusaSlicer para impressora de resina (SLA): nada a converter para uma "
                          "impressora de filamento",
         "w_prusa_keys": "Configurações por objeto do PrusaSlicer não transferidas: {0}.",
@@ -6534,6 +6549,7 @@ TEXTS = {
         "w_auth_width": "ширина линий автора не взята: его сопло {0} мм, твоё {1} мм",
         "w_auth_layer": "высота слоя автора ({0} мм) вне пределов твоего принтера: оставлена твоя",
         "w_auth_capped": "скорость автора: {0} настроек быстрее твоего профиля, снижены до твоих",
+        "w_word": "настройка без аналога в OrcaSlicer: {0}; остаётся твоя",
         "err_prusa_sla": "Проект PrusaSlicer для фотополимерного (SLA) принтера: для принтера с филаментом "
                          "конвертировать нечего",
         "w_prusa_keys": "Не перенесены настройки объектов PrusaSlicer: {0}.",
@@ -6928,6 +6944,7 @@ TEXTS = {
         "w_auth_width": "upphovspersonens linjebredder används inte: dennes munstycke är {0} mm, ditt {1} mm",
         "w_auth_layer": "upphovspersonens lagerhöjd ({0} mm) ligger utanför skrivarens gränser: din behålls",
         "w_auth_capped": "upphovspersonens hastighet: {0} inställningar snabbare än din profil, sänkta till dina",
+        "w_word": "inställning utan motsvarighet i OrcaSlicer: {0}; din behålls",
         "err_prusa_sla": "PrusaSlicer-projekt för en resinskrivare (SLA): inget att konvertera för en "
                          "filamentskrivare",
         "w_prusa_keys": "PrusaSlicer-inställningar per objekt som inte förs över: {0}.",
@@ -7313,6 +7330,7 @@ TEXTS = {
         "w_auth_width": "ไม่ใช้ความกว้างเส้นของผู้สร้าง: หัวฉีดของผู้สร้าง {0} มม. ของคุณ {1} มม.",
         "w_auth_layer": "ความสูงชั้นของผู้สร้าง ({0} มม.) เกินขีดจำกัดของเครื่องพิมพ์ของคุณ: ใช้ค่าของคุณ",
         "w_auth_capped": "ความเร็วของผู้สร้าง: {0} ค่าที่เร็วกว่าโปรไฟล์ของคุณ ถูกลดลงเท่าค่าของคุณ",
+        "w_word": "การตั้งค่าที่ไม่มีใน OrcaSlicer: {0} ใช้ค่าของคุณแทน",
         "err_prusa_sla": "โปรเจกต์ PrusaSlicer สำหรับเครื่องพิมพ์เรซิน (SLA): ไม่มีอะไรให้แปลงสำหรับเครื่องพิมพ์เส้นพลาสติก",
         "w_prusa_keys": "การตั้งค่าต่อออบเจ็กต์ของ PrusaSlicer ที่ไม่ได้นำมาด้วย: {0}",
         "need_tpl": "ฉันต้องการการตั้งค่าของคุณ: เลือกเครื่องพิมพ์และโปรไฟล์ของคุณใน Orca แล้วคลิก “บันทึกการตั้งค่าปัจจุบันของ Orca”",
@@ -7703,6 +7721,7 @@ TEXTS = {
         "w_auth_width": "yazarın çizgi genişlikleri kullanılmadı: onun nozulu {0} mm, seninki {1} mm",
         "w_auth_layer": "yazarın katman yüksekliği ({0} mm) yazıcının sınırları dışında: seninki korundu",
         "w_auth_capped": "yazarın hızı: profilinden hızlı {0} ayar seninkine düşürüldü",
+        "w_word": "OrcaSlicer'da karşılığı olmayan ayar: {0}; seninki korunuyor",
         "err_prusa_sla": "Reçine (SLA) yazıcı için PrusaSlicer projesi: filament yazıcısı için dönüştürülecek "
                          "bir şey yok",
         "w_prusa_keys": "Aktarılmayan PrusaSlicer nesne ayarları: {0}.",
@@ -8099,6 +8118,7 @@ TEXTS = {
         "w_auth_width": "ширину ліній автора не взято: його сопло {0} мм, твоє {1} мм",
         "w_auth_layer": "висота шару автора ({0} мм) поза межами твого принтера: залишено твою",
         "w_auth_capped": "швидкість автора: {0} налаштувань швидших за твій профіль, знижено до твоїх",
+        "w_word": "налаштування без відповідника в OrcaSlicer: {0}; залишається твоє",
         "err_prusa_sla": "Проєкт PrusaSlicer для фотополімерного (SLA) принтера: для принтера з філаментом "
                          "конвертувати нічого",
         "w_prusa_keys": "Не перенесено налаштування об'єктів PrusaSlicer: {0}.",
@@ -8493,6 +8513,7 @@ TEXTS = {
         "w_auth_width": "không dùng độ rộng đường của tác giả: đầu phun của họ {0} mm, của bạn {1} mm",
         "w_auth_layer": "chiều cao lớp của tác giả ({0} mm) nằm ngoài giới hạn máy in của bạn: giữ giá trị của bạn",
         "w_auth_capped": "tốc độ của tác giả: {0} cài đặt nhanh hơn hồ sơ của bạn, đã hạ xuống bằng của bạn",
+        "w_word": "cài đặt không có trong OrcaSlicer: {0}; giữ cài đặt của bạn",
         "err_prusa_sla": "Dự án PrusaSlicer cho máy in resin (SLA): không có gì để chuyển đổi cho máy in "
                          "filament",
         "w_prusa_keys": "Thiết lập theo đối tượng của PrusaSlicer không được chuyển sang: {0}.",
@@ -8876,6 +8897,7 @@ TEXTS = {
         "w_auth_width": "未采用作者的线宽：作者喷嘴 {0} mm，你的 {1} mm",
         "w_auth_layer": "作者的层高（{0} mm）超出你打印机的范围：保留你的",
         "w_auth_capped": "作者的速度：{0} 项设置比你的配置更快，已降至你的数值",
+        "w_word": "OrcaSlicer 中没有对应的设置：{0}，保留你的数值",
         "err_prusa_sla": "用于树脂（SLA）打印机的 PrusaSlicer 项目：没有可为耗材打印机转换的内容",
         "w_prusa_keys": "未迁移的 PrusaSlicer 对象设置：{0}。",
         "need_tpl": "我需要你的设置：在 Orca 中选择你的打印机和预设，然后点击“保存 Orca 当前设置”。",
@@ -9254,6 +9276,7 @@ TEXTS = {
         "w_auth_width": "未採用作者的線寬：作者噴嘴 {0} mm，你的 {1} mm",
         "w_auth_layer": "作者的層高（{0} mm）超出你印表機的範圍：保留你的",
         "w_auth_capped": "作者的速度：{0} 項設定比你的設定檔更快，已降至你的數值",
+        "w_word": "OrcaSlicer 中沒有對應的設定：{0}，保留你的數值",
         "err_prusa_sla": "用於樹脂（SLA）印表機的 PrusaSlicer 專案：沒有可為線材印表機轉換的內容",
         "w_prusa_keys": "沒有轉移的 PrusaSlicer 物件設定：{0}。",
         "need_tpl": "我需要你的設定：在 Orca 中選擇你的印表機和預設，然後點「儲存 Orca 目前的設定」。",
@@ -12383,7 +12406,50 @@ def supports_info(src, keep):
     return {"keep": bool(keep), "desc": desc}
 
 
-def copy_author_supports(src_cfg, cfg, mapping):
+# --------------------------------------------------------------------------- mots de Bambu Studio (0.15.2)
+# Quelques reglages de Bambu Studio s'ecrivent avec des mots qu'OrcaSlicer 2.5 ne connait pas. A l'ouverture du
+# projet, Orca met alors sa valeur par defaut, parfois le contraire de celle de l'auteur (« Desactive » devenait
+# « Tous »), avec le message « La configuration peut etre generee par une version plus recente d'Orca Slicer ».
+# Traduits ici, d'apres libslic3r/PrintConfig.cpp de Bambu Studio et d'OrcaSlicer 2.5.3. None : pas d'equivalent,
+# c'est ta valeur qui reste. (« zig-zag » n'y est pas : Orca le traduit lui-meme, sans message.)
+BAMBU_WORDS = {
+    "ensure_vertical_shell_thickness": {"enabled": "ensure_all", "partial": "ensure_moderate", "disabled": "none"},
+    "support_style": {"tree_organic": "organic"},
+    "sparse_infill_pattern": {"2dlattice": "lateral-lattice"},
+    "top_surface_pattern": {"globalmonotonicline": "monotonicline"},
+    "bottom_surface_pattern": {"globalmonotonicline": "monotonicline"},
+    "internal_solid_infill_pattern": {"globalmonotonicline": "monotonicline"},
+    "ironing_pattern": {"ironingarchimedeanspiral": None},
+    "support_ironing_pattern": {"ironingarchimedeanspiral": None},
+}
+
+
+def orca_word(key, value):
+    """Valeur d'un reglage dite avec les mots d'OrcaSlicer. Retourne (valeur, connue ?) : False quand le mot de
+    Bambu Studio n'a pas d'equivalent (garder la tienne). Une liste se traduit valeur par valeur."""
+    words = BAMBU_WORDS.get(key)
+    if not words:
+        return value, True
+    vals = value if isinstance(value, list) else [value]
+    out = []
+    for v in vals:
+        w = str(v).strip()
+        if w in words:
+            if words[w] is None:
+                return value, False
+            out.append(words[w])
+        else:
+            out.append(v)
+    return (out if isinstance(value, list) else out[0]), True
+
+
+def _word_warning(report, unknown):
+    """Une ligne au compte rendu pour les reglages sans equivalent (sans doublon)."""
+    if unknown and isinstance(report, dict):
+        report["warnings"].append(tr("w_word", ", ".join(dict.fromkeys(unknown))))
+
+
+def copy_author_supports(src_cfg, cfg, mapping, unknown=None):
     """Reglages de supports de l'auteur dans les reglages du projet converti (filaments renumerotes)."""
     for key, value in (src_cfg or {}).items():
         if not isinstance(value, str) or key in _SUPPORT_SKIP or key not in cfg:
@@ -12394,6 +12460,11 @@ def copy_author_supports(src_cfg, cfg, mapping):
         if key in ("support_filament", "support_interface_filament"):
             v = _int(value, 0)
             value = str(mapping.get(v, 0)) if v >= 1 else "0"
+        value, known = orca_word(key, value)
+        if not known:
+            if unknown is not None:
+                unknown.append(key)
+            continue
         cfg[key] = value
 
 
@@ -15778,7 +15849,7 @@ def _pattern(value):
              "alignedrectilinear": "Aligned Rectilinear", "line": "Line", "triangles": "Triangles",
              "tri-hexagon": "Tri-hexagon", "supportcubic": "Support Cubic", "quartercubic": "Quarter Cubic",
              "concentric": "Concentric", "hilbertcurve": "Hilbert Curve", "archimedeanchords": "Archimedean Chords",
-             "octagramspiral": "Octagram Spiral", "lateral-lattice": "Lateral Lattice", "lateral-honeycomb": "Lateral Honeycomb",
+             "octagramspiral": "Octagram Spiral", "lateral-lattice": "Lateral Lattice", "2dlattice": "Lateral Lattice", "lateral-honeycomb": "Lateral Honeycomb",
              "crossZag": "Cross Zag", "lockedzag": "Locked Zag", "tpmsd": "TPMS-D", "tpmsfk": "TPMS-FK"}
     return names.get(v, v.capitalize())
 
@@ -15813,7 +15884,7 @@ def author_info(src, template):
     return {"keep": [g for g in author_choice(src.keep_author) if g in have], "groups": groups}
 
 
-def copy_author_settings(src_cfg, cfg, groups, report=None):
+def copy_author_settings(src_cfg, cfg, groups, report=None, unknown=None):
     """Reglages Qualite / Solidite / Vitesse de l'auteur dans les reglages du projet converti. Ce qui
     depend de l'imprimante ne vient pas de l'auteur ; vitesses jamais plus rapides que les tiennes ;
     largeurs de ligne en mm seulement avec la meme buse ; hauteur de couche dans les limites de ta buse."""
@@ -15828,7 +15899,11 @@ def copy_author_settings(src_cfg, cfg, groups, report=None):
         for key in AUTHOR_KEYS[g]:
             if key in _AUTHOR_SKIP or key not in src_cfg or key not in cfg:
                 continue
-            value = _same_shape(src_cfg[key], cfg[key])
+            value, known = orca_word(key, _same_shape(src_cfg[key], cfg[key]))
+            if not known:
+                if unknown is not None:
+                    unknown.append(key)
+                continue
             if key == "line_width" or key.endswith("_line_width"):
                 if not same_nozzle and not str(_flat({key: value}, key)).endswith("%"):
                     if not told_width and str(_flat({key: value}, key)) != str(_flat(cfg, key)):
@@ -15902,9 +15977,17 @@ def _remap_value(key, value, mapping):
     return key, str(mapping.get(v, 1))
 
 
-def _remap_metadata_elems(parent, mapping, extruder_default_one=False):
+def _remap_metadata_elems(parent, mapping, extruder_default_one=False, unknown=None):
     for md in parent.findall("metadata"):
         key = md.get("key")
+        if key in BAMBU_WORDS:                  # 0.15.2 : mots de Bambu Studio
+            value, known = orca_word(key, md.get("value"))
+            if not known:                       # pas d'equivalent : l'objet suit le reglage du projet
+                parent.remove(md)
+                if unknown is not None:
+                    unknown.append(key)
+                continue
+            md.set("value", value)
         if key == "extruder":
             v = _int(md.get("value"), 0)
             if v >= 1:
@@ -16349,6 +16432,7 @@ def build_output(src, template, group, slots, report, keep_supports=False, keep_
     plates = [src.plates[i] for i in group]
     dest_cols = compute_column_count(len(plates))
     mapping = slot_mapping(slots)
+    unknown_words = []                  # reglages de Bambu Studio sans equivalent dans Orca (0.15.2)
     # instances et objets gardes
     keep_inst = set()
     for p in plates:
@@ -16404,9 +16488,9 @@ def build_output(src, template, group, slots, report, keep_supports=False, keep_
             if oe.get("id") in drop_objs:
                 root.remove(oe)
                 continue
-            _remap_metadata_elems(oe, mapping)
+            _remap_metadata_elems(oe, mapping, unknown=unknown_words)
             for pe in oe.findall("part"):
-                _remap_metadata_elems(pe, mapping)
+                _remap_metadata_elems(pe, mapping, unknown=unknown_words)
         children = list(root)
         first_plate = next((i for i, c in enumerate(children) if c.tag == "plate"), None)
         for pe in root.findall("plate"):
@@ -16447,9 +16531,10 @@ def build_output(src, template, group, slots, report, keep_supports=False, keep_
         cfg_slots.append({"base": base, "preset": preset, "color": None if s.get("mix") else color, "mix": s.get("mix")})
     cfg = build_project_config(template, cfg_slots)
     if keep_supports:
-        copy_author_supports(src.config, cfg, mapping)
+        copy_author_supports(src.config, cfg, mapping, unknown_words)
     if keep_author:
-        copy_author_settings(src.config, cfg, keep_author, report)
+        copy_author_settings(src.config, cfg, keep_author, report, unknown_words)
+    _word_warning(report, unknown_words)
     # tour d'essuyage : a la place choisie par l'auteur, deplacee comme les pieces
     sx_list, sy_list = _cfg_list(src.config, "wipe_tower_x"), _cfg_list(src.config, "wipe_tower_y")
     tx_list, ty_list = _cfg_list(cfg, "wipe_tower_x") or ["15"], _cfg_list(cfg, "wipe_tower_y") or ["220"]

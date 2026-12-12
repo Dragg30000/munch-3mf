@@ -1,5 +1,14 @@
 # Historique des versions — Munch-3MF (anciennement Mange-3MF)
 
+## 0.15.2 — 12/12/2026
+
+- **Plus de message « La configuration peut être générée par une version plus récente d'Orca Slicer »** à l'ouverture d'un fichier converti depuis Bambu Studio. Quelques réglages de Bambu Studio s'écrivent avec des mots qu'OrcaSlicer 2.5 ne connaît pas ; Orca mettait alors sa valeur par défaut, parfois le contraire de celle de l'auteur. Munch-3MF les traduit maintenant, dans les réglages de l'auteur gardés, ses supports et les réglages de chaque objet ou pièce :
+  - « Assurer l'épaisseur de la coque verticale » : Activé → Tous, Partiel → Modéré, Désactivé → Aucun (Orca mettait « Tous » à chaque fois) ;
+  - style de support « Arbre organique » → Organique (Orca mettait « Défaut ») ;
+  - motif de remplissage « Treillis 2D » → Treillis latéral ; surface « Ligne monotone globale » → Ligne monotone.
+- Le lissage « Spirale d'Archimède » de Bambu Studio n'existe pas dans Orca : c'est ton réglage qui reste, et le compte rendu le dit.
+- 1 texte de plus dans les 23 langues. Tests : 1176 vérifications OK (`test_0152.py` nouveau).
+
 ## 0.15.1 — 11/12/2026
 
 - Publication de la 0.15.0 sur Orca Cloud refusée : la description dépassait 10 000 caractères une fois les liens des images complétés par Orca Cloud. Description raccourcie (langues, mélange, profils), même contenu ; rien ne change dans le plugin.
