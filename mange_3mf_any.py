@@ -5,7 +5,7 @@
 # name = "Munch-3MF (Snapmaker U1)"
 # description = "Tab that converts any 3MF (MakerWorld / Bambu Studio, PrusaSlicer / Printables, Snapmaker Orca, other Orca forks) into an OrcaSlicer project for your printer (Snapmaker U1, Bambu Lab, Prusa, Flashforge, Creality, Anycubic, Elegoo, Qidi...): exactly the model's colors, painting and plates kept, with your own settings. In all 23 languages of OrcaSlicer."
 # author = "Dragg avec son ami Claude"
-# version = "0.15.2"
+# version = "0.15.3"
 # ///
 """Munch-3MF - convertit un 3MF d'un autre logiciel en projet OrcaSlicer pour ton imprimante.
 
@@ -60,7 +60,7 @@ try:
 except ImportError:  # tests hors d'OrcaSlicer
     orca = None
 
-VERSION = "0.15.2"
+VERSION = "0.15.3"
 PLUGIN_NAME = "Munch-3MF"
 
 # --------------------------------------------------------------------------- fichiers du 3MF
@@ -18070,6 +18070,9 @@ PAGE = r"""<!doctype html><html lang="__LANG__"><head><meta charset="utf-8"><sty
 :root{--ground:#1C1D20;--bar:#18191C;--card:#222428;--raise:#26282C;--edge:#2E3035;--edge2:#3A3D43;
 --fg:#E9EAEC;--muted:#9C9DA0;--teal:#22B3A5;--teal-ink:#0C2E2A;--teal-card:#1F2A29;--amber:#F0A73C;--grey:#6A6E76;--coral:#EC6A5E;--coral-card:#2C2122;
 color-scheme:dark;font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+/* theme d'Orca (0.15.3, issue #4) : Orca met ses couleurs (--orca-*, color-scheme) dans la page, claires si Orca est en clair ;
+   Munch-3MF garde les siennes, sombres, et passe devant (:root[data-orca-theme] d'Orca). */
+:root:root:root{--orca-bg:var(--ground);--orca-fg:var(--fg);--orca-muted:var(--muted);--orca-border:var(--edge2);--orca-accent:var(--teal);--orca-accent-fg:var(--teal-ink);color-scheme:dark}
 *{box-sizing:border-box}
 body{margin:0;min-height:100vh;display:flex;flex-direction:column;color:var(--fg);background:var(--ground)}
 .h,h1,h2,h3{font-family:var(--hubot);font-weight:800;letter-spacing:-.015em}
@@ -18521,7 +18524,11 @@ button.numb{cursor:pointer;border:0;padding:0 6px;width:auto;flex:none;font:inhe
 .u1.spit .u-tg{fill:#9bd36a}.u1.spit .u-ey{animation:none;transform:scaleY(.25)}.u1.spit .u-fl{animation:u-spit 1.1s forwards}
 @keyframes u-spit{0%{opacity:1;transform:translate(0,150px)}100%{opacity:0;transform:translate(120px,-30px) rotate(80deg)}}
 @media (prefers-reduced-motion:reduce){.u1 *,.bar2 i{animation:none!important;transition:none!important}}
-</style></head><body data-v="home">
+</style><script>/* styles d'elements d'Orca (0.15.3, issue #4) : Orca ajoute a la page du plugin ses styles pour le texte, les titres, les boutons,
+   les champs et les tableaux (#orca-plugin-defaults), a ses couleurs. Munch-3MF dessine tout lui-meme : on les coupe. */
+(function(){function off(){var e=document.getElementById("orca-plugin-defaults");if(e&&e.media!=="not all"){e.media="not all";e.disabled=true;}}
+ off();var o=new MutationObserver(off);o.observe(document.documentElement,{childList:true});if(document.head)o.observe(document.head,{childList:true});
+ document.addEventListener("DOMContentLoaded",function(){off();if(document.body)o.observe(document.body,{childList:true});});})();</script></head><body data-v="home">
 <header class="bar"><span id="logo"></span><b>Munch-3MF</b><span class="pill"><i></i><span class="v vh" data-t="st_home"></span><span class="v vb" data-t="st_busy"></span><span class="v va" data-t="st_an"></span><span class="v vr" data-t="st_res"></span></span><span class="muted" data-t="sub"></span>
 <div class="r"><span class="muted" data-t="support"></span><button id="kofi" data-t="copy_link"></button><button id="openSet" data-t="settings"></button><select id="lang" data-tt="lang_title"></select><span class="muted" id="ver"></span></div></header>
 
@@ -19760,6 +19767,9 @@ PANEL_PAGE = r"""<!doctype html><html lang="__LANG__"><head><meta charset="utf-8
 __FONT__
 :root{--ground:#1C1D20;--card:#222428;--edge:#2E3035;--edge2:#3A3D43;--fg:#E9EAEC;--muted:#9C9DA0;--teal:#22B3A5;--teal-ink:#0C2E2A;--teal-card:#1F2A29;--amber:#F0A73C;--coral:#EC6A5E;
 color-scheme:dark;font:14px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+/* theme d'Orca (0.15.3, issue #4) : Orca met ses couleurs (--orca-*, color-scheme) dans la page, claires si Orca est en clair ;
+   Munch-3MF garde les siennes, sombres, et passe devant (:root[data-orca-theme] d'Orca). */
+:root:root:root{--orca-bg:var(--ground);--orca-fg:var(--fg);--orca-muted:var(--muted);--orca-border:var(--edge2);--orca-accent:var(--teal);--orca-accent-fg:var(--teal-ink);color-scheme:dark}
 *{box-sizing:border-box}
 html,body{height:100%}
 body{margin:0;color:var(--fg);background:var(--ground)}
@@ -19895,7 +19905,11 @@ select{border-radius:8px;height:32px}
 #evoP:hover:not(:disabled){background:#2E3035;color:var(--fg)}
 /* refonte panneau : fin */
 __U1CSS__
-</style></head><body data-v="rest"><div id="pn">
+</style><script>/* styles d'elements d'Orca (0.15.3, issue #4) : Orca ajoute a la page du plugin ses styles pour le texte, les titres, les boutons,
+   les champs et les tableaux (#orca-plugin-defaults), a ses couleurs. Munch-3MF dessine tout lui-meme : on les coupe. */
+(function(){function off(){var e=document.getElementById("orca-plugin-defaults");if(e&&e.media!=="not all"){e.media="not all";e.disabled=true;}}
+ off();var o=new MutationObserver(off);o.observe(document.documentElement,{childList:true});if(document.head)o.observe(document.head,{childList:true});
+ document.addEventListener("DOMContentLoaded",function(){off();if(document.body)o.observe(document.body,{childList:true});});})();</script></head><body data-v="rest"><div id="pn">
 <div id="u"></div>
 <div class="say" id="say"></div>
 <p class="say2" id="say2"></p>

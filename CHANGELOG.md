@@ -1,5 +1,10 @@
 # Historique des versions — Munch-3MF (anciennement Mange-3MF)
 
+## 0.15.3 — 12/12/2026
+
+- **Lisible avec OrcaSlicer en thème clair** (issue #4, user515 : avec Orca en clair, la plupart des textes de Munch-3MF étaient illisibles). Orca met dans la page d'un plugin ses couleurs de thème et ses propres styles pour le texte, les titres, les boutons, les champs et les tableaux ; en thème clair, ils donnaient du texte foncé sur les cartes sombres de Munch-3MF (et, en sombre aussi, des boutons et des cases à cocher qui n'étaient pas ceux de Munch-3MF). Munch-3MF garde maintenant ses couleurs et coupe ces styles : l'onglet et le panneau sont les mêmes quel que soit le thème d'Orca. Le sélecteur de couleur d'Orca suit toujours le thème d'Orca. Un vrai thème clair pour Munch-3MF viendra plus tard.
+- Test dans Chrome : `check_0153.py` (nouveau) injecte les styles d'Orca comme Orca, en clair puis en sombre : chaque texte de l'onglet (accueil, analyse, « Proposer une évolution ») et du panneau garde un contraste lisible, et la page est la même dans les deux thèmes.
+
 ## 0.15.2 — 12/12/2026
 
 - **Plus de message « La configuration peut être générée par une version plus récente d'Orca Slicer »** à l'ouverture d'un fichier converti depuis Bambu Studio. Quelques réglages de Bambu Studio s'écrivent avec des mots qu'OrcaSlicer 2.5 ne connaît pas ; Orca mettait alors sa valeur par défaut, parfois le contraire de celle de l'auteur. Munch-3MF les traduit maintenant, dans les réglages de l'auteur gardés, ses supports et les réglages de chaque objet ou pièce :
