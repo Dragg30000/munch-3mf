@@ -32,9 +32,20 @@ mine_raw = {"filament_type": orca_serialize(["PLA"], True), "filament_vendor": '
             "filament_settings_id": '"Anycubic PLA"'}
 st["presets"] = [FakePreset("Snapmaker PLA SnapSpeed @U1", grand, user=False, system=True),
                  FakePreset("Anycubic PLA", mine_raw, user=True)]
+# Orca donne parfois tous les reglages du profil : ceux egaux au parent (G-codes compris) ne sont pas des ecarts
+same = dict(mine_raw, filament_start_gcode=grand["filament_start_gcode"], filament_end_gcode=grand["filament_end_gcode"],
+            hot_plate_temp=grand["hot_plate_temp"])
+st["presets"][1] = FakePreset("Anycubic PLA", same, user=True)
+full = next(p for p in m.read_filament_presets(tpl)["user"] if p.name == "Anycubic PLA")
+ok("filament_start_gcode" not in full.own and "filament_end_gcode" not in full.own and "hot_plate_temp" not in full.own
+   and "nozzle_temperature" in full.own, "0.15.5 : réglages égaux au parent pas notés (pas de « G-codes modifiés ») : %s" % full.own)
+st["presets"][1] = FakePreset("Anycubic PLA", dict(mine_raw, filament_start_gcode='"; mon gcode\\n"'), user=True)
+mod = next(p for p in m.read_filament_presets(tpl)["user"] if p.name == "Anycubic PLA")
+ok("filament_start_gcode" in mod.own, "G-code vraiment modifié : noté")
+st["presets"][1] = FakePreset("Anycubic PLA", mine_raw, user=True)
 pr = m.read_filament_presets(tpl)
 mine = next(p for p in pr["user"] if p.name == "Anycubic PLA")
-ok(set(mine.own) == {"filament_type", "filament_vendor", "nozzle_temperature", "filament_flow_ratio", "enable_pressure_advance"},
+ok(set(mine.own) == {"filament_vendor", "nozzle_temperature", "filament_flow_ratio", "enable_pressure_advance"},   # PLA : comme le parent
    "écarts du profil à son parent : %s" % mine.own)
 tpl.attach(pr)
 j = [p.name for p in tpl.presets].index("Anycubic PLA")

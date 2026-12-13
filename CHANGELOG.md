@@ -1,5 +1,10 @@
 # Historique des versions — Munch-3MF (anciennement Mange-3MF)
 
+## 0.15.5 — 13/12/2026
+
+- **Plus de fenêtre « G-codes modifiés » à l'ouverture** (filament_start_gcode, filament_end_gcode) avec la 0.15.4. Orca donne parfois au plugin tous les réglages d'un profil, pas seulement ses écarts ; la 0.15.4 les notait tous comme écarts, G-codes compris, et Orca prévient dès qu'un G-code est noté. Munch-3MF ne note plus que les réglages qui diffèrent vraiment du parent du profil. Un G-code que tu as vraiment changé reste noté (et Orca prévient, comme pour ses propres projets).
+- Test : `test_0154.py` (réglages égaux au parent pas notés, G-code modifié noté).
+
 ## 0.15.4 — 13/12/2026
 
 - **Tes profils restent tes profils à l'ouverture dans Orca.** Un fichier converti s'ouvrait avec le filament 1 marqué modifié (« * Anycubic PLA ») et les autres en copies « Anycubic PLA(nom du projet) », avec les réglages du profil parent (« Snapmaker PLA SnapSpeed @U1 » : autre fabricant, autres températures, autre débit, Pressure Advance coupé…) au lieu des tiens. Cause : à l'ouverture d'un projet, Orca remet la valeur du parent à tout réglage d'un profil qui n'est pas dans sa liste d'écarts (`different_settings_to_system`). Munch-3MF laissait cette liste vide pour un profil choisi, croyant qu'Orca garderait alors les valeurs du projet. Il y note maintenant les réglages propres au profil : filament choisi (ou celui d'une case de tes réglages, relu dans Orca), traitement choisi dans la fenêtre des réglages, et réglages de l'auteur et supports gardés (avant, Orca pouvait aussi les remettre à ceux de ton traitement de base). C'est aussi, très probablement, la vraie cause de l'issue #3 (réglages du profil de filament qui ne passaient pas tous).

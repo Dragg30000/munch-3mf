@@ -5,7 +5,7 @@
 # name = "Munch-3MF (Snapmaker U1)"
 # description = "Tab that converts any 3MF (MakerWorld / Bambu Studio, PrusaSlicer / Printables, Snapmaker Orca, other Orca forks) into an OrcaSlicer project for your printer (Snapmaker U1, Bambu Lab, Prusa, Flashforge, Creality, Anycubic, Elegoo, Qidi...): exactly the model's colors, painting and plates kept, with your own settings. In all 23 languages of OrcaSlicer."
 # author = "Dragg avec son ami Claude"
-# version = "0.15.4"
+# version = "0.15.5"
 # ///
 """Munch-3MF - convertit un 3MF d'un autre logiciel en projet OrcaSlicer pour ton imprimante.
 
@@ -60,7 +60,7 @@ try:
 except ImportError:  # tests hors d'OrcaSlicer
     orca = None
 
-VERSION = "0.15.4"
+VERSION = "0.15.5"
 PLUGIN_NAME = "Munch-3MF"
 
 # --------------------------------------------------------------------------- fichiers du 3MF
@@ -10990,6 +10990,12 @@ class FilamentPreset:
         own = sorted(k for k in raw if k not in DIFF_META)     # ses reglages a lui, avant ceux du parent
         if coll is not None:
             _add_inherited(raw, coll, preset.name)
+            # 0.15.5 : seulement ceux qui different vraiment du parent (Orca donne parfois tous les reglages ; un
+            # G-code note sans raison fait afficher « G-codes modifies » a l'ouverture)
+            parent = {"inherits": raw.get("inherits") or ""}
+            _add_inherited(parent, coll, preset.name)
+            if len(parent) > 1:
+                own = [k for k in own if k not in parent or parent[k] != raw[k]]
         fp = cls(preset.name, raw, other)
         fp.own = own
         return fp
