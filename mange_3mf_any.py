@@ -5,7 +5,7 @@
 # name = "Munch-3MF (Snapmaker U1)"
 # description = "Tab that converts any 3MF (MakerWorld / Bambu Studio, PrusaSlicer / Printables, Snapmaker Orca, other Orca forks) into an OrcaSlicer project for your printer (Snapmaker U1, Bambu Lab, Prusa, Flashforge, Creality, Anycubic, Elegoo, Qidi...): exactly the model's colors, painting and plates kept, with your own settings. In all 23 languages of OrcaSlicer."
 # author = "Dragg avec son ami Claude"
-# version = "0.15.3"
+# version = "0.15.4"
 # ///
 """Munch-3MF - convertit un 3MF d'un autre logiciel en projet OrcaSlicer pour ton imprimante.
 
@@ -60,7 +60,7 @@ try:
 except ImportError:  # tests hors d'OrcaSlicer
     orca = None
 
-VERSION = "0.15.3"
+VERSION = "0.15.4"
 PLUGIN_NAME = "Munch-3MF"
 
 # --------------------------------------------------------------------------- fichiers du 3MF
@@ -10947,6 +10947,28 @@ def _add_inherited(raw, coll, name, depth=8):
         parent = _unescape_cstyle(praw.get("inherits") or "").strip().strip('"')
 
 
+# Reglages d'un prereglage qui ne sont pas des ecarts a son parent (nom, parent, conditions...).
+DIFF_META = frozenset("""
+    name inherits from version setting_id base_id instantiation is_custom_defined filament_settings_id
+    print_settings_id printer_settings_id filament_id compatible_printers compatible_printers_condition
+    compatible_prints compatible_prints_condition different_settings_to_system inherits_group updated_time user_id
+""".split())
+
+
+def note_diff(cfg, keys, pos=0):
+    """0.15.4 : ajoute des reglages a la liste des ecarts (different_settings_to_system) du profil en place pos
+    (0 : traitement). A l'ouverture du 3MF, Orca remet la valeur du parent a tout reglage qui n'y est pas
+    (PresetBundle::project_different_keys, Preset::load_external_config)."""
+    v = cfg.get("different_settings_to_system")
+    keys = [k for k in keys if k and k not in DIFF_META]
+    if not isinstance(v, list) or not v or not keys or not -len(v) <= pos < len(v):
+        return cfg
+    have = [k for k in (v[pos] or "").split(";") if k]
+    have += [k for k in sorted(set(keys)) if k not in have]
+    v[pos] = ";".join(have)
+    return cfg
+
+
 class FilamentPreset:
     """Un prereglage de filament d'Orca : son nom et ses valeurs telles qu'Orca les ecrit."""
     SCALARS = ("inherits", "filament_id", "compatible_printers_condition", "compatible_prints_condition")
@@ -10959,14 +10981,18 @@ class FilamentPreset:
         self.system = False         # prereglage systeme d'Orca (propose pour une matiere qui te manque)
         self.light = False          # lu en bref (nom, matiere, couleur) : relu en entier s'il sert
         self.visible = True         # montre dans les listes d'Orca
+        self.own = sorted(k for k in raw if k not in DIFF_META)   # ses ecarts a son parent (0.15.4)
         self._cache = {}
 
     @classmethod
     def read(cls, preset, other=False, coll=None):
         raw = _preset_raw(preset)
+        own = sorted(k for k in raw if k not in DIFF_META)     # ses reglages a lui, avant ceux du parent
         if coll is not None:
             _add_inherited(raw, coll, preset.name)
-        return cls(preset.name, raw, other)
+        fp = cls(preset.name, raw, other)
+        fp.own = own
+        return fp
 
     @classmethod
     def light_read(cls, preset):
@@ -16215,8 +16241,8 @@ def build_project_config(template, slots):
     if isinstance(cfg.get("filament_colour_type"), list) or grads:
         cfg["filament_colour_type"] = new_types
     # profils utilises : [traitement, filaments..., imprimante]. Pour un prereglage d'Orca : son
-    # parent, ses conditions, et aucun ecart note (Orca reprend alors les valeurs du projet telles
-    # quelles et reconnait ton prereglage a l'ouverture)
+    # parent, ses conditions, et ses ecarts a son parent (0.15.4 : a l'ouverture, Orca remet la valeur du
+    # parent a tout reglage qui n'est pas note ; sans eux, ton prereglage devenait celui de son parent)
     from_preset = {"inherits_group": "inherits", "compatible_machine_expression_group": "compatible_printers_condition",
                    "compatible_process_expression_group": "compatible_prints_condition"}
 
@@ -16225,7 +16251,9 @@ def build_project_config(template, slots):
         for b, p in zip(bases, presets):
             if p is None:
                 out.append(values[b])
-            elif key == "different_settings_to_system" or (key == "inherits_group" and p.system):
+            elif key == "different_settings_to_system":
+                out.append("" if p.system else ";".join(p.own))
+            elif key == "inherits_group" and p.system:
                 out.append("")
             else:
                 out.append(p.scalar(from_preset[key]) or "")
@@ -16530,10 +16558,13 @@ def build_output(src, template, group, slots, report, keep_supports=False, keep_
             color = s.get("pick") or fl0.get("full") or fl0.get("color")
         cfg_slots.append({"base": base, "preset": preset, "color": None if s.get("mix") else color, "mix": s.get("mix")})
     cfg = build_project_config(template, cfg_slots)
+    mine = json.loads(json.dumps(cfg))
     if keep_supports:
         copy_author_supports(src.config, cfg, mapping, unknown_words)
     if keep_author:
         copy_author_settings(src.config, cfg, keep_author, report, unknown_words)
+    # 0.15.4 : reglages de l'auteur notes comme ecarts du traitement, sinon Orca remet ceux du parent a l'ouverture
+    note_diff(cfg, [k for k in cfg if cfg[k] != mine.get(k)], 0)
     _word_warning(report, unknown_words)
     # tour d'essuyage : a la place choisie par l'auteur, deplacee comme les pieces
     sx_list, sy_list = _cfg_list(src.config, "wipe_tower_x"), _cfg_list(src.config, "wipe_tower_y")
@@ -17788,7 +17819,7 @@ class ProcessPreset:
 
 def _apply_process(cfg, process):
     """Met le prereglage de traitement dans les reglages, comme Orca l'ecrit dans un projet : ses valeurs (pour
-    les reglages que le projet a deja), son nom, son parent et sa condition, sans ecart note."""
+    les reglages que le projet a deja), son nom, son parent, sa condition et ses ecarts a son parent (0.15.4)."""
     for key, value in process.raw.items():
         if key in PROCESS_SKIP or key not in cfg:
             continue
@@ -17798,8 +17829,9 @@ def _apply_process(cfg, process):
         elif isinstance(cur, str):
             cfg[key] = _unescape_cstyle(value)
     cfg["print_settings_id"] = process.name
+    own = "" if process.system else ";".join(sorted(k for k in process.raw if k not in PROCESS_SKIP and k in cfg))
     firsts = {"inherits_group": "" if process.system else _unescape_cstyle(process.raw.get("inherits") or ""),
-              "different_settings_to_system": "",
+              "different_settings_to_system": own,
               "compatible_machine_expression_group": _unescape_cstyle(process.raw.get("compatible_printers_condition") or "")}
     total = len(_cfg_list(cfg, "filament_colour"))
     for key, first in firsts.items():

@@ -264,6 +264,7 @@ Les couleurs mélangées (Full Spectrum de Snapmaker Orca, filaments mixtes d'Or
 
 ## 7. Limites connues
 
+- **Version 0.15.4** : tes profils de filament et de traitement restent les tiens à l'ouverture du fichier converti dans Orca (avant, Orca pouvait les remettre à leur profil parent : profil marqué modifié ou copie « (projet) »).
 - **Version 0.15.3** : lisible quand OrcaSlicer est en thème clair (Munch-3MF garde ses couleurs sombres au lieu de les mélanger à celles d'Orca). Un thème clair pour Munch-3MF viendra plus tard.
 - **Version 0.15.2** : plus de message « La configuration peut être générée par une version plus récente d'Orca Slicer » à l'ouverture d'un fichier converti depuis Bambu Studio : les mots de Bambu Studio qu'Orca ne connaît pas sont traduits (épaisseur de la coque verticale, supports arbre organique, treillis 2D…), donc tu as les vrais réglages de l'auteur et pas ceux qu'Orca mettait par défaut.
 - **Version 0.15.0** : choisis le **numéro de chaque filament** (clic sur le numéro d'une couleur, pour suivre tes emplacements, un BMCU par exemple) ; le profil de filament choisi apporte **tous** ses réglages, ceux hérités de son parent compris.

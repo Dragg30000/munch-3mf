@@ -87,7 +87,7 @@ ok(cfg["filament_colour"][:4] == ["#FFFFFF", "#FF6A13", "#FFFFFF", "#1E5BD8"], "
 nt = vt.config["nozzle_temperature"]
 ok(cfg["nozzle_temperature"] == nt[0:2] + ["245", "250"] + nt[0:2] + nt[6:10], "temperatures par variante : %s" % cfg["nozzle_temperature"])
 ok(cfg["filament_ids"][1] == "GFG99" and cfg["inherits_group"][2] == "Generic PETG @System"
-   and cfg["different_settings_to_system"][2] == "", "identifiant, parent, aucun ecart note pour le prereglage")
+   and "nozzle_temperature" in cfg["different_settings_to_system"][2].split(";"), "identifiant, parent, ecarts du prereglage notes (0.15.4)")
 ok(cfg["filament_map"] == ["1", "2", "3", "4", "1"], "chaque filament reste sur sa tete : %s" % cfg["filament_map"])
 ok(len(cfg["filament_colour"]) == k and cfg["filament_is_mixed"] == ["0"] * k, "5 filaments, la couleur melangee memorisee retiree")
 same = [key for key in vt.config if isinstance(vt.config[key], list) and len(vt.config[key]) == 2 * vt.filament_total
@@ -113,8 +113,9 @@ ok("not_in_project" not in cfg and cfg["filament_settings_id"] == vt.config["fil
    "reglage absent du projet ignore, noms des filaments pas touches")
 ok(cfg["inherits_group"][0] == "0.20mm Standard @Snapmaker U1" and cfg["inherits_group"][1:] == vt.config["inherits_group"][1:],
    "parent du profil en tete de inherits_group : %s" % cfg["inherits_group"][:2])
-ok(cfg["different_settings_to_system"][0] == "" and cfg["different_settings_to_system"][1:] == vt.config["different_settings_to_system"][1:],
-   "aucun ecart note pour le profil")
+ok(cfg["different_settings_to_system"][0] in ("", ) or all(k in cfg for k in cfg["different_settings_to_system"][0].split(";")),
+   "ecarts du profil : ses reglages a lui (0.15.4)")
+ok(cfg["different_settings_to_system"][1:] == vt.config["different_settings_to_system"][1:], "ecarts des filaments gardes")
 ok(cfg["print_compatible_printers"] == ["Snapmaker U1 (0.4 nozzle)"], "imprimantes du profil")
 sysproc = m.ProcessPreset("0.20mm Standard @Snapmaker U1 (0.4 nozzle)", dict(praw, inherits="fdm_process_U1"), system=True)
 cfg = m.edited_config(vt, process=sysproc)

@@ -1,5 +1,10 @@
 # Historique des versions — Munch-3MF (anciennement Mange-3MF)
 
+## 0.15.4 — 13/12/2026
+
+- **Tes profils restent tes profils à l'ouverture dans Orca.** Un fichier converti s'ouvrait avec le filament 1 marqué modifié (« * Anycubic PLA ») et les autres en copies « Anycubic PLA(nom du projet) », avec les réglages du profil parent (« Snapmaker PLA SnapSpeed @U1 » : autre fabricant, autres températures, autre débit, Pressure Advance coupé…) au lieu des tiens. Cause : à l'ouverture d'un projet, Orca remet la valeur du parent à tout réglage d'un profil qui n'est pas dans sa liste d'écarts (`different_settings_to_system`). Munch-3MF laissait cette liste vide pour un profil choisi, croyant qu'Orca garderait alors les valeurs du projet. Il y note maintenant les réglages propres au profil : filament choisi (ou celui d'une case de tes réglages, relu dans Orca), traitement choisi dans la fenêtre des réglages, et réglages de l'auteur et supports gardés (avant, Orca pouvait aussi les remettre à ceux de ton traitement de base). C'est aussi, très probablement, la vraie cause de l'issue #3 (réglages du profil de filament qui ne passaient pas tous).
+- Tests : `test_0154.py` (nouveau) ouvre le projet converti comme Orca l'ouvre et retrouve le profil choisi ; `test_presets.py` et `test_edit.py` mis à jour (ils vérifiaient la liste vide).
+
 ## 0.15.3 — 12/12/2026
 
 - **Lisible avec OrcaSlicer en thème clair** (issue #4, user515 : avec Orca en clair, la plupart des textes de Munch-3MF étaient illisibles). Orca met dans la page d'un plugin ses couleurs de thème et ses propres styles pour le texte, les titres, les boutons, les champs et les tableaux ; en thème clair, ils donnaient du texte foncé sur les cartes sombres de Munch-3MF (et, en sombre aussi, des boutons et des cases à cocher qui n'étaient pas ceux de Munch-3MF). Munch-3MF garde maintenant ses couleurs et coupe ces styles : l'onglet et le panneau sont les mêmes quel que soit le thème d'Orca. Le sélecteur de couleur d'Orca suit toujours le thème d'Orca. Un vrai thème clair pour Munch-3MF viendra plus tard.
