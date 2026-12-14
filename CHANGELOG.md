@@ -1,5 +1,10 @@
 # Historique des versions — Munch-3MF (anciennement Mange-3MF)
 
+## 0.15.6 — 14/12/2026
+
+- **« G-codes modifiés » encore affiché avec un profil sans parent** (exemple : « PolyTerra PLA @Snapmaker U1 », profil Snapmaker) : sans parent, la 0.15.5 n'avait rien à comparer et notait tous ses réglages comme écarts, G-codes compris. Orca n'a rien à remettre à un tel profil : Munch-3MF n'y note plus rien.
+- Test : `test_0154.py` (profil sans parent : aucun écart noté).
+
 ## 0.15.5 — 13/12/2026
 
 - **Plus de fenêtre « G-codes modifiés » à l'ouverture** (filament_start_gcode, filament_end_gcode) avec la 0.15.4. Orca donne parfois au plugin tous les réglages d'un profil, pas seulement ses écarts ; la 0.15.4 les notait tous comme écarts, G-codes compris, et Orca prévient dès qu'un G-code est noté. Munch-3MF ne note plus que les réglages qui diffèrent vraiment du parent du profil. Un G-code que tu as vraiment changé reste noté (et Orca prévient, comme pour ses propres projets).

@@ -5,7 +5,7 @@
 # name = "Munch-3MF (Snapmaker U1)"
 # description = "Tab that converts any 3MF (MakerWorld / Bambu Studio, PrusaSlicer / Printables, Snapmaker Orca, other Orca forks) into an OrcaSlicer project for your printer (Snapmaker U1, Bambu Lab, Prusa, Flashforge, Creality, Anycubic, Elegoo, Qidi...): exactly the model's colors, painting and plates kept, with your own settings. In all 23 languages of OrcaSlicer."
 # author = "Dragg avec son ami Claude"
-# version = "0.15.5"
+# version = "0.15.6"
 # ///
 """Munch-3MF - convertit un 3MF d'un autre logiciel en projet OrcaSlicer pour ton imprimante.
 
@@ -60,7 +60,7 @@ try:
 except ImportError:  # tests hors d'OrcaSlicer
     orca = None
 
-VERSION = "0.15.5"
+VERSION = "0.15.6"
 PLUGIN_NAME = "Munch-3MF"
 
 # --------------------------------------------------------------------------- fichiers du 3MF
@@ -10996,6 +10996,8 @@ class FilamentPreset:
             _add_inherited(parent, coll, preset.name)
             if len(parent) > 1:
                 own = [k for k in own if k not in parent or parent[k] != raw[k]]
+        if not _unescape_cstyle(raw.get("inherits") or "").strip():
+            own = []    # 0.15.6 : profil sans parent (profil systeme) : Orca n'a rien a lui remettre, rien a noter
         fp = cls(preset.name, raw, other)
         fp.own = own
         return fp

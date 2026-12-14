@@ -250,6 +250,7 @@ Mixed colors (Snapmaker Orca Full Spectrum, Orca mixed filaments) become plain c
 
 ## 7. Known limits
 
+- **Version 0.15.6**: no more “G-codes modified” window with a preset that has no parent either (a Snapmaker preset, for example).
 - **Version 0.15.5**: no more “G-codes modified” window when opening a converted file.
 - **Version 0.15.4**: your filament and process presets stay yours when Orca opens the converted file (before, Orca could turn them back into their parent preset: a modified preset or a “(project)” copy).
 - **Version 0.15.3**: readable when OrcaSlicer uses its light theme (Munch-3MF keeps its own dark colors instead of mixing them with Orca's). A light look for Munch-3MF will come later.

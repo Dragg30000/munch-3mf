@@ -90,7 +90,7 @@ ok(out["nozzle_temperature"][:6] == ["200", "205", "231", "236", "245", "250"],
 ok(out["filament_type"] == ["PLA", "PLA", "PETG", "PLA", "PLA"], "matieres : %s" % out["filament_type"])
 ok(out["inherits_group"] == ["proc", "inh1", "", "Generic PETG @System", "inh4", "", "prn"], "parents : %s" % out["inherits_group"])
 dst = out["different_settings_to_system"]
-ok([dst[i] for i in (0, 1, 4, 6)] == ["dp", "d1", "d4", "dprn"] and all("nozzle_temperature" in dst[i].split(";") for i in (2, 3)),
+ok([dst[i] for i in (0, 1, 2, 4, 6)] == ["dp", "d1", "", "d4", "dprn"] and "nozzle_temperature" in dst[3].split(";"),
    "ecarts notes pour un prereglage (0.15.4 : sinon Orca remet son parent), les autres gardes : %s" % [d[:30] for d in dst])
 ok(out["compatible_process_expression_group"][2] == "layer_height>0.1", "conditions du prereglage")
 ok(out["filament_ids"] == ["ID1", "ID2", "GFG99", "ID4", "ID1"], "identifiants : %s" % out["filament_ids"])

@@ -264,6 +264,7 @@ Les couleurs mélangées (Full Spectrum de Snapmaker Orca, filaments mixtes d'Or
 
 ## 7. Limites connues
 
+- **Version 0.15.6** : plus de fenêtre « G-codes modifiés » non plus avec un profil sans parent (profil Snapmaker, par exemple).
 - **Version 0.15.5** : plus de fenêtre « G-codes modifiés » à l'ouverture d'un fichier converti.
 - **Version 0.15.4** : tes profils de filament et de traitement restent les tiens à l'ouverture du fichier converti dans Orca (avant, Orca pouvait les remettre à leur profil parent : profil marqué modifié ou copie « (projet) »).
 - **Version 0.15.3** : lisible quand OrcaSlicer est en thème clair (Munch-3MF garde ses couleurs sombres au lieu de les mélanger à celles d'Orca). Un thème clair pour Munch-3MF viendra plus tard.

@@ -42,6 +42,10 @@ ok("filament_start_gcode" not in full.own and "filament_end_gcode" not in full.o
 st["presets"][1] = FakePreset("Anycubic PLA", dict(mine_raw, filament_start_gcode='"; mon gcode\\n"'), user=True)
 mod = next(p for p in m.read_filament_presets(tpl)["user"] if p.name == "Anycubic PLA")
 ok("filament_start_gcode" in mod.own, "G-code vraiment modifié : noté")
+# 0.15.6 : profil sans parent (« PolyTerra PLA @Snapmaker U1 ») : rien a noter, meme si Orca donne tous ses reglages
+st["presets"][1] = FakePreset("PolyTerra PLA @Snapmaker U1", dict(grand, filament_settings_id='"PolyTerra PLA @Snapmaker U1"'), user=True)
+root = next(p for p in m.read_filament_presets(tpl)["user"] if p.name == "PolyTerra PLA @Snapmaker U1")
+ok(root.own == [], "0.15.6 : profil sans parent, aucun écart noté (pas de « G-codes modifiés ») : %s" % root.own[:5])
 st["presets"][1] = FakePreset("Anycubic PLA", mine_raw, user=True)
 pr = m.read_filament_presets(tpl)
 mine = next(p for p in pr["user"] if p.name == "Anycubic PLA")
