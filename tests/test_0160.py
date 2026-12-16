@@ -98,12 +98,14 @@ m.save_options = (lambda so: lambda o: (_mem.clear(), _mem.update(o)))(m.save_op
 m.load_saved_template = lambda: None
 ok(m.news_due() == [] and _mem.get("news_seen") == m.VERSION, "premiere installation : rien a montrer, version notee vue")
 _mem.clear(); _mem["lang"] = "fr"
-ok(m.news_due() == m.NEWS[m.VERSION], "deja installe (options), version jamais vue : les nouveautes")
+ok(m.news_due() == m.NEWS["0.16.0"], "deja installe (options), version jamais vue : les nouveautes de la 0.16.0")
 m.news_seen()
 ok(m.news_due() == [] and _mem["news_seen"] == m.VERSION, "vue une fois : plus montree")
 _mem["news_seen"] = "0.15.6"
-ok(m.news_due() == m.NEWS[m.VERSION], "mise a jour depuis la 0.15.6 : montree")
-ok(all(k in m.TEXTS[l] for k in m.NEWS[m.VERSION] + ["news_title", "news_ok"] for l in m.TEXTS), "textes des nouveautes dans les 23 langues")
+ok(m.news_due() == m.NEWS["0.16.0"], "mise a jour depuis la 0.15.6 vers la %s : les nouveautes de la 0.16.0" % m.VERSION)
+_mem["news_seen"] = "0.16.0"
+ok(m.news_due() == [] and _mem["news_seen"] == m.VERSION, "0.16.0 deja vue, rien de neuf : version notee vue sans fenetre")
+ok(all(k in m.TEXTS[l] for v in m.NEWS for k in m.NEWS[v] + ["news_title", "news_ok"] for l in m.TEXTS), "textes des nouveautes dans les 23 langues")
 m.load_options, m.load_saved_template = _lo, _st
 
 print("== textes")

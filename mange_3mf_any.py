@@ -5,7 +5,7 @@
 # name = "Munch-3MF (Snapmaker U1)"
 # description = "Tab that converts any 3MF (MakerWorld / Bambu Studio, PrusaSlicer / Printables, Snapmaker Orca, other Orca forks) into an OrcaSlicer project for your printer (Snapmaker U1, Bambu Lab, Prusa, Flashforge, Creality, Anycubic, Elegoo, Qidi...): exactly the model's colors, painting and plates kept, with your own settings. In all 23 languages of OrcaSlicer."
 # author = "Dragg avec son ami Claude"
-# version = "0.16.0"
+# version = "0.16.1"
 # ///
 """Munch-3MF - convertit un 3MF d'un autre logiciel en projet OrcaSlicer pour ton imprimante.
 
@@ -60,7 +60,7 @@ try:
 except ImportError:  # tests hors d'OrcaSlicer
     orca = None
 
-VERSION = "0.16.0"
+VERSION = "0.16.1"
 PLUGIN_NAME = "Munch-3MF"
 
 # --------------------------------------------------------------------------- fichiers du 3MF
@@ -19386,6 +19386,9 @@ function pvPix(im,w,h){var c=document.createElement("canvas");c.width=w;c.height
 function pvPrep(L,F,olds,ids){var w=L.width,h=L.height,ld=L.data,fd=F?F.data:null,N=w*h,ix=[],i,j,k,x0=w,y0=h,x1=-1,y1=-1;
  for(i=0;i<N;i++)if(ld[i*4+3]>0){ix.push(i);var x=i%w,y=(i/w)|0;if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}
  var n=ix.length;if(!n||!olds.length)return null;
+ /* 0.16.1 : vignette sans lumiere prise d'un autre point de vue (Bambu Studio en fait parfois une vue de dessus) :
+    sa silhouette ne recouvre pas celle de la vignette eclairee ; on ne s'en sert pas (couleur devinee a l'ombrage) */
+ if(fd){var miss=0;for(k=0;k<n;k++)if(fd[ix[k]*4+3]==0)miss++;if(miss>n*.08){fd=null;F=null}}
  var lc=new Float32Array(n*3),fc=new Float32Array(n*3),al=new Uint8Array(n),solid=new Uint8Array(n),D=[],Df=[];
  for(k=0;k<n;k++){var o=ix[k]*4,A=ld[o+3],s=255/A;al[k]=A;for(j=0;j<3;j++)lc[k*3+j]=Math.min(255,ld[o+j]*s);
   if(fd){var B=fd[o+3];if(B>0){var u=255/B;for(j=0;j<3;j++)fc[k*3+j]=Math.min(255,fd[o+j]*u);solid[k]=B>=250?1:0}else solid[k]=2}}
@@ -21154,8 +21157,9 @@ NEWS = {"0.16.0": ["news_0160_a", "news_0160_b", "news_0160_c", "news_0160_d"]}
 
 
 def news_due():
-    """Cles des nouveautes a montrer : version jamais vue par quelqu'un qui avait deja le plugin (reglages ou choix
-    enregistres). Premiere installation : rien a montrer, la version est notee vue."""
+    """Cles des nouveautes a montrer : celles des versions pas encore vues (0.16.1 : toutes celles depuis la derniere
+    vue, pas seulement la version en cours) par quelqu'un qui avait deja le plugin (reglages ou choix enregistres).
+    Premiere installation, ou rien de neuf a montrer : la version est notee vue."""
     try:
         opts = load_options()
         if opts.get("news_seen") == VERSION:
@@ -21163,9 +21167,23 @@ def news_due():
         if not opts and load_saved_template() is None:
             news_seen()
             return []
-        return list(NEWS.get(VERSION, []))
+        seen = _ver_tuple(opts.get("news_seen") or "0")
+        keys = []
+        for v in sorted(NEWS, key=_ver_tuple):
+            if seen < _ver_tuple(v) <= _ver_tuple(VERSION):
+                keys += NEWS[v]
+        if not keys:
+            news_seen()
+        return keys
     except Exception:
         return []
+
+
+def _ver_tuple(v):
+    try:
+        return tuple(int(x) for x in str(v).split("."))
+    except ValueError:
+        return (0,)
 
 
 def news_seen():

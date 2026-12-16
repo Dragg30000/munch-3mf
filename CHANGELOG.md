@@ -1,5 +1,11 @@
 # Historique des versions — Munch-3MF (anciennement Mange-3MF)
 
+## 0.16.1 — 16/12/2026
+
+- **Aperçu « Tes couleurs » repeint en entier** : certains 3MF de Bambu Studio ont une vignette « sans lumière » prise d'un autre point de vue que la vignette normale (vue de dessus contre vue de face). Munch-3MF les superposait : seules les zones qui se recouvraient changeaient de couleur (vu sur le Mystic Dragon V3, une couleur). Quand les deux silhouettes ne collent pas, la vignette sans lumière est maintenant ignorée et la couleur se lit sur l'ombrage.
+- La fenêtre des nouveautés montre celles de toutes les versions pas encore vues (en passant de la 0.15.6 à la 0.16.1, celles de la 0.16.0).
+- Tests : `tests/ui/check_0161.py` (nouveau, dans Chrome), `test_0160.py` complété.
+
 ## 0.16.0 — 16/12/2026
 
 - **« Avec mes bobines » : le mélange automatique.** Quand le modèle a plus de couleurs que ton imprimante n'a de têtes, « Avant de convertir » le propose. Chaque tête reprend la bobine de tes réglages ; une couleur du modèle qui ressemble assez à une bobine va sur sa tête (deux couleurs sur la même bobine sont fusionnées) ; les autres deviennent des filaments mélangés d'OrcaSlicer 2.5, faits de tes bobines (le mélange le plus proche, 2 ou 3 filaments de la même matière). Chaque mélange dit sa ressemblance (bonne, moyenne, loin) ; un mélange « loin » est signalé une fois, avec le conseil de fusionner ou de mettre une bobine plus proche. « Défaire » remet le plan d'avant.
