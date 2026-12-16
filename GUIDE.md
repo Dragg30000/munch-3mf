@@ -7,7 +7,7 @@
 **Eats any 3MF and spits out an OrcaSlicer project ready for your printer**: Snapmaker U1, Bambu Lab, Prusa, Flashforge, Creality, Qidi, Anycubic, Elegoo… every filament printer in Orca.
 MakerWorld / Bambu Studio projects, Printables / PrusaSlicer, Snapmaker Orca, OrcaSlicer and its forks, plain 3MFs from CAD tools: exactly the model's colors (one filament per color), the painting and the plates are kept, and **your** settings are used.
 
-- Version: **0.9.1** (2026-12-02) — see [CHANGELOG.md](CHANGELOG.md) (in French). Formerly called Mange-3MF.
+- Version: **0.16.0** (2026-12-16) — see [CHANGELOG.md](CHANGELOG.md) (in French). Formerly called Mange-3MF.
 - For: OrcaSlicer 2.5 (Python plugins), all its filament printers: tool changers, one nozzle with a color box, several nozzles, a single spool ([§ 5](#5-every-printer))
 - Languages: all 23 of Orca's, from English to Japanese (Orca's language by default, selectable in the tab: [§ 4.5](#45-language-of-the-tab))
 - Author: Dragg with his friend Claude — GPL-3.0 license ([LICENSE](LICENSE))
@@ -230,6 +230,10 @@ The converted project always has **one filament per color**. If your printer hol
 - **other tool changers**: "6 filaments for 5 heads"; tick **One file per plate** if each plate fits on your heads;
 - **one nozzle and a box**: "7 colors for 4 slots" (the number of filaments in your settings): load more spools (one more box), or one file per plate;
 - **a single spool**: tick **All in one color**, or swap spools during the print.
+
+**With my spools** (0.16.0): when the model has more colors than your heads, "Before converting" offers it. Each head keeps the spool of your settings; a color close to a spool goes on its head (two colors on the same spool are merged); the others become **mixes of your spools** (OrcaSlicer 2.5 mixed filaments), with how close they look: good, fair or far. Change a color and the mixes are redone; a mix you edit ("edit") stays yours, "recalculate" makes it automatic again. **Undo** brings the previous plan back.
+
+**Pauses to change spools** (0.16.0, U1 or another tool changer **without multiACE**): when the extra colors only come from color changes by layer height, tick the option: they go on your heads and the print pauses one layer before each spool change, with the message "T1: green". The option only appears in that case.
 
 Example: Pokéballs in 7 colors over 6 plates (black; white; red; white + purple + pink; yellow + black; blue + red) give **one file with 7 filaments** and 6 plates.
 

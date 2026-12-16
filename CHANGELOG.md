@@ -1,5 +1,14 @@
 # Historique des versions — Munch-3MF (anciennement Mange-3MF)
 
+## 0.16.0 — 16/12/2026
+
+- **« Avec mes bobines » : le mélange automatique.** Quand le modèle a plus de couleurs que ton imprimante n'a de têtes, « Avant de convertir » le propose. Chaque tête reprend la bobine de tes réglages ; une couleur du modèle qui ressemble assez à une bobine va sur sa tête (deux couleurs sur la même bobine sont fusionnées) ; les autres deviennent des filaments mélangés d'OrcaSlicer 2.5, faits de tes bobines (le mélange le plus proche, 2 ou 3 filaments de la même matière). Chaque mélange dit sa ressemblance (bonne, moyenne, loin) ; un mélange « loin » est signalé une fois, avec le conseil de fusionner ou de mettre une bobine plus proche. « Défaire » remet le plan d'avant.
+- **Recalculé quand une couleur change** : une bobine ou une couleur visée change, et les mélanges automatiques sont refaits. Un mélange retouché à la main (« modifier ») devient manuel et n'est plus touché ; « recalculer » le remet en automatique. Même chose dans l'onglet et dans le panneau de Préparer.
+- **Pauses pour changer de bobine** (option, U1 ou autre changeur d'outils **sans multiACE**) : seulement quand les couleurs en trop ne servent qu'aux changements de couleur par hauteur. Elles passent sur tes têtes (le projet garde autant de filaments que de têtes) et une pause est ajoutée une couche avant chaque changement de bobine, avec le message « T1 : vert #2E7D32 ». L'option n'apparaît pas dans les autres cas (modèle peint, multiACE, assez de têtes). Idée reprise du convertisseur d'uncl3vikt0r (domaine public).
+- **multiACE Bridge proposé**, une seule fois, après une conversion : si tes réglages de la U1 montrent multiACE (plus de filaments que de têtes, ou des commandes multiACE dans les G-codes de l'imprimante) et que ni multiACE+ (le plugin de decay71) ni multiACE Bridge ne sont installés. Bouton « Voir multiACE Bridge » (la page GitHub) et « Fermer ». Munch-3MF ne lit que les en-têtes des plugins installés dans le dossier d'Orca, rien sur le réseau.
+- **Les nouveautés au premier lancement** : la première fois qu'une nouvelle version s'ouvre (onglet ou panneau), une fenêtre en fait le résumé ; « J'ai compris » (ou ✕, Échap) et elle ne revient plus. Rien à la toute première installation.
+- Tests : `test_0160.py` (nouveau : multiACE reconnu, plugins lus, pauses, nouveautés), `tests/ui/check_0160.py` dans Chrome (onglet et panneau). Textes dans les 23 langues.
+
 ## 0.15.6 — 14/12/2026
 
 - **« G-codes modifiés » encore affiché avec un profil sans parent** (exemple : « PolyTerra PLA @Snapmaker U1 », profil Snapmaker) : sans parent, la 0.15.5 n'avait rien à comparer et notait tous ses réglages comme écarts, G-codes compris. Orca n'a rien à remettre à un tel profil : Munch-3MF n'y note plus rien.

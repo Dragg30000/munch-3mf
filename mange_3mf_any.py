@@ -5,7 +5,7 @@
 # name = "Munch-3MF (Snapmaker U1)"
 # description = "Tab that converts any 3MF (MakerWorld / Bambu Studio, PrusaSlicer / Printables, Snapmaker Orca, other Orca forks) into an OrcaSlicer project for your printer (Snapmaker U1, Bambu Lab, Prusa, Flashforge, Creality, Anycubic, Elegoo, Qidi...): exactly the model's colors, painting and plates kept, with your own settings. In all 23 languages of OrcaSlicer."
 # author = "Dragg avec son ami Claude"
-# version = "0.15.6"
+# version = "0.16.0"
 # ///
 """Munch-3MF - convertit un 3MF d'un autre logiciel en projet OrcaSlicer pour ton imprimante.
 
@@ -60,7 +60,7 @@ try:
 except ImportError:  # tests hors d'OrcaSlicer
     orca = None
 
-VERSION = "0.15.6"
+VERSION = "0.16.0"
 PLUGIN_NAME = "Munch-3MF"
 
 # --------------------------------------------------------------------------- fichiers du 3MF
@@ -336,6 +336,28 @@ TEXTS = {
         "mix_same": "Pas la même matière ({0}) : choisis des filaments de la même matière.",
         "mix_note": "La couleur vient de couches qui alternent : elle se voit surtout sur les côtés.",
         "mix_purge": "Ton imprimante n'a qu'une buse : chaque changement de filament purge, et un mélange en change à chaque couche.",
+        "auto_offer": "{0} couleurs pour {1} têtes : fais celles qui manquent en mélangeant tes bobines.",
+        "auto_do": "Avec mes bobines",
+        "auto_done": "Fait avec tes bobines. Sur une tête : {0}, en mélange : {1}.",
+        "auto_undo": "Défaire",
+        "auto_redo": "recalculer",
+        "auto_tag": "auto",
+        "auto_q1": "ressemblance : bonne",
+        "auto_q2": "ressemblance : moyenne",
+        "auto_q3": "ressemblance : loin",
+        "auto_far": "Un mélange « loin » ne ressemble pas assez à la couleur du modèle : fusionne cette couleur avec une autre, ou mets une bobine plus proche.",
+        "bridge_hint": "Tu utilises multiACE ? multiACE Bridge, du même auteur, gère tes bobines, l'envoi et le suivi de l'impression depuis Orca.",
+        "bridge_see": "Voir multiACE Bridge",
+        "bridge_close": "Fermer",
+        "pz_opt": "Pauses pour changer de bobine",
+        "pz_hint": "Pour une U1 sans multiACE : les couleurs en trop passent sur tes {0} têtes, et l'impression s'arrête quand il faut changer une bobine.",
+        "w_pauses": "Pauses pour changer de bobine : {0}. Chaque pause dit quelle bobine mettre sur quelle tête.",
+        "news_title": "Nouveautés de la {0}",
+        "news_ok": "J'ai compris",
+        "news_0160_a": "« Avec mes bobines » : plus de couleurs que de têtes ? Un clic : les couleurs proches d'une bobine vont sur sa tête, les autres deviennent des mélanges de tes bobines.",
+        "news_0160_b": "Les mélanges se refont quand tu changes une couleur. Un mélange retouché reste le tien ; « recalculer » le remet en automatique, « Défaire » remet ton plan.",
+        "news_0160_c": "Pauses pour changer de bobine : une U1 sans multiACE et des couleurs qui changent par hauteur ? L'impression s'arrête avant chaque changement et dit quoi charger.",
+        "news_0160_d": "Et à chaque nouvelle version, cette fenêtre te montre ce qui a changé.",
         "mix_ok": "Mélanger",
         "mix_of": "mélange de {0}",
         "mix_edit": "modifier",
@@ -737,6 +759,28 @@ TEXTS = {
         "mix_same": "Not the same material ({0}): pick filaments of the same material.",
         "mix_note": "The color comes from alternating layers: it shows mostly on the sides.",
         "mix_purge": "Your printer has a single nozzle: every filament change purges, and a mix changes filament on every layer.",
+        "auto_offer": "{0} colors for {1} heads: make the missing ones by mixing your spools.",
+        "auto_do": "With my spools",
+        "auto_done": "Done with your spools. On a head: {0}, mixed: {1}.",
+        "auto_undo": "Undo",
+        "auto_redo": "recalculate",
+        "auto_tag": "auto",
+        "auto_q1": "match: good",
+        "auto_q2": "match: fair",
+        "auto_q3": "match: far",
+        "auto_far": "A “far” mix does not look enough like the model color: merge that color with another one, or load a closer spool.",
+        "bridge_hint": "Using multiACE? multiACE Bridge, by the same author, handles your spools, sending and print tracking from Orca.",
+        "bridge_see": "See multiACE Bridge",
+        "bridge_close": "Close",
+        "pz_opt": "Pauses to change spools",
+        "pz_hint": "For a U1 without multiACE: the extra colors go on your {0} heads, and the print stops when a spool must be changed.",
+        "w_pauses": "Pauses to change spools: {0}. Each pause tells which spool to load on which head.",
+        "news_title": "What's new in {0}",
+        "news_ok": "Got it",
+        "news_0160_a": "“With my spools”: more colors than heads? One click: colors close to a spool go on its head, the others become mixes of your spools.",
+        "news_0160_b": "Mixes are redone when you change a color. A mix you edit stays yours; “recalculate” makes it automatic again, “Undo” brings your plan back.",
+        "news_0160_c": "Pauses to change spools: a U1 without multiACE and colors that change by layer height? The print pauses before each change and says what to load.",
+        "news_0160_d": "And with every new version, this window shows you what changed.",
         "mix_ok": "Mix",
         "mix_of": "mix of {0}",
         "mix_edit": "edit",
@@ -1133,6 +1177,28 @@ TEXTS = {
         "mix_same": "Nicht dasselbe Material ({0}): Wähle Filamente aus demselben Material.",
         "mix_note": "Die Farbe entsteht durch abwechselnde Schichten: Sie ist vor allem an den Seiten zu sehen.",
         "mix_purge": "Dein Drucker hat nur eine Düse: Jeder Filamentwechsel spült, und eine Mischung wechselt in jeder Schicht.",
+        "auto_offer": "{0} Farben für {1} Köpfe: Mische die fehlenden aus deinen Spulen.",
+        "auto_do": "Mit meinen Spulen",
+        "auto_done": "Mit deinen Spulen erledigt. Auf einem Kopf: {0}, gemischt: {1}.",
+        "auto_undo": "Rückgängig",
+        "auto_redo": "neu berechnen",
+        "auto_tag": "auto",
+        "auto_q1": "Ähnlichkeit: gut",
+        "auto_q2": "Ähnlichkeit: mittel",
+        "auto_q3": "Ähnlichkeit: weit weg",
+        "auto_far": "Weit von der Modellfarbe: Mit einer anderen zusammenführen oder eine passendere Spule einlegen.",
+        "bridge_hint": "Du nutzt multiACE? multiACE Bridge vom selben Autor verwaltet Spulen, Senden und Druckverfolgung direkt in Orca.",
+        "bridge_see": "multiACE Bridge ansehen",
+        "bridge_close": "Schließen",
+        "pz_opt": "Pausen zum Spulenwechsel",
+        "pz_hint": "Für eine U1 ohne multiACE: Die überzähligen Farben kommen auf deine {0} Köpfe, und der Druck hält an, wenn eine Spule gewechselt werden muss.",
+        "w_pauses": "Pausen zum Spulenwechsel: {0}. Jede Pause sagt, welche Spule auf welchen Kopf kommt.",
+        "news_title": "Neu in {0}",
+        "news_ok": "Verstanden",
+        "news_0160_a": "„Mit meinen Spulen“: mehr Farben als Köpfe? Ein Klick: Farben nahe einer Spule kommen auf ihren Kopf, die anderen werden Mischungen deiner Spulen.",
+        "news_0160_b": "Mischungen werden neu berechnet, wenn du eine Farbe änderst. Eine bearbeitete Mischung bleibt deine; „neu berechnen“ macht sie wieder automatisch, „Rückgängig“ stellt deinen Plan wieder her.",
+        "news_0160_c": "Pausen zum Spulenwechsel: eine U1 ohne multiACE und Farben, die sich nach Höhe ändern? Der Druck hält vor jedem Wechsel an und sagt, was einzulegen ist.",
+        "news_0160_d": "Und bei jeder neuen Version zeigt dir dieses Fenster, was sich geändert hat.",
         "mix_ok": "Mischen",
         "mix_of": "Mischung aus {0}",
         "mix_edit": "ändern",
@@ -1530,6 +1596,28 @@ TEXTS = {
         "mix_same": "No es el mismo material ({0}): elige filamentos del mismo material.",
         "mix_note": "El color sale de capas que se alternan: se ve sobre todo en los lados.",
         "mix_purge": "Tu impresora tiene una sola boquilla: cada cambio de filamento purga, y una mezcla cambia en cada capa.",
+        "auto_offer": "{0} colores para {1} cabezales: crea los que faltan mezclando tus bobinas.",
+        "auto_do": "Con mis bobinas",
+        "auto_done": "Hecho con tus bobinas. En un cabezal: {0}, en mezcla: {1}.",
+        "auto_undo": "Deshacer",
+        "auto_redo": "recalcular",
+        "auto_tag": "auto",
+        "auto_q1": "parecido: bueno",
+        "auto_q2": "parecido: medio",
+        "auto_q3": "parecido: lejano",
+        "auto_far": "Lejos del color del modelo: fusiónalo con otro o carga una bobina más parecida.",
+        "bridge_hint": "¿Usas multiACE? multiACE Bridge, del mismo autor, gestiona tus bobinas, el envío y el seguimiento de la impresión desde Orca.",
+        "bridge_see": "Ver multiACE Bridge",
+        "bridge_close": "Cerrar",
+        "pz_opt": "Pausas para cambiar de bobina",
+        "pz_hint": "Para una U1 sin multiACE: los colores sobrantes van a tus {0} cabezales y la impresión se detiene cuando hay que cambiar una bobina.",
+        "w_pauses": "Pausas para cambiar de bobina: {0}. Cada pausa indica qué bobina poner en qué cabezal.",
+        "news_title": "Novedades de la {0}",
+        "news_ok": "Entendido",
+        "news_0160_a": "«Con mis bobinas»: ¿más colores que cabezales? Un clic: los colores cercanos a una bobina van a su cabezal, los demás se vuelven mezclas de tus bobinas.",
+        "news_0160_b": "Las mezclas se rehacen cuando cambias un color. Una mezcla que retocas sigue siendo tuya; «recalcular» la vuelve automática, «Deshacer» recupera tu plan.",
+        "news_0160_c": "Pausas para cambiar de bobina: ¿una U1 sin multiACE y colores que cambian por altura? La impresión se detiene antes de cada cambio y dice qué cargar.",
+        "news_0160_d": "Y con cada nueva versión, esta ventana te muestra lo que ha cambiado.",
         "mix_ok": "Mezclar",
         "mix_of": "mezcla de {0}",
         "mix_edit": "modificar",
@@ -1928,6 +2016,28 @@ TEXTS = {
         "mix_same": "Non è lo stesso materiale ({0}): scegli filamenti dello stesso materiale.",
         "mix_note": "Il colore nasce da strati alternati: si vede soprattutto sui lati.",
         "mix_purge": "La tua stampante ha un solo ugello: ogni cambio di filamento spurga, e una miscela cambia a ogni strato.",
+        "auto_offer": "{0} colori per {1} testine: crea quelli mancanti mescolando le tue bobine.",
+        "auto_do": "Con le mie bobine",
+        "auto_done": "Fatto con le tue bobine. Su una testina: {0}, in miscela: {1}.",
+        "auto_undo": "Annulla",
+        "auto_redo": "ricalcola",
+        "auto_tag": "auto",
+        "auto_q1": "somiglianza: buona",
+        "auto_q2": "somiglianza: media",
+        "auto_q3": "somiglianza: lontana",
+        "auto_far": "Lontano dal colore del modello: uniscilo a un altro o carica una bobina più vicina.",
+        "bridge_hint": "Usi multiACE? multiACE Bridge, dello stesso autore, gestisce bobine, invio e monitoraggio della stampa da Orca.",
+        "bridge_see": "Vedi multiACE Bridge",
+        "bridge_close": "Chiudi",
+        "pz_opt": "Pause per cambiare bobina",
+        "pz_hint": "Per una U1 senza multiACE: i colori in più vanno sulle tue {0} testine e la stampa si ferma quando bisogna cambiare una bobina.",
+        "w_pauses": "Pause per cambiare bobina: {0}. Ogni pausa indica quale bobina mettere su quale testina.",
+        "news_title": "Novità della {0}",
+        "news_ok": "Ho capito",
+        "news_0160_a": "«Con le mie bobine»: più colori che testine? Un clic: i colori vicini a una bobina vanno sulla sua testina, gli altri diventano miscele delle tue bobine.",
+        "news_0160_b": "Le miscele si rifanno quando cambi un colore. Una miscela modificata resta tua; «ricalcola» la rende di nuovo automatica, «Annulla» ripristina il tuo piano.",
+        "news_0160_c": "Pause per cambiare bobina: una U1 senza multiACE e colori che cambiano in altezza? La stampa si ferma prima di ogni cambio e dice cosa caricare.",
+        "news_0160_d": "E a ogni nuova versione, questa finestra ti mostra cosa è cambiato.",
         "mix_ok": "Miscela",
         "mix_of": "miscela di {0}",
         "mix_edit": "modifica",
@@ -2324,6 +2434,28 @@ TEXTS = {
         "mix_same": "No és el mateix material ({0}): tria filaments del mateix material.",
         "mix_note": "El color surt de capes que s'alternen: es veu sobretot als costats.",
         "mix_purge": "La teva impressora només té un broquet: cada canvi de filament purga, i una barreja en canvia a cada capa.",
+        "auto_offer": "{0} colors per a {1} capçals: fes els que falten barrejant les teves bobines.",
+        "auto_do": "Amb les meves bobines",
+        "auto_done": "Fet amb les teves bobines. En un capçal: {0}, en barreja: {1}.",
+        "auto_undo": "Desfés",
+        "auto_redo": "recalcula",
+        "auto_tag": "auto",
+        "auto_q1": "semblança: bona",
+        "auto_q2": "semblança: mitjana",
+        "auto_q3": "semblança: llunyana",
+        "auto_far": "Lluny del color del model: fusiona'l amb un altre o carrega una bobina més propera.",
+        "bridge_hint": "Fas servir multiACE? multiACE Bridge, del mateix autor, gestiona les bobines, l'enviament i el seguiment de la impressió des d'Orca.",
+        "bridge_see": "Mira multiACE Bridge",
+        "bridge_close": "Tanca",
+        "pz_opt": "Pauses per canviar de bobina",
+        "pz_hint": "Per a una U1 sense multiACE: els colors de més van als teus {0} capçals i la impressió s'atura quan cal canviar una bobina.",
+        "w_pauses": "Pauses per canviar de bobina: {0}. Cada pausa diu quina bobina posar a quin capçal.",
+        "news_title": "Novetats de la {0}",
+        "news_ok": "Entesos",
+        "news_0160_a": "«Amb les meves bobines»: més colors que capçals? Un clic: els colors propers a una bobina van al seu capçal, els altres es tornen barreges de les teves bobines.",
+        "news_0160_b": "Les barreges es refan quan canvies un color. Una barreja retocada continua sent teva; «recalcula» la torna automàtica, «Desfés» recupera el teu pla.",
+        "news_0160_c": "Pauses per canviar de bobina: una U1 sense multiACE i colors que canvien per alçada? La impressió s'atura abans de cada canvi i diu què cal carregar.",
+        "news_0160_d": "I a cada nova versió, aquesta finestra et mostra què ha canviat.",
         "mix_ok": "Barreja",
         "mix_of": "barreja de {0}",
         "mix_edit": "modifica",
@@ -2726,6 +2858,28 @@ TEXTS = {
         "mix_same": "Není to stejný materiál ({0}): vyber filamenty ze stejného materiálu.",
         "mix_note": "Barva vzniká střídáním vrstev: je vidět hlavně na bocích.",
         "mix_purge": "Tvoje tiskárna má jen jednu trysku: každá výměna filamentu proplachuje a míchání mění filament v každé vrstvě.",
+        "auto_offer": "{0} barev pro {1} hlavy: chybějící vytvoř smícháním svých cívek.",
+        "auto_do": "S mými cívkami",
+        "auto_done": "Hotovo s tvými cívkami. Na hlavě: {0}, smíchaných: {1}.",
+        "auto_undo": "Zpět",
+        "auto_redo": "přepočítat",
+        "auto_tag": "auto",
+        "auto_q1": "podobnost: dobrá",
+        "auto_q2": "podobnost: střední",
+        "auto_q3": "podobnost: vzdálená",
+        "auto_far": "Daleko od barvy modelu: slouč ji s jinou nebo založ bližší cívku.",
+        "bridge_hint": "Používáš multiACE? multiACE Bridge od stejného autora spravuje cívky, odesílání a sledování tisku přímo z Orca.",
+        "bridge_see": "Zobrazit multiACE Bridge",
+        "bridge_close": "Zavřít",
+        "pz_opt": "Pauzy pro výměnu cívky",
+        "pz_hint": "Pro U1 bez multiACE: barvy navíc jdou na tvé {0} hlavy a tisk se zastaví, když je potřeba vyměnit cívku.",
+        "w_pauses": "Pauzy pro výměnu cívky: {0}. Každá pauza řekne, kterou cívku dát na kterou hlavu.",
+        "news_title": "Novinky ve verzi {0}",
+        "news_ok": "Rozumím",
+        "news_0160_a": "„S mými cívkami“: víc barev než hlav? Jedno kliknutí: barvy blízké cívce jdou na její hlavu, ostatní se stanou směsí tvých cívek.",
+        "news_0160_b": "Směsi se přepočítají, když změníš barvu. Upravená směs zůstane tvoje; „přepočítat“ ji vrátí do automatu, „Zpět“ vrátí tvůj plán.",
+        "news_0160_c": "Pauzy pro výměnu cívky: U1 bez multiACE a barvy měněné podle výšky? Tisk se před každou výměnou zastaví a řekne, co založit.",
+        "news_0160_d": "A s každou novou verzí ti toto okno ukáže, co se změnilo.",
         "mix_ok": "Smíchat",
         "mix_of": "směs {0}",
         "mix_edit": "upravit",
@@ -3121,6 +3275,28 @@ TEXTS = {
         "mix_same": "Ez da material bera ({0}): aukeratu material bereko filamentuak.",
         "mix_note": "Kolorea txandakatzen diren geruzetatik dator: batez ere alboetan ikusten da.",
         "mix_purge": "Zure inprimagailuak tobera bakarra du: filamentu-aldaketa bakoitzak purgatu egiten du, eta nahasketa batek geruza bakoitzean aldatzen du.",
+        "auto_offer": "{0} kolore {1} burutarako: sortu falta direnak zure bobinak nahastuz.",
+        "auto_do": "Nire bobinekin",
+        "auto_done": "Zure bobinekin eginda. Buru batean: {0}, nahasketan: {1}.",
+        "auto_undo": "Desegin",
+        "auto_redo": "berriro kalkulatu",
+        "auto_tag": "auto",
+        "auto_q1": "antzekotasuna: ona",
+        "auto_q2": "antzekotasuna: ertaina",
+        "auto_q3": "antzekotasuna: urrun",
+        "auto_far": "Ereduaren koloretik urrun: batu beste batekin edo jarri bobina hurbilago bat.",
+        "bridge_hint": "multiACE erabiltzen duzu? Egile beraren multiACE Bridge-k bobinak, bidalketa eta inprimaketaren jarraipena kudeatzen ditu Orcatik.",
+        "bridge_see": "Ikusi multiACE Bridge",
+        "bridge_close": "Itxi",
+        "pz_opt": "Bobina aldatzeko etenaldiak",
+        "pz_hint": "multiACE gabeko U1 baterako: soberan dauden koloreak zure {0} buruetara doaz, eta inprimaketa gelditzen da bobina bat aldatu behar denean.",
+        "w_pauses": "Bobina aldatzeko etenaldiak: {0}. Etenaldi bakoitzak dio zein bobina jarri zein burutan.",
+        "news_title": "{0} bertsioko berritasunak",
+        "news_ok": "Ulertuta",
+        "news_0160_a": "«Nire bobinekin»: buruak baino kolore gehiago? Klik bat: bobina baten antzeko koloreak bere burura doaz, besteak zure bobinen nahasketa bihurtzen dira.",
+        "news_0160_b": "Nahasketak berriro egiten dira kolore bat aldatzean. Ukitutako nahasketa zurea da; «berriro kalkulatu»k automatiko bihurtzen du, «Desegin»ek zure plana itzultzen du.",
+        "news_0160_c": "Bobina aldatzeko etenaldiak: multiACE gabeko U1 bat eta altueraren arabera aldatzen diren koloreak? Inprimaketa gelditzen da aldaketa bakoitzaren aurretik eta zer kargatu esaten du.",
+        "news_0160_d": "Eta bertsio berri bakoitzean, leiho honek zer aldatu den erakusten dizu.",
         "mix_ok": "Nahastu",
         "mix_of": "{0} nahasketa",
         "mix_edit": "aldatu",
@@ -3530,6 +3706,28 @@ TEXTS = {
         "mix_same": "Nem ugyanaz az anyag ({0}): válassz azonos anyagú filamenteket.",
         "mix_note": "A szín váltakozó rétegekből jön: főleg az oldalakon látszik.",
         "mix_purge": "A nyomtatódnak csak egy fúvókája van: minden filamentcsere öblít, és a keverék minden rétegben cserél.",
+        "auto_offer": "{0} szín {1} fejhez: a hiányzókat keverd ki a tekercseidből.",
+        "auto_do": "A tekercseimmel",
+        "auto_done": "Kész a tekercseiddel. Fejen: {0}, keverve: {1}.",
+        "auto_undo": "Visszavonás",
+        "auto_redo": "újraszámolás",
+        "auto_tag": "auto",
+        "auto_q1": "hasonlóság: jó",
+        "auto_q2": "hasonlóság: közepes",
+        "auto_q3": "hasonlóság: távoli",
+        "auto_far": "Messze a modell színétől: vond össze egy másikkal, vagy tegyél be közelebbi tekercset.",
+        "bridge_hint": "multiACE-t használsz? Ugyanattól a szerzőtől a multiACE Bridge kezeli a tekercseket, a küldést és a nyomtatás követését az Orcában.",
+        "bridge_see": "multiACE Bridge megnézése",
+        "bridge_close": "Bezárás",
+        "pz_opt": "Szünetek tekercscseréhez",
+        "pz_hint": "multiACE nélküli U1-hez: a plusz színek a {0} fejedre kerülnek, és a nyomtatás megáll, amikor tekercset kell cserélni.",
+        "w_pauses": "Szünetek tekercscseréhez: {0}. Minden szünet megmondja, melyik tekercs melyik fejre kerüljön.",
+        "news_title": "A(z) {0} újdonságai",
+        "news_ok": "Értem",
+        "news_0160_a": "„A tekercseimmel”: több szín, mint fej? Egy kattintás: a tekercshez közeli színek a fejére kerülnek, a többi a tekercseid keveréke lesz.",
+        "news_0160_b": "A keverékek újraszámolódnak, ha színt változtatsz. A módosított keverék a tiéd marad; az „újraszámolás” újra automatikussá teszi, a „Visszavonás” visszaállítja a terved.",
+        "news_0160_c": "Szünetek tekercscseréhez: multiACE nélküli U1 és magasság szerint változó színek? A nyomtatás minden csere előtt megáll, és megmondja, mit tegyél be.",
+        "news_0160_d": "És minden új verziónál ez az ablak megmutatja, mi változott.",
         "mix_ok": "Keverés",
         "mix_of": "{0} keveréke",
         "mix_edit": "módosítás",
@@ -3933,6 +4131,28 @@ TEXTS = {
         "mix_same": "材料が違います（{0}）：同じ材料のフィラメントを選んでください。",
         "mix_note": "色は交互に重なる層から生まれます：主に側面で見えます。",
         "mix_purge": "このプリンターはノズルが1つです：フィラメント交換のたびにパージされ、ミックスは層ごとに交換します。",
+        "auto_offer": "{1} ヘッドに {0} 色：足りない色は手持ちのスプールを混ぜて作ります。",
+        "auto_do": "自分のスプールで",
+        "auto_done": "手持ちのスプールで作成しました。ヘッド上：{0}、ミックス：{1}。",
+        "auto_undo": "元に戻す",
+        "auto_redo": "再計算",
+        "auto_tag": "自動",
+        "auto_q1": "近さ：良い",
+        "auto_q2": "近さ：普通",
+        "auto_q3": "近さ：遠い",
+        "auto_far": "モデルの色から遠いです：他の色と統合するか、近い色のスプールを入れてください。",
+        "bridge_hint": "multiACE をお使いですか？同じ作者の multiACE Bridge で、スプール管理・送信・印刷の追跡を Orca から行えます。",
+        "bridge_see": "multiACE Bridge を見る",
+        "bridge_close": "閉じる",
+        "pz_opt": "スプール交換の一時停止",
+        "pz_hint": "multiACE なしの U1 向け：余分な色は {0} 個のヘッドに割り当てられ、スプール交換が必要なときに印刷が一時停止します。",
+        "w_pauses": "スプール交換の一時停止：{0}。各停止でどのヘッドにどのスプールを入れるか表示されます。",
+        "news_title": "{0} の新機能",
+        "news_ok": "OK",
+        "news_0160_a": "「自分のスプールで」：ヘッドより色が多い？ ワンクリックで、スプールに近い色はそのヘッドへ、それ以外は手持ちスプールのミックスになります。",
+        "news_0160_b": "色を変えるとミックスが再計算されます。編集したミックスはそのまま；「再計算」で自動に戻り、「元に戻す」でプランが戻ります。",
+        "news_0160_c": "スプール交換の一時停止：multiACE なしの U1 で高さごとに色が変わる？ 交換のたびに印刷が止まり、何を入れるか表示します。",
+        "news_0160_d": "新しいバージョンのたびに、このウィンドウで変更点をお知らせします。",
         "mix_ok": "ミックス",
         "mix_of": "{0} のミックス",
         "mix_edit": "変更",
@@ -4329,6 +4549,28 @@ TEXTS = {
         "mix_same": "재료가 다릅니다 ({0}): 같은 재료의 필라멘트를 고르세요.",
         "mix_note": "색은 번갈아 쌓인 레이어에서 나옵니다: 주로 옆면에서 보입니다.",
         "mix_purge": "프린터에 노즐이 하나뿐입니다: 필라멘트를 바꿀 때마다 퍼지하며, 혼합은 레이어마다 바꿉니다.",
+        "auto_offer": "{1}개 헤드에 {0}가지 색: 부족한 색은 가진 스풀을 섞어서 만드세요.",
+        "auto_do": "내 스풀로",
+        "auto_done": "내 스풀로 완료. 헤드에: {0}, 혼합: {1}.",
+        "auto_undo": "되돌리기",
+        "auto_redo": "다시 계산",
+        "auto_tag": "자동",
+        "auto_q1": "유사도: 좋음",
+        "auto_q2": "유사도: 보통",
+        "auto_q3": "유사도: 멂",
+        "auto_far": "모델 색과 멉니다: 다른 색과 병합하거나 더 가까운 스풀을 넣으세요.",
+        "bridge_hint": "multiACE를 쓰시나요? 같은 제작자의 multiACE Bridge로 스풀, 전송, 출력 추적을 Orca에서 관리할 수 있습니다.",
+        "bridge_see": "multiACE Bridge 보기",
+        "bridge_close": "닫기",
+        "pz_opt": "스풀 교체 일시정지",
+        "pz_hint": "multiACE 없는 U1용: 남는 색은 {0}개 헤드로 가고, 스풀을 바꿔야 할 때 출력이 멈춥니다.",
+        "w_pauses": "스풀 교체 일시정지: {0}. 각 정지에서 어느 헤드에 어떤 스풀을 넣을지 알려 줍니다.",
+        "news_title": "{0}의 새 기능",
+        "news_ok": "확인",
+        "news_0160_a": "「내 스풀로」: 헤드보다 색이 많나요? 한 번 클릭: 스풀과 가까운 색은 그 헤드로, 나머지는 내 스풀의 혼합이 됩니다.",
+        "news_0160_b": "색을 바꾸면 혼합이 다시 계산됩니다. 직접 고친 혼합은 그대로 유지; 「다시 계산」은 자동으로 되돌리고 「되돌리기」는 계획을 복원합니다.",
+        "news_0160_c": "스풀 교체 일시정지: multiACE 없는 U1에서 높이별로 색이 바뀌나요? 교체마다 출력이 멈추고 무엇을 넣을지 알려 줍니다.",
+        "news_0160_d": "새 버전마다 이 창이 바뀐 점을 보여 줍니다.",
         "mix_ok": "혼합",
         "mix_of": "{0} 혼합",
         "mix_edit": "수정",
@@ -4722,6 +4964,28 @@ TEXTS = {
         "mix_same": "Ne ta pati medžiaga ({0}): pasirink tos pačios medžiagos gijas.",
         "mix_note": "Spalva gaunama iš pakaitinių sluoksnių: ji labiausiai matoma šonuose.",
         "mix_purge": "Tavo spausdintuvas turi tik vieną antgalį: kiekvienas gijos keitimas išvalo, o mišinys keičia giją kiekviename sluoksnyje.",
+        "auto_offer": "{0} spalvos {1} galvutėms: trūkstamas sukurk maišydamas savo ritinius.",
+        "auto_do": "Su mano ritiniais",
+        "auto_done": "Atlikta su tavo ritiniais. Ant galvutės: {0}, mišinyje: {1}.",
+        "auto_undo": "Atšaukti",
+        "auto_redo": "perskaičiuoti",
+        "auto_tag": "auto",
+        "auto_q1": "panašumas: geras",
+        "auto_q2": "panašumas: vidutinis",
+        "auto_q3": "panašumas: tolimas",
+        "auto_far": "Toli nuo modelio spalvos: sujunk ją su kita arba įdėk artimesnį ritinį.",
+        "bridge_hint": "Naudoji multiACE? To paties autoriaus multiACE Bridge tvarko ritinius, siuntimą ir spausdinimo stebėjimą iš Orca.",
+        "bridge_see": "Žiūrėti multiACE Bridge",
+        "bridge_close": "Uždaryti",
+        "pz_opt": "Pauzės ritiniui keisti",
+        "pz_hint": "U1 be multiACE: papildomos spalvos eina į tavo {0} galvutes, o spausdinimas sustoja, kai reikia pakeisti ritinį.",
+        "w_pauses": "Pauzės ritiniui keisti: {0}. Kiekviena pauzė nurodo, kurį ritinį dėti į kurią galvutę.",
+        "news_title": "{0} naujovės",
+        "news_ok": "Supratau",
+        "news_0160_a": "„Su mano ritiniais“: daugiau spalvų nei galvučių? Vienas paspaudimas: ritiniui artimos spalvos eina į jo galvutę, kitos tampa tavo ritinių mišiniais.",
+        "news_0160_b": "Mišiniai perskaičiuojami, kai pakeiti spalvą. Pataisytas mišinys lieka tavo; „perskaičiuoti“ vėl jį padaro automatinį, „Atšaukti“ grąžina tavo planą.",
+        "news_0160_c": "Pauzės ritiniui keisti: U1 be multiACE ir spalvos, kintančios pagal aukštį? Spausdinimas sustoja prieš kiekvieną keitimą ir pasako, ką įdėti.",
+        "news_0160_d": "Ir su kiekviena nauja versija šis langas parodys, kas pasikeitė.",
         "mix_ok": "Maišyti",
         "mix_of": "mišinys: {0}",
         "mix_edit": "keisti",
@@ -5122,6 +5386,28 @@ TEXTS = {
         "mix_same": "Niet hetzelfde materiaal ({0}): kies filamenten van hetzelfde materiaal.",
         "mix_note": "De kleur komt van afwisselende lagen: je ziet hem vooral aan de zijkanten.",
         "mix_purge": "Je printer heeft maar één nozzle: elke filamentwissel spoelt, en een menging wisselt elke laag.",
+        "auto_offer": "{0} kleuren voor {1} koppen: maak de ontbrekende door je spoelen te mengen.",
+        "auto_do": "Met mijn spoelen",
+        "auto_done": "Klaar met je spoelen. Op een kop: {0}, gemengd: {1}.",
+        "auto_undo": "Ongedaan maken",
+        "auto_redo": "herberekenen",
+        "auto_tag": "auto",
+        "auto_q1": "gelijkenis: goed",
+        "auto_q2": "gelijkenis: matig",
+        "auto_q3": "gelijkenis: ver weg",
+        "auto_far": "Ver van de modelkleur: voeg hem samen met een andere of laad een spoel die er dichterbij zit.",
+        "bridge_hint": "Gebruik je multiACE? multiACE Bridge, van dezelfde maker, beheert spoelen, verzenden en het volgen van de print vanuit Orca.",
+        "bridge_see": "multiACE Bridge bekijken",
+        "bridge_close": "Sluiten",
+        "pz_opt": "Pauzes om van spoel te wisselen",
+        "pz_hint": "Voor een U1 zonder multiACE: de extra kleuren gaan naar je {0} koppen en de print pauzeert als er een spoel gewisseld moet worden.",
+        "w_pauses": "Pauzes om van spoel te wisselen: {0}. Elke pauze zegt welke spoel op welke kop moet.",
+        "news_title": "Nieuw in {0}",
+        "news_ok": "Begrepen",
+        "news_0160_a": "„Met mijn spoelen”: meer kleuren dan koppen? Eén klik: kleuren dicht bij een spoel gaan op zijn kop, de andere worden mengsels van je spoelen.",
+        "news_0160_b": "Mengsels worden opnieuw berekend als je een kleur wijzigt. Een aangepast mengsel blijft van jou; „herberekenen” maakt het weer automatisch, „Ongedaan maken” zet je plan terug.",
+        "news_0160_c": "Pauzes om van spoel te wisselen: een U1 zonder multiACE en kleuren die per hoogte wisselen? De print pauzeert voor elke wissel en zegt wat je moet laden.",
+        "news_0160_d": "En bij elke nieuwe versie laat dit venster zien wat er veranderd is.",
         "mix_ok": "Mengen",
         "mix_of": "menging van {0}",
         "mix_edit": "wijzigen",
@@ -5524,6 +5810,28 @@ TEXTS = {
         "mix_same": "To nie ten sam materiał ({0}): wybierz filamenty z tego samego materiału.",
         "mix_note": "Kolor powstaje z naprzemiennych warstw: widać go głównie po bokach.",
         "mix_purge": "Twoja drukarka ma tylko jedną dyszę: każda zmiana filamentu oznacza przepłukanie, a mieszanka zmienia go w każdej warstwie.",
+        "auto_offer": "{0} kolorów na {1} głowice: brakujące zrób, mieszając swoje szpule.",
+        "auto_do": "Z moimi szpulami",
+        "auto_done": "Gotowe z twoimi szpulami. Na głowicy: {0}, w mieszance: {1}.",
+        "auto_undo": "Cofnij",
+        "auto_redo": "przelicz",
+        "auto_tag": "auto",
+        "auto_q1": "podobieństwo: dobre",
+        "auto_q2": "podobieństwo: średnie",
+        "auto_q3": "podobieństwo: dalekie",
+        "auto_far": "Daleko od koloru modelu: scal go z innym albo załaduj bliższą szpulę.",
+        "bridge_hint": "Używasz multiACE? multiACE Bridge tego samego autora obsługuje szpule, wysyłanie i śledzenie druku z Orca.",
+        "bridge_see": "Zobacz multiACE Bridge",
+        "bridge_close": "Zamknij",
+        "pz_opt": "Pauzy na zmianę szpuli",
+        "pz_hint": "Dla U1 bez multiACE: nadmiarowe kolory trafiają na twoje {0} głowice, a druk zatrzymuje się, gdy trzeba zmienić szpulę.",
+        "w_pauses": "Pauzy na zmianę szpuli: {0}. Każda pauza mówi, którą szpulę założyć na którą głowicę.",
+        "news_title": "Nowości w {0}",
+        "news_ok": "Rozumiem",
+        "news_0160_a": "„Z moimi szpulami”: więcej kolorów niż głowic? Jedno kliknięcie: kolory bliskie szpuli trafiają na jej głowicę, reszta staje się mieszankami twoich szpul.",
+        "news_0160_b": "Mieszanki przeliczają się, gdy zmieniasz kolor. Poprawiona mieszanka zostaje twoja; „przelicz” przywraca automat, „Cofnij” przywraca twój plan.",
+        "news_0160_c": "Pauzy na zmianę szpuli: U1 bez multiACE i kolory zmieniane według wysokości? Druk zatrzymuje się przed każdą zmianą i mówi, co założyć.",
+        "news_0160_d": "A przy każdej nowej wersji to okno pokaże, co się zmieniło.",
         "mix_ok": "Wymieszaj",
         "mix_of": "mieszanka {0}",
         "mix_edit": "zmień",
@@ -5921,6 +6229,28 @@ TEXTS = {
         "mix_same": "Não é o mesmo material ({0}): escolha filamentos do mesmo material.",
         "mix_note": "A cor vem de camadas alternadas: ela aparece principalmente nas laterais.",
         "mix_purge": "Sua impressora só tem um bico: cada troca de filamento faz purga, e uma mistura troca a cada camada.",
+        "auto_offer": "{0} cores para {1} cabeças: crie as que faltam misturando as suas bobinas.",
+        "auto_do": "Com as minhas bobinas",
+        "auto_done": "Feito com as suas bobinas. Numa cabeça: {0}, em mistura: {1}.",
+        "auto_undo": "Desfazer",
+        "auto_redo": "recalcular",
+        "auto_tag": "auto",
+        "auto_q1": "semelhança: boa",
+        "auto_q2": "semelhança: média",
+        "auto_q3": "semelhança: distante",
+        "auto_far": "Longe da cor do modelo: junte-a a outra ou coloque uma bobina mais próxima.",
+        "bridge_hint": "Usa multiACE? O multiACE Bridge, do mesmo autor, gere as bobinas, o envio e o acompanhamento da impressão a partir do Orca.",
+        "bridge_see": "Ver multiACE Bridge",
+        "bridge_close": "Fechar",
+        "pz_opt": "Pausas para trocar de bobina",
+        "pz_hint": "Para uma U1 sem multiACE: as cores a mais vão para as suas {0} cabeças e a impressão para quando é preciso trocar uma bobina.",
+        "w_pauses": "Pausas para trocar de bobina: {0}. Cada pausa indica que bobina pôr em que cabeça.",
+        "news_title": "Novidades da {0}",
+        "news_ok": "Entendi",
+        "news_0160_a": "«Com as minhas bobinas»: mais cores do que cabeças? Um clique: as cores próximas de uma bobina vão para a sua cabeça, as outras tornam-se misturas das suas bobinas.",
+        "news_0160_b": "As misturas são refeitas quando muda uma cor. Uma mistura editada continua sua; «recalcular» volta a torná-la automática, «Desfazer» repõe o seu plano.",
+        "news_0160_c": "Pausas para trocar de bobina: uma U1 sem multiACE e cores que mudam por altura? A impressão para antes de cada troca e diz o que carregar.",
+        "news_0160_d": "E a cada nova versão, esta janela mostra-lhe o que mudou.",
         "mix_ok": "Misturar",
         "mix_of": "mistura de {0}",
         "mix_edit": "alterar",
@@ -6318,6 +6648,28 @@ TEXTS = {
         "mix_same": "Разные материалы ({0}): выбери филаменты из одного материала.",
         "mix_note": "Цвет получается из чередующихся слоёв: он виден в основном по бокам.",
         "mix_purge": "У твоего принтера одно сопло: каждая смена филамента — это продувка, а смесь меняет его на каждом слое.",
+        "auto_offer": "{0} цветов на {1} головы: недостающие получите смешиванием своих катушек.",
+        "auto_do": "С моими катушками",
+        "auto_done": "Готово с вашими катушками. На голове: {0}, смесью: {1}.",
+        "auto_undo": "Отменить",
+        "auto_redo": "пересчитать",
+        "auto_tag": "авто",
+        "auto_q1": "сходство: хорошее",
+        "auto_q2": "сходство: среднее",
+        "auto_q3": "сходство: далёкое",
+        "auto_far": "Далеко от цвета модели: объедините с другим или поставьте более близкую катушку.",
+        "bridge_hint": "Используете multiACE? multiACE Bridge от того же автора управляет катушками, отправкой и отслеживанием печати прямо из Orca.",
+        "bridge_see": "Открыть multiACE Bridge",
+        "bridge_close": "Закрыть",
+        "pz_opt": "Паузы для смены катушки",
+        "pz_hint": "Для U1 без multiACE: лишние цвета переходят на ваши {0} головы, а печать останавливается, когда нужно сменить катушку.",
+        "w_pauses": "Паузы для смены катушки: {0}. Каждая пауза говорит, какую катушку поставить на какую голову.",
+        "news_title": "Новое в {0}",
+        "news_ok": "Понятно",
+        "news_0160_a": "«С моими катушками»: цветов больше, чем голов? Один щелчок: цвета, близкие к катушке, идут на её голову, остальные становятся смесями ваших катушек.",
+        "news_0160_b": "Смеси пересчитываются при смене цвета. Изменённая вручную смесь остаётся вашей; «пересчитать» снова делает её автоматической, «Отменить» возвращает план.",
+        "news_0160_c": "Паузы для смены катушки: U1 без multiACE и цвета, меняющиеся по высоте? Печать останавливается перед каждой сменой и подсказывает, что поставить.",
+        "news_0160_d": "И с каждой новой версией это окно покажет, что изменилось.",
         "mix_ok": "Смешать",
         "mix_of": "смесь {0}",
         "mix_edit": "изменить",
@@ -6712,6 +7064,28 @@ TEXTS = {
         "mix_same": "Inte samma material ({0}): välj filament av samma material.",
         "mix_note": "Färgen kommer från växlande lager: den syns mest på sidorna.",
         "mix_purge": "Din skrivare har bara ett munstycke: varje filamentbyte rensar, och en blandning byter i varje lager.",
+        "auto_offer": "{0} färger för {1} huvuden: gör de som saknas genom att blanda dina spolar.",
+        "auto_do": "Med mina spolar",
+        "auto_done": "Klart med dina spolar. På ett huvud: {0}, blandade: {1}.",
+        "auto_undo": "Ångra",
+        "auto_redo": "räkna om",
+        "auto_tag": "auto",
+        "auto_q1": "likhet: bra",
+        "auto_q2": "likhet: medel",
+        "auto_q3": "likhet: långt ifrån",
+        "auto_far": "Långt från modellens färg: slå ihop den med en annan eller ladda en närmare spole.",
+        "bridge_hint": "Använder du multiACE? multiACE Bridge, av samma upphovsperson, sköter spolar, sändning och utskriftsuppföljning från Orca.",
+        "bridge_see": "Visa multiACE Bridge",
+        "bridge_close": "Stäng",
+        "pz_opt": "Pauser för spolbyte",
+        "pz_hint": "För en U1 utan multiACE: de extra färgerna hamnar på dina {0} huvuden och utskriften stannar när en spole behöver bytas.",
+        "w_pauses": "Pauser för spolbyte: {0}. Varje paus säger vilken spole som ska på vilket huvud.",
+        "news_title": "Nytt i {0}",
+        "news_ok": "Jag förstår",
+        "news_0160_a": "”Med mina spolar”: fler färger än huvuden? Ett klick: färger nära en spole hamnar på dess huvud, de andra blir blandningar av dina spolar.",
+        "news_0160_b": "Blandningarna räknas om när du ändrar en färg. En blandning du ändrat förblir din; ”räkna om” gör den automatisk igen, ”Ångra” återställer din plan.",
+        "news_0160_c": "Pauser för spolbyte: en U1 utan multiACE och färger som byts efter höjd? Utskriften pausar före varje byte och säger vad du ska ladda.",
+        "news_0160_d": "Och vid varje ny version visar det här fönstret vad som ändrats.",
         "mix_ok": "Blanda",
         "mix_of": "blandning av {0}",
         "mix_edit": "ändra",
@@ -7107,6 +7481,28 @@ TEXTS = {
         "mix_same": "วัสดุไม่เหมือนกัน ({0}): เลือกเส้นพลาสติกวัสดุเดียวกัน",
         "mix_note": "สีเกิดจากชั้นที่สลับกัน: เห็นได้ชัดที่ด้านข้างเป็นหลัก",
         "mix_purge": "เครื่องพิมพ์ของคุณมีหัวฉีดเดียว: การเปลี่ยนเส้นพลาสติกแต่ละครั้งต้องไล่เนื้อ และการผสมจะเปลี่ยนทุกชั้น",
+        "auto_offer": "{0} สีสำหรับ {1} หัวพิมพ์: สร้างสีที่ขาดด้วยการผสมม้วนเส้นของคุณ",
+        "auto_do": "ใช้ม้วนเส้นของฉัน",
+        "auto_done": "เสร็จแล้วด้วยม้วนเส้นของคุณ บนหัวพิมพ์: {0}, ผสม: {1}",
+        "auto_undo": "เลิกทำ",
+        "auto_redo": "คำนวณใหม่",
+        "auto_tag": "อัตโนมัติ",
+        "auto_q1": "ความใกล้เคียง: ดี",
+        "auto_q2": "ความใกล้เคียง: ปานกลาง",
+        "auto_q3": "ความใกล้เคียง: ห่าง",
+        "auto_far": "ห่างจากสีของโมเดล: รวมกับสีอื่นหรือใส่ม้วนเส้นที่ใกล้เคียงกว่า",
+        "bridge_hint": "ใช้ multiACE อยู่หรือไม่? multiACE Bridge จากผู้สร้างคนเดียวกัน จัดการม้วนเส้น การส่ง และการติดตามงานพิมพ์จาก Orca",
+        "bridge_see": "ดู multiACE Bridge",
+        "bridge_close": "ปิด",
+        "pz_opt": "หยุดพักเพื่อเปลี่ยนม้วนเส้น",
+        "pz_hint": "สำหรับ U1 ที่ไม่มี multiACE: สีที่เกินจะไปอยู่บนหัวพิมพ์ {0} หัวของคุณ และงานพิมพ์จะหยุดเมื่อต้องเปลี่ยนม้วนเส้น",
+        "w_pauses": "หยุดพักเพื่อเปลี่ยนม้วนเส้น: {0} ครั้ง แต่ละครั้งจะบอกว่าต้องใส่ม้วนไหนที่หัวพิมพ์ไหน",
+        "news_title": "มีอะไรใหม่ใน {0}",
+        "news_ok": "เข้าใจแล้ว",
+        "news_0160_a": "「ใช้ม้วนเส้นของฉัน」: สีมากกว่าหัวพิมพ์? คลิกเดียว: สีที่ใกล้ม้วนเส้นจะไปที่หัวพิมพ์นั้น ที่เหลือกลายเป็นการผสมจากม้วนเส้นของคุณ",
+        "news_0160_b": "การผสมจะคำนวณใหม่เมื่อคุณเปลี่ยนสี การผสมที่คุณแก้เองจะคงไว้ 「คำนวณใหม่」ทำให้กลับเป็นอัตโนมัติ 「เลิกทำ」คืนแผนเดิม",
+        "news_0160_c": "หยุดพักเพื่อเปลี่ยนม้วนเส้น: U1 ที่ไม่มี multiACE และสีเปลี่ยนตามความสูง? งานพิมพ์จะหยุดก่อนเปลี่ยนแต่ละครั้งและบอกว่าต้องใส่อะไร",
+        "news_0160_d": "และทุกเวอร์ชันใหม่ หน้าต่างนี้จะแสดงสิ่งที่เปลี่ยนไป",
         "mix_ok": "ผสม",
         "mix_of": "ผสมจาก {0}",
         "mix_edit": "แก้ไข",
@@ -7488,6 +7884,28 @@ TEXTS = {
         "mix_same": "Aynı malzeme değil ({0}): aynı malzemeden filamentler seç.",
         "mix_note": "Renk dönüşümlü katmanlardan gelir: en çok yanlarda görünür.",
         "mix_purge": "Yazıcının tek bir nozulu var: her filament değişimi temizleme yapar ve karışım her katmanda değiştirir.",
+        "auto_offer": "{1} kafa için {0} renk: eksik olanları makaralarını karıştırarak yap.",
+        "auto_do": "Makaralarımla",
+        "auto_done": "Makaralarınla yapıldı. Kafada: {0}, karışımda: {1}.",
+        "auto_undo": "Geri al",
+        "auto_redo": "yeniden hesapla",
+        "auto_tag": "otomatik",
+        "auto_q1": "benzerlik: iyi",
+        "auto_q2": "benzerlik: orta",
+        "auto_q3": "benzerlik: uzak",
+        "auto_far": "Model renginden uzak: başka biriyle birleştir veya daha yakın bir makara tak.",
+        "bridge_hint": "multiACE kullanıyor musun? Aynı yazarın multiACE Bridge eklentisi makaraları, gönderimi ve baskı takibini Orca'dan yönetir.",
+        "bridge_see": "multiACE Bridge'i gör",
+        "bridge_close": "Kapat",
+        "pz_opt": "Makara değişimi için duraklatmalar",
+        "pz_hint": "multiACE'siz bir U1 için: fazla renkler {0} kafana gider ve makara değiştirmek gerektiğinde baskı durur.",
+        "w_pauses": "Makara değişimi için duraklatmalar: {0}. Her duraklatma hangi kafaya hangi makaranın takılacağını söyler.",
+        "news_title": "{0} sürümündeki yenilikler",
+        "news_ok": "Anladım",
+        "news_0160_a": "“Makaralarımla”: kafadan çok renk mi var? Tek tık: bir makaraya yakın renkler onun kafasına gider, diğerleri makaralarının karışımı olur.",
+        "news_0160_b": "Bir rengi değiştirdiğinde karışımlar yeniden hesaplanır. Düzenlediğin karışım senin kalır; “yeniden hesapla” onu tekrar otomatik yapar, “Geri al” planını geri getirir.",
+        "news_0160_c": "Makara değişimi için duraklatmalar: multiACE'siz bir U1 ve yüksekliğe göre değişen renkler mi? Baskı her değişimden önce durur ve ne takılacağını söyler.",
+        "news_0160_d": "Ve her yeni sürümde bu pencere neyin değiştiğini gösterir.",
         "mix_ok": "Karıştır",
         "mix_of": "{0} karışımı",
         "mix_edit": "değiştir",
@@ -7886,6 +8304,28 @@ TEXTS = {
         "mix_same": "Різні матеріали ({0}): вибери філаменти з одного матеріалу.",
         "mix_note": "Колір виходить із шарів, що чергуються: його видно здебільшого з боків.",
         "mix_purge": "У твого принтера одне сопло: кожна зміна філаменту — це продування, а суміш міняє його на кожному шарі.",
+        "auto_offer": "{0} кольорів на {1} голови: відсутні отримайте змішуванням своїх котушок.",
+        "auto_do": "З моїми котушками",
+        "auto_done": "Готово з вашими котушками. На голові: {0}, сумішшю: {1}.",
+        "auto_undo": "Скасувати",
+        "auto_redo": "перерахувати",
+        "auto_tag": "авто",
+        "auto_q1": "схожість: добра",
+        "auto_q2": "схожість: середня",
+        "auto_q3": "схожість: далека",
+        "auto_far": "Далеко від кольору моделі: об'єднайте з іншим або поставте ближчу котушку.",
+        "bridge_hint": "Використовуєте multiACE? multiACE Bridge від того ж автора керує котушками, надсиланням і відстеженням друку просто з Orca.",
+        "bridge_see": "Відкрити multiACE Bridge",
+        "bridge_close": "Закрити",
+        "pz_opt": "Паузи для зміни котушки",
+        "pz_hint": "Для U1 без multiACE: зайві кольори переходять на ваші {0} голови, а друк зупиняється, коли треба змінити котушку.",
+        "w_pauses": "Паузи для зміни котушки: {0}. Кожна пауза підказує, яку котушку поставити на яку голову.",
+        "news_title": "Нове у {0}",
+        "news_ok": "Зрозуміло",
+        "news_0160_a": "«З моїми котушками»: кольорів більше, ніж голів? Один клік: кольори, близькі до котушки, ідуть на її голову, решта стає сумішами ваших котушок.",
+        "news_0160_b": "Суміші перераховуються, коли ви змінюєте колір. Змінена вручну суміш лишається вашою; «перерахувати» знову робить її автоматичною, «Скасувати» повертає план.",
+        "news_0160_c": "Паузи для зміни котушки: U1 без multiACE і кольори, що змінюються за висотою? Друк зупиняється перед кожною зміною й підказує, що поставити.",
+        "news_0160_d": "І з кожною новою версією це вікно покаже, що змінилося.",
         "mix_ok": "Змішати",
         "mix_of": "суміш {0}",
         "mix_edit": "змінити",
@@ -8282,6 +8722,28 @@ TEXTS = {
         "mix_same": "Không cùng vật liệu ({0}): hãy chọn các filament cùng vật liệu.",
         "mix_note": "Màu đến từ các lớp xen kẽ: chủ yếu thấy ở các mặt bên.",
         "mix_purge": "Máy in của bạn chỉ có một đầu phun: mỗi lần đổi filament đều xả bỏ, và cách trộn đổi filament ở mỗi lớp.",
+        "auto_offer": "{0} màu cho {1} đầu in: tạo các màu còn thiếu bằng cách trộn các cuộn nhựa của bạn.",
+        "auto_do": "Dùng cuộn của tôi",
+        "auto_done": "Đã xong với các cuộn của bạn. Trên đầu in: {0}, trộn: {1}.",
+        "auto_undo": "Hoàn tác",
+        "auto_redo": "tính lại",
+        "auto_tag": "tự động",
+        "auto_q1": "độ giống: tốt",
+        "auto_q2": "độ giống: trung bình",
+        "auto_q3": "độ giống: xa",
+        "auto_far": "Xa màu của mô hình: gộp với màu khác hoặc lắp cuộn gần màu hơn.",
+        "bridge_hint": "Bạn dùng multiACE? multiACE Bridge của cùng tác giả quản lý cuộn nhựa, gửi lệnh in và theo dõi bản in ngay trong Orca.",
+        "bridge_see": "Xem multiACE Bridge",
+        "bridge_close": "Đóng",
+        "pz_opt": "Tạm dừng để thay cuộn",
+        "pz_hint": "Cho U1 không có multiACE: các màu dư được đưa lên {0} đầu in của bạn, và bản in tạm dừng khi cần thay cuộn.",
+        "w_pauses": "Tạm dừng để thay cuộn: {0}. Mỗi lần dừng cho biết lắp cuộn nào vào đầu in nào.",
+        "news_title": "Có gì mới trong {0}",
+        "news_ok": "Đã hiểu",
+        "news_0160_a": "“Dùng cuộn của tôi”: nhiều màu hơn số đầu in? Một cú nhấp: màu gần một cuộn đi lên đầu in của cuộn đó, các màu khác thành hỗn hợp từ các cuộn của bạn.",
+        "news_0160_b": "Hỗn hợp được tính lại khi bạn đổi màu. Hỗn hợp bạn đã sửa vẫn giữ nguyên; “tính lại” đưa về tự động, “Hoàn tác” trả lại kế hoạch của bạn.",
+        "news_0160_c": "Tạm dừng để thay cuộn: U1 không có multiACE và màu đổi theo chiều cao? Bản in dừng trước mỗi lần thay và cho biết cần lắp gì.",
+        "news_0160_d": "Và mỗi phiên bản mới, cửa sổ này sẽ cho bạn biết những gì đã thay đổi.",
         "mix_ok": "Trộn",
         "mix_of": "trộn {0}",
         "mix_edit": "sửa",
@@ -8675,6 +9137,28 @@ TEXTS = {
         "mix_same": "材料不同（{0}）：请选择同一种材料的耗材。",
         "mix_note": "颜色来自交替的层：主要在侧面看得到。",
         "mix_purge": "你的打印机只有一个喷嘴：每次换耗材都要冲刷，而混色每层都会换。",
+        "auto_offer": "{0} 种颜色，{1} 个打印头：缺少的颜色用你的耗材混合出来。",
+        "auto_do": "用我的耗材",
+        "auto_done": "已用你的耗材完成。在打印头上：{0}，混合：{1}。",
+        "auto_undo": "撤销",
+        "auto_redo": "重新计算",
+        "auto_tag": "自动",
+        "auto_q1": "相似度：好",
+        "auto_q2": "相似度：一般",
+        "auto_q3": "相似度：差",
+        "auto_far": "与模型颜色差距较大：与其他颜色合并，或装入更接近的耗材。",
+        "bridge_hint": "在用 multiACE？同一作者的 multiACE Bridge 可在 Orca 中管理耗材、发送和跟踪打印。",
+        "bridge_see": "查看 multiACE Bridge",
+        "bridge_close": "关闭",
+        "pz_opt": "换料暂停",
+        "pz_hint": "适用于没有 multiACE 的 U1：多出的颜色分配到你的 {0} 个打印头，需要换料时打印会暂停。",
+        "w_pauses": "换料暂停：{0} 次。每次暂停会提示在哪个打印头装哪卷耗材。",
+        "news_title": "{0} 新功能",
+        "news_ok": "知道了",
+        "news_0160_a": "“用我的耗材”：颜色比打印头多？一键：接近某卷耗材的颜色放到它的打印头上，其余的用你的耗材混合出来。",
+        "news_0160_b": "更改颜色时混合会重新计算。你手动改过的混合保持不变；“重新计算”恢复自动，“撤销”恢复你的方案。",
+        "news_0160_c": "换料暂停：没有 multiACE 的 U1，且颜色按高度变化？每次换料前打印会暂停，并提示装什么。",
+        "news_0160_d": "以后每个新版本，这个窗口都会告诉你有哪些变化。",
         "mix_ok": "混色",
         "mix_of": "{0} 混色",
         "mix_edit": "修改",
@@ -9054,6 +9538,28 @@ TEXTS = {
         "mix_same": "材料不同（{0}）：請選擇同一種材料的線材。",
         "mix_note": "顏色來自交替的層：主要在側面看得到。",
         "mix_purge": "你的印表機只有一個噴嘴：每次換線材都要清洗，而混色每層都會換。",
+        "auto_offer": "{0} 種顏色，{1} 個列印頭：缺少的顏色用你的線材混合出來。",
+        "auto_do": "用我的線材",
+        "auto_done": "已用你的線材完成。在列印頭上：{0}，混合：{1}。",
+        "auto_undo": "復原",
+        "auto_redo": "重新計算",
+        "auto_tag": "自動",
+        "auto_q1": "相似度：好",
+        "auto_q2": "相似度：普通",
+        "auto_q3": "相似度：差",
+        "auto_far": "與模型顏色差距較大：與其他顏色合併，或裝入更接近的線材。",
+        "bridge_hint": "在用 multiACE？同一作者的 multiACE Bridge 可在 Orca 中管理線材、傳送與追蹤列印。",
+        "bridge_see": "查看 multiACE Bridge",
+        "bridge_close": "關閉",
+        "pz_opt": "換料暫停",
+        "pz_hint": "適用於沒有 multiACE 的 U1：多出的顏色分配到你的 {0} 個列印頭，需要換料時列印會暫停。",
+        "w_pauses": "換料暫停：{0} 次。每次暫停會提示在哪個列印頭裝哪捲線材。",
+        "news_title": "{0} 新功能",
+        "news_ok": "知道了",
+        "news_0160_a": "「用我的線材」：顏色比列印頭多？一鍵：接近某捲線材的顏色放到它的列印頭上，其餘的用你的線材混合出來。",
+        "news_0160_b": "更改顏色時混合會重新計算。你手動改過的混合保持不變；「重新計算」恢復自動，「復原」恢復你的方案。",
+        "news_0160_c": "換料暫停：沒有 multiACE 的 U1，且顏色依高度變化？每次換料前列印會暫停，並提示裝什麼。",
+        "news_0160_d": "以後每個新版本，這個視窗都會告訴你有哪些變化。",
         "mix_ok": "混色",
         "mix_of": "{0} 混色",
         "mix_edit": "修改",
@@ -10219,6 +10725,14 @@ def _int(value, default=0):
         return default
 
 
+def _float(value, default=0.0):
+    try:
+        v = float(str(value).strip())
+        return v if math.isfinite(v) else default
+    except (TypeError, ValueError):
+        return default
+
+
 # --------------------------------------------------------------------------- lecture d'un 3MF
 
 class Mesh:
@@ -10730,6 +11244,26 @@ class Source3MF:
             p.weights = {f: w for f, w in weights.items() if f >= 1}
             p.filaments = set(p.weights)
         self.object_usage = cache
+
+    def height_only_filaments(self):
+        """0.16.0 : filaments servis seulement par les changements d'outil par hauteur (aucun objet, aucune piece,
+        aucune peinture, aucune plage de couches, aucun support ne les utilise)."""
+        tc = set()
+        for v in self._tool_change_filaments().values():
+            tc |= v
+        if not tc:
+            return set()
+        ranges = self._layer_range_filaments()
+        used = set()
+        for obj in self.objects.values():
+            if not obj.instances:
+                continue
+            used |= {f for f in self.object_filaments(obj)}
+            used |= set(ranges.get(obj.rank, set()))
+        if self.keep_supports:
+            sup = author_supports(self) or {}
+            used |= {sup.get("filament", 0), sup.get("interface", 0)}
+        return tc - used
 
     def _layer_range_filaments(self):
         res = {}
@@ -16462,9 +16996,49 @@ def slot_mapping(slots):
     return {int(idx): j + 1 for j, s in enumerate(slots) for idx in s["src"]}
 
 
-def build_output(src, template, group, slots, report, keep_supports=False, keep_author=None):
+def fold_for_pauses(src, template, slots):
+    """0.16.0, option « pauses » : changeur d'outils sans multiACE, plus de filaments que de tetes, et chaque filament
+    au-dela des tetes ne sert qu'aux changements de couleur par hauteur. Ces filaments vont sur une tete (le 1er
+    apres les tetes sur la tete 1, puis 2...) et une pause est ajoutee avant chaque changement de bobine.
+    Retourne (slots, infos) ; infos None si le fichier ne s'y prete pas (rien ne change)."""
+    if template.kind != "tools":
+        return slots, None
+    heads = template.nozzle_count
+    if heads < 1 or len(slots) <= heads or any(s.get("mix") for s in slots):
+        return slots, None
+    if uses_multiace(template.config, template.slot_count, heads):
+        return slots, None
+    ho = src.height_only_filaments()
+    tall = [bool(s["src"]) and not s.get("extra") and set(s["src"]) <= ho for s in slots]
+    if sum(1 for x in tall if not x) > heads:
+        return slots, None
+    # les filaments qui servent aux objets restent sur une tete : un filament « par hauteur » leur laisse sa place
+    slots = list(slots)
+    for j in range(heads, len(slots)):
+        if not tall[j]:
+            k = max(i for i in range(heads) if tall[i])
+            slots[k], slots[j] = slots[j], slots[k]
+            tall[k], tall[j] = tall[j], tall[k]
+    extra = slots[heads:]
+    kinfo = {}
+    for j, s in enumerate(slots):
+        col = s.get("color") if isinstance(s.get("color"), str) else None
+        col = (col or src.filament(s["src"][0])["color"] if s["src"] else col) or ""
+        kinfo[j + 1] = (j + 1 if j < heads else (j - heads) % heads + 1, str(col)[:7])
+    new = [dict(s, src=list(s["src"])) for s in slots[:heads]]
+    for j, s in enumerate(extra):
+        new[j % heads]["src"] += s["src"]
+    return new, {"pre": slot_mapping(slots), "kinfo": kinfo, "heads": heads,
+                 "layer": _float(_cfg_str(template.config, "layer_height"), 0.2) or 0.2}
+
+
+def build_output(src, template, group, slots, report, keep_supports=False, keep_author=None, pauses=False):
     """Construit le 3MF converti pour un groupe de plaques. slots : filaments du projet converti
-    (voir plan_file) ; keep_supports : reglages de supports de l'auteur. Retourne les octets du fichier."""
+    (voir plan_file) ; keep_supports : reglages de supports de l'auteur ; pauses : option des pauses pour
+    changer de bobine (fold_for_pauses). Retourne les octets du fichier."""
+    pz = None
+    if pauses:
+        slots, pz = fold_for_pauses(src, template, slots)
     plates = [src.plates[i] for i in group]
     dest_cols = compute_column_count(len(plates))
     mapping = slot_mapping(slots)
@@ -16605,7 +17179,9 @@ def build_output(src, template, group, slots, report, keep_supports=False, keep_
             out_files[name] = _rewrite_object_lines(src.raw(name), rank_new)
     if CUSTOM_GCODE in src.nameset:
         plate_new = {p.id: j + 1 for j, p in enumerate(plates)}
-        out_files[CUSTOM_GCODE] = _rewrite_custom_gcode(src.raw(CUSTOM_GCODE), plate_new, mapping)
+        out_files[CUSTOM_GCODE] = _rewrite_custom_gcode(src.raw(CUSTOM_GCODE), plate_new, mapping, pz)
+        if pz and pz.get("count"):
+            report["warnings"].append(tr("w_pauses", pz["count"]))
     return _pack(src, out_files)
 
 
@@ -16708,11 +17284,47 @@ def _rewrite_object_lines(data, rank_new):
     return ("\n".join(out) + ("\n" if out else "")).encode("utf-8")
 
 
-def _rewrite_custom_gcode(data, plate_new, mapping):
+def _swap_pauses(pe, pz):
+    """Pauses pour changer de bobine sur une plaque (0.16.0) : suit la bobine de chaque tete dans l'ordre des
+    changements d'outil ; quand un filament demande une tete qui porte une autre bobine, une pause (type 1) est
+    ajoutee une couche avant, avec ce qu'il faut charger. Les numeros d'outil sont ceux d'avant le pliage."""
+    loaded = {h: h for h in range(1, pz["heads"] + 1)}
+    lh = pz["layer"]
+    layers = [x for x in pe.findall("layer")]
+    prev_z, todo = None, []
+    for layer in layers:
+        z = _float(layer.get("top_z"), 0.0)
+        if layer.get("type") == "2":
+            k = pz["pre"].get(_int(layer.get("extruder"), 0))
+            if k in pz["kinfo"]:
+                head, col = pz["kinfo"][k]
+                if loaded.get(head) != k:
+                    loaded[head] = k
+                    pz_z = max(lh, z - lh)
+                    if prev_z is not None and pz_z <= prev_z < z:
+                        pz_z = prev_z + (z - prev_z) / 2
+                    if todo and todo[-1][0] is layer:
+                        todo[-1][2].append((head, col))
+                    else:
+                        todo.append((layer, round(pz_z, 4), [(head, col)]))
+        prev_z = z
+    kids = list(pe)
+    for layer, z, what in reversed(todo):
+        msg = ", ".join("T%d : %s %s" % (h, color_name(c) if c else "?", c) for h, c in what)
+        el = ET.Element("layer", top_z=("%g" % z), type="1", extruder="1", color="", extra=msg, gcode="M601")
+        pe.insert(kids.index(layer), el)
+        pz.setdefault("new", set()).add(id(el))
+        kids = list(pe)
+    return len(todo)
+
+
+def _rewrite_custom_gcode(data, plate_new, mapping, pz=None):
     try:
         root = _xml_root(data)
     except ET.ParseError:
         return None
+    if pz:
+        pz["count"] = 0
     for pe in list(root.findall("plate")):
         info = pe.find("plate_info")
         pid = _int(info.get("id"), 1) if info is not None else 1
@@ -16721,9 +17333,11 @@ def _rewrite_custom_gcode(data, plate_new, mapping):
             continue
         if info is not None:
             info.set("id", str(plate_new[pid]))
+        if pz:
+            pz["count"] += _swap_pauses(pe, pz)
         for layer in pe.findall("layer"):
             ext = _int(layer.get("extruder"), 0)
-            if ext >= 1:
+            if ext >= 1 and not (pz and id(layer) in pz.get("new", ())):
                 layer.set("extruder", str(mapping.get(ext, 1)))
     return _xml_bytes(root)
 
@@ -17336,6 +17950,8 @@ def analyze(src, template, one_per_plate=False, with_thumbs=True, choices=None, 
         "warnings": warnings,
         "supports": supports_info(src, src.keep_supports),
         "author": author_info(src, template),
+        "height_only": sorted(src.height_only_filaments()),
+        "multiace": bool(uses_multiace(template.config, template.slot_count, template.nozzle_count)),
     }
 
 
@@ -17407,6 +18023,7 @@ def convert(src, template, files, progress=None):
     sup = [bool(f.get("supports")) for f in files or [] if isinstance(f, dict) and "supports" in f]
     if sup:                     # sinon : le choix de la derniere analyse
         src.set_supports(any(sup))
+    pauses = any(isinstance(f, dict) and f.get("pauses") for f in files or [])
     files = check_plan(src, template, files)
     results = []
     multiple = len(files) > 1
@@ -17428,7 +18045,7 @@ def convert(src, template, files, progress=None):
                     told.add(want)
                     report["warnings"].append(tr("w_material", j + 1, color_name(fl["color"]), want, name or "?", have))
         data = build_output(src, template, f["plates"], f["slots"], report, keep_supports=src.keep_supports,
-                            keep_author=src.keep_author)
+                            keep_author=src.keep_author, pauses=pauses)
         results.append({"name": output_name(src, plates, multiple, out_tag(template)), "data": data,
                         "plates": [p.id for p in plates], "map": slot_mapping(f["slots"]),
                         "filaments": len(f["slots"]),
@@ -18307,7 +18924,7 @@ button.mixsw:hover{box-shadow:inset 0 0 0 1px rgba(255,255,255,.22),0 0 0 3px va
 .warn{display:flex;gap:7px;align-items:center;color:#F3C98A;font-size:12px;margin-top:3px}
 a.reset,a.split{color:var(--teal);cursor:pointer;text-decoration:underline}
 .tr .cn .mg .dot{width:10px;height:10px;vertical-align:-1px;margin:0 4px 0 1px}
-.notes button.mrg{height:26px;padding:0 10px;margin-left:4px;font-size:12.5px;vertical-align:baseline}
+.notes button.mrg,.notes button.amx,.notes button.amu,.notes button.brg,.notes button.brx{height:26px;padding:0 10px;margin-left:4px;font-size:12.5px;vertical-align:baseline}
 .prof .mgb{flex:none;width:34px;padding:0;color:var(--muted)}.prof .mgb svg{width:15px;height:15px;flex:none}.prof .mgb span{display:none}
 @media (min-width:1500px){.prof .mgb{width:auto;padding:0 11px}.prof .mgb span{display:inline}}   /* le mot « Fusionner » quand la place le permet */
 .prof .mgb:hover,.prof .mgb.on{color:var(--teal);border-color:var(--teal)}
@@ -18483,6 +19100,7 @@ footer{min-height:52px;padding:8px 16px 8px 22px;font-size:12.5px;border-top-col
 .evom{margin:0;font-size:12px;color:var(--muted)}.evom:empty{display:none}.evom.ok{color:#7FE0D6}.evom.err{color:var(--amber)}
 .evom code{display:block;margin-top:6px;padding:6px 8px;background:var(--tray);border:1px solid var(--edge2);border-radius:5px;font:11px ui-monospace,Consolas,monospace;word-break:break-all;user-select:all;color:var(--fg)}
 .evof{display:flex;justify-content:flex-end;gap:8px}
+.newsl{margin:4px 0 14px;padding-left:20px;line-height:1.5}.newsl li{margin:6px 0}
 /* evolution : fin */
 /* dessin 0.69 (comme la maquette « une seule interface » de multiACE Bridge 0.69) : debut */
 :root{--edge2:#35383D}
@@ -18952,6 +19570,19 @@ function evoOpen(){var w=document.getElementById("evo");window.evoBack=document.
  evoTx(w);evoMsg("","");w.hidden=false;document.getElementById("evoT").focus()}
 function evoDone(m){var w=document.getElementById("evo");if(!w||w.hidden)return;var g=document.getElementById("evoGo");if(g)g.disabled=false;
  if(m.ok)evoMsg("ok",esc(t("evo_opened")));else evoMsg("err",esc(t("evo_fail"))+"<code>"+esc(m.url||"")+"</code>")}
+/* ---- nouveautes (0.16.0) : au premier lancement d'une nouvelle version, la liste de ses nouveautes (m.news : cles des
+   textes, envoyees par le plugin dans « state » / « hello »), une seule fois ; « J'ai compris » -> news_seen ---- */
+function newsOpen(m){if(!m||!m.news||!m.news.length||window.newsShown==m.version)return;window.newsShown=m.version;
+ var w=document.getElementById("news");if(w)w.remove();w=document.createElement("div");w.id="news";w.className="evo";
+ w.setAttribute("role","dialog");w.setAttribute("aria-modal","true");
+ w.innerHTML='<div class="evod"><div class="evoh"><b>'+esc(t("news_title",m.version))+'</b><button class="evox" type="button" aria-label="'+esc(t("news_ok"))+'">✕</button></div>'
+  +'<ul class="newsl">'+m.news.map(function(k){return'<li>'+esc(t(k))+'</li>'}).join("")+'</ul>'
+  +'<div class="evof"><button type="button" class="go" id="newsOk">'+esc(t("news_ok"))+'</button></div></div>';
+ document.body.appendChild(w);
+ function shut(){if(!w.parentNode)return;w.remove();send({command:"news_seen"})}
+ w.querySelector(".evox").onclick=shut;w.querySelector("#newsOk").onclick=shut;w.addEventListener("mousedown",function(e){if(e.target===w)shut()});
+ w.addEventListener("keydown",function(e){if(e.key=="Escape"){e.preventDefault();e.stopPropagation();shut()}});
+ setTimeout(function(){var b=document.getElementById("newsOk");if(b)b.focus()},0)}
 /* ---- evolution : fin ---- */
 /* ---- numero du filament (0.15.0, issue #2) : debut ---- */
 function numSwap(a,f,sl,k){var ph=f.slots.filter(function(s){return!s.mix}),i=ph.indexOf(sl);if(i<0||!(k>=1)||k==i+1)return false;
@@ -19060,14 +19691,14 @@ function mixOut(f,si,home,base){var x=f.slots[si];if(!x||!x.mix)return;f.slots.s
  else f.slots.splice(Math.min(h,f.slots.filter(function(z){return!z.extra&&!z.mix}).length),0,x)}
 /* plan : numeros des filaments melanges parmi les vrais filaments (1 = le premier), parts, degrade */
 function mixPlanOf(f,s){var rows=mixRowsOf(f,s);if(!rows)return null;var ph=mixPhys(f),m=s.mix,g=!!m.g&&rows.length==2;
- return{of:rows.map(function(r){return ph.indexOf(r)+1}),ratios:m.r.slice(0,rows.length),gradient:g,dir:m.d?1:0,curve:g?String(m.cv||""):"",per_part:g&&!!m.pp}}
+ return{of:rows.map(function(r){return ph.indexOf(r)+1}),ratios:m.r.slice(0,rows.length),gradient:g,dir:m.d?1:0,curve:g?String(m.cv||""):"",per_part:g&&!!m.pp,auto:m.auto?1:0}}
 /* plan recu -> lignes : pm[i] = melange de la ligne i du plan (ou null). false si le plan ne va pas. */
 function mixLink(rows,pm){var ph=[],ok=true,seen=false;
  rows.forEach(function(r,i){if(pm[i])seen=true;else{if(seen)ok=false;ph.push(r)}});
  rows.forEach(function(r,i){var m=pm[i];if(!m)return;var of=m.of||[],c=[];if(of.length<2||of.length>3||!(r.src&&r.src.length)&&!r.extra)ok=false;
   of.forEach(function(k){var x=ph[(k|0)-1];if(!x||c.indexOf(mixId(x))>=0)ok=false;else c.push(mixId(x))});
   var rr=(m.ratios||[]).map(function(v){return Math.round(+v)||0});if(rr.length!=c.length||rr.some(function(v){return v<=0}))rr=mixEven(c.length);
-  var g=!!m.gradient&&c.length==2;r.mix={c:c,r:rr,g:g,d:m.dir?1:0,pp:g&&!!m.per_part,cv:g?String(m.curve||""):""}});
+  var g=!!m.gradient&&c.length==2;r.mix={c:c,r:rr,g:g,d:m.dir?1:0,pp:g&&!!m.per_part,cv:g?String(m.curve||""):"",auto:m.auto?1:0}});
  return ok}
 function mixEven(n){return n==3?[33,33,34]:[50,50]}
 /* nouvelle analyse du meme 3MF : chaque melange refait s'il retrouve sa couleur et ses filaments
@@ -19080,7 +19711,7 @@ function mixCarry(of,f,put){var todo=[],sameEx=of&&of.slots.filter(function(z){r
   if(!sameEx&&ds.some(function(d){return d.e!=null}))return;
   var tg=os.extra?mixFind(f,mixDesc(of,os)):mixFind(f,{m:os.src[0]}),nr=rows.map(function(x){return mixFind(f,mixDesc(of,x))});
   if(!tg||nr.some(function(x,i){return!x||x===tg||nr.indexOf(x)!=i}))return;
-  todo.push([tg,{c:nr.map(mixId),r:os.mix.r.slice(),g:!!os.mix.g,d:os.mix.d?1:0,pp:!!os.mix.pp,cv:os.mix.cv||""}])});
+  todo.push([tg,{c:nr.map(mixId),r:os.mix.r.slice(),g:!!os.mix.g,d:os.mix.d?1:0,pp:!!os.mix.pp,cv:os.mix.cv||"",auto:os.mix.auto?1:0}])});
  todo.forEach(function(x){if(x[0].mix||todo.some(function(y){return y[1].c.indexOf(mixId(x[0]))>=0}))return;var i=f.slots.indexOf(x[0]);if(i>=0)put(i,x[1])})}
 /* ---- fenetre « Melange » : les memes reglages que celle d'Orca (2 ou 3 filaments de la meme matiere, parts d'au
    moins 10 %, degrade avec sens, courbe et option par piece, melanges conseilles), plus la couleur du modele
@@ -19210,6 +19841,50 @@ window.addEventListener("keydown",function(e){if(!mixW)return;
  if(e.key=="Tab"){var f=mixW.el.querySelectorAll("button:not([disabled]),select,input"),a=f[0],z=f[f.length-1];
   if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}
   else if(!mixW.el.contains(document.activeElement)){e.preventDefault();a.focus()}}},true);
+/* ---- melange automatique (0.16.0) ----
+   « Avec mes bobines » (autoAll) : chaque tete (place de l'imprimante) reprend la bobine de tes reglages ; une couleur du
+   modele qui ressemble assez a une bobine va sur sa tete (deux couleurs sur la meme bobine sont fusionnees), les autres
+   deviennent des melanges de tes bobines (le plus proche : 2 ou 3 filaments de la meme matiere, comme la fenetre).
+   Un melange fait ainsi porte mix.auto : il est recalcule a chaque changement de couleur (autoRefresh, avant chaque dessin) ;
+   « modifier » puis « Melanger » le rend manuel, « recalculer » le remet en automatique. cx : ce qui differe entre l'onglet
+   et le panneau {pos, model(s), mat(s), tgt(s) : couleur visee, pad(i) : case libre de la tete i}. */
+var MIXQ=[10,25];
+function mixQ(d){return d<=MIXQ[0]?1:d<=MIXQ[1]?2:3}
+function mixBest(list,tg){var o={list:list,target:tg},b=null;[2,3].forEach(function(n){if(n==3&&list.length<3)return;var r=mixRecos(o,n)[0];if(r&&(!b||r.d<b.d-0.5))b=r});return b}
+function autoList(a,f,cx,skip){var l=[];f.slots.forEach(function(s){if(s.mix||s===skip)return;l.push({k:mixId(s),color:String(slotCol(a,s)).slice(0,7),type:cx.mat(s)})});return l}
+function bobOf(a,i){var p=a.profiles[padBase(a,i)]||{};return{color:String(p.fill||"#808080").slice(0,7),type:p.base&&p.base!="?"?p.base:"?"}}
+/* proposer « Avec mes bobines » : plus de couleurs du modele que de tetes, au moins deux tetes, pas « Tout en une couleur » */
+function autoCan(a,f,cx){return!a.one_color&&cx.pos>=2&&f.slots.filter(function(s){return cx.model(s)&&!s.mix}).length>cx.pos}
+function autoAll(a,f,cx){var pos=cx.pos,maxF=a.max_filaments||16,bob=[],heads=[],tomix=[],i;
+ for(i=0;i<pos;i++){bob.push(bobOf(a,i));heads.push(cx.pad(i))}
+ var models=f.slots.filter(function(s){return cx.model(s)}),extras=f.slots.filter(function(s){return s.extra&&!s.mix}),exmix=f.slots.filter(function(s){return s.extra&&s.mix});
+ models.forEach(function(s){delete s.mix;delete s.mixCol;delete s.mixBg});
+ var hl=bob.map(function(b,i){return{k:i,color:b.color,type:b.type}});
+ function onHead(s,j){var h=heads[j];if(h.pad){s.base=padBase(a,j);if(c7(s.pick||cx.tgt(s))!=bob[j].color)s.pick=bob[j].color;heads[j]=s}else h.src=h.src.concat(s.src)}
+ function nearest(tg){var j=0,dj=1e9;bob.forEach(function(b,k){var d=mixDist(b.color,tg);if(d<dj){dj=d;j=k}});return[j,dj]}
+ models.forEach(function(s){var tg=cx.tgt(s),nj=nearest(tg),b=mixBest(hl,tg);
+  if(!b||nj[1]<=MIXQ[1]||nj[1]<=b.d+2)onHead(s,nj[0]);else tomix.push([s,b])});
+ var room=maxF-pos-extras.length-exmix.length;
+ tomix.forEach(function(x,k){if(k>=room){onHead(x[0],nearest(cx.tgt(x[0]))[0]);x[1]=null}});
+ tomix=tomix.filter(function(x){return x[1]});
+ tomix.forEach(function(x){x[0].mix={c:x[1].c.map(function(k){return mixId(heads[k])}),r:x[1].r.slice(),g:false,d:0,pp:false,cv:"",auto:1}});
+ f.slots=heads.concat(extras,tomix.map(function(x){return x[0]}),exmix);
+ f.slots.forEach(function(s,k){s.n=k+1});return{head:models.length-tomix.length,mix:tomix.length}}
+/* melanges automatiques recalcules avec les couleurs du moment (tes bobines, la couleur visee) */
+function autoRefresh(a,f,cx){f.slots.forEach(function(s){if(!s.mix||!s.mix.auto)return;var b=mixBest(autoList(a,f,cx,s),cx.tgt(s));
+ if(b&&(b.c.join()!=s.mix.c.join()||b.r.join()!=s.mix.r.join())){s.mix.c=b.c.slice();s.mix.r=b.r.slice()}})}
+function autoRedo(a,f,cx,s){if(!s||!s.mix)return;s.mix.auto=1;s.mix.g=false;s.mix.pp=false;s.mix.cv="";autoRefresh(a,f,cx)}
+/* option « pauses pour changer de bobine » (0.16.0) : seulement pour un changeur d'outils sans multiACE, un fichier sans
+   melange, avec plus de filaments que de tetes, et ceux au-dela des tetes servis seulement par des changements de couleur
+   par hauteur (a.height_only). Sinon l'option n'apparait pas. */
+function pzOk(a,f,model){var pr=a.printer||{},h=pr.heads||a.heads||4;if((pr.kind||"tools")!="tools"||a.multiace||a.one_color||!(a.height_only||[]).length)return false;
+ if(f.slots.some(function(s){return s.mix}))return false;var ph=f.slots;if(ph.length<=h)return false;
+ return ph.filter(function(s){return!(model(s)&&s.src.every(function(i){return a.height_only.indexOf(i)>=0}))}).length<=h}
+function pzPut(o,on){if(on)o.pauses=true;return o}
+/* ressemblance d'un melange avec la couleur visee : texte court pour sa ligne */
+function autoFar(a,f,cx){return f.slots.some(function(s){return s.mix&&!s.mixBad&&mixQ(mixDist(String(s.mixCol||"#808080").slice(0,7),cx.tgt(s)))==3})}
+function autoQual(s,tg){if(!s.mix||s.mixBad)return"";var q=mixQ(mixDist(String(s.mixCol||"#808080").slice(0,7),tg));
+ return(s.mix.auto?t("auto_tag")+" · ":"")+t(q==1?"auto_q1":q==2?"auto_q2":"auto_q3")}
 /* ---- melange : fin ---- */
 function view(v){document.body.setAttribute("data-v",v);if(v!="an")pvClose();renderHead()}
 function V(){return document.body.getAttribute("data-v")}
@@ -19427,6 +20102,10 @@ function renderAnalysis(a,fresh){S.an=a;S.token=a.token;if(a.one_per_plate!=null
  capNotes(a,maxf,a.plates.length>1&&!S.onePer).forEach(function(n){nn+='<div><i class="mk'+(n[0]?" "+n[0]:"")+'"></i><span>'+esc(n[1])+'</span></div>'});
  twins(a).slice(0,3).forEach(function(w){var f=a.files[w[0]];
   nn+='<div><i class="mk teal"></i><span>'+esc((a.files.length>1?t("file_n",w[0]+1):"")+t("merge_offer",f.slots[w[1]].n,f.slots[w[2]].n))+' <button class="mrg" data-mf="'+w[0]+'" data-mi="'+w[1]+'" data-mj="'+w[2]+'">'+esc(t("merge_do"))+'</button></span></div>'});
+ var cxa=cxT(a);a.files.forEach(function(f,fi){var pf=a.files.length>1?t("file_n",fi+1):"";
+  if(f._au){nn+='<div><i class="mk teal"></i><span>'+esc(pf+t("auto_done",f._au.head,f._au.mix))+' <button class="amu" data-af="'+fi+'">'+esc(t("auto_undo"))+'</button></span></div>';
+   if(autoFar(a,f,cxa))nn+='<div><i class="mk"></i><span>'+esc(pf+t("auto_far"))+'</span></div>'}
+  else if(autoCan(a,f,cxa))nn+='<div><i class="mk teal"></i><span>'+esc(pf+t("auto_offer",f.slots.filter(function(s){return isModel(s)&&!s.mix}).length,cxa.pos))+' <button class="amx" data-af="'+fi+'">'+esc(t("auto_do"))+'</button></span></div>'});
  a.warnings.forEach(function(w){nn+='<div><i class="mk"></i><span>'+esc(w)+'</span></div>'});
  if(a.not_ready)nn+='<div><i class="mk coral"></i><span>'+esc(a.not_ready)+'</span></div>';
  if(!nn)nn='<div><i class="mk grey"></i><span>'+esc(t("all_good"))+'</span></div>';
@@ -19435,19 +20114,24 @@ function renderAnalysis(a,fresh){S.an=a;S.token=a.token;if(a.one_per_plate!=null
  $("opWrap").innerHTML=(a.plates.length>1?'<label class="check"><input type="checkbox" id="onePer"'+(S.onePer?" checked":"")+'><span>'+esc(t("one_per_plate"))+'<small>'+esc(t("one_per_hint",a.plates.length))+'</small></span></label>':'')
   +(oneColOk(a)?'<label class="check"><input type="checkbox" id="oneCol"'+(a.one_color?" checked":"")+'><span>'+esc(t("one_color"))+'<small>'+esc(t("one_color_hint"))+'</small></span></label>':'')
   +(sup?'<label class="check"><input type="checkbox" id="keepSup"'+(sup.keep?" checked":"")+'><span>'+esc(t("sup_keep"))+'<small>'+esc(cap1(sup.desc.join(", "))+stop()+t("sup_hint"))+'</small></span></label>':'')
-  +authHtml(a,"check");
+  +authHtml(a,"check")
+  +(a.files.some(function(f){return pzOk(a,f,isModel)})?'<label class="check"><input type="checkbox" id="pzOpt"'+(a.pz?" checked":"")+'><span>'+esc(t("pz_opt"))+'<small>'+esc(t("pz_hint",(a.printer||{}).heads||a.heads||4))+'</small></span></label>':'');
  $("dest").innerHTML=esc(a.files.length>1?t("created_n",a.dest_hint):t("created_1",a.dest_hint));
  var cv=$("convert");cv.textContent=a.files.length>1?t("convert_n",a.files.length):t("convert");cv.disabled=!!a.not_ready;
  memMerges(a);if(V()=="an")renderHead();if(fresh)top();
  var op=$("onePer");if(op)op.onchange=function(){S.onePer=op.checked;send({command:"replan",token:S.token,template:S.choice,one_per_plate:S.onePer})};
  /* supports de l'auteur : nouvelle analyse, tes choix restent (le plugin les reporte, « kept ») */
  var oc=$("oneCol");if(oc)oc.onchange=function(){oc.disabled=true;send({command:"replan",token:S.token,template:S.choice,one_per_plate:S.onePer,one_color:oc.checked})};
+ var pzo=$("pzOpt");if(pzo)pzo.onchange=function(){a.pz=pzo.checked;planSync(a)};
  var ks=$("keepSup");if(ks)ks.onchange=function(){ks.disabled=true;send({command:"replan",token:S.token,template:S.choice,one_per_plate:S.onePer,supports:ks.checked})};
  /* reglages de l'auteur (0.12.0) : nouvelle analyse, tes choix restent, choix retenu */
  each("#opWrap input.keepAuth",function(c){c.onchange=function(){var g=authPicked($("opWrap"));each("#opWrap input.keepAuth",function(x){x.disabled=true});
   send({command:"replan",token:S.token,template:S.choice,one_per_plate:S.onePer,author:g})}});
  each("select[data-f]",function(sel){sel.onchange=function(){var f=a.files[+sel.getAttribute("data-f")],si=+sel.getAttribute("data-s"),v=String(sel.value);
   if(v.charAt(0)=="m")mergeRows(a,f,si,+v.slice(1));else f.slots[si].base=+v;renderAnalysis(a)}});
+ each("button.amx",function(b){b.onclick=function(){var f=a.files[+b.getAttribute("data-af")];if(!f)return;var keep=JSON.stringify(f.slots);f._au=autoAll(a,f,cxT(a));f._au.keep=keep;renderAnalysis(a)}});
+ each("button.amu",function(b){b.onclick=function(){var f=a.files[+b.getAttribute("data-af")];if(!f||!f._au)return;f.slots=JSON.parse(f._au.keep);delete f._au;renderAnalysis(a)}});
+ each("a.mxr",function(x){x.onclick=function(){var f=a.files[+x.getAttribute("data-xf")];if(f)autoRedo(a,f,cxT(a),f.slots[+x.getAttribute("data-xs")]);renderAnalysis(a)}});
  each("button.mrg",function(b){b.onclick=function(){mergeRows(a,a.files[+b.getAttribute("data-mf")],+b.getAttribute("data-mj"),+b.getAttribute("data-mi"));renderAnalysis(a)}});
  each("a.split",function(x){x.onclick=function(){splitRow(a,a.files[+x.getAttribute("data-mf")],+x.getAttribute("data-ms"),+x.getAttribute("data-mk"));renderAnalysis(a)}});
  /* bouton « Fusionner » : ouvre le choix sous la ligne ; une couleur choisie prend celle-ci sur son filament */
@@ -19472,7 +20156,10 @@ function slotFull(a,sl){if(sl.mix)return slotCol(a,sl);if(sl.pick)return sl.pick
 /* ---- melange (0.10.0) dans l'onglet : bouton « Melange » d'une couleur du modele, ligne faite en melange ---- */
 var MIX_ICON='<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="6" cy="8" r="4.3" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="10" cy="8" r="4.3" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>';
 /* couleur, fond et profil de chaque ligne en melange (ceux de son premier filament, comme Orca) */
-function mixRefresh(a){a.files.forEach(function(f){f.slots.forEach(function(sl){if(!sl.mix)return;var rows=mixRowsOf(f,sl);sl.mixBad=!rows;
+/* melange automatique (0.16.0) : ce qui est propre a l'onglet */
+function cxT(a){var pr=a.printer||{};return{pos:pr.positions||pr.heads||4,model:isModel,mat:function(s){return matOf(a,s)},
+ tgt:function(s){return String(c7(s.pick)||(s.extra?(a.profiles[s.base]||{}).fill:s.color)||"#808080").slice(0,7)},pad:function(i){return{n:i+1,src:[],base:padBase(a,i),pad:true}}}}
+function mixRefresh(a){var cx=cxT(a);a.files.forEach(function(f){autoRefresh(a,f,cx);f.slots.forEach(function(sl){if(!sl.mix)return;var rows=mixRowsOf(f,sl);sl.mixBad=!rows;
  if(!rows){sl.mixCol=sl.mixBg="#808080";return}sl.base=rows[0].base;var cols=rows.map(function(r){return String(slotCol(a,r)).slice(0,7)});
  sl.mixCol=mixHex(cols,sl.mix.r);sl.mixBg=mixBg(sl.mix,cols)})})}
 /* une couleur du modele peut etre faite en melange s'il reste au moins deux vrais filaments, et de la place */
@@ -19492,7 +20179,8 @@ function mixRowHtml(a,f,fi,sl,si){var p=a.profiles[sl.base]||{},rows=mixRowsOf(f
  return '<div class="tr mxrow'+(sl.extra?' ex':'')+'"><span class="num">'+sl.n+'</span><div class="cn"><button class="mixsw" '+at+' style="background:'+esc(sl.mixBg||"#808080")+'" title="'+esc(t("mix_edit"))+'" aria-label="'+esc(t("mix_title",mixNameOf(a,f,sl))+" : "+t("mix_edit"))+'"></button>'
   +'<div class="tx"><div><b>'+esc(nm)+'</b> <span class="sub">'+esc(mixSum(f,sl))+'</span></div>'
   +ps.slice(1).map(function(x){return '<div class="sub mg">+ '+dot(x.color)+esc(x.name)+'</div>'}).join("")
-  +'<div class="sub"><a class="mxe" '+at+'>'+esc(t("mix_edit"))+'</a> · <a class="mxu" '+at+'>'+esc(t("mix_undo"))+'</a></div></div></div>'
+  +(rows?'<div class="sub">'+esc(autoQual(sl,cxT(a).tgt(sl)))+'</div>':'')
+  +'<div class="sub"><a class="mxe" '+at+'>'+esc(t("mix_edit"))+'</a> · <a class="mxu" '+at+'>'+esc(t("mix_undo"))+'</a>'+(rows&&!sl.mix.auto?' · <a class="mxr" '+at+'>'+esc(t("auto_redo"))+'</a>':'')+'</div></div></div>'
   +'<span class="pl">'+esc(sl.extra?"—":platesOf(ps,sl).join(", "))+'</span><div><div class="prof mxp"><span class="sub">'+esc(rows?t("mix_prof",rows[0].n)+" · "+(p.name||p.type||"?"):"—")+'</span>'
   +(sl.extra?'<button class="rmc" data-rf="'+fi+'" data-rs="'+si+'" title="'+esc(t("remove_color"))+'" aria-label="'+esc(t("remove_color"))+'">×</button>':'')+'</div>'+warn+'</div></div>'}
 /* fenetre de melange pour la ligne si (nouveau melange, ou celui de la ligne) */
@@ -19551,8 +20239,8 @@ function oneColOk(a){return!!(a.one_color||(a.printer&&a.printer.kind=="single"&
    garde celle qu'elle montre (sa premiere couleur), pas celle de la bobine */
 function sendCol(a,sl,f){if(sl.pick)return sl.pick;if(f&&parts(f,sl).length>1)return sl.known===false?null:String(sl.color||"#808080").slice(0,7);if(!(sl.pad||sl.extra||sl.merged))return null;var p=a.profiles[sl.base]||{};return p.group!="slot"&&p.color?String(p.color).slice(0,7):null}
 /* plan envoye au plugin : a la conversion, et a chaque changement (le panneau de Preparer montre et convertit le meme) */
-function planOf(a){mixRefresh(a);return a.files.map(function(f){return{plates:f.plates,slots:f.slots.map(function(sl){var mx=sl.mix&&mixPlanOf(f,sl);
- return mx?{src:sl.src,base:sl.base,color:null,extra:!!sl.extra,mix:mx}:{src:sl.src,base:sl.base,color:sl.mix?null:sendCol(a,sl,f),extra:!!sl.extra}})}})}
+function planOf(a){mixRefresh(a);return a.files.map(function(f){return pzPut({plates:f.plates,slots:f.slots.map(function(sl){var mx=sl.mix&&mixPlanOf(f,sl);
+ return mx?{src:sl.src,base:sl.base,color:null,extra:!!sl.extra,mix:mx}:{src:sl.src,base:sl.base,color:sl.mix?null:sendCol(a,sl,f),extra:!!sl.extra}})},a.pz&&pzOk(a,f,isModel))})}
 var lastPlan="";
 /* plan venu du panneau de Preparer : profils, couleurs choisies, couleurs en plus, fusions. false s'il ne va pas avec cette analyse. */
 function applyPlan(a,files){if(!files||files.length!=a.files.length)return false;
@@ -19611,7 +20299,8 @@ function renderResult(r){S.res=r;var c=S.copied,h='<div class="gest">';
  h+='</div><div class="g'+(c?' on':'')+'"><div class="hd"><span class="num'+(c?' teal':' gr')+'">2</span><b>'+esc(t("step_open"))+'</b><span class="k"><kbd>Ctrl</kbd>+<kbd>O</kbd></span></div></div>';
  h+='<div class="g"><div class="hd"><span class="num gr">3</span><b>'+esc(t("step_paste"))+'</b><span class="k"><kbd>Ctrl</kbd>+<kbd>V</kbd> <kbd>'+esc(t("key_enter"))+'</kbd></span></div></div></div>';
  h+='<div class="notes" style="margin-top:16px">'+r.files.map(function(f){return '<div><i class="mk grey"></i><span><b>'+esc(f.name)+'</b> : '+esc(colors(f.colors))+', '+esc(t("n_filaments",f.filaments))+', '+esc(plateLbl(f.plates.length))+' '+esc(f.plates.join(", "))+'</span></div>'}).join("")+'</div>';
- $("result").innerHTML=h;$("segs").innerHTML='<i class="'+(c?'done':'on')+'"></i><i class="'+(c?'on':'')+'"></i><i></i>';
+ if(r.bridge&&!S.brX)h+='<div class="notes bridge" style="margin-top:12px"><div><i class="mk teal"></i><span>'+esc(t("bridge_hint"))+' <button class="brg">'+esc(t("bridge_see"))+'</button> <button class="brx" aria-label="'+esc(t("bridge_close"))+'">'+esc(t("bridge_close"))+'</button></span></div></div>';
+ $("result").innerHTML=h;each("button.brg",function(b){b.onclick=function(){send({command:"bridge_link"})}});each("button.brx",function(b){b.onclick=function(){S.brX=true;renderResult(r)}});$("segs").innerHTML='<i class="'+(c?'done':'on')+'"></i><i class="'+(c?'on':'')+'"></i><i></i>';
  each("button[data-c]",function(b){b.onclick=function(){copy(b.getAttribute("data-c"));S.copied=true;renderResult(r);var nb=document.querySelector('button[data-c="'+CSS.escape(b.getAttribute("data-c"))+'"]');if(nb){nb.textContent=t("copied");setTimeout(function(){nb.textContent=t("copy_path")},1500)}}})}
 function copy(x){try{navigator.clipboard.writeText(x)}catch(e){}var ta=document.createElement("textarea");ta.value=x;document.body.appendChild(ta);ta.select();try{document.execCommand("copy")}catch(e){}ta.remove()}
 $("back").onclick=function(){if(S.an)view("an")};
@@ -19714,7 +20403,7 @@ function renderMem(){var n=S.choices||0;$("memMsg").textContent=S.memForgot&&!n?
 function relabel(){statics();renderTpl();renderOpened();renderRecent();renderOut();renderPmode();renderMem();
  if(S.an)renderAnalysis(S.an);if(S.res)renderResult(S.res);if(V()=="busy")skeleton();renderHead()}
 orca.onMessage(function(m){if(!m||!m.command)return;if(m.command=="cpk"){cpkGot(m);return}if(m.command=="suggest_done"){evoDone(m);return}if(m.token&&S.dead[m.token])return;
- if(m.command=="state"){$("ver").textContent="v"+m.version;S.tpl=m.saved;S.cur=m.current;S.printers=m.printers||[];if(!S.tpl)S.choice="current";else if(m.choice)S.choice=m.choice;
+ if(m.command=="state"){$("ver").textContent="v"+m.version;newsOpen(m);S.tpl=m.saved;S.cur=m.current;S.printers=m.printers||[];if(!S.tpl)S.choice="current";else if(m.choice)S.choice=m.choice;
   if(m.lang_choice)S.langChoice=m.lang_choice;var nl=(m.lang&&L[m.lang])?m.lang:lang;lang=nl;
   S.opened=m.opened;if(m.cap!=null)$("capMsg").textContent=m.cap;if(m.out)S.out=m.out;if(m.panel)S.pmode=m.panel;if(m.choices!=null)S.choices=m.choices;relabel()}
  else if(m.command=="recent"){S.rec=m;renderRecent()}
@@ -19860,7 +20549,7 @@ __EVOCSS__
 .map .mg{display:flex;align-items:center;flex-wrap:wrap;gap:2px 5px}.map .mg .dot{width:10px;height:10px}
 .map button.spl{display:inline;width:auto;height:auto;padding:0;border:0;border-radius:0;background:none;color:var(--teal);font-weight:400;font-size:12px;text-decoration:underline}
 .map button.spl:hover{color:#2bc4b5}
-.notes button.mrg{display:inline-flex;width:auto;height:24px;padding:0 9px;margin:4px 0 0;font-size:12px;vertical-align:baseline}
+.notes button.mrg,.notes button.amx,.notes button.amu,.notes button.brg,.notes button.brx{display:inline-flex;width:auto;height:24px;padding:0 9px;margin:4px 0 0;font-size:12px;vertical-align:baseline}
 .map button.mgb{width:26px;height:26px;padding:0;flex:none;border-radius:6px;color:var(--muted)}.map button.mgb svg{width:14px;height:14px}
 .map button.mgb:hover,.map button.mgb.on{color:var(--teal);border-color:var(--teal)}
 .map button.mxb{width:26px;height:26px;padding:0;flex:none;border-radius:6px;color:var(--muted)}.map button.mxb svg{width:15px;height:15px}.map button.mxb:hover{color:var(--teal);border-color:var(--teal)}
@@ -20119,7 +20808,11 @@ function slotCol(a,s){if(s.mix)return s.mixCol||"#808080";if(s.pick)return c7(s.
 function slotFull(a,s){if(s.mix)return slotCol(a,s);if(s.pick)return s.pick;if(!(s.pad||s.extra||s.merged)&&fil(a,s.src[0]).full)return fil(a,s.src[0]).full;return slotCol(a,s)}
 /* ---- melange (0.10.0) dans le panneau, comme l'onglet ---- */
 var MIX_ICON='<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="6" cy="8" r="4.3" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="10" cy="8" r="4.3" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>';
-function mixRefreshP(){var a=P.an;if(!a)return;P.files.forEach(function(f){f.slots.forEach(function(s){if(!s.mix)return;var rows=mixRowsOf(f,s);s.mixBad=!rows;
+/* melange automatique (0.16.0) : ce qui est propre au panneau */
+function cxP(a){var pr=a.printer||{};return{pos:pr.positions||pr.heads||4,model:isModelP,mat:function(s){return matOfP(a,s)},
+ tgt:function(s){return String(c7(s.pick)||(s.extra?(a.profiles[s.base]||{}).fill:fil(a,s.src[0]).color)||"#808080").slice(0,7)},
+ pad:function(i){return{src:[],base:padBase(a,i),pick:null,pad:true,extra:false,merged:0}}}}
+function mixRefreshP(){var a=P.an;if(!a)return;var cx=cxP(a);P.files.forEach(function(f){autoRefresh(a,f,cx);f.slots.forEach(function(s){if(!s.mix)return;var rows=mixRowsOf(f,s);s.mixBad=!rows;
  if(!rows){s.mixCol=s.mixBg="#808080";return}s.base=rows[0].base;var cols=rows.map(function(r){return String(slotCol(a,r)).slice(0,7)});
  s.mixCol=mixHex(cols,s.mix.r);s.mixBg=mixBg(s.mix,cols)})})}
 function canMixP(fi,s){var a=P.an,f=P.files[fi];if(a.one_color||!(isModelP(s)||s.extra)||s.mix||isComp(f,s))return false;var si=f.slots.indexOf(s),pr=a.printer||{},pos=pr.positions||pr.heads||4;
@@ -20165,9 +20858,9 @@ document.addEventListener("click",function(e){var b=e.target.closest&&e.target.c
   var nb=(big?$("pvTog2"):$("pvw")).querySelector('button[data-pb="'+(v?1:0)+'"]');if(nb)nb.focus()}}});
 document.addEventListener("keydown",function(e){if(e.key=="Escape"&&P.pvOpen!=null){e.stopImmediatePropagation();pvCloseP()}},true);
 /* plan envoye au plugin : exactement celui que l'onglet enverrait */
-function planOf(){var a=P.an;mixRefreshP();return P.files.map(function(f,fi){return{plates:f.plates,slots:f.slots.map(function(s){var mx=s.mix&&mixPlanOf(f,s);
+function planOf(){var a=P.an;mixRefreshP();return P.files.map(function(f,fi){return pzPut({plates:f.plates,slots:f.slots.map(function(s){var mx=s.mix&&mixPlanOf(f,s);
  if(mx)return{src:s.src,base:s.base,color:null,extra:!!s.extra,mix:mx};
- return{src:s.src,base:s.base,color:s.mix?null:s.pick?s.pick:(s.pad||s.extra||s.merged)?presetCol(a.profiles[s.base]):mergedCol(fi,s),extra:!!s.extra}})}})}
+ return{src:s.src,base:s.base,color:s.mix?null:s.pick?s.pick:(s.pad||s.extra||s.merged)?presetCol(a.profiles[s.base]):mergedCol(fi,s),extra:!!s.extra}})},a.pz&&pzOk(a,f,isModelP))})}
 /* couleur en plus : la premiere case de tes reglages pas encore dans le fichier */
 function nextBase(a,f){var used={};f.slots.forEach(function(s){used[s.base]=1});for(var i=0;i<a.profiles.length;i++)if(a.profiles[i].group=="slot"&&!used[i])return i;return f.slots.length?f.slots[f.slots.length-1].base:0}
 /* liste des profils : tes reglages, tes prereglages (tous, comme dans Orca), ceux d'une autre imprimante */
@@ -20212,6 +20905,7 @@ function rowsHtml(){var a=P.an,maxF=a.max_filaments||16,many=P.files.length>1,h=
   var full=f.slots.length>=maxF;
   h+='<button class="addc" data-f="'+fi+'"'+(full?' disabled':'')+'>'+esc(t("add_color"))+'</button>'+(full?'<div class="full">'+esc(t("max_colors",maxF))+'</div>':'')});
  if(a.one_color||(a.printer&&a.printer.kind=="single"&&a.filaments.length>1))h+='<label class="sup"><input type="checkbox" id="oneCol"'+(a.one_color?' checked':'')+'><span>'+esc(t("one_color"))+'<small>'+esc(t("one_color_hint"))+'</small></span></label>';
+ if(P.files.some(function(f){return pzOk(a,f,isModelP)}))h+='<label class="sup"><input type="checkbox" id="pzOpt"'+(a.pz?' checked':'')+'><span>'+esc(t("pz_opt"))+'<small>'+esc(t("pz_hint",(a.printer||{}).heads||a.heads||4))+'</small></span></label>';
  var sup=a.supports;if(sup)h+='<label class="sup"><input type="checkbox" id="keepSup"'+(sup.keep?' checked':'')+'><span>'+esc(t("sup_keep"))+'<small>'+esc(cap1(sup.desc.join(", "))+stop()+t("sup_hint"))+'</small></span></label>';
  h+=authHtml(a,"sup");
  return h}
@@ -20221,7 +20915,8 @@ function mixRowP(fi,s,si){var a=P.an,f=P.files[fi],n=si+1,rows=mixRowsOf(f,s),p=
  h+='<div class="r mxrow"><span class="num">'+n+'</span><button class="mixsw" '+at+' style="background:'+esc(s.mixBg||"#808080")+'" title="'+esc(t("mix_edit"))+'" aria-label="'+esc(t("mix_title",mixNameP(fi,s))+" : "+t("mix_edit"))+'"></button>'
   +'<span class="nm">'+esc(mixNameP(fi,s))+'</span><span class="mxsum">'+esc(mixSumP(f,s))+'</span>'
   +(s.extra?'<button class="rmc" '+at+' title="'+esc(t("remove_color"))+'" aria-label="'+esc(t("remove_color"))+' '+n+'">×</button>':'')+'</div>';
- h+='<div class="m">'+esc(rows?t("mix_prof",f.slots.indexOf(rows[0])+1)+" · "+(p.name||p.type||"?"):"—")+' · <button class="lnk mxe" '+at+'>'+esc(t("mix_edit"))+'</button> · <button class="lnk mxu" '+at+'>'+esc(t("mix_undo"))+'</button></div>';
+ h+='<div class="m">'+esc(rows?t("mix_prof",f.slots.indexOf(rows[0])+1)+" · "+(p.name||p.type||"?"):"—")+' · <button class="lnk mxe" '+at+'>'+esc(t("mix_edit"))+'</button> · <button class="lnk mxu" '+at+'>'+esc(t("mix_undo"))+'</button>'+(rows&&!s.mix.auto?' · <button class="lnk mxr" '+at+'>'+esc(t("auto_redo"))+'</button>':'')+'</div>';
+ if(rows){var tq=cxP(a).tgt(s);h+='<div class="m">'+esc(autoQual(s,tq))+'</div>'}
  if(!rows)h+='<div class="w"><i class="mk coral"></i><span>'+esc(t("mix_bad"))+'</span></div>';else if(ts.length>1)h+='<div class="w"><i class="mk coral"></i><span>'+esc(t("mix_same",ts.join(" / ")))+'</span></div>';
  var wb=[];(pt.length?pt:s.src.length?[{src:s.src}]:[]).forEach(function(x){var b=fil(a,x.src[0]).base;if(b&&b!="?"&&p.base&&p.base!="?"&&p.base!=b&&wb.indexOf(b)<0)wb.push(b)});
  return h+wb.map(function(b){return '<div class="w"><i class="mk"></i><span>'+esc(t("warn_material",b,p.base))+'</span></div>'}).join("")}
@@ -20232,6 +20927,10 @@ function notesHtml(){var a=P.an,h="",maxf=0,ex=0;
  h+=capNote(a,maxf);
  twinsP().slice(0,3).forEach(function(w){h+='<div><i class="mk teal"></i><span>'+esc((P.files.length>1?t("file_n",w[0]+1):"")+t("merge_offer",w[1]+1,w[2]+1))
   +' <button class="mrg" data-f="'+w[0]+'" data-i="'+w[1]+'" data-j="'+w[2]+'">'+esc(t("merge_do"))+'</button></span></div>'});
+ var cxa=cxP(a);P.files.forEach(function(f,fi){var pf=P.files.length>1?t("file_n",fi+1):"";
+  if(f._au){h+='<div><i class="mk teal"></i><span>'+esc(pf+t("auto_done",f._au.head,f._au.mix))+' <button class="amu" data-f="'+fi+'">'+esc(t("auto_undo"))+'</button></span></div>';
+   if(autoFar(a,f,cxa))h+=note("",pf+t("auto_far"))}
+  else if(autoCan(a,f,cxa))h+='<div><i class="mk teal"></i><span>'+esc(pf+t("auto_offer",f.slots.filter(function(s){return isModelP(s)&&!s.mix}).length,cxa.pos))+' <button class="amx" data-f="'+fi+'">'+esc(t("auto_do"))+'</button></span></div>'});
  if(ex)h+=note("grey",t("extras_note"));
  (a.warnings||[]).forEach(function(w){h+=note("",w)});
  if(a.not_ready)h+=note("coral",a.not_ready);
@@ -20254,7 +20953,9 @@ function render(quiet){var v=P.v,a=P.an,say="",say2="",hint="";
   var c=$("convert");c.textContent=a.files.length>1?t("convert_n",a.files.length):t("convert");c.disabled=!!a.not_ready;hint=esc(t("pn_an_hint"))}
  else if(v=="conv"){say=t("pn_conv");say2=P.text||t("p_converting")}
  else if(v=="done"&&P.res){var r=P.res,w=[];say=t("pn_done");$("paths").innerHTML=pathsHtml();show("copy",r.files.length==1);
-  r.files.forEach(function(f){(f.warnings||[]).forEach(function(x){w.push(note("",x))})});$("notes").innerHTML=w.join("");show("notes",w.length>0);
+  r.files.forEach(function(f){(f.warnings||[]).forEach(function(x){w.push(note("",x))})});
+  if(r.bridge&&!P.brX)w.push('<div><i class="mk teal"></i><span>'+esc(t("bridge_hint"))+' <button class="brg">'+esc(t("bridge_see"))+'</button> <button class="brx">'+esc(t("bridge_close"))+'</button></span></div>');
+  $("notes").innerHTML=w.join("");show("notes",w.length>0);
   var hp=t("pn_done_hint","\u0001").split("\u0001");hint=esc(hp[0])+'<b>'+esc(t("pn_menu"))+'</b>'+esc(hp[1]||"")}
  else if(v=="err"){say=t("pn_err");say2=P.err}
  else if(v=="bye"){say=t("pn_bye");say2=t("pn_bye2")}
@@ -20266,7 +20967,7 @@ function view(v,quiet){var was=P.v;P.v=v;document.body.setAttribute("data-v",v);
 /* ---- messages du plugin ---- */
 orca.onMessage(function(m){if(!m||!m.command)return;if(m.command=="cpk"){cpkGot(m);return}if(m.command=="suggest_done"){evoDone(m);return}if(m.command=="hello")cpkLang();var c=m.command,v=P.v,mine=!!(m.token&&P.an&&m.token==P.an.token);
  if(m.token&&P.dead[m.token])return;                 /* travail annule */
- if(c=="hello"){if(m.lang&&L[m.lang])lang=m.lang;if(m.mode)P.mode=m.mode;if(m.printer!=null)P.printer=m.printer;statics();render(true)}
+ if(c=="hello"){if(m.lang&&L[m.lang])lang=m.lang;if(m.mode)P.mode=m.mode;if(m.printer!=null)P.printer=m.printer;statics();render(true);newsOpen(m)}
  else if(c=="offer"){P.offer=m.file;if(v!="busy"&&v!="conv"&&!P.upId)view("offer",!!m.replay)}
  else if(c=="rest"){P.offer=null;if(v!="busy"&&v!="conv"&&!P.upId){P.an=null;P.plan=null;P.res=null;view("rest",true)}}
  else if(c=="progress"){if(m.token&&(v=="busy"||m.replay))P.tok=m.token;
@@ -20295,6 +20996,7 @@ $("map").addEventListener("change",function(e){var el=e.target;
  if(el.id=="keepSup"){if(P.v=="an"&&P.an){el.disabled=true;send({command:"replan",token:P.an.token,supports:el.checked})}return}
  if(el.classList.contains("keepAuth")){if(P.v=="an"&&P.an){var g=authPicked($("map"));Array.prototype.forEach.call($("map").querySelectorAll("input.keepAuth"),function(x){x.disabled=true});
   send({command:"replan",token:P.an.token,author:g})}return}
+ if(el.id=="pzOpt"){if(P.v=="an"&&P.an){P.an.pz=el.checked;edited()}return}
  if(el.id=="oneCol"){if(P.v=="an"&&P.an){el.disabled=true;send({command:"replan",token:P.an.token,one_color:el.checked})}return}
  var s=slotAt(el);if(!s||P.v!="an")return;
  if(el.tagName=="SELECT"){var sv=String(el.value);if(sv.charAt(0)=="m")mergeP(P.an,P.files[+el.getAttribute("data-f")],+el.getAttribute("data-s"),+sv.slice(1));else s.base=+sv;edited()}
@@ -20303,6 +21005,7 @@ $("map").addEventListener("change",function(e){var el=e.target;
 $("map").addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("button");if(!b||P.v!="an")return;var fi=+b.getAttribute("data-f"),f=P.files[fi];if(!f)return;
  if(b.classList.contains("addc")){if(f.slots.length>=(P.an.max_filaments||16))return;f.slots.splice(mixStart(f),0,{src:[],base:nextBase(P.an,f),pick:null,pad:false,extra:true});edited()}
  else if(b.classList.contains("mxb")||b.classList.contains("mixsw")||b.classList.contains("mxe"))mixForP(fi,+b.getAttribute("data-s"),b);
+ else if(b.classList.contains("mxr")){autoRedo(P.an,f,cxP(P.an),f.slots[+b.getAttribute("data-s")]);edited()}
  else if(b.classList.contains("mxu")){var si=+b.getAttribute("data-s"),x=f.slots[si],h=0,hb=null;atomsP(P.an,fi).forEach(function(z){if(x&&x.src&&z.src.indexOf(x.src[0])>=0){h=z.home;hb=z.base}});
   mixOut(f,si,h,hb);edited();var nb=document.querySelector('#map button.mxb[data-f="'+fi+'"][data-s="'+f.slots.indexOf(x)+'"]');if(nb)nb.focus()}
  else if(b.classList.contains("rmc")){f.slots.splice(+b.getAttribute("data-s"),1);edited()}
@@ -20314,7 +21017,11 @@ $("map").addEventListener("click",function(e){var b=e.target.closest&&e.target.c
  else if(b.classList.contains("padg")){P.padsOpen[fi]=1;render(true)}});
 document.addEventListener("keydown",function(e){if(e.key!="Escape"||!P.mgOpen||P.v!="an")return;var k=P.mgOpen.split(":");P.mgOpen=null;render(true);
  var o=document.querySelector('#map button.mgb[data-f="'+k[0]+'"][data-s="'+k[1]+'"]');if(o)o.focus()});
-$("notes").addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("button.mrg");if(!b||P.v!="an"||!P.an)return;var f=P.files[+b.getAttribute("data-f")];
+$("notes").addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("button.mrg,button.amx,button.amu,button.brg,button.brx");
+ if(b&&P.v=="done"){if(b.classList.contains("brg"))send({command:"bridge_link"});else if(b.classList.contains("brx")){P.brX=true;render(true)}return}
+ if(!b||P.v!="an"||!P.an)return;var f=P.files[+b.getAttribute("data-f")];
+ if(f&&b.classList.contains("amx")){var keep=JSON.stringify(f.slots);f._au=autoAll(P.an,f,cxP(P.an));f._au.keep=keep;edited();return}
+ if(f&&b.classList.contains("amu")){if(f._au){f.slots=JSON.parse(f._au.keep);delete f._au;edited()}return}
  if(f){mergeP(P.an,f,+b.getAttribute("data-j"),+b.getAttribute("data-i"));edited()}});
 $("copy").onclick=function(){var f=P.res&&P.res.files[0];if(f){copy(f.path);flash($("copy"))}};
 $("paths").onclick=function(e){var b=e.target.closest&&e.target.closest("button[data-c]");if(b&&P.res){copy(P.res.files[+b.getAttribute("data-c")].path);flash(b)}};
@@ -20386,6 +21093,106 @@ def open_browser(url):
     try:
         import webbrowser
         return bool(webbrowser.open(url, new=2))
+    except Exception:
+        return False
+
+
+# --------------------------------------------------------------------------- multiACE Bridge propose (0.16.0)
+BRIDGE_URL = "https://github.com/Dragg30000/multiace-bridge"
+_MULTIACE_GCODE = re.compile(r"\bACE_[A-Z]|multi\s*ace", re.I)
+
+
+def uses_multiace(cfg, slots, heads):
+    """Reglages d'une U1 qui montrent multiACE : plus de filaments que de tetes (la U1 seule n'en tient que 4),
+    ou une commande multiACE dans les G-codes de l'imprimante."""
+    if slots > heads:
+        return True
+    return any(_MULTIACE_GCODE.search(_cfg_str(cfg, k)) for k in
+               ("machine_start_gcode", "change_filament_gcode", "machine_end_gcode", "machine_pause_gcode"))
+
+
+def installed_plugin_names(base=None):
+    """Noms des plugins installes dans Orca (dossier orca_plugins, au-dessus du dossier de donnees du plugin),
+    lus dans l'en-tete [tool.orcaslicer.plugin] de chaque .py ; None si le dossier n'est pas trouve."""
+    try:
+        d = os.path.abspath(base or storage_dir())
+    except Exception:
+        return None
+    root = None
+    for _ in range(5):
+        if os.path.basename(d).lower() == "orca_plugins":
+            root = d
+            break
+        nd = os.path.dirname(d)
+        if nd == d:
+            break
+        d = nd
+    if root is None:
+        return None
+    names = []
+    top = root.count(os.sep)
+    for cur, dirs, files in os.walk(root):
+        dirs[:] = [x for x in dirs if x.lower() != "plugin_data" and cur.count(os.sep) - top < 3]
+        for fn in files:
+            low = fn.lower()
+            if low.endswith(".whl"):
+                names.append(fn)
+            elif low.endswith(".py"):
+                try:
+                    with open(os.path.join(cur, fn), "r", encoding="utf-8", errors="replace") as f:
+                        head = f.read(4096)
+                except OSError:
+                    continue
+                m = re.search(r'^#\s*name\s*=\s*"([^"]+)"', head, re.M)
+                if m:
+                    names.append(m.group(1))
+    return names
+
+
+# Nouveautes de chaque version, montrees une fois au premier lancement (0.16.0) : cles des textes.
+NEWS = {"0.16.0": ["news_0160_a", "news_0160_b", "news_0160_c", "news_0160_d"]}
+
+
+def news_due():
+    """Cles des nouveautes a montrer : version jamais vue par quelqu'un qui avait deja le plugin (reglages ou choix
+    enregistres). Premiere installation : rien a montrer, la version est notee vue."""
+    try:
+        opts = load_options()
+        if opts.get("news_seen") == VERSION:
+            return []
+        if not opts and load_saved_template() is None:
+            news_seen()
+            return []
+        return list(NEWS.get(VERSION, []))
+    except Exception:
+        return []
+
+
+def news_seen():
+    try:
+        opts = load_options()
+        opts["news_seen"] = VERSION
+        save_options(opts)
+    except Exception as e:
+        log_error("nouveautes : %s" % e)
+
+
+def bridge_hint_once():
+    """Apres une conversion : multiACE se voit dans tes reglages de la U1, mais ni multiACE+ (le plugin de decay71)
+    ni multiACE Bridge ne sont installes -> Bridge est propose, une seule fois (options.json « bridge_hint »)."""
+    try:
+        opts = load_options()
+        if opts.get("bridge_hint"):
+            return False
+        t = load_saved_template()
+        if t is None or not is_u1(t.model) or not uses_multiace(t.config, t.slot_count, t.nozzle_count):
+            return False
+        names = installed_plugin_names()
+        if names is None or any("multiace" in n.lower() for n in names):
+            return False
+        opts["bridge_hint"] = 1
+        save_options(opts)
+        return True
     except Exception:
         return False
 
@@ -20667,6 +21474,10 @@ class Converter:
                 self.post(cpk_payload())
             elif cmd == "suggest":
                 self.post(suggest(msg))
+            elif cmd == "bridge_link":
+                open_browser(BRIDGE_URL)
+            elif cmd == "news_seen":
+                news_seen()
             elif cmd in ("cpk_fav", "cpk_ui"):
                 cpk_save(msg)
             elif cmd == "convert":
@@ -20729,7 +21540,7 @@ class Converter:
             opened = o
         mode, folder = output_choice()
         out_msg = (tr(self.out_key, self.out_arg) if self.out_arg else tr(self.out_key)) if self.out_key else ""
-        self.post({"command": "state", "version": VERSION, "saved": saved, "current": cur, "opened": opened,
+        self.post({"command": "state", "version": VERSION, "news": news_due(), "saved": saved, "current": cur, "opened": opened,
                    "printers": printers, "target": target,
                    "choice": choice, "cap": tr(self.cap_key, *self.cap_args) if self.cap_key else "",
                    "lang": current_language(), "lang_choice": self.language_choice(), "panel": panel_mode(),
@@ -21125,7 +21936,7 @@ class Converter:
             for f in files:
                 f["warnings"] = [where] + list(f["warnings"])
         self.send_state()
-        self.post({"command": "result", "files": files, "token": token})
+        self.post({"command": "result", "files": files, "token": token, "bridge": bridge_hint_once()})
 
     # ---- evenements d'Orca
     def notify(self, text, hypertext="", callback=None, level="ImportantNotificationLevel"):
@@ -21316,7 +22127,7 @@ class Panel:
     def hello(self):
         mine = load_saved_template()
         self.send({"command": "hello", "lang": current_language(), "mode": panel_mode(), "version": VERSION,
-                   "printer": mine.short if mine is not None else ""})
+                   "printer": mine.short if mine is not None else "", "news": news_due()})
 
     def push(self):
         """Tout ce que montre le panneau, pour une page qui (re)demarre."""
@@ -21411,6 +22222,10 @@ class Panel:
                 self.send(cpk_payload())
             elif cmd == "suggest":
                 self.send(suggest(msg))
+            elif cmd == "bridge_link":
+                open_browser(BRIDGE_URL)
+            elif cmd == "news_seen":
+                news_seen()
             elif cmd in ("cpk_fav", "cpk_ui"):
                 cpk_save(msg)
             elif cmd == "later":

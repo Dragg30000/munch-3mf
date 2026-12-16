@@ -22,6 +22,8 @@ https://api.orcaslicer.com/api/v1/bundles/media/354a83f3-f914-46d5-a3a7-34df5739
 - 🧮 **Purge like Orca**: on printers with a color box or several nozzles, the purge between colors is computed from the model's colors, the way Orca does it.
 - 🧵 **Your filament presets, and Orca's**: each color gets the closest of your profiles (same material), or any of your presets or Orca's system presets for your printer, with **all** its settings *(0.15: inherited ones included)*. One profile can serve several colors, each keeping its own color.
 - 👀 **See your colors before converting**: click a color swatch for **Orca's own color picker** *(new in 0.13: basic colors, Orca palette, RAL, saved colors, shades of your color, Solid / Gradient)*, and the plate's thumbnail is repainted right away, shading kept. Click it to see it large and flip between **Model colors** and **Your colors**. No usable thumbnail in the 3MF? Munch-3MF draws the plate from the model's parts.
+- 🪄 **With my spools** *(new in 0.16)*: more colors than heads? One click mixes the missing ones from your spools, redone when a color changes.
+- ⏸️ **Pauses to change spools** *(new in 0.16)*: U1 without multiACE, colors changing by height? It pauses and says what to load.
 - 🔢 **Your filament numbers** *(new in 0.15)*: click a color's number and pick another one, so each color lands on the slot you want (handy with a BMCU or any fixed spool order). Two colors swap; the painting follows.
 - 🔗 **Merge colors**: two colors you'll print from the same spool? Click **Merge** next to a color and pick the other one, or **Merge them** when two colors have the same color and material. **Split** undoes it.
 - ➕ **Extra colors**: add filaments the model doesn't use, with the color and profile you want, ready to paint or recolor a part in Orca.
@@ -30,12 +32,12 @@ https://api.orcaslicer.com/api/v1/bundles/media/354a83f3-f914-46d5-a3a7-34df5739
 - 🛟 **The author's supports, your call**: one tick keeps the author's supports; otherwise your settings decide.
 - 🎚️ **The author's quality, strength or speed** *(new in 0.12)*: one tick per tab of Orca's process keeps the author's layer height, walls and infill, or speeds, with a summary of theirs and yours. Speeds are never faster than your profile.
 - 🌍 **23 languages, all of Orca's**: the tab and the panel follow Orca's language, or pick one in the tab. Translations by Claude: corrections are welcome on GitHub.
-- 💡 **A new look, an idea box** *(new in 0.14)*: the same design as multiACE Bridge, the state next to the name, and **Suggest an improvement**, which opens a pre-filled GitHub issue that you send yourself (nothing is sent on its own).
+- 💡 **An idea box**: **Suggest an improvement** opens a pre-filled GitHub issue that you send yourself.
 - 😋 **A hungry U1**: drop a 3MF on the tab and she swallows it, chews during the analysis, then burps the model's colors. Files are signed with your printer's name: "… - P1S-by-Dragg.3mf".
 
 ![Missing a color? Mix it: orange from red + yellow](visuals/08_mix.jpg){align=center}
 
-![Your filament numbers: click a color's number, pick your slot](visuals/09_numbers.jpg){align=center}
+![With my spools: the missing colors mixed from your spools](visuals/10_my_spools.jpg){align=center}
 
 ![Every printer in Orca: tool changers, one nozzle with a color box, several nozzles, a single spool](visuals/07_printers.jpg){align=center}
 

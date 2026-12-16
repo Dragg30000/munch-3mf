@@ -144,7 +144,7 @@ ok(an_en.get("relabel") and an_en["token"] == an4["token"] and an_en["dest_hint"
    "analyse affichee renvoyee en anglais : %s" % an_en["dest_hint"])
 cn = {s["name"] for f in an_en["files"] for s in f["slots"] if not s["pad"]}
 ok(cn and cn <= EN_COLORS and all(p["cname"] in EN_COLORS for p in an_en["profiles"]), "couleurs en anglais %s" % sorted(cn))
-ok(json.load(open(os.path.join(storage, "options.json"))) == {"lang": "en"}, "choix memorise")
+ok({k: v for k, v in json.load(open(os.path.join(storage, "options.json"))).items() if k not in ("news_seen", "bridge_hint")} == {"lang": "en"}, "choix memorise")
 ok(m.Converter().language_choice() == "en", "garde au redemarrage d'Orca")
 ok('<html lang="en">' in tab.get_ui(), "page reconstruite en anglais")
 tab.on_message({"command": "capture"})
@@ -169,7 +169,7 @@ an_fr = w.wait("analysis", n_an + 2)
 res_fr = w.wait("result", n_res + 2)
 ok(an_fr.get("relabel") and an_fr["dest_hint"] == "dans Téléchargements" and res_fr.get("relabel"),
    "analyse et resultat renvoyes en francais : %s" % an_fr["dest_hint"])
-ok(json.load(open(os.path.join(storage, "options.json"))) == {"lang": "auto"}, "choix « auto » memorise")
+ok({k: v for k, v in json.load(open(os.path.join(storage, "options.json"))).items() if k not in ("news_seen", "bridge_hint")} == {"lang": "auto"}, "choix « auto » memorise")
 tab.on_message({"command": "lang", "lang": "en"})
 n_notes = len(st["notes"])
 tab.on_lifecycle_event("ProjectOpened", type("C", (), {"name": os.path.join(dl, "cute baby dragon.3mf")})())

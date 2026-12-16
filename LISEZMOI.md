@@ -16,7 +16,7 @@
 **Mange n'importe quel 3MF et le recrache en projet OrcaSlicer prêt pour ton imprimante** : Snapmaker U1, Bambu Lab, Prusa, Flashforge, Creality, Qidi, Anycubic, Elegoo… toutes les imprimantes à filament d'Orca.
 Projets MakerWorld / Bambu Studio, Printables / PrusaSlicer, Snapmaker Orca, OrcaSlicer et ses variantes, 3MF de logiciels de CAO : exactement les couleurs du modèle (un filament par couleur), la peinture et les plaques sont gardées, et ce sont **tes** réglages qui sont utilisés.
 
-- Version : **0.9.1** (02/12/2026) — voir [CHANGELOG.md](CHANGELOG.md). Il s'appelait Mange-3MF avant la 0.8.0.
+- Version : **0.16.0** (16/12/2026) — voir [CHANGELOG.md](CHANGELOG.md). Il s'appelait Mange-3MF avant la 0.8.0.
 - Pour : OrcaSlicer 2.5 (plugins Python), toutes ses imprimantes à filament : changeurs d'outils, une buse avec une boîte à couleurs, plusieurs buses, une seule bobine ([§ 5](#5-toutes-les-imprimantes))
 - Langues : les 23 langues d'Orca, du français au japonais (la langue d'Orca par défaut, au choix dans l'onglet : [§ 4.5](#45-langue-de-longlet))
 - Auteur : Dragg avec son ami Claude — licence GPL-3.0 ([LICENSE](LICENSE))
@@ -244,6 +244,10 @@ Le projet converti a toujours **un filament par couleur**. Si ton imprimante en 
 - **autres changeurs d'outils** : « 6 filaments pour 5 têtes » ; coche **« Un fichier par plaque »** si chaque plaque tient sur tes têtes ;
 - **une buse et une boîte** : « 7 couleurs pour 4 emplacements » (le nombre de filaments de tes réglages) : charge plus de bobines (une boîte de plus), ou un fichier par plaque ;
 - **une seule bobine** : coche **« Tout en une couleur »**, ou change de bobine pendant l'impression.
+
+**« Avec mes bobines »** (0.16.0) : quand le modèle a plus de couleurs que tes têtes, « Avant de convertir » le propose. Chaque tête garde la bobine de tes réglages ; une couleur proche d'une bobine va sur sa tête (deux couleurs sur la même bobine sont fusionnées) ; les autres deviennent des **mélanges de tes bobines** (filaments mélangés d'OrcaSlicer 2.5), avec leur ressemblance : bonne, moyenne ou loin. Change une couleur et les mélanges sont refaits ; un mélange retouché (« modifier ») reste le tien, « recalculer » le remet en automatique. **« Défaire »** remet le plan d'avant.
+
+**Pauses pour changer de bobine** (0.16.0, U1 ou autre changeur d'outils **sans multiACE**) : quand les couleurs en trop ne viennent que de changements de couleur par hauteur, coche l'option : elles passent sur tes têtes et l'impression fait une pause une couche avant chaque changement de bobine, avec le message « T1 : vert ». L'option n'apparaît que dans ce cas.
 
 Exemple : des Pokéballs en 7 couleurs sur 6 plaques (noir ; blanc ; rouge ; blanc + violet + rose ; jaune + noir ; bleu + rouge) donnent **un fichier de 7 filaments** et 6 plaques.
 
