@@ -84,6 +84,15 @@ const pre = s => s.split('{0}')[0].trim();
   if (!p[0].pauses) fail('onglet : pauses dans le plan', p);
   await pg.evaluate(m => window.__recv(m), Object.assign({}, an2, { multiace: true }));
   if (await pg.$('#pzOpt')) fail('onglet : pas d\'option des pauses avec multiACE');
+  // 0.16.2 : « Convertir » envoie les vignettes repeintes (eclairee + sans lumiere) des plaques dont l'apercu est pret
+  await pg.evaluate(m => window.__recv(m), an);
+  await pg.waitForTimeout(1500);
+  await pg.evaluate(() => document.getElementById('convert').click());
+  await pg.waitForFunction(() => window.__sent.some(m => m.command == 'convert'), null, { timeout: 10000 });
+  const cv = await pg.evaluate(() => { const m = window.__sent.filter(m => m.command == 'convert').pop(); const th = m.thumbs || {};
+    return { n: Object.keys(th).length, ok: Object.values(th).every(v => /^data:image\/png;base64,/.test(v.lit) && /^data:image\/png;base64,/.test(v.flat)), plates: (window.S && S.an ? 0 : 0) } });
+  if (!cv.n || !cv.ok) fail('onglet : vignettes repeintes envoyées avec « Convertir »', cv);
+  fs.writeFileSync(path.join(outDir, 'convert.json'), JSON.stringify(await pg.evaluate(() => window.__sent.filter(m => m.command == 'convert').pop())));
   // multiACE Bridge propose apres la conversion
   const res = { command: 'result', token: an.token, bridge: true, files: [{ name: 'x.3mf', path: '/tmp/x.3mf', plates: [1], filaments: 7, colors: 7, warnings: [] }] };
   await pg.evaluate(m => window.__recv(m), res);

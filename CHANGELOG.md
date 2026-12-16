@@ -1,5 +1,10 @@
 # Historique des versions — Munch-3MF (anciennement Mange-3MF)
 
+## 0.16.2 — 16/12/2026
+
+- **Le fichier converti garde son image** : avant, Munch-3MF retirait les vignettes de l'auteur (elles montrent ses couleurs) et le projet converti n'avait plus d'image (dans Munch-3MF, la plaque était redessinée en petit). Maintenant, « Convertir » envoie les vignettes repeintes avec tes couleurs (la plaque éclairée et la même sans lumière) et elles sont écrites dans le fichier converti (`Metadata/plate_N.png`, `plate_no_light_N.png`). Seulement les plaques dont l'aperçu est prêt.
+- Tests : `tests/ui/check_0160.py` vérifie les vignettes envoyées et celles du fichier converti.
+
 ## 0.16.1 — 16/12/2026
 
 - **Aperçu « Tes couleurs » repeint en entier** : certains 3MF de Bambu Studio ont une vignette « sans lumière » prise d'un autre point de vue que la vignette normale (vue de dessus contre vue de face). Munch-3MF les superposait : seules les zones qui se recouvraient changeaient de couleur (vu sur le Mystic Dragon V3, une couleur). Quand les deux silhouettes ne collent pas, la vignette sans lumière est maintenant ignorée et la couleur se lit sur l'ombrage.

@@ -56,4 +56,18 @@ if __name__ == "__main__":
         d = os.path.join(out, lang)
         subprocess.run(["node", os.path.join(UI, "render_0160.js"), os.path.join(tmp, "page.html"), os.path.join(tmp, "panel.html"),
                         data, d], check=True, cwd=UI)
-        print("0.16.0 (%s) : melange automatique, pauses, multiACE Bridge OK, captures dans %s" % (lang, d))
+        # 0.16.2 : le fichier converti garde des vignettes repeintes, qui servent a l'apercu quand on le rouvre
+        mm = sys.modules["mange_3mf_any"]
+        msg = json.load(open(os.path.join(d, "convert.json")))
+        tw = os.path.join(tmp, "home", "Downloads", "Jumelles.3mf")
+        src = mm.Source3MF(open(tw, "rb").read(), "Jumelles.3mf")
+        res = mm.convert(src, mm.load_saved_template(), msg["files"], thumbs=msg["thumbs"])
+        out_src = mm.Source3MF(res[0]["data"], "conv.3mf")
+        names = out_src.nameset
+        # plaques dont l'apercu etait pret (ici la 1re ; les autres attendent l'apercu dessine par le plugin)
+        want = ["Metadata/plate_%d.png" % (j + 1) for j, i in enumerate(msg["files"][0]["plates"]) if str(i) in msg["thumbs"]]
+        if not all(n in names and n.replace("plate_", "plate_no_light_") in names for n in want):
+            sys.exit("ECHEC : vignettes repeintes absentes du fichier converti : %s" % sorted(n for n in names if n.endswith(".png")))
+        if not want or any(mm.plate_needs_drawing(out_src, out_src.plates[int(n.split("_")[-1][:-4]) - 1]) for n in want):
+            sys.exit("ECHEC : le fichier converti n'a pas les vignettes qu'il faut pour l'apercu")
+        print("0.16.0 (%s) : melange automatique, pauses, multiACE Bridge, vignettes repeintes (0.16.2) OK, captures dans %s" % (lang, d))

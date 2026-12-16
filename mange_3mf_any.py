@@ -5,7 +5,7 @@
 # name = "Munch-3MF (Snapmaker U1)"
 # description = "Tab that converts any 3MF (MakerWorld / Bambu Studio, PrusaSlicer / Printables, Snapmaker Orca, other Orca forks) into an OrcaSlicer project for your printer (Snapmaker U1, Bambu Lab, Prusa, Flashforge, Creality, Anycubic, Elegoo, Qidi...): exactly the model's colors, painting and plates kept, with your own settings. In all 23 languages of OrcaSlicer."
 # author = "Dragg avec son ami Claude"
-# version = "0.16.1"
+# version = "0.16.2"
 # ///
 """Munch-3MF - convertit un 3MF d'un autre logiciel en projet OrcaSlicer pour ton imprimante.
 
@@ -60,7 +60,7 @@ try:
 except ImportError:  # tests hors d'OrcaSlicer
     orca = None
 
-VERSION = "0.16.1"
+VERSION = "0.16.2"
 PLUGIN_NAME = "Munch-3MF"
 
 # --------------------------------------------------------------------------- fichiers du 3MF
@@ -17032,7 +17032,18 @@ def fold_for_pauses(src, template, slots):
                  "layer": _float(_cfg_str(template.config, "layer_height"), 0.2) or 0.2}
 
 
-def build_output(src, template, group, slots, report, keep_supports=False, keep_author=None, pauses=False):
+def _png_data_url(v, limit=8 << 20):
+    """Octets d'une image PNG envoyee par la page (data:image/png;base64,...), ou None."""
+    if not isinstance(v, str) or not v.startswith("data:image/png;base64,") or len(v) > limit * 4 // 3 + 64:
+        return None
+    try:
+        data = base64.b64decode(v.split(",", 1)[1], validate=True)
+    except ValueError:
+        return None
+    return data if data[:8] == b"\x89PNG\r\n\x1a\n" else None
+
+
+def build_output(src, template, group, slots, report, keep_supports=False, keep_author=None, pauses=False, thumbs=None):
     """Construit le 3MF converti pour un groupe de plaques. slots : filaments du projet converti
     (voir plan_file) ; keep_supports : reglages de supports de l'auteur ; pauses : option des pauses pour
     changer de bobine (fold_for_pauses). Retourne les octets du fichier."""
@@ -17182,6 +17193,17 @@ def build_output(src, template, group, slots, report, keep_supports=False, keep_
         out_files[CUSTOM_GCODE] = _rewrite_custom_gcode(src.raw(CUSTOM_GCODE), plate_new, mapping, pz)
         if pz and pz.get("count"):
             report["warnings"].append(tr("w_pauses", pz["count"]))
+    # 0.16.2 : vignettes de chaque plaque, repeintes avec tes couleurs par la page (sinon, pas de vignette :
+    # celles de l'auteur montrent ses couleurs)
+    if isinstance(thumbs, dict):
+        for j, i in enumerate(group):
+            t = thumbs.get(str(src.plates[i].index))
+            if not isinstance(t, dict):
+                continue
+            lit, flat = _png_data_url(t.get("lit")), _png_data_url(t.get("flat"))
+            if lit and flat:
+                out_files["Metadata/plate_%d.png" % (j + 1)] = lit
+                out_files["Metadata/plate_no_light_%d.png" % (j + 1)] = flat
     return _pack(src, out_files)
 
 
@@ -17190,6 +17212,7 @@ def _pack(src, out_files):
     for extra in (PROJECT_CFG, MODEL_CFG):
         if extra not in src.nameset:
             order.append(extra)
+    order += sorted(n for n, d in out_files.items() if d is not None and n not in src.nameset and n not in order)
     final = []
     seen = set()
     for name in order:
@@ -18017,8 +18040,9 @@ def check_plan(src, template, files):
     return clean
 
 
-def convert(src, template, files, progress=None):
-    """Produit les fichiers convertis : liste de dicts {name, data, plates, map, filaments, report}."""
+def convert(src, template, files, progress=None, thumbs=None):
+    """Produit les fichiers convertis : liste de dicts {name, data, plates, map, filaments, report}.
+    thumbs : vignettes repeintes envoyees par la page {index de plaque: {lit, flat}} (0.16.2)."""
     _check_source(src)
     sup = [bool(f.get("supports")) for f in files or [] if isinstance(f, dict) and "supports" in f]
     if sup:                     # sinon : le choix de la derniere analyse
@@ -18045,7 +18069,7 @@ def convert(src, template, files, progress=None):
                     told.add(want)
                     report["warnings"].append(tr("w_material", j + 1, color_name(fl["color"]), want, name or "?", have))
         data = build_output(src, template, f["plates"], f["slots"], report, keep_supports=src.keep_supports,
-                            keep_author=src.keep_author, pauses=pauses)
+                            keep_author=src.keep_author, pauses=pauses, thumbs=thumbs)
         results.append({"name": output_name(src, plates, multiple, out_tag(template)), "data": data,
                         "plates": [p.id for p in plates], "map": slot_mapping(f["slots"]),
                         "filaments": len(f["slots"]),
@@ -19432,7 +19456,8 @@ function pvPrep(L,F,olds,ids){var w=L.width,h=L.height,ld=L.data,fd=F?F.data:nul
  var mg=Math.round(Math.max(x1-x0,y1-y0)*.06)+3,cx=Math.max(0,x0-mg),cy=Math.max(0,y0-mg),cw=Math.min(w,x1+mg+1)-cx,ch=Math.min(h,y1+mg+1)-cy;
  return{w:w,h:h,L:L,ix:ix,n:n,D:Bc,Df:Df,di:di,dj:dj,tt:tt,aa:aa,bb:bb,al:al,bad:bad,dk:dkp,AgC:AgC,AgG:AgG,crop:[cx,cy,cw,ch]}}
 /* vignette repeinte : nw = {filament: [r,g,b]} les couleurs qui changent */
-function pvPaint(m,nw){var c=document.createElement("canvas"),cr=m.crop;c.width=cr[2];c.height=cr[3];var x=c.getContext("2d"),L=m.L,ld=L.data,
+function pvPaint(m,nw){return pvPaintC(m,nw).toDataURL("image/png")}
+function pvPaintC(m,nw){var c=document.createElement("canvas"),cr=m.crop;c.width=cr[2];c.height=cr[3];var x=c.getContext("2d"),L=m.L,ld=L.data,
   im=x.createImageData(cr[2],cr[3]),od=im.data,w=m.w,k,j,ok=false;
  var N=m.D.map(function(d,i){var f=m.Df[i];return f>=0&&nw[f]?pvShow(nw[f]):null});
  for(var y=0;y<cr[3];y++){var s=((cr[1]+y)*w+cr[0])*4,d=y*cr[2]*4;for(j=0;j<cr[2]*4;j++)od[d+j]=ld[s+j]}
@@ -19441,7 +19466,7 @@ function pvPaint(m,nw){var c=document.createElement("canvas"),cr=m.crop;c.width=
   for(j=0;j<3;j++)C[j]=t*I[j]+(1-t)*J[j];
   if(m.dk[k])a*=Math.max(C[0],C[1],C[2])-Math.min(C[0],C[1],C[2])>60?m.AgC:m.AgG;   /* zone foncee du modele : eclairage moyen */
   for(j=0;j<3;j++){var v=a*C[j]+b;od[o+j]=Math.round((v<0?0:v>255?255:v)*A)}}
- x.putImageData(im,0,0);return c.toDataURL("image/png")}
+ x.putImageData(im,0,0);return c}
 /* couleurs du modele sur la plaque : [{f, c}] */
 function pvOlds(a,p){var out=[],dr=!!(p.pv&&p.pv.ids);(a.filaments||[]).forEach(function(f){var c=f.known===false&&!dr?null:pvRgb(f.color);if(c&&(!p.filaments||p.filaments.indexOf(f.index)>=0))out.push({f:f.index,c:c})});return out}
 /* ce qui change sur la plaque : {filament: [r,g,b]} ; cols = {filament: "#RRGGBB"} */
@@ -19468,6 +19493,17 @@ function pvStart(m,a,p){var olds=pvOlds(a,p),n=p.pv.flat?2:1,got={},tok=PV.tok;m
 function pvRun(){if(PV.run)return;PV.run=true;setTimeout(function(){PV.run=false;var m=PV.q.shift();if(!m)return;
  if(m.want&&!m.urls[m.want]){var ks=Object.keys(m.urls);if(ks.length>24)delete m.urls[ks[0]];try{m.urls[m.want]=pvPaint(m.d,m.nw)}catch(e){m.urls[m.want]=m.orig}m.last=m.urls[m.want]}
  if(typeof pvDone=="function")pvDone();if(PV.q.length)pvRun()},0)}
+/* vignettes du fichier converti (0.16.2) : la plaque eclairee repeinte avec tes couleurs et la meme sans lumiere
+   (chaque filament en aplat de sa nouvelle couleur), en taille reelle, pour Metadata/plate_N.png et
+   plate_no_light_N.png : rouvert dans Munch-3MF ou dans Orca, le projet garde son image. cols(p) = couleurs de la
+   plaque {filament: "#RRGGBB"}. Seulement les plaques dont l'apercu est pret ; {index de plaque: {lit, flat}}. */
+function pvExport(a,cols){var out={},tot=0;(a.plates||[]).forEach(function(p,n){if(n>=40||tot>12e6||!pvHas(p))return;   /* message de 16 Mo au plus */var m=PV.m[p.index+"|"+p.pv.lit.length];if(!m||m.st!=2||!m.d)return;
+ try{var d=m.d,c=cols(p)||{},nw=pvNew(a,p,c)||{},fc={};(a.filaments||[]).forEach(function(f){fc[f.index]=pvRgb(c[f.index]||f.color)});
+  var c1=document.createElement("canvas");c1.width=d.w;c1.height=d.h;var x1=c1.getContext("2d");x1.putImageData(d.L,0,0);x1.clearRect(d.crop[0],d.crop[1],d.crop[2],d.crop[3]);x1.drawImage(pvPaintC(d,nw),d.crop[0],d.crop[1]);
+  var c2=document.createElement("canvas");c2.width=d.w;c2.height=d.h;var x2=c2.getContext("2d"),fl=x2.createImageData(d.w,d.h),fd=fl.data;
+  for(var k=0;k<d.n;k++){var q=d.tt[k]>=.5?d.di[k]:d.dj[k],f=d.Df[q],col=(f>=0&&fc[f])||d.D[q],o=d.ix[k]*4;fd[o]=col[0];fd[o+1]=col[1];fd[o+2]=col[2];fd[o+3]=d.al[k]}
+  x2.putImageData(fl,0,0);var v={lit:c1.toDataURL("image/png"),flat:c2.toDataURL("image/png")};tot+=v.lit.length+v.flat.length;if(tot<=12e6)out[p.index]=v}catch(e){}});
+ return out}
 /* ---- apercu des couleurs : fin ---- */
 /* ---- palette (0.9.2) : debut (reprise telle quelle par le panneau de Preparer) ----
    0.13.0 : le selecteur de couleur d'OrcaSlicer 2.5.3 (sa page, AGPL-3.0, dans un cadre) au lieu de la palette :
@@ -20294,7 +20330,7 @@ function memMerges(a){if(a.files.length!=1||a.one_color)return;var f=a.files[0],
 function rowFor(f,x){for(var i=0;i<f.slots.length;i++){var s=f.slots[i];if(isModel(s)&&s.src.some(function(k){return x.src.indexOf(k)>=0}))return s}return null}
 function sameProf(old,a,b){var p=old.profiles[b];if(!p)return-1;for(var i=0;i<a.profiles.length;i++)if(a.profiles[i].name==p.name&&a.profiles[i].group==p.group)return i;return-1}
 $("convert").onclick=function(){var a=S.an;if(S.busy||!a)return;S.busy=true;S.conv=true;$("cancel").disabled=true;status("info",esc(t("converting")),true);
- send({command:"convert",token:S.token,template:S.choice,files:planOf(a)})};
+ var th={};try{th=pvExport(a,function(p){return pvCols(a,p)})}catch(e){}send({command:"convert",token:S.token,template:S.choice,files:planOf(a),thumbs:th})};
 /* ---- result: open it in Orca in 3 steps ---- */
 function renderResult(r){S.res=r;var c=S.copied,h='<div class="gest">';
  h+='<div class="g g1'+(c?' done':' on')+'"><div class="hd"><span class="num'+(c?' gr':' teal')+'">'+(c?'✓':'1')+'</span><span class="h">'+esc(t("step_copy"))+'</span></div>';
@@ -20992,7 +21028,7 @@ orca.onMessage(function(m){if(!m||!m.command)return;if(m.command=="cpk"){cpkGot(
 $("eat").onclick=function(){P.text=t("analysing");P.tok=null;view("busy");send({command:"eat"})};
 $("later").onclick=function(){P.offer=null;view("rest",true);send({command:"later"})};
 $("cancel").onclick=function(){if(P.upId){send({command:"upload_drop",id:P.upId});P.upId=null}if(P.tok)P.dead[P.tok]=1;P.tok=null;view("rest",true);send({command:"cancel"})};
-$("convert").onclick=function(){var a=P.an;if(!a||a.not_ready||P.v!="an")return;P.text=t("p_converting");view("conv");send({command:"convert",token:a.token,files:planOf()})};
+$("convert").onclick=function(){var a=P.an;if(!a||a.not_ready||P.v!="an")return;P.text=t("p_converting");view("conv");var th={};try{th=pvExport(a,pvColsP)}catch(e){}send({command:"convert",token:a.token,files:planOf(),thumbs:th})};
 function slotAt(el){var f=P.files[+el.getAttribute("data-f")];return f&&f.slots[+el.getAttribute("data-s")]}
 function edited(){render(true);send({command:"plan",token:P.an.token,files:planOf()})}
 $("map").addEventListener("change",function(e){var el=e.target;
@@ -21896,7 +21932,8 @@ class Converter:
         def worker():
             try:
                 results = convert(job["src"], template, files,
-                                  progress=lambda t: self.post(dict(tag, command="progress", text=t)))
+                                  progress=lambda t: self.post(dict(tag, command="progress", text=t)),
+                                  thumbs=msg.get("thumbs"))
                 with self.lock:
                     self.built[token] = results
                 self.post(dict(tag, command="built"))
