@@ -5,7 +5,7 @@
 # name = "Munch-3MF (Snapmaker U1)"
 # description = "Tab that converts any 3MF (MakerWorld / Bambu Studio, PrusaSlicer / Printables, Snapmaker Orca, other Orca forks) into an OrcaSlicer project for your printer (Snapmaker U1, Bambu Lab, Prusa, Flashforge, Creality, Anycubic, Elegoo, Qidi...): exactly the model's colors, painting and plates kept, with your own settings. In all 23 languages of OrcaSlicer."
 # author = "Dragg avec son ami Claude"
-# version = "0.16.2"
+# version = "0.17.0"
 # ///
 """Munch-3MF - convertit un 3MF d'un autre logiciel en projet OrcaSlicer pour ton imprimante.
 
@@ -40,6 +40,7 @@ projet lui-meme.
 Plugin communautaire, non officiel. Licence GPL-3.0.
 """
 
+import array
 import base64
 import colorsys
 import io
@@ -60,7 +61,7 @@ try:
 except ImportError:  # tests hors d'OrcaSlicer
     orca = None
 
-VERSION = "0.16.2"
+VERSION = "0.17.0"
 PLUGIN_NAME = "Munch-3MF"
 
 # --------------------------------------------------------------------------- fichiers du 3MF
@@ -358,6 +359,30 @@ TEXTS = {
         "news_0160_b": "Les mélanges se refont quand tu changes une couleur. Un mélange retouché reste le tien ; « recalculer » le remet en automatique, « Défaire » remet ton plan.",
         "news_0160_c": "Pauses pour changer de bobine : une U1 sans multiACE et des couleurs qui changent par hauteur ? L'impression s'arrête avant chaque changement et dit quoi charger.",
         "news_0160_d": "Et à chaque nouvelle version, cette fenêtre te montre ce qui a changé.",
+        "rb_auto": "Plaque {0} : {1} se remontent en une seule pièce (vue d'assemblage du 3MF).",
+        "rb_do": "Reconstruire",
+        "rb_manual_q": "Une pièce coupée en morceaux ?",
+        "rb_manual": "Reconstruire…",
+        "rb_title": "Reconstruire une pièce coupée",
+        "rb_hint": "Coche les morceaux qui vont ensemble, sur toutes les plaques, en commençant par celui qui reste en place. Munch-3MF les remet à leur position d'origine quand le 3MF la connaît, sinon il les emboîte par leurs faces de coupe.",
+        "rb_go": "Emboîter",
+        "rb_cancel": "Annuler",
+        "rb_done": "Pièce reconstruite : {0}. Elle s'imprime d'un bloc : vérifie l'aperçu et pense aux supports.",
+        "rb_score": "faces de coupe semblables à {0} %",
+        "rb_undo": "Défaire",
+        "rb_fail": "Ces morceaux ne s'emboîtent pas assez bien (faces de coupe semblables à {0} %) : rien n'a changé.",
+        "err_rebuild": "Ces morceaux ne peuvent pas être reconstruits.",
+        "p_rebuild": "Reconstruction de la pièce…",
+        "news_0170_a": "Reconstruire une pièce coupée : quand la vue d'assemblage du 3MF montre des morceaux qui se remontent, un clic en refait une seule pièce, chaque morceau gardant sa couleur, à imprimer d'un bloc.",
+        "news_0170_b": "Morceaux sur plusieurs plaques (une figurine exportée en plusieurs STL) : « Reconstruire… », coche-les (« Tout cocher »). Munch-3MF les remet à leur position d'origine, ou les emboîte par leurs faces de coupe. « Défaire » remet tout.",
+        "news_0170_c": "Pièce trop grande pour ton imprimante ? « Réduire à … % » la fait tenir. Aperçus des gros modèles bien plus rapides, et une barre qui avance pendant la reconstruction et la conversion.",
+        "rb_big": "La pièce fait {0} mm : plus grande que ton imprimante ({1} mm). Réduis-la dans Orca (Échelle) avant d'imprimer.",
+        "rb_src": "positions d'origine des pièces",
+        "rb_all": "Tout cocher",
+        "rb_none": "Tout décocher",
+        "rb_party": "Miam, tout recollé !",
+        "rb_scale": "Réduire à {0} %",
+        "rb_scaled": "Pièce réduite à {0} % : {1} mm, elle tient dans ton imprimante. « Défaire » remet sa taille.",
         "mix_ok": "Mélanger",
         "mix_of": "mélange de {0}",
         "mix_edit": "modifier",
@@ -781,6 +806,30 @@ TEXTS = {
         "news_0160_b": "Mixes are redone when you change a color. A mix you edit stays yours; “recalculate” makes it automatic again, “Undo” brings your plan back.",
         "news_0160_c": "Pauses to change spools: a U1 without multiACE and colors that change by layer height? The print pauses before each change and says what to load.",
         "news_0160_d": "And with every new version, this window shows you what changed.",
+        "rb_auto": "Plate {0}: {1} fit back together into one part (the 3MF's assembly view).",
+        "rb_do": "Rebuild",
+        "rb_manual_q": "A part cut into pieces?",
+        "rb_manual": "Rebuild…",
+        "rb_title": "Rebuild a cut part",
+        "rb_hint": "Tick the pieces that go together, on any plate, starting with the one that stays in place. Munch-3MF puts them back at their original position when the 3MF knows it, otherwise it fits them by their cut faces.",
+        "rb_go": "Fit together",
+        "rb_cancel": "Cancel",
+        "rb_done": "Part rebuilt: {0}. It prints in one go: check the preview and think about supports.",
+        "rb_score": "cut faces {0} % alike",
+        "rb_undo": "Undo",
+        "rb_fail": "These pieces don't fit well enough (cut faces {0} % alike): nothing changed.",
+        "err_rebuild": "These pieces can't be rebuilt.",
+        "p_rebuild": "Rebuilding the part…",
+        "news_0170_a": "Rebuild a cut part: when the 3MF's assembly view shows pieces that fit back together, one click makes them one part again, each piece keeping its color, printed in one go.",
+        "news_0170_b": "Pieces on several plates (a figure exported as several STLs): “Rebuild…”, tick them (“Select all”). Munch-3MF puts them back at their original position, or fits them by their cut faces. “Undo” puts everything back.",
+        "news_0170_c": "Part too big for your printer? “Scale to … %” makes it fit. Previews of big models much faster, and a bar that moves during rebuilding and converting.",
+        "rb_big": "The part is {0} mm: bigger than your printer ({1} mm). Scale it down in Orca before printing.",
+        "rb_src": "original positions of the parts",
+        "rb_all": "Select all",
+        "rb_none": "Deselect all",
+        "rb_party": "Yum, all glued back!",
+        "rb_scale": "Scale to {0} %",
+        "rb_scaled": "Part scaled to {0} %: {1} mm, it fits your printer. “Undo” restores its size.",
         "mix_ok": "Mix",
         "mix_of": "mix of {0}",
         "mix_edit": "edit",
@@ -1199,6 +1248,30 @@ TEXTS = {
         "news_0160_b": "Mischungen werden neu berechnet, wenn du eine Farbe änderst. Eine bearbeitete Mischung bleibt deine; „neu berechnen“ macht sie wieder automatisch, „Rückgängig“ stellt deinen Plan wieder her.",
         "news_0160_c": "Pausen zum Spulenwechsel: eine U1 ohne multiACE und Farben, die sich nach Höhe ändern? Der Druck hält vor jedem Wechsel an und sagt, was einzulegen ist.",
         "news_0160_d": "Und bei jeder neuen Version zeigt dir dieses Fenster, was sich geändert hat.",
+        "rb_auto": "Platte {0}: {1} lassen sich wieder zu einem Teil zusammensetzen (Montageansicht des 3MF).",
+        "rb_do": "Zusammensetzen",
+        "rb_manual_q": "Ein in Stücke geschnittenes Teil?",
+        "rb_manual": "Zusammensetzen…",
+        "rb_title": "Geschnittenes Teil zusammensetzen",
+        "rb_hint": "Hake die Stücke an, die zusammengehören, beginnend mit dem, das an seinem Platz bleibt. Munch-3MF fügt sie an ihren Schnittflächen zusammen.",
+        "rb_go": "Zusammenfügen",
+        "rb_cancel": "Abbrechen",
+        "rb_done": "Teil zusammengesetzt: {0}. Es wird in einem Stück gedruckt: Vorschau prüfen und an Stützen denken.",
+        "rb_score": "Schnittflächen zu {0} % ähnlich",
+        "rb_undo": "Rückgängig",
+        "rb_fail": "Diese Stücke passen nicht gut genug (Schnittflächen zu {0} % ähnlich): nichts geändert.",
+        "err_rebuild": "Diese Stücke lassen sich nicht zusammensetzen.",
+        "p_rebuild": "Teil wird zusammengesetzt…",
+        "news_0170_a": "Geschnittenes Teil zusammensetzen: Zeigt die Montageansicht des 3MF Stücke, die zusammenpassen, macht ein Klick wieder ein Teil daraus, jedes Stück behält seine Farbe, in einem Stück gedruckt.",
+        "news_0170_b": "Teile auf mehreren Platten (eine Figur als mehrere STLs exportiert): „Zusammensetzen…“, hake sie an („Alle auswählen“). Munch-3MF setzt sie an ihre ursprüngliche Position oder fügt sie an den Schnittflächen zusammen. „Rückgängig“ stellt alles wieder her.",
+        "news_0170_c": "Teil zu groß für deinen Drucker? „Auf … % verkleinern“ lässt es passen. Vorschauen großer Modelle viel schneller, und ein Balken, der beim Zusammensetzen und Umwandeln vorangeht.",
+        "rb_big": "Das Teil misst {0} mm: größer als dein Drucker ({1} mm). Verkleinere es in Orca (Skalieren), bevor du druckst.",
+        "rb_src": "ursprüngliche Positionen der Teile",
+        "rb_all": "Alle auswählen",
+        "rb_none": "Alle abwählen",
+        "rb_party": "Mampf, alles wieder ganz!",
+        "rb_scale": "Auf {0} % verkleinern",
+        "rb_scaled": "Teil auf {0} % verkleinert: {1} mm, es passt in deinen Drucker. „Rückgängig“ stellt die Größe wieder her.",
         "mix_ok": "Mischen",
         "mix_of": "Mischung aus {0}",
         "mix_edit": "ändern",
@@ -1618,6 +1691,30 @@ TEXTS = {
         "news_0160_b": "Las mezclas se rehacen cuando cambias un color. Una mezcla que retocas sigue siendo tuya; «recalcular» la vuelve automática, «Deshacer» recupera tu plan.",
         "news_0160_c": "Pausas para cambiar de bobina: ¿una U1 sin multiACE y colores que cambian por altura? La impresión se detiene antes de cada cambio y dice qué cargar.",
         "news_0160_d": "Y con cada nueva versión, esta ventana te muestra lo que ha cambiado.",
+        "rb_auto": "Placa {0}: {1} se vuelven a unir en una sola pieza (vista de ensamblaje del 3MF).",
+        "rb_do": "Reconstruir",
+        "rb_manual_q": "¿Una pieza cortada en trozos?",
+        "rb_manual": "Reconstruir…",
+        "rb_title": "Reconstruir una pieza cortada",
+        "rb_hint": "Marca los trozos que van juntos, empezando por el que se queda en su sitio. Munch-3MF los encaja por sus caras de corte.",
+        "rb_go": "Encajar",
+        "rb_cancel": "Cancelar",
+        "rb_done": "Pieza reconstruida: {0}. Se imprime de una vez: revisa la vista previa y piensa en los soportes.",
+        "rb_score": "caras de corte parecidas al {0} %",
+        "rb_undo": "Deshacer",
+        "rb_fail": "Estos trozos no encajan lo bastante bien (caras de corte parecidas al {0} %): no ha cambiado nada.",
+        "err_rebuild": "Estos trozos no se pueden reconstruir.",
+        "p_rebuild": "Reconstruyendo la pieza…",
+        "news_0170_a": "Reconstruir una pieza cortada: si la vista de ensamblaje del 3MF muestra trozos que encajan, un clic los vuelve a unir en una pieza, cada trozo con su color, impresa de una vez.",
+        "news_0170_b": "Piezas en varias placas (una figura exportada en varios STL): «Reconstruir…», márcalas («Marcar todo»). Munch-3MF las devuelve a su posición original o las encaja por sus caras de corte. «Deshacer» lo deja todo como estaba.",
+        "news_0170_c": "¿Pieza demasiado grande para tu impresora? «Reducir al … %» hace que quepa. Vistas previas de modelos grandes mucho más rápidas y una barra que avanza al reconstruir y al convertir.",
+        "rb_big": "La pieza mide {0} mm: más grande que tu impresora ({1} mm). Redúcela en Orca (Escala) antes de imprimir.",
+        "rb_src": "posiciones originales de las piezas",
+        "rb_all": "Marcar todo",
+        "rb_none": "Desmarcar todo",
+        "rb_party": "¡Ñam, todo pegado!",
+        "rb_scale": "Reducir al {0} %",
+        "rb_scaled": "Pieza reducida al {0} %: {1} mm, cabe en tu impresora. «Deshacer» recupera su tamaño.",
         "mix_ok": "Mezclar",
         "mix_of": "mezcla de {0}",
         "mix_edit": "modificar",
@@ -2038,6 +2135,30 @@ TEXTS = {
         "news_0160_b": "Le miscele si rifanno quando cambi un colore. Una miscela modificata resta tua; «ricalcola» la rende di nuovo automatica, «Annulla» ripristina il tuo piano.",
         "news_0160_c": "Pause per cambiare bobina: una U1 senza multiACE e colori che cambiano in altezza? La stampa si ferma prima di ogni cambio e dice cosa caricare.",
         "news_0160_d": "E a ogni nuova versione, questa finestra ti mostra cosa è cambiato.",
+        "rb_auto": "Piatto {0}: {1} si rimontano in un unico pezzo (vista di assemblaggio del 3MF).",
+        "rb_do": "Ricostruisci",
+        "rb_manual_q": "Un pezzo tagliato in parti?",
+        "rb_manual": "Ricostruisci…",
+        "rb_title": "Ricostruisci un pezzo tagliato",
+        "rb_hint": "Spunta le parti che vanno insieme, partendo da quella che resta al suo posto. Munch-3MF le incastra dalle facce di taglio.",
+        "rb_go": "Incastra",
+        "rb_cancel": "Annulla",
+        "rb_done": "Pezzo ricostruito: {0}. Si stampa in un colpo solo: controlla l'anteprima e pensa ai supporti.",
+        "rb_score": "facce di taglio simili al {0} %",
+        "rb_undo": "Annulla",
+        "rb_fail": "Queste parti non si incastrano abbastanza bene (facce di taglio simili al {0} %): non è cambiato nulla.",
+        "err_rebuild": "Queste parti non si possono ricostruire.",
+        "p_rebuild": "Ricostruzione del pezzo…",
+        "news_0170_a": "Ricostruisci un pezzo tagliato: se la vista di assemblaggio del 3MF mostra parti che si rimontano, un clic le riunisce in un pezzo, ogni parte col suo colore, stampato in un colpo solo.",
+        "news_0170_b": "Pezzi su più piatti (una figura esportata in più STL): «Ricostruisci…», spuntali («Seleziona tutto»). Munch-3MF li rimette nella posizione originale o li incastra dalle facce di taglio. «Annulla» rimette tutto com'era.",
+        "news_0170_c": "Pezzo troppo grande per la stampante? «Riduci al … %» lo fa entrare. Anteprime dei modelli grandi molto più veloci e una barra che avanza durante ricostruzione e conversione.",
+        "rb_big": "Il pezzo misura {0} mm: più grande della tua stampante ({1} mm). Riducilo in Orca (Scala) prima di stampare.",
+        "rb_src": "posizioni originali dei pezzi",
+        "rb_all": "Seleziona tutto",
+        "rb_none": "Deseleziona tutto",
+        "rb_party": "Gnam, tutto riattaccato!",
+        "rb_scale": "Riduci al {0} %",
+        "rb_scaled": "Pezzo ridotto al {0} %: {1} mm, entra nella tua stampante. «Annulla» ripristina la dimensione.",
         "mix_ok": "Miscela",
         "mix_of": "miscela di {0}",
         "mix_edit": "modifica",
@@ -2456,6 +2577,30 @@ TEXTS = {
         "news_0160_b": "Les barreges es refan quan canvies un color. Una barreja retocada continua sent teva; «recalcula» la torna automàtica, «Desfés» recupera el teu pla.",
         "news_0160_c": "Pauses per canviar de bobina: una U1 sense multiACE i colors que canvien per alçada? La impressió s'atura abans de cada canvi i diu què cal carregar.",
         "news_0160_d": "I a cada nova versió, aquesta finestra et mostra què ha canviat.",
+        "rb_auto": "Placa {0}: {1} es tornen a muntar en una sola peça (vista de muntatge del 3MF).",
+        "rb_do": "Reconstrueix",
+        "rb_manual_q": "Una peça tallada a trossos?",
+        "rb_manual": "Reconstrueix…",
+        "rb_title": "Reconstrueix una peça tallada",
+        "rb_hint": "Marca els trossos que van junts, començant pel que es queda al seu lloc. Munch-3MF els encaixa per les cares de tall.",
+        "rb_go": "Encaixa",
+        "rb_cancel": "Cancel·la",
+        "rb_done": "Peça reconstruïda: {0}. S'imprimeix d'un sol cop: revisa la vista prèvia i pensa en els suports.",
+        "rb_score": "cares de tall semblants al {0} %",
+        "rb_undo": "Desfés",
+        "rb_fail": "Aquests trossos no encaixen prou bé (cares de tall semblants al {0} %): no ha canviat res.",
+        "err_rebuild": "Aquests trossos no es poden reconstruir.",
+        "p_rebuild": "Reconstruint la peça…",
+        "news_0170_a": "Reconstrueix una peça tallada: si la vista de muntatge del 3MF mostra trossos que encaixen, un clic els torna a unir en una peça, cada tros amb el seu color, impresa d'un sol cop.",
+        "news_0170_b": "Peces en diverses plaques (una figura exportada en diversos STL): «Reconstrueix…», marca-les («Marca-ho tot»). Munch-3MF les torna a la posició original o les encaixa per les cares de tall. «Desfés» ho deixa tot com estava.",
+        "news_0170_c": "Peça massa gran per a la impressora? «Redueix al … %» fa que hi càpiga. Previsualitzacions de models grans molt més ràpides, i una barra que avança en reconstruir i en convertir.",
+        "rb_big": "La peça fa {0} mm: més gran que la teva impressora ({1} mm). Redueix-la a Orca (Escala) abans d'imprimir.",
+        "rb_src": "posicions originals de les peces",
+        "rb_all": "Marca-ho tot",
+        "rb_none": "Desmarca-ho tot",
+        "rb_party": "Nyam, tot enganxat!",
+        "rb_scale": "Redueix al {0} %",
+        "rb_scaled": "Peça reduïda al {0} %: {1} mm, cap a la teva impressora. «Desfés» li torna la mida.",
         "mix_ok": "Barreja",
         "mix_of": "barreja de {0}",
         "mix_edit": "modifica",
@@ -2880,6 +3025,30 @@ TEXTS = {
         "news_0160_b": "Směsi se přepočítají, když změníš barvu. Upravená směs zůstane tvoje; „přepočítat“ ji vrátí do automatu, „Zpět“ vrátí tvůj plán.",
         "news_0160_c": "Pauzy pro výměnu cívky: U1 bez multiACE a barvy měněné podle výšky? Tisk se před každou výměnou zastaví a řekne, co založit.",
         "news_0160_d": "A s každou novou verzí ti toto okno ukáže, co se změnilo.",
+        "rb_auto": "Podložka {0}: {1} se znovu složí do jednoho dílu (pohled sestavy v 3MF).",
+        "rb_do": "Složit",
+        "rb_manual_q": "Díl rozřezaný na kusy?",
+        "rb_manual": "Složit…",
+        "rb_title": "Složit rozřezaný díl",
+        "rb_hint": "Zaškrtni kusy, které patří k sobě, začni tím, který zůstane na místě. Munch-3MF je spojí podle ploch řezu.",
+        "rb_go": "Spojit",
+        "rb_cancel": "Zrušit",
+        "rb_done": "Díl složen: {0}. Tiskne se najednou: zkontroluj náhled a mysli na podpěry.",
+        "rb_score": "plochy řezu podobné z {0} %",
+        "rb_undo": "Zpět",
+        "rb_fail": "Tyto kusy do sebe nezapadají dost dobře (plochy řezu podobné z {0} %): nic se nezměnilo.",
+        "err_rebuild": "Tyto kusy nelze složit.",
+        "p_rebuild": "Skládám díl…",
+        "news_0170_a": "Složení rozřezaného dílu: když pohled sestavy v 3MF ukazuje kusy, které k sobě patří, jedno kliknutí z nich znovu udělá jeden díl, každý kus si nechá barvu, tiskne se najednou.",
+        "news_0170_b": "Díly na více podložkách (figurka exportovaná jako několik STL): „Složit…“, zaškrtni je („Označit vše“). Munch-3MF je vrátí na původní místo, nebo je spojí podle řezných ploch. „Zpět“ vše vrátí.",
+        "news_0170_c": "Díl je na tiskárnu moc velký? „Zmenšit na … %“ ho vtěsná. Náhledy velkých modelů mnohem rychlejší a ukazatel průběhu při skládání i převodu.",
+        "rb_big": "Díl měří {0} mm: větší než tvoje tiskárna ({1} mm). Před tiskem ho v Orca zmenši (Měřítko).",
+        "rb_src": "původní polohy dílů",
+        "rb_all": "Označit vše",
+        "rb_none": "Zrušit výběr",
+        "rb_party": "Mňam, vše slepeno!",
+        "rb_scale": "Zmenšit na {0} %",
+        "rb_scaled": "Díl zmenšen na {0} %: {1} mm, vejde se do tiskárny. „Zpět“ vrátí velikost.",
         "mix_ok": "Smíchat",
         "mix_of": "směs {0}",
         "mix_edit": "upravit",
@@ -3297,6 +3466,30 @@ TEXTS = {
         "news_0160_b": "Nahasketak berriro egiten dira kolore bat aldatzean. Ukitutako nahasketa zurea da; «berriro kalkulatu»k automatiko bihurtzen du, «Desegin»ek zure plana itzultzen du.",
         "news_0160_c": "Bobina aldatzeko etenaldiak: multiACE gabeko U1 bat eta altueraren arabera aldatzen diren koloreak? Inprimaketa gelditzen da aldaketa bakoitzaren aurretik eta zer kargatu esaten du.",
         "news_0160_d": "Eta bertsio berri bakoitzean, leiho honek zer aldatu den erakusten dizu.",
+        "rb_auto": "{0}. plaka: {1} pieza bakar batean muntatzen dira berriro (3MFaren muntaketa ikuspegia).",
+        "rb_do": "Berreraiki",
+        "rb_manual_q": "Zatitan ebakitako pieza bat?",
+        "rb_manual": "Berreraiki…",
+        "rb_title": "Ebakitako pieza bat berreraiki",
+        "rb_hint": "Markatu elkarrekin doazen zatiak, bere lekuan geratzen denetik hasita. Munch-3MFk ebaki-aurpegien bidez txertatzen ditu.",
+        "rb_go": "Txertatu",
+        "rb_cancel": "Utzi",
+        "rb_done": "Pieza berreraikia: {0}. Behin batean inprimatzen da: begiratu aurrebista eta pentsatu euskarriengan.",
+        "rb_score": "ebaki-aurpegiak % {0} antzekoak",
+        "rb_undo": "Desegin",
+        "rb_fail": "Zati hauek ez dira behar bezain ondo txertatzen (ebaki-aurpegiak % {0} antzekoak): ez da ezer aldatu.",
+        "err_rebuild": "Zati hauek ezin dira berreraiki.",
+        "p_rebuild": "Pieza berreraikitzen…",
+        "news_0170_a": "Ebakitako pieza berreraiki: 3MFaren muntaketa ikuspegiak elkarrekin doazen zatiak erakusten baditu, klik batek pieza bakar bihurtzen ditu berriro, zati bakoitzak bere kolorearekin, behin batean inprimatzeko.",
+        "news_0170_b": "Piezak hainbat plakatan (hainbat STL-tan esportatutako irudi bat): «Berreraiki…», markatu («Hautatu dena»). Munch-3MF-k jatorrizko kokapenera itzultzen ditu, edo ebaki-aurpegietatik elkartzen ditu. «Desegin»-ek dena itzultzen du.",
+        "news_0170_c": "Pieza handiegia inprimagailurako? «Txikitu … %-ra»-k sartzen du. Eredu handien aurrebistak askoz azkarrago, eta aurrera egiten duen barra berreraikitzean eta bihurtzean.",
+        "rb_big": "Piezak {0} mm ditu: zure inprimagailua baino handiagoa ({1} mm). Txikitu Orcan (Eskala) inprimatu aurretik.",
+        "rb_src": "piezen jatorrizko kokapenak",
+        "rb_all": "Hautatu dena",
+        "rb_none": "Desautatu dena",
+        "rb_party": "Mmm, dena itsatsita!",
+        "rb_scale": "Txikitu {0} %-ra",
+        "rb_scaled": "Pieza {0} %-ra txikituta: {1} mm, inprimagailuan sartzen da. «Desegin»-ek tamaina itzultzen du.",
         "mix_ok": "Nahastu",
         "mix_of": "{0} nahasketa",
         "mix_edit": "aldatu",
@@ -3728,6 +3921,30 @@ TEXTS = {
         "news_0160_b": "A keverékek újraszámolódnak, ha színt változtatsz. A módosított keverék a tiéd marad; az „újraszámolás” újra automatikussá teszi, a „Visszavonás” visszaállítja a terved.",
         "news_0160_c": "Szünetek tekercscseréhez: multiACE nélküli U1 és magasság szerint változó színek? A nyomtatás minden csere előtt megáll, és megmondja, mit tegyél be.",
         "news_0160_d": "És minden új verziónál ez az ablak megmutatja, mi változott.",
+        "rb_auto": "{0}. tálca: {1} újra egy darabbá állnak össze (a 3MF összeállítási nézete).",
+        "rb_do": "Összerakás",
+        "rb_manual_q": "Darabokra vágott alkatrész?",
+        "rb_manual": "Összerakás…",
+        "rb_title": "Vágott alkatrész összerakása",
+        "rb_hint": "Jelöld be az összetartozó darabokat, kezdve azzal, amelyik a helyén marad. A Munch-3MF a vágási lapjaik mentén illeszti őket.",
+        "rb_go": "Illesztés",
+        "rb_cancel": "Mégse",
+        "rb_done": "Alkatrész összerakva: {0}. Egyben nyomtatódik: nézd meg az előnézetet, és gondolj a támaszokra.",
+        "rb_score": "a vágási lapok {0} %-ban hasonlók",
+        "rb_undo": "Visszavonás",
+        "rb_fail": "Ezek a darabok nem illeszkednek elég jól (a vágási lapok {0} %-ban hasonlók): semmi sem változott.",
+        "err_rebuild": "Ezek a darabok nem rakhatók össze.",
+        "p_rebuild": "Alkatrész összerakása…",
+        "news_0170_a": "Vágott alkatrész összerakása: ha a 3MF összeállítási nézete összeillő darabokat mutat, egy kattintás újra egy alkatrészt csinál belőlük, minden darab megtartja a színét, egyben nyomtatva.",
+        "news_0170_b": "Alkatrészek több tálcán (több STL-be exportált figura): „Összerakás…”, jelöld be őket („Összes kijelölése”). A Munch-3MF az eredeti helyükre teszi őket, vagy a vágási felületek alapján illeszti. A „Visszavonás” mindent visszaállít.",
+        "news_0170_c": "Túl nagy az alkatrész a nyomtatóhoz? A „Kicsinyítés … %-ra” belefér. Nagy modellek előnézete sokkal gyorsabb, és haladó sáv összerakás és átalakítás közben.",
+        "rb_big": "Az alkatrész {0} mm: nagyobb a nyomtatódnál ({1} mm). Nyomtatás előtt kicsinyítsd le az Orcában (Méretezés).",
+        "rb_src": "az alkatrészek eredeti helye",
+        "rb_all": "Összes kijelölése",
+        "rb_none": "Kijelölés törlése",
+        "rb_party": "Nyami, minden összeragasztva!",
+        "rb_scale": "Kicsinyítés {0} %-ra",
+        "rb_scaled": "Alkatrész {0} %-ra kicsinyítve: {1} mm, belefér a nyomtatóba. A „Visszavonás” visszaállítja a méretet.",
         "mix_ok": "Keverés",
         "mix_of": "{0} keveréke",
         "mix_edit": "módosítás",
@@ -4153,6 +4370,30 @@ TEXTS = {
         "news_0160_b": "色を変えるとミックスが再計算されます。編集したミックスはそのまま；「再計算」で自動に戻り、「元に戻す」でプランが戻ります。",
         "news_0160_c": "スプール交換の一時停止：multiACE なしの U1 で高さごとに色が変わる？ 交換のたびに印刷が止まり、何を入れるか表示します。",
         "news_0160_d": "新しいバージョンのたびに、このウィンドウで変更点をお知らせします。",
+        "rb_auto": "プレート {0}：{1} は 1 つのパーツに組み直せます（3MF の組み立てビュー）。",
+        "rb_do": "組み直す",
+        "rb_manual_q": "パーツに分割されたモデル？",
+        "rb_manual": "組み直す…",
+        "rb_title": "分割されたパーツを組み直す",
+        "rb_hint": "一緒になるパーツにチェックを入れてください（その場に残るものから）。Munch-3MF が切断面で合わせます。",
+        "rb_go": "合わせる",
+        "rb_cancel": "キャンセル",
+        "rb_done": "パーツを組み直しました：{0}。一度に印刷されます。プレビューを確認し、サポートを検討してください。",
+        "rb_score": "切断面の一致 {0} %",
+        "rb_undo": "元に戻す",
+        "rb_fail": "これらのパーツは十分に合いません（切断面の一致 {0} %）。何も変更していません。",
+        "err_rebuild": "これらのパーツは組み直せません。",
+        "p_rebuild": "パーツを組み直しています…",
+        "news_0170_a": "分割パーツの組み直し：3MF の組み立てビューに合わさるパーツがあれば、ワンクリックで 1 つのパーツに戻し、各パーツの色はそのまま、一度に印刷できます。",
+        "news_0170_b": "複数のプレートにあるパーツ（複数の STL で書き出したフィギュアなど）：「組み直す…」でチェック（「すべて選択」）。Munch-3MF が元の位置に戻すか、切断面で組み合わせます。「元に戻す」ですべて戻ります。",
+        "news_0170_c": "パーツがプリンターに大きすぎる？「… % に縮小」で収まります。大きなモデルのプレビューがずっと速くなり、組み直しと変換中に進むバーも。",
+        "rb_big": "パーツのサイズは {0} mm で、プリンター（{1} mm）より大きいです。印刷前に Orca で縮小（スケール）してください。",
+        "rb_src": "パーツの元の位置",
+        "rb_all": "すべて選択",
+        "rb_none": "すべて解除",
+        "rb_party": "もぐもぐ、ぜんぶくっついた！",
+        "rb_scale": "{0} % に縮小",
+        "rb_scaled": "パーツを {0} % に縮小しました：{1} mm、プリンターに収まります。「元に戻す」でサイズが戻ります。",
         "mix_ok": "ミックス",
         "mix_of": "{0} のミックス",
         "mix_edit": "変更",
@@ -4571,6 +4812,30 @@ TEXTS = {
         "news_0160_b": "색을 바꾸면 혼합이 다시 계산됩니다. 직접 고친 혼합은 그대로 유지; 「다시 계산」은 자동으로 되돌리고 「되돌리기」는 계획을 복원합니다.",
         "news_0160_c": "스풀 교체 일시정지: multiACE 없는 U1에서 높이별로 색이 바뀌나요? 교체마다 출력이 멈추고 무엇을 넣을지 알려 줍니다.",
         "news_0160_d": "새 버전마다 이 창이 바뀐 점을 보여 줍니다.",
+        "rb_auto": "플레이트 {0}: {1}을(를) 하나의 부품으로 다시 조립할 수 있습니다(3MF 조립 보기).",
+        "rb_do": "다시 조립",
+        "rb_manual_q": "조각으로 잘린 부품인가요?",
+        "rb_manual": "다시 조립…",
+        "rb_title": "잘린 부품 다시 조립",
+        "rb_hint": "함께 맞는 조각을 체크하세요. 제자리에 남는 조각부터 시작합니다. Munch-3MF가 절단면으로 맞춥니다.",
+        "rb_go": "맞추기",
+        "rb_cancel": "취소",
+        "rb_done": "부품을 다시 조립했습니다: {0}. 한 번에 출력됩니다. 미리보기를 확인하고 서포트를 고려하세요.",
+        "rb_score": "절단면 유사도 {0} %",
+        "rb_undo": "되돌리기",
+        "rb_fail": "이 조각들은 충분히 맞지 않습니다(절단면 유사도 {0} %). 아무것도 바뀌지 않았습니다.",
+        "err_rebuild": "이 조각들은 다시 조립할 수 없습니다.",
+        "p_rebuild": "부품을 다시 조립하는 중…",
+        "news_0170_a": "잘린 부품 다시 조립: 3MF 조립 보기에 서로 맞는 조각이 있으면 한 번 클릭으로 하나의 부품으로 되돌리고, 각 조각은 색을 유지하며 한 번에 출력됩니다.",
+        "news_0170_b": "여러 플레이트에 있는 조각(여러 STL로 내보낸 피규어): '다시 조립…'에서 선택하세요('모두 선택'). Munch-3MF가 원래 위치로 되돌리거나 절단면으로 맞춥니다. '되돌리기'로 모두 원래대로.",
+        "news_0170_c": "부품이 프린터에 너무 큰가요? '…%로 축소'로 맞춥니다. 큰 모델 미리보기가 훨씬 빨라졌고, 재조립과 변환 중 진행 막대도 표시됩니다.",
+        "rb_big": "부품 크기가 {0} mm로 프린터({1} mm)보다 큽니다. 출력 전에 Orca에서 축소(크기 조정)하세요.",
+        "rb_src": "부품의 원래 위치",
+        "rb_all": "모두 선택",
+        "rb_none": "모두 해제",
+        "rb_party": "냠냠, 다 붙였어요!",
+        "rb_scale": "{0} %로 축소",
+        "rb_scaled": "부품을 {0} %로 축소했습니다: {1} mm, 프린터에 맞습니다. '되돌리기'로 원래 크기로 돌아갑니다.",
         "mix_ok": "혼합",
         "mix_of": "{0} 혼합",
         "mix_edit": "수정",
@@ -4986,6 +5251,30 @@ TEXTS = {
         "news_0160_b": "Mišiniai perskaičiuojami, kai pakeiti spalvą. Pataisytas mišinys lieka tavo; „perskaičiuoti“ vėl jį padaro automatinį, „Atšaukti“ grąžina tavo planą.",
         "news_0160_c": "Pauzės ritiniui keisti: U1 be multiACE ir spalvos, kintančios pagal aukštį? Spausdinimas sustoja prieš kiekvieną keitimą ir pasako, ką įdėti.",
         "news_0160_d": "Ir su kiekviena nauja versija šis langas parodys, kas pasikeitė.",
+        "rb_auto": "Plokštė {0}: {1} vėl sujungiami į vieną detalę (3MF surinkimo vaizdas).",
+        "rb_do": "Atkurti",
+        "rb_manual_q": "Detalė supjaustyta į dalis?",
+        "rb_manual": "Atkurti…",
+        "rb_title": "Atkurti supjaustytą detalę",
+        "rb_hint": "Pažymėk kartu einančias dalis, pradėdamas nuo tos, kuri lieka vietoje. Munch-3MF jas sujungia pagal pjūvio paviršius.",
+        "rb_go": "Sujungti",
+        "rb_cancel": "Atšaukti",
+        "rb_done": "Detalė atkurta: {0}. Spausdinama vienu kartu: patikrink peržiūrą ir pagalvok apie atramas.",
+        "rb_score": "pjūvio paviršiai panašūs {0} %",
+        "rb_undo": "Atšaukti",
+        "rb_fail": "Šios dalys nepakankamai gerai susijungia (pjūvio paviršiai panašūs {0} %): niekas nepakeista.",
+        "err_rebuild": "Šių dalių atkurti negalima.",
+        "p_rebuild": "Atkuriama detalė…",
+        "news_0170_a": "Supjaustytos detalės atkūrimas: jei 3MF surinkimo vaizdas rodo kartu einančias dalis, vienu paspaudimu jos vėl tampa viena detale, kiekviena dalis išlaiko spalvą, spausdinama vienu kartu.",
+        "news_0170_b": "Detalės keliose plokštėse (figūrėlė, eksportuota keliais STL): „Atkurti…“, pažymėk jas („Pažymėti viską“). Munch-3MF grąžina jas į pradines vietas arba sujungia pagal pjūvio paviršius. „Atšaukti“ viską grąžina.",
+        "news_0170_c": "Detalė per didelė spausdintuvui? „Sumažinti iki … %“ ją sutalpina. Didelių modelių peržiūros daug greitesnės, o juosta rodo eigą surenkant ir konvertuojant.",
+        "rb_big": "Detalė yra {0} mm: didesnė už tavo spausdintuvą ({1} mm). Prieš spausdindamas sumažink ją Orca (Mastelis).",
+        "rb_src": "pradinės detalių vietos",
+        "rb_all": "Pažymėti viską",
+        "rb_none": "Atžymėti viską",
+        "rb_party": "Mniam, viskas suklijuota!",
+        "rb_scale": "Sumažinti iki {0} %",
+        "rb_scaled": "Detalė sumažinta iki {0} %: {1} mm, telpa į spausdintuvą. „Atšaukti“ grąžina dydį.",
         "mix_ok": "Maišyti",
         "mix_of": "mišinys: {0}",
         "mix_edit": "keisti",
@@ -5408,6 +5697,30 @@ TEXTS = {
         "news_0160_b": "Mengsels worden opnieuw berekend als je een kleur wijzigt. Een aangepast mengsel blijft van jou; „herberekenen” maakt het weer automatisch, „Ongedaan maken” zet je plan terug.",
         "news_0160_c": "Pauzes om van spoel te wisselen: een U1 zonder multiACE en kleuren die per hoogte wisselen? De print pauzeert voor elke wissel en zegt wat je moet laden.",
         "news_0160_d": "En bij elke nieuwe versie laat dit venster zien wat er veranderd is.",
+        "rb_auto": "Plaat {0}: {1} passen weer samen tot één onderdeel (assemblageweergave van het 3MF).",
+        "rb_do": "Herbouwen",
+        "rb_manual_q": "Een onderdeel in stukken gesneden?",
+        "rb_manual": "Herbouwen…",
+        "rb_title": "Een gesneden onderdeel herbouwen",
+        "rb_hint": "Vink de stukken aan die bij elkaar horen, te beginnen met het stuk dat op zijn plek blijft. Munch-3MF zet ze in elkaar aan hun snijvlakken.",
+        "rb_go": "In elkaar zetten",
+        "rb_cancel": "Annuleren",
+        "rb_done": "Onderdeel herbouwd: {0}. Het wordt in één keer geprint: controleer het voorbeeld en denk aan ondersteuning.",
+        "rb_score": "snijvlakken {0} % gelijk",
+        "rb_undo": "Ongedaan maken",
+        "rb_fail": "Deze stukken passen niet goed genoeg (snijvlakken {0} % gelijk): er is niets veranderd.",
+        "err_rebuild": "Deze stukken kunnen niet herbouwd worden.",
+        "p_rebuild": "Onderdeel herbouwen…",
+        "news_0170_a": "Een gesneden onderdeel herbouwen: als de assemblageweergave van het 3MF stukken toont die bij elkaar passen, maakt één klik er weer één onderdeel van, elk stuk houdt zijn kleur, in één keer geprint.",
+        "news_0170_b": "Stukken op meerdere platen (een figuur geëxporteerd als meerdere STL's): ‘Herbouwen…’, vink ze aan (‘Alles selecteren’). Munch-3MF zet ze terug op hun oorspronkelijke plek, of past ze op hun snijvlakken. ‘Ongedaan maken’ zet alles terug.",
+        "news_0170_c": "Onderdeel te groot voor je printer? ‘Verkleinen naar … %’ laat het passen. Voorbeelden van grote modellen veel sneller, en een balk die vordert tijdens herbouwen en omzetten.",
+        "rb_big": "Het onderdeel is {0} mm: groter dan je printer ({1} mm). Verklein het in Orca (Schalen) voor je print.",
+        "rb_src": "oorspronkelijke posities van de onderdelen",
+        "rb_all": "Alles selecteren",
+        "rb_none": "Alles deselecteren",
+        "rb_party": "Njam, alles weer heel!",
+        "rb_scale": "Verkleinen naar {0} %",
+        "rb_scaled": "Onderdeel verkleind naar {0} %: {1} mm, het past in je printer. ‘Ongedaan maken’ zet de grootte terug.",
         "mix_ok": "Mengen",
         "mix_of": "menging van {0}",
         "mix_edit": "wijzigen",
@@ -5832,6 +6145,30 @@ TEXTS = {
         "news_0160_b": "Mieszanki przeliczają się, gdy zmieniasz kolor. Poprawiona mieszanka zostaje twoja; „przelicz” przywraca automat, „Cofnij” przywraca twój plan.",
         "news_0160_c": "Pauzy na zmianę szpuli: U1 bez multiACE i kolory zmieniane według wysokości? Druk zatrzymuje się przed każdą zmianą i mówi, co założyć.",
         "news_0160_d": "A przy każdej nowej wersji to okno pokaże, co się zmieniło.",
+        "rb_auto": "Płyta {0}: {1} składają się z powrotem w jedną część (widok złożenia w 3MF).",
+        "rb_do": "Odbuduj",
+        "rb_manual_q": "Część pocięta na kawałki?",
+        "rb_manual": "Odbuduj…",
+        "rb_title": "Odbuduj pociętą część",
+        "rb_hint": "Zaznacz kawałki, które do siebie pasują, zaczynając od tego, który zostaje na miejscu. Munch-3MF łączy je po powierzchniach cięcia.",
+        "rb_go": "Dopasuj",
+        "rb_cancel": "Anuluj",
+        "rb_done": "Część odbudowana: {0}. Drukuje się w całości: sprawdź podgląd i pomyśl o podporach.",
+        "rb_score": "powierzchnie cięcia podobne w {0} %",
+        "rb_undo": "Cofnij",
+        "rb_fail": "Te kawałki nie pasują wystarczająco dobrze (powierzchnie cięcia podobne w {0} %): nic się nie zmieniło.",
+        "err_rebuild": "Tych kawałków nie da się odbudować.",
+        "p_rebuild": "Odbudowa części…",
+        "news_0170_a": "Odbudowa pociętej części: gdy widok złożenia w 3MF pokazuje pasujące kawałki, jedno kliknięcie znów robi z nich jedną część, każdy kawałek zachowuje kolor, druk w całości.",
+        "news_0170_b": "Części na kilku płytach (figurka wyeksportowana jako kilka STL): „Odbuduj…”, zaznacz je („Zaznacz wszystko”). Munch-3MF ustawia je na pierwotnych miejscach albo dopasowuje po płaszczyznach cięcia. „Cofnij” przywraca wszystko.",
+        "news_0170_c": "Część za duża na drukarkę? „Zmniejsz do … %” ją zmieści. Podglądy dużych modeli dużo szybsze i pasek postępu przy składaniu i konwersji.",
+        "rb_big": "Część ma {0} mm: jest większa niż twoja drukarka ({1} mm). Przed drukiem zmniejsz ją w Orca (Skala).",
+        "rb_src": "pierwotne położenie części",
+        "rb_all": "Zaznacz wszystko",
+        "rb_none": "Odznacz wszystko",
+        "rb_party": "Mniam, wszystko sklejone!",
+        "rb_scale": "Zmniejsz do {0} %",
+        "rb_scaled": "Część zmniejszona do {0} %: {1} mm, mieści się w drukarce. „Cofnij” przywraca rozmiar.",
         "mix_ok": "Wymieszaj",
         "mix_of": "mieszanka {0}",
         "mix_edit": "zmień",
@@ -6251,6 +6588,30 @@ TEXTS = {
         "news_0160_b": "As misturas são refeitas quando muda uma cor. Uma mistura editada continua sua; «recalcular» volta a torná-la automática, «Desfazer» repõe o seu plano.",
         "news_0160_c": "Pausas para trocar de bobina: uma U1 sem multiACE e cores que mudam por altura? A impressão para antes de cada troca e diz o que carregar.",
         "news_0160_d": "E a cada nova versão, esta janela mostra-lhe o que mudou.",
+        "rb_auto": "Placa {0}: {1} voltam a montar-se numa só peça (vista de montagem do 3MF).",
+        "rb_do": "Reconstruir",
+        "rb_manual_q": "Uma peça cortada em pedaços?",
+        "rb_manual": "Reconstruir…",
+        "rb_title": "Reconstruir uma peça cortada",
+        "rb_hint": "Marque os pedaços que vão juntos, a começar pelo que fica no lugar. O Munch-3MF encaixa-os pelas faces de corte.",
+        "rb_go": "Encaixar",
+        "rb_cancel": "Cancelar",
+        "rb_done": "Peça reconstruída: {0}. Imprime-se de uma vez: verifique a pré-visualização e pense nos suportes.",
+        "rb_score": "faces de corte {0} % semelhantes",
+        "rb_undo": "Desfazer",
+        "rb_fail": "Estes pedaços não encaixam bem o suficiente (faces de corte {0} % semelhantes): nada mudou.",
+        "err_rebuild": "Estes pedaços não podem ser reconstruídos.",
+        "p_rebuild": "A reconstruir a peça…",
+        "news_0170_a": "Reconstruir uma peça cortada: se a vista de montagem do 3MF mostra pedaços que encaixam, um clique volta a fazer deles uma peça, cada pedaço com a sua cor, impressa de uma vez.",
+        "news_0170_b": "Peças em várias placas (uma figura exportada em vários STL): «Reconstruir…», marque-as («Selecionar tudo»). O Munch-3MF repõe-nas na posição original ou encaixa-as pelas faces de corte. «Desfazer» repõe tudo.",
+        "news_0170_c": "Peça grande demais para a impressora? «Reduzir para … %» fá-la caber. Pré-visualizações de modelos grandes muito mais rápidas e uma barra que avança ao reconstruir e converter.",
+        "rb_big": "A peça tem {0} mm: maior do que a sua impressora ({1} mm). Reduza-a no Orca (Escala) antes de imprimir.",
+        "rb_src": "posições originais das peças",
+        "rb_all": "Selecionar tudo",
+        "rb_none": "Desmarcar tudo",
+        "rb_party": "Nham, tudo colado!",
+        "rb_scale": "Reduzir para {0} %",
+        "rb_scaled": "Peça reduzida para {0} %: {1} mm, cabe na sua impressora. «Desfazer» repõe o tamanho.",
         "mix_ok": "Misturar",
         "mix_of": "mistura de {0}",
         "mix_edit": "alterar",
@@ -6670,6 +7031,30 @@ TEXTS = {
         "news_0160_b": "Смеси пересчитываются при смене цвета. Изменённая вручную смесь остаётся вашей; «пересчитать» снова делает её автоматической, «Отменить» возвращает план.",
         "news_0160_c": "Паузы для смены катушки: U1 без multiACE и цвета, меняющиеся по высоте? Печать останавливается перед каждой сменой и подсказывает, что поставить.",
         "news_0160_d": "И с каждой новой версией это окно покажет, что изменилось.",
+        "rb_auto": "Стол {0}: {1} снова собираются в одну деталь (вид сборки в 3MF).",
+        "rb_do": "Собрать",
+        "rb_manual_q": "Деталь, разрезанная на части?",
+        "rb_manual": "Собрать…",
+        "rb_title": "Собрать разрезанную деталь",
+        "rb_hint": "Отметьте части, которые идут вместе, начиная с той, что остаётся на месте. Munch-3MF совместит их по плоскостям разреза.",
+        "rb_go": "Совместить",
+        "rb_cancel": "Отмена",
+        "rb_done": "Деталь собрана: {0}. Печатается целиком: проверьте предпросмотр и подумайте о поддержках.",
+        "rb_score": "плоскости разреза похожи на {0} %",
+        "rb_undo": "Отменить",
+        "rb_fail": "Эти части совмещаются недостаточно хорошо (плоскости разреза похожи на {0} %): ничего не изменено.",
+        "err_rebuild": "Эти части нельзя собрать.",
+        "p_rebuild": "Сборка детали…",
+        "news_0170_a": "Сборка разрезанной детали: если вид сборки в 3MF показывает подходящие части, один щелчок снова делает из них одну деталь, каждая часть сохраняет цвет, печать целиком.",
+        "news_0170_b": "Части на нескольких столах (фигурка, экспортированная несколькими STL): «Собрать…», отметьте их («Выбрать все»). Munch-3MF вернёт их на исходные места или соединит по плоскостям разреза. «Отменить» всё вернёт.",
+        "news_0170_c": "Деталь слишком велика для принтера? «Уменьшить до … %» — и она поместится. Превью больших моделей намного быстрее, и полоса прогресса при сборке и конвертации.",
+        "rb_big": "Деталь размером {0} мм: больше вашего принтера ({1} мм). Уменьшите её в Orca (Масштаб) перед печатью.",
+        "rb_src": "исходные положения частей",
+        "rb_all": "Выбрать все",
+        "rb_none": "Снять все",
+        "rb_party": "Ням, всё склеено!",
+        "rb_scale": "Уменьшить до {0} %",
+        "rb_scaled": "Деталь уменьшена до {0} %: {1} мм, она помещается в принтер. «Отменить» вернёт размер.",
         "mix_ok": "Смешать",
         "mix_of": "смесь {0}",
         "mix_edit": "изменить",
@@ -7086,6 +7471,30 @@ TEXTS = {
         "news_0160_b": "Blandningarna räknas om när du ändrar en färg. En blandning du ändrat förblir din; ”räkna om” gör den automatisk igen, ”Ångra” återställer din plan.",
         "news_0160_c": "Pauser för spolbyte: en U1 utan multiACE och färger som byts efter höjd? Utskriften pausar före varje byte och säger vad du ska ladda.",
         "news_0160_d": "Och vid varje ny version visar det här fönstret vad som ändrats.",
+        "rb_auto": "Platta {0}: {1} kan sättas ihop till en del igen (3MF:ens monteringsvy).",
+        "rb_do": "Återskapa",
+        "rb_manual_q": "En del som kapats i bitar?",
+        "rb_manual": "Återskapa…",
+        "rb_title": "Återskapa en kapad del",
+        "rb_hint": "Bocka för bitarna som hör ihop, börja med den som stannar på sin plats. Munch-3MF passar ihop dem vid snittytorna.",
+        "rb_go": "Passa ihop",
+        "rb_cancel": "Avbryt",
+        "rb_done": "Delen återskapad: {0}. Den skrivs ut i ett stycke: kontrollera förhandsvisningen och tänk på stöd.",
+        "rb_score": "snittytorna {0} % lika",
+        "rb_undo": "Ångra",
+        "rb_fail": "Bitarna passar inte tillräckligt bra (snittytorna {0} % lika): inget har ändrats.",
+        "err_rebuild": "De här bitarna kan inte återskapas.",
+        "p_rebuild": "Återskapar delen…",
+        "news_0170_a": "Återskapa en kapad del: när 3MF:ens monteringsvy visar bitar som passar ihop gör ett klick dem till en del igen, varje bit behåller sin färg, utskriven i ett stycke.",
+        "news_0170_b": "Delar på flera plattor (en figur exporterad som flera STL): ”Återskapa…”, bocka i dem (”Markera alla”). Munch-3MF sätter dem på sin ursprungliga plats, eller passar ihop dem efter snittytorna. ”Ångra” återställer allt.",
+        "news_0170_c": "Delen för stor för skrivaren? ”Skala till … %” får den att passa. Förhandsvisningar av stora modeller mycket snabbare, och en stapel som rör sig när du bygger ihop och konverterar.",
+        "rb_big": "Delen är {0} mm: större än din skrivare ({1} mm). Skala ner den i Orca innan du skriver ut.",
+        "rb_src": "delarnas ursprungliga lägen",
+        "rb_all": "Markera alla",
+        "rb_none": "Avmarkera alla",
+        "rb_party": "Mums, allt ihoplimmat!",
+        "rb_scale": "Skala till {0} %",
+        "rb_scaled": "Delen skalad till {0} %: {1} mm, den får plats i skrivaren. ”Ångra” återställer storleken.",
         "mix_ok": "Blanda",
         "mix_of": "blandning av {0}",
         "mix_edit": "ändra",
@@ -7503,6 +7912,30 @@ TEXTS = {
         "news_0160_b": "การผสมจะคำนวณใหม่เมื่อคุณเปลี่ยนสี การผสมที่คุณแก้เองจะคงไว้ 「คำนวณใหม่」ทำให้กลับเป็นอัตโนมัติ 「เลิกทำ」คืนแผนเดิม",
         "news_0160_c": "หยุดพักเพื่อเปลี่ยนม้วนเส้น: U1 ที่ไม่มี multiACE และสีเปลี่ยนตามความสูง? งานพิมพ์จะหยุดก่อนเปลี่ยนแต่ละครั้งและบอกว่าต้องใส่อะไร",
         "news_0160_d": "และทุกเวอร์ชันใหม่ หน้าต่างนี้จะแสดงสิ่งที่เปลี่ยนไป",
+        "rb_auto": "เพลท {0}: {1} ประกอบกลับเป็นชิ้นเดียวได้ (มุมมองประกอบของ 3MF)",
+        "rb_do": "สร้างใหม่",
+        "rb_manual_q": "ชิ้นงานที่ถูกตัดเป็นส่วน ๆ?",
+        "rb_manual": "สร้างใหม่…",
+        "rb_title": "สร้างชิ้นงานที่ถูกตัดขึ้นใหม่",
+        "rb_hint": "เลือกส่วนที่ไปด้วยกัน เริ่มจากส่วนที่อยู่กับที่ Munch-3MF จะประกบด้วยหน้าตัด",
+        "rb_go": "ประกบ",
+        "rb_cancel": "ยกเลิก",
+        "rb_done": "สร้างชิ้นงานใหม่แล้ว: {0} พิมพ์ในครั้งเดียว: ตรวจดูภาพตัวอย่างและคิดเรื่องซัพพอร์ต",
+        "rb_score": "หน้าตัดคล้ายกัน {0} %",
+        "rb_undo": "เลิกทำ",
+        "rb_fail": "ส่วนเหล่านี้ประกบได้ไม่ดีพอ (หน้าตัดคล้ายกัน {0} %): ไม่มีอะไรเปลี่ยน",
+        "err_rebuild": "ไม่สามารถสร้างส่วนเหล่านี้ใหม่ได้",
+        "p_rebuild": "กำลังสร้างชิ้นงานใหม่…",
+        "news_0170_a": "สร้างชิ้นงานที่ถูกตัดขึ้นใหม่: ถ้ามุมมองประกอบของ 3MF มีส่วนที่ประกอบกันได้ คลิกเดียวก็กลับเป็นชิ้นเดียว แต่ละส่วนคงสีเดิม พิมพ์ในครั้งเดียว",
+        "news_0170_b": "ชิ้นส่วนอยู่หลายเพลต (ฟิกเกอร์ที่ส่งออกเป็นหลาย STL): “สร้างใหม่…” แล้วติ๊กเลือก (“เลือกทั้งหมด”) Munch-3MF จะวางกลับตำแหน่งเดิม หรือประกบตามหน้าตัด “เลิกทำ” คืนทุกอย่าง",
+        "news_0170_c": "ชิ้นงานใหญ่เกินเครื่องพิมพ์? “ย่อเหลือ … %” ทำให้ใส่ได้ พรีวิวโมเดลใหญ่เร็วขึ้นมาก และมีแถบความคืบหน้าระหว่างประกอบใหม่และแปลงไฟล์",
+        "rb_big": "ชิ้นงานมีขนาด {0} มม. ใหญ่กว่าเครื่องพิมพ์ของคุณ ({1} มม.) ย่อขนาดใน Orca (Scale) ก่อนพิมพ์",
+        "rb_src": "ตำแหน่งเดิมของชิ้นส่วน",
+        "rb_all": "เลือกทั้งหมด",
+        "rb_none": "ยกเลิกทั้งหมด",
+        "rb_party": "งั่ม ๆ ต่อกลับครบแล้ว!",
+        "rb_scale": "ย่อเหลือ {0} %",
+        "rb_scaled": "ย่อชิ้นงานเหลือ {0} %: {1} มม. ใส่เครื่องพิมพ์ได้ “เลิกทำ” จะคืนขนาดเดิม",
         "mix_ok": "ผสม",
         "mix_of": "ผสมจาก {0}",
         "mix_edit": "แก้ไข",
@@ -7906,6 +8339,30 @@ TEXTS = {
         "news_0160_b": "Bir rengi değiştirdiğinde karışımlar yeniden hesaplanır. Düzenlediğin karışım senin kalır; “yeniden hesapla” onu tekrar otomatik yapar, “Geri al” planını geri getirir.",
         "news_0160_c": "Makara değişimi için duraklatmalar: multiACE'siz bir U1 ve yüksekliğe göre değişen renkler mi? Baskı her değişimden önce durur ve ne takılacağını söyler.",
         "news_0160_d": "Ve her yeni sürümde bu pencere neyin değiştiğini gösterir.",
+        "rb_auto": "Plaka {0}: {1} yeniden tek parça olarak birleşiyor (3MF'in montaj görünümü).",
+        "rb_do": "Yeniden oluştur",
+        "rb_manual_q": "Parçalara kesilmiş bir model mi?",
+        "rb_manual": "Yeniden oluştur…",
+        "rb_title": "Kesilmiş parçayı yeniden oluştur",
+        "rb_hint": "Birlikte giden parçaları işaretle, yerinde kalanla başla. Munch-3MF onları kesim yüzeylerinden birleştirir.",
+        "rb_go": "Birleştir",
+        "rb_cancel": "İptal",
+        "rb_done": "Parça yeniden oluşturuldu: {0}. Tek seferde basılır: önizlemeyi kontrol et ve destekleri düşün.",
+        "rb_score": "kesim yüzeyleri %{0} benzer",
+        "rb_undo": "Geri al",
+        "rb_fail": "Bu parçalar yeterince iyi oturmuyor (kesim yüzeyleri %{0} benzer): hiçbir şey değişmedi.",
+        "err_rebuild": "Bu parçalar yeniden oluşturulamaz.",
+        "p_rebuild": "Parça yeniden oluşturuluyor…",
+        "news_0170_a": "Kesilmiş parçayı yeniden oluştur: 3MF'in montaj görünümü birbirine oturan parçalar gösteriyorsa tek tıkla yeniden tek parça olur, her parça rengini korur, tek seferde basılır.",
+        "news_0170_b": "Birden çok plakadaki parçalar (birkaç STL olarak dışa aktarılmış figür): “Yeniden oluştur…”, işaretle (“Tümünü seç”). Munch-3MF onları özgün yerlerine koyar ya da kesim yüzlerinden birleştirir. “Geri al” her şeyi geri getirir.",
+        "news_0170_c": "Parça yazıcın için çok mu büyük? “% … küçült” sığdırır. Büyük modellerin önizlemesi çok daha hızlı, birleştirme ve dönüştürme sırasında ilerleyen bir çubuk.",
+        "rb_big": "Parça {0} mm: yazıcından büyük ({1} mm). Basmadan önce Orca'da küçült (Ölçek).",
+        "rb_src": "parçaların özgün konumları",
+        "rb_all": "Tümünü seç",
+        "rb_none": "Tümünü kaldır",
+        "rb_party": "Hamm, hepsi yapıştı!",
+        "rb_scale": "%{0} küçült",
+        "rb_scaled": "Parça %{0} küçültüldü: {1} mm, yazıcına sığıyor. “Geri al” boyutu geri getirir.",
         "mix_ok": "Karıştır",
         "mix_of": "{0} karışımı",
         "mix_edit": "değiştir",
@@ -8326,6 +8783,30 @@ TEXTS = {
         "news_0160_b": "Суміші перераховуються, коли ви змінюєте колір. Змінена вручну суміш лишається вашою; «перерахувати» знову робить її автоматичною, «Скасувати» повертає план.",
         "news_0160_c": "Паузи для зміни котушки: U1 без multiACE і кольори, що змінюються за висотою? Друк зупиняється перед кожною зміною й підказує, що поставити.",
         "news_0160_d": "І з кожною новою версією це вікно покаже, що змінилося.",
+        "rb_auto": "Стіл {0}: {1} знову збираються в одну деталь (вигляд складання в 3MF).",
+        "rb_do": "Зібрати",
+        "rb_manual_q": "Деталь, розрізана на частини?",
+        "rb_manual": "Зібрати…",
+        "rb_title": "Зібрати розрізану деталь",
+        "rb_hint": "Позначте частини, які йдуть разом, починаючи з тієї, що лишається на місці. Munch-3MF поєднає їх за площинами розрізу.",
+        "rb_go": "Поєднати",
+        "rb_cancel": "Скасувати",
+        "rb_done": "Деталь зібрано: {0}. Друкується цілою: перевірте попередній перегляд і подумайте про підтримки.",
+        "rb_score": "площини розрізу схожі на {0} %",
+        "rb_undo": "Скасувати",
+        "rb_fail": "Ці частини поєднуються недостатньо добре (площини розрізу схожі на {0} %): нічого не змінено.",
+        "err_rebuild": "Ці частини не можна зібрати.",
+        "p_rebuild": "Збирання деталі…",
+        "news_0170_a": "Збирання розрізаної деталі: якщо вигляд складання в 3MF показує частини, що підходять, один клік знову робить з них одну деталь, кожна частина зберігає колір, друк цілою.",
+        "news_0170_b": "Частини на кількох столах (фігурка, експортована кількома STL): «Зібрати…», позначте їх («Вибрати все»). Munch-3MF поверне їх на початкові місця або з'єднає за площинами розрізу. «Скасувати» все поверне.",
+        "news_0170_c": "Деталь завелика для принтера? «Зменшити до … %» — і вона вміститься. Попередній перегляд великих моделей набагато швидший, а смуга прогресу — під час збирання й конвертації.",
+        "rb_big": "Деталь має {0} мм: більша за ваш принтер ({1} мм). Зменште її в Orca (Масштаб) перед друком.",
+        "rb_src": "початкові положення частин",
+        "rb_all": "Вибрати все",
+        "rb_none": "Зняти все",
+        "rb_party": "Ням, усе склеєно!",
+        "rb_scale": "Зменшити до {0} %",
+        "rb_scaled": "Деталь зменшено до {0} %: {1} мм, вона вміщується в принтер. «Скасувати» поверне розмір.",
         "mix_ok": "Змішати",
         "mix_of": "суміш {0}",
         "mix_edit": "змінити",
@@ -8744,6 +9225,30 @@ TEXTS = {
         "news_0160_b": "Hỗn hợp được tính lại khi bạn đổi màu. Hỗn hợp bạn đã sửa vẫn giữ nguyên; “tính lại” đưa về tự động, “Hoàn tác” trả lại kế hoạch của bạn.",
         "news_0160_c": "Tạm dừng để thay cuộn: U1 không có multiACE và màu đổi theo chiều cao? Bản in dừng trước mỗi lần thay và cho biết cần lắp gì.",
         "news_0160_d": "Và mỗi phiên bản mới, cửa sổ này sẽ cho bạn biết những gì đã thay đổi.",
+        "rb_auto": "Bàn in {0}: {1} lắp lại được thành một chi tiết (chế độ xem lắp ráp của 3MF).",
+        "rb_do": "Ghép lại",
+        "rb_manual_q": "Chi tiết bị cắt thành nhiều mảnh?",
+        "rb_manual": "Ghép lại…",
+        "rb_title": "Ghép lại chi tiết bị cắt",
+        "rb_hint": "Đánh dấu các mảnh đi cùng nhau, bắt đầu bằng mảnh giữ nguyên chỗ. Munch-3MF ghép chúng theo mặt cắt.",
+        "rb_go": "Ghép",
+        "rb_cancel": "Hủy",
+        "rb_done": "Đã ghép lại chi tiết: {0}. In một lần: kiểm tra bản xem trước và nghĩ đến giá đỡ.",
+        "rb_score": "mặt cắt giống nhau {0} %",
+        "rb_undo": "Hoàn tác",
+        "rb_fail": "Các mảnh này ghép chưa đủ khớp (mặt cắt giống nhau {0} %): không có gì thay đổi.",
+        "err_rebuild": "Không thể ghép lại các mảnh này.",
+        "p_rebuild": "Đang ghép lại chi tiết…",
+        "news_0170_a": "Ghép lại chi tiết bị cắt: khi chế độ xem lắp ráp của 3MF có các mảnh khớp nhau, một cú nhấp sẽ ghép lại thành một chi tiết, mỗi mảnh giữ màu, in một lần.",
+        "news_0170_b": "Chi tiết trên nhiều bàn in (mô hình xuất thành nhiều STL): “Ghép lại…”, đánh dấu chúng (“Chọn tất cả”). Munch-3MF đặt lại đúng vị trí gốc, hoặc ghép theo mặt cắt. “Hoàn tác” trả lại tất cả.",
+        "news_0170_c": "Chi tiết quá lớn cho máy in? “Thu nhỏ còn … %” giúp vừa. Xem trước mô hình lớn nhanh hơn nhiều, và thanh tiến trình khi ghép lại và chuyển đổi.",
+        "rb_big": "Chi tiết có kích thước {0} mm: lớn hơn máy in của bạn ({1} mm). Thu nhỏ trong Orca (Tỷ lệ) trước khi in.",
+        "rb_src": "vị trí gốc của các chi tiết",
+        "rb_all": "Chọn tất cả",
+        "rb_none": "Bỏ chọn tất cả",
+        "rb_party": "Măm măm, dán lại xong rồi!",
+        "rb_scale": "Thu nhỏ còn {0} %",
+        "rb_scaled": "Đã thu nhỏ còn {0} %: {1} mm, vừa máy in của bạn. “Hoàn tác” trả lại kích thước.",
         "mix_ok": "Trộn",
         "mix_of": "trộn {0}",
         "mix_edit": "sửa",
@@ -9159,6 +9664,30 @@ TEXTS = {
         "news_0160_b": "更改颜色时混合会重新计算。你手动改过的混合保持不变；“重新计算”恢复自动，“撤销”恢复你的方案。",
         "news_0160_c": "换料暂停：没有 multiACE 的 U1，且颜色按高度变化？每次换料前打印会暂停，并提示装什么。",
         "news_0160_d": "以后每个新版本，这个窗口都会告诉你有哪些变化。",
+        "rb_auto": "第 {0} 块板：{1} 可以重新组装成一个零件（3MF 的装配视图）。",
+        "rb_do": "重新组装",
+        "rb_manual_q": "零件被切成了几块？",
+        "rb_manual": "重新组装…",
+        "rb_title": "重新组装切开的零件",
+        "rb_hint": "勾选属于同一零件的几块，先选留在原位的那块。Munch-3MF 会按切面把它们对上。",
+        "rb_go": "对接",
+        "rb_cancel": "取消",
+        "rb_done": "零件已重新组装：{0}。将一次打印完成：请检查预览并考虑支撑。",
+        "rb_score": "切面相似度 {0} %",
+        "rb_undo": "撤销",
+        "rb_fail": "这几块对得不够好（切面相似度 {0} %）：没有做任何更改。",
+        "err_rebuild": "这几块无法重新组装。",
+        "p_rebuild": "正在重新组装零件…",
+        "news_0170_a": "重新组装切开的零件：如果 3MF 的装配视图显示几块能拼回一起，一键就把它们重新变成一个零件，每块保留自己的颜色，一次打印完成。",
+        "news_0170_b": "零件分在多个盘上（导出为多个 STL 的手办）：点“重新组装…”，勾选它们（“全选”）。Munch-3MF 把它们放回原位，或按切割面拼好。“撤销”可全部还原。",
+        "news_0170_c": "零件太大放不进打印机？“缩小到 … %”就能放下。大模型预览快了很多，重新组装和转换时还有进度条。",
+        "rb_big": "零件尺寸 {0} mm，比你的打印机（{1} mm）大。打印前请在 Orca 中缩小（缩放）。",
+        "rb_src": "零件的原始位置",
+        "rb_all": "全选",
+        "rb_none": "全部取消",
+        "rb_party": "啊呜，全粘好啦！",
+        "rb_scale": "缩小到 {0} %",
+        "rb_scaled": "零件已缩小到 {0} %：{1} mm，能放进你的打印机。“撤销”可恢复原尺寸。",
         "mix_ok": "混色",
         "mix_of": "{0} 混色",
         "mix_edit": "修改",
@@ -9560,6 +10089,30 @@ TEXTS = {
         "news_0160_b": "更改顏色時混合會重新計算。你手動改過的混合保持不變；「重新計算」恢復自動，「復原」恢復你的方案。",
         "news_0160_c": "換料暫停：沒有 multiACE 的 U1，且顏色依高度變化？每次換料前列印會暫停，並提示裝什麼。",
         "news_0160_d": "以後每個新版本，這個視窗都會告訴你有哪些變化。",
+        "rb_auto": "第 {0} 塊板：{1} 可以重新組裝成一個零件（3MF 的組裝檢視）。",
+        "rb_do": "重新組裝",
+        "rb_manual_q": "零件被切成了幾塊？",
+        "rb_manual": "重新組裝…",
+        "rb_title": "重新組裝切開的零件",
+        "rb_hint": "勾選屬於同一零件的幾塊，先選留在原位的那塊。Munch-3MF 會依切面把它們對上。",
+        "rb_go": "對接",
+        "rb_cancel": "取消",
+        "rb_done": "零件已重新組裝：{0}。將一次列印完成：請檢查預覽並考慮支撐。",
+        "rb_score": "切面相似度 {0} %",
+        "rb_undo": "復原",
+        "rb_fail": "這幾塊對得不夠好（切面相似度 {0} %）：沒有做任何變更。",
+        "err_rebuild": "這幾塊無法重新組裝。",
+        "p_rebuild": "正在重新組裝零件…",
+        "news_0170_a": "重新組裝切開的零件：如果 3MF 的組裝檢視顯示幾塊能拼回一起，一鍵就把它們重新變成一個零件，每塊保留自己的顏色，一次列印完成。",
+        "news_0170_b": "零件分在多個盤上（匯出為多個 STL 的公仔）：點「重新組裝…」，勾選它們（「全選」）。Munch-3MF 把它們放回原位，或依切割面拼好。「復原」可全部還原。",
+        "news_0170_c": "零件太大放不進印表機？「縮小到 … %」就放得下。大模型預覽快了很多，重新組裝和轉換時還有進度條。",
+        "rb_big": "零件尺寸 {0} mm，比你的印表機（{1} mm）大。列印前請在 Orca 中縮小（縮放）。",
+        "rb_src": "零件的原始位置",
+        "rb_all": "全選",
+        "rb_none": "全部取消",
+        "rb_party": "啊嗚，全黏好啦！",
+        "rb_scale": "縮小到 {0} %",
+        "rb_scaled": "零件已縮小到 {0} %：{1} mm，放得進你的印表機。「復原」可恢復原尺寸。",
         "mix_ok": "混色",
         "mix_of": "{0} 混色",
         "mix_edit": "修改",
@@ -17032,6 +17585,710 @@ def fold_for_pauses(src, template, slots):
                  "layer": _float(_cfg_str(template.config, "layer_height"), 0.2) or 0.2}
 
 
+# --------------------------------------------------------------------------- reconstruire une piece coupee (0.17.0)
+# Une piece coupee en morceaux (pour l'imprimer en plusieurs fois, souvent une couleur par morceau) redevient un seul
+# objet a plusieurs pieces, chaque morceau a sa place et avec sa couleur : imprimee d'un bloc sur un changeur d'outils.
+# Deux facons de savoir ou va chaque morceau :
+# - la vue « Assemblage » de Bambu Studio / Orca (model_settings.config, <assemble>, instance 0 de chaque objet) ;
+# - a la main : l'utilisateur choisit les morceaux, Munch-3MF les emboite par leurs faces de coupe (grandes faces planes
+#   de meme forme) ; il refuse si les faces ne se ressemblent pas assez.
+# Le resultat est un nouveau 3MF en memoire (meme contenu, objets reunis), analyse comme les autres.
+
+def _m_rows(t):
+    return ((t[0], t[3], t[6], t[9]), (t[1], t[4], t[7], t[10]), (t[2], t[5], t[8], t[11]))
+
+
+def _m_tuple(r):
+    return (r[0][0], r[1][0], r[2][0], r[0][1], r[1][1], r[2][1], r[0][2], r[1][2], r[2][2], r[0][3], r[1][3], r[2][3])
+
+
+def mat_mul(a, b):
+    """Transformation « b puis a » (format 3MF a 12 valeurs)."""
+    A, B = _m_rows(a), _m_rows(b)
+    r = []
+    for i in range(3):
+        row = []
+        for j in range(4):
+            v = A[i][0] * B[0][j] + A[i][1] * B[1][j] + A[i][2] * B[2][j]
+            if j == 3:
+                v += A[i][3]
+            row.append(v)
+        r.append(row)
+    return _m_tuple(r)
+
+
+def mat_inv(t):
+    R = _m_rows(t)
+    a, b, c = R[0][:3], R[1][:3], R[2][:3]
+    det = a[0] * (b[1] * c[2] - b[2] * c[1]) - a[1] * (b[0] * c[2] - b[2] * c[0]) + a[2] * (b[0] * c[1] - b[1] * c[0])
+    if abs(det) < 1e-12:
+        return IDENT
+    inv = [[(b[1] * c[2] - b[2] * c[1]) / det, (a[2] * c[1] - a[1] * c[2]) / det, (a[1] * b[2] - a[2] * b[1]) / det],
+           [(b[2] * c[0] - b[0] * c[2]) / det, (a[0] * c[2] - a[2] * c[0]) / det, (a[2] * b[0] - a[0] * b[2]) / det],
+           [(b[0] * c[1] - b[1] * c[0]) / det, (a[1] * c[0] - a[0] * c[1]) / det, (a[0] * b[1] - a[1] * b[0]) / det]]
+    tr_ = [R[0][3], R[1][3], R[2][3]]
+    rows = [inv[i] + [-(inv[i][0] * tr_[0] + inv[i][1] * tr_[1] + inv[i][2] * tr_[2])] for i in range(3)]
+    return _m_tuple(rows)
+
+
+def rebuild_apply(src, ops, progress=None):
+    """Rejoue les reconstructions demandees (dans l'ordre) sur le 3MF d'origine. op = {"kind": "auto" | "manual",
+    "objects": [ids]} ; a la main, refuse si les faces de coupe se ressemblent a moins de REBUILD_MIN."""
+    for op in ops:
+        if op.get("kind") == "scale":
+            # 0.17.0 : la piece reconstruite (la derniere) reduite pour tenir dans l'imprimante
+            last = (getattr(src, "rebuilt", None) or [None])[-1]
+            f = _float(op.get("factor"), 0)
+            if not last or not (0.05 <= f <= 1.0) or last["objects"][0] not in src.objects:
+                raise ConvertError(tr("err_rebuild"))
+            new = scale_source(src, last["objects"][0], f)
+            new.rebuilt = src.rebuilt[:-1] + [dict(last, scale=int(round(100 * f * (last.get("scale") or 100) / 100.0)))]
+            src = new
+            continue
+        oids = [str(x) for x in (op.get("objects") or []) if str(x) in src.objects]
+        if len(oids) < 2 or len(set(oids)) != len(oids) or not all(_rebuildable(src.objects[o]) for o in oids):
+            raise ConvertError(tr("err_rebuild"))
+        if op.get("kind") == "auto":
+            place = assembly_transforms(src)
+            if not all(o in place for o in oids):
+                raise ConvertError(tr("err_rebuild"))
+            score = None
+        else:
+            kind = "manual"
+            orig = source_places(src)
+            boxes = {o: _obj_bbox(src, src.objects[o], orig[o]) for o in oids if o in orig}
+            offs = {tuple(round(v, 2) for v in orig[o][9:]) for o in oids if o in orig}
+            if len(boxes) == len(oids) and len(offs) > 1 and _connected(boxes):
+                place, score, kind = orig, None, "source"
+            else:
+                place, score = fit_pieces(src, oids)
+                if place is None or score < REBUILD_MIN:
+                    raise ConvertError(tr("rb_fail", int(round(100 * (score or 0)))))
+        k = ops.index(op)
+        step = (lambda f, k=k: progress((k + f) / len(ops))) if progress else None
+        if step:
+            step(0.05)
+        new = rebuild_source(src, [(oids, place)], step)
+        new.rebuilt = (getattr(src, "rebuilt", None) or []) + [dict(new.rebuilt[0], kind=op.get("kind") if op.get("kind") == "auto" else kind,
+                                                                       score=None if score is None else int(round(100 * score)))]
+        src = new
+    return src
+
+
+REBUILD_MIN = 0.8
+
+
+def scale_source(src, oid, f):
+    """Nouveau Source3MF ou l'objet oid est reduit (facteur f), toujours centre au meme endroit et pose sur la plaque."""
+    obj = src.objects[oid]
+    t = obj.instances[0].transform
+    ib = obj.instances[0].bbox
+    lin = tuple(v * f for v in t[:9])
+    t2 = lin + t[9:]
+    bb = _obj_bbox(src, obj, t2)
+    if ib is None or bb is None:
+        raise ConvertError(tr("err_rebuild"))
+    d = ((ib[0] + ib[3]) / 2 - (bb[0] + bb[3]) / 2, (ib[1] + ib[4]) / 2 - (bb[1] + bb[4]) / 2, -bb[2])
+    t2 = lin + (t[9] + d[0], t[10] + d[1], t[11] + d[2])
+    main = src.text(src.main)
+    b0 = _build_start(main)
+    build = re.sub(r'(<item\b[^>]*\bobjectid="%s"[^>]*?)/?>' % re.escape(oid),
+                   lambda m: _set_attr(m.group(0), "transform", format_transform(t2)), main[b0:], count=1)
+    buf = io.BytesIO()
+    with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED, compresslevel=6) as z:
+        for name in src.names:
+            z.writestr(name, (main[:b0] + build).encode("utf-8") if name == src.main else src.raw(name))
+    return Source3MF(buf.getvalue(), src.name, src.path)
+
+
+def _fit_factor(size, bed):
+    """Facteur (en %) pour que la piece tienne dans l'imprimante, avec un peu de marge."""
+    w, d, h = (bed + [0, 0, 0])[:3]
+    fs = []
+    if w and d:
+        a, b = sorted(size[:2]), sorted([w, d])
+        fs += [b[0] / a[0] if a[0] else 9, b[1] / a[1] if a[1] else 9]
+    if h and size[2]:
+        fs.append(h / size[2])
+    return int(math.floor(min(fs) * 98)) if fs else 0
+
+
+def _rebuilt_info(src, template):
+    """Pieces reconstruites, avec leur taille et si elles tiennent dans l'imprimante (plateau, hauteur)."""
+    out = []
+    for r in getattr(src, "rebuilt", None) or []:
+        r = dict(r)
+        o = src.objects.get(r["objects"][0])
+        bb = o.instances[0].bbox if o is not None and o.instances else None
+        if bb:
+            size = [round(bb[i + 3] - bb[i], 1) for i in range(3)]
+            rect = area_rect(_cfg_list(template.config, "printable_area"))
+            height = _float(_cfg_str(template.config, "printable_height"), 0)
+            r["size"] = size
+            big = bool(height and size[2] > height + 0.01)
+            if rect:
+                w, d = rect[2] - rect[0], rect[3] - rect[1]
+                big = big or min(size[0], size[1]) > min(w, d) + 0.01 or max(size[0], size[1]) > max(w, d) + 0.01
+            r["big"] = big
+            r["bed"] = [round(rect[2] - rect[0]) if rect else 0, round(rect[3] - rect[1]) if rect else 0, round(height)]
+            if big:
+                r["fit"] = _fit_factor(size, r["bed"])
+        out.append(r)
+    return out or None
+
+
+def _safe_list(fn, *args):
+    try:
+        return fn(*args)
+    except Exception:
+        import traceback
+        log_error(traceback.format_exc())
+        return []
+
+
+def _piece_lists(src):
+    """Morceaux qu'on peut reconstruire a la main, par plaque (toutes les plaques : une figurine a souvent un
+    morceau par plaque) : [{"plate", "objects": [{id, name}]}] ; vide s'il y en a moins de deux en tout."""
+    out = []
+    for p in src.plates:
+        objs = []
+        for inst in p.instances:
+            if _rebuildable(inst.obj) and inst.obj not in objs:
+                objs.append(inst.obj)
+        if objs:
+            out.append({"plate": p.index, "objects": [{"id": o.id, "name": o.name or ("#" + o.id)} for o in objs]})
+    return out if sum(len(x["objects"]) for x in out) >= 2 else []
+
+
+def assembly_transforms(src):
+    """{id d'objet: place dans la vue d'assemblage (instance 0)} lu dans model_settings.config."""
+    out = {}
+    root = src.model_cfg
+    asm = root.find("assemble") if root is not None else None
+    if asm is None:
+        return out
+    for it in asm.findall("assemble_item"):
+        if it.get("instance_id") not in ("0", None) or it.get("volume_id") is not None:
+            continue
+        t = parse_transform(it.get("transform"))
+        if t is not IDENT or (it.get("transform") or "").strip():
+            out[it.get("object_id")] = t
+    return out
+
+
+def source_places(src):
+    """{id d'objet: place d'origine} d'apres les positions d'origine que Bambu Studio / Orca gardent pour chaque piece
+    (source_offset_x/y/z : le maillage a ete recentre a l'import, ce decalage le remet ou il etait dans le fichier
+    de l'auteur). Des pieces exportees ensemble (une figurine en plusieurs STL) se remontent ainsi exactement."""
+    out = {}
+    for o in src.objects.values():
+        if not _rebuildable(o) or not o.parts or o.parts[0].component is None:
+            continue
+        k = o.parts[0].keys
+        if not all(("source_offset_" + a) in k for a in "xyz"):
+            continue
+        off = tuple(_float(k.get("source_offset_" + a)) for a in "xyz")
+        out[o.id] = mat_mul(_translate(off), mat_inv(o.parts[0].component[2]))
+    return out
+
+
+def _connected(boxes, tol=2.0):
+    """Boites qui forment un seul ensemble (chacune touche ou recoupe une autre, de proche en proche)."""
+    ids = list(boxes)
+    if not ids or any(boxes[i] is None for i in ids):
+        return False
+    seen, todo = {ids[0]}, [ids[0]]
+    while todo:
+        a = boxes[todo.pop()]
+        for j in ids:
+            b = boxes[j]
+            if j not in seen and all(a[i] <= b[i + 3] + tol and b[i] <= a[i + 3] + tol for i in range(3)):
+                seen.add(j)
+                todo.append(j)
+    return len(seen) == len(ids)
+
+
+def _rebuildable(obj):
+    return len(obj.instances) == 1 and bool(obj.components) and obj.own_mesh is None
+
+
+def _obj_bbox(src, obj, place):
+    bb = None
+    for path, sub, ct in obj.components:
+        mesh = src.mesh((path, sub))
+        if mesh is not None and mesh.bbox is not None:
+            bb = merge_bbox(bb, transform_bbox(mat_mul(place, ct), mesh.bbox))
+    return bb
+
+
+def _box_touch(a, b, tol=0.6):
+    """Deux boites qui se touchent sans se recouvrir beaucoup (deux morceaux d'une coupe, pas deux variantes
+    posees au meme endroit)."""
+    if a is None or b is None:
+        return False
+    for i in range(3):
+        if a[i] > b[i + 3] + tol or b[i] > a[i + 3] + tol:
+            return False
+    inter = 1.0
+    for i in range(3):
+        inter *= max(0.0, min(a[i + 3], b[i + 3]) - max(a[i], b[i]))
+    va = max(1e-9, (a[3] - a[0]) * (a[4] - a[1]) * (a[5] - a[2]))
+    vb = max(1e-9, (b[3] - b[0]) * (b[4] - b[1]) * (b[5] - b[2]))
+    return inter / min(va, vb) < 0.5
+
+
+def _same_place(t1, t2, tol=0.5):
+    return all(abs(x - y) < (tol if i >= 9 else 0.01) for i, (x, y) in enumerate(zip(t1, t2)))
+
+
+def find_assemblies(src):
+    """Morceaux d'une meme plaque qui se remontent en une piece dans la vue d'assemblage, mais sont poses
+    autrement sur la plaque : [{"plate", "objects": [ids], "names": [noms]}]."""
+    asm = assembly_transforms(src)
+    if not asm:
+        return []
+    out = []
+    for p in src.plates:
+        objs = []
+        for inst in p.instances:
+            o = inst.obj
+            if _rebuildable(o) and o.id in asm and o not in objs:
+                objs.append(o)
+        if len(objs) < 2:
+            continue
+        boxes = {o.id: _obj_bbox(src, o, asm[o.id]) for o in objs}
+        parent = {o.id: o.id for o in objs}
+
+        def root(x):
+            while parent[x] != x:
+                parent[x] = parent[parent[x]]
+                x = parent[x]
+            return x
+        split = set()
+        for i, a in enumerate(objs):
+            for b in objs[i + 1:]:
+                if not _box_touch(boxes[a.id], boxes[b.id]):
+                    continue
+                parent[root(a.id)] = root(b.id)
+                rel_a = mat_mul(mat_inv(asm[a.id]), asm[b.id])
+                rel_t = mat_mul(mat_inv(a.instances[0].transform), b.instances[0].transform)
+                if not _same_place(rel_a, rel_t):
+                    split.add(a.id)
+                    split.add(b.id)
+        groups = {}
+        for o in objs:
+            groups.setdefault(root(o.id), []).append(o)
+        for g in groups.values():
+            if len(g) >= 2 and any(o.id in split for o in g):
+                g.sort(key=lambda o: o.rank)
+                out.append({"plate": p.index, "objects": [o.id for o in g], "names": [o.name or ("#" + o.id) for o in g]})
+    return out
+
+
+_RE_COMPONENT = re.compile(r"<component\b[^>]*?/>|<component\b[^>]*?>\s*</component>")
+
+
+def _set_attr(tag, name, value):
+    if re.search(r'\b%s="[^"]*"' % re.escape(name), tag):
+        return re.sub(r'\b%s="[^"]*"' % re.escape(name), '%s="%s"' % (name, value), tag, count=1)
+    return re.sub(r"\s*/?>$", lambda m: ' %s="%s"%s' % (name, value, m.group(0)), tag, count=1)
+
+
+def _object_span(text, oid):
+    # 0.17.0 : la forme habituelle (<object id="N" ...) d'abord, par une simple recherche de texte : sur un gros
+    # modele (centaines de Mo) l'expression reguliere seule prenait plusieurs secondes par objet
+    m = None
+    for lead in ('<object id="%s"' % oid, "<object id='%s'" % oid):
+        i = text.find(lead)
+        while i >= 0 and text[i + len(lead)] not in " \t\r\n/>":
+            i = text.find(lead, i + 1)
+        if i >= 0:
+            m = re.compile(r'<object\b[^>]*>').match(text, i)
+            break
+    if m is None:
+        m = re.search(r'<object\b[^>]*\bid="%s"[^>]*>' % re.escape(str(oid)), text)
+    if not m:
+        return None
+    end = text.find("</object>", m.end())
+    return (m.start(), end + len("</object>"), m.end(), end) if end >= 0 else None
+
+
+def _object_spans(text):
+    """{id: (debut, fin, debut du contenu, fin du contenu)} de chaque <object>, en un seul passage."""
+    out, tag = {}, re.compile(r'<object\b[^>]*>')
+    i = text.find("<object")
+    while i >= 0:
+        m = tag.match(text, i)
+        if not m:
+            i = text.find("<object", i + 7)
+            continue
+        end = text.find("</object>", m.end())
+        if m.group(0).endswith("/>"):
+            end = -1
+        oid = re.search(r'\bid\s*=\s*["\']([^"\']*)', m.group(0))
+        if end < 0:
+            i = text.find("<object", m.end())
+            continue
+        if oid:
+            out.setdefault(oid.group(1), (m.start(), end + 9, m.end(), end))
+        i = text.find("<object", end + 9)
+    return out
+
+
+def _build_start(main):
+    """Debut de la partie <build> (les <item>) : on n'y cherche les items qu'apres, pas dans les maillages."""
+    i = main.rfind("<build")
+    return i if i >= 0 else 0
+
+
+def _sub_build(pattern, repl, main, count=0):
+    b = _build_start(main)
+    return main[:b] + re.sub(pattern, repl, main[b:], count=count)
+
+
+def rebuild_source(src, groups, progress=None):
+    """Nouveau Source3MF ou chaque groupe (ids d'objets, place de chaque objet remonte) devient un seul objet :
+    le premier garde son nom et ses reglages, les morceaux des autres deviennent ses pieces (avec leur filament).
+    La piece est posee sur la plaque a la place du premier morceau, sur son point le plus bas."""
+    main = src.text(src.main)
+    root = _xml_root(src.raw(MODEL_CFG)) if MODEL_CFG in src.nameset else None
+    drop = set()
+    # 0.17.0 : le modele peut faire des centaines de Mo ; on repere les objets en un seul passage, on note les
+    # changements, et on recolle le texte une seule fois a la fin (avant : une copie complete par morceau)
+    spans = _object_spans(main)
+    b0 = _build_start(main)
+    build = main[b0:]
+    edits = []          # (debut, fin, nouveau texte) dans main, avant <build>
+    for oids, place in groups:
+        objs = [src.objects[o] for o in oids]
+        keep = objs[0]
+        AK = place[keep.id]
+        inv = mat_inv(AK)
+        comps, bb = [], None
+        for o in objs:
+            span = spans.get(o.id)
+            body = main[span[2]:span[3]] if span else ""
+            tags = _RE_COMPONENT.findall(body)
+            for tag, (path, sub, ct) in zip(tags, o.components):
+                world = mat_mul(place[o.id], ct)
+                comps.append(_set_attr(tag, "transform", format_transform(mat_mul(inv, world))))
+                mesh = src.mesh((path, sub))
+                if mesh is not None and mesh.bbox is not None:
+                    bb = merge_bbox(bb, transform_bbox(world, mesh.bbox))
+        # la piece entiere, a la place du premier morceau
+        ib = keep.instances[0].bbox
+        cx, cy = ((ib[0] + ib[3]) / 2, (ib[1] + ib[4]) / 2) if ib else (AK[9], AK[10])
+        if bb is None:
+            bb = (cx, cy, 0, cx, cy, 0)
+        d = (cx - (bb[0] + bb[3]) / 2, cy - (bb[1] + bb[4]) / 2, -bb[2])
+        tnew = AK[:9] + (AK[9] + d[0], AK[10] + d[1], AK[11] + d[2])
+        span = spans.get(keep.id)
+        if span is None or span[1] > b0:
+            raise ConvertError(tr("err_rebuild"))
+        body = main[span[2]:span[3]]
+        c0, c1 = body.find("<components"), body.rfind("</components>")
+        if c0 < 0 or c1 < 0:
+            raise ConvertError(tr("err_rebuild"))
+        c0 = body.find(">", c0) + 1
+        body = body[:c0] + "\n    " + "\n    ".join(comps) + "\n   " + body[c1:]
+        edits.append((span[2], span[3], body))
+        build = re.sub(r'(<item\b[^>]*\bobjectid="%s"[^>]*?)/?>' % re.escape(keep.id),
+                       lambda m: _set_attr(m.group(0), "transform", format_transform(tnew)), build, count=1)
+        for o in objs[1:]:
+            span = spans.get(o.id)
+            if span and span[1] <= b0:
+                edits.append((span[0], span[1], ""))
+            build = re.sub(r'\s*<item\b[^>]*\bobjectid="%s"[^>]*/>' % re.escape(o.id), "", build)
+            drop.add(o.id)
+            if progress:
+                progress(0.1 + 0.4 * (objs.index(o) + 1) / len(objs))
+        # reglages des objets : les pieces des autres morceaux passent sous le premier, avec leur filament
+        if root is not None:
+            ke = next((e for e in root.findall("object") if e.get("id") == keep.id), None)
+            for o in objs[1:]:
+                oe = next((e for e in root.findall("object") if e.get("id") == o.id), None)
+                if oe is None:
+                    continue
+                ext = next((m.get("value") for m in oe.findall("metadata") if m.get("key") == "extruder"), "1")
+                if ke is not None:
+                    for pe in oe.findall("part"):
+                        md = next((m for m in pe.findall("metadata") if m.get("key") == "extruder"), None)
+                        if md is None:
+                            ET.SubElement(pe, "metadata", key="extruder", value=ext or "1")
+                        elif _int(md.get("value"), 0) == 0:
+                            md.set("value", ext or "1")
+                        ke.append(pe)
+                root.remove(oe)
+            for pe in root.findall("plate"):
+                for mi in list(pe.findall("model_instance")):
+                    oid = next((m.get("value") for m in mi.findall("metadata") if m.get("key") == "object_id"), None)
+                    if oid in drop:
+                        pe.remove(mi)
+            asm = root.find("assemble")
+            if asm is not None:
+                for it in list(asm.findall("assemble_item")):
+                    oid = it.get("object_id")
+                    if oid in drop or (oid == keep.id and it.get("volume_id") is not None):
+                        asm.remove(it)
+                    elif oid == keep.id:
+                        it.set("transform", format_transform(AK))
+    parts, at = [], 0
+    for a, b, txt in sorted(edits):
+        if a < at:
+            raise ConvertError(tr("err_rebuild"))
+        parts += [main[at:a], txt]
+        at = b
+    parts += [main[at:b0], build]
+    main = "".join(parts)
+    del parts
+    # vignettes des plaques touchees : elles montrent les morceaux separes, l'apercu sera redessine
+    pids = {p.id for p in src.plates for i in p.instances if i.obj.id in drop or any(i.obj.id == g[0][0] for g in groups)}
+    thumbs = set()
+    for pid in pids:
+        for f in ("plate_%d.png", "plate_%d_small.png", "plate_no_light_%d.png", "top_%d.png", "pick_%d.png"):
+            thumbs.add("Metadata/" + f % pid)
+    buf = io.BytesIO()
+    with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED, compresslevel=6) as z:
+        for k, name in enumerate(src.names):
+            if progress:
+                progress(0.5 + 0.2 * k / max(1, len(src.names)))
+            if name in thumbs:
+                continue
+            if name == src.main:
+                z.writestr(name, main.encode("utf-8"))
+            elif name == MODEL_CFG and root is not None:
+                z.writestr(name, _xml_bytes(root))
+            else:
+                z.writestr(name, src.raw(name))
+    if progress:
+        progress(0.7)
+    new = Source3MF(buf.getvalue(), src.name, src.path)
+    new.rebuilt = [{"objects": list(g[0]), "names": [src.objects[o].name or ("#" + o) for o in g[0]]} for g in groups]
+    return new
+
+
+# ---- a la main : emboiter les morceaux par leurs faces de coupe
+
+_RE_TRI_IDX = re.compile(r'<triangle\b[^>]*?\bv1="(\d+)"[^>]*?\bv2="(\d+)"[^>]*?\bv3="(\d+)"')
+
+
+def _mesh_stream(src, key, t):
+    """(xs, ys, zs, segment des triangles) d'un maillage, sommets deja transformes, sans liste de triangles en
+    memoire (les gros modeles ont des millions de triangles)."""
+    fname, oid = key
+    if fname not in src.nameset:
+        return None
+    text = src.text(fname)
+    m = re.search(r'<object\b[^>]*\bid="%s"' % re.escape(str(oid)), text)
+    if not m:
+        return None
+    end = text.find("</object>", m.end())
+    v0, v1 = text.find("<vertices", m.end(), end), text.find("</vertices>", m.end(), end)
+    t0, t1 = text.find("<triangles", m.end(), end), text.find("</triangles>", m.end(), end)
+    if not (0 <= v0 < v1 and 0 <= t0 < t1):
+        return None
+    xs, ys, zs = array.array("d"), array.array("d"), array.array("d")
+    for mv in _RE_VERTEX_FAST.finditer(text, v0, v1):
+        x, y, z = float(mv.group(1)), float(mv.group(2)), float(mv.group(3))
+        xs.append(x * t[0] + y * t[3] + z * t[6] + t[9])
+        ys.append(x * t[1] + y * t[4] + z * t[7] + t[10])
+        zs.append(x * t[2] + y * t[5] + z * t[8] + t[11])
+    return xs, ys, zs, text, t0, t1
+
+
+def _piece_faces(src, obj, place, top=4, min_area=15.0):
+    """Grandes faces planes d'un morceau pose a « place » (candidates pour la face de coupe) :
+    [(aire, normale, point, triangles)]. Deux passages sur chaque maillage : seuls les triangles des plus
+    grandes faces sont gardes en memoire."""
+    areas, sums, meshes = {}, {}, []
+    for path, sub, ct in obj.components:
+        ms = _mesh_stream(src, (path, sub), mat_mul(place, ct))
+        if not ms:
+            continue
+        meshes.append(ms)
+        xs, ys, zs, text, t0, t1 = ms
+        n_v = len(xs)
+        for mt in _RE_TRI_IDX.finditer(text, t0, t1):
+            a, b, c = int(mt.group(1)), int(mt.group(2)), int(mt.group(3))
+            if a >= n_v or b >= n_v or c >= n_v:
+                continue
+            key, n, ar = _tri_key((xs[a], ys[a], zs[a]), (xs[b], ys[b], zs[b]), (xs[c], ys[c], zs[c]))
+            if key is None:
+                continue
+            areas[key] = areas.get(key, 0.0) + ar
+            sv = sums.get(key)
+            sums[key] = (n[0] * ar, n[1] * ar, n[2] * ar) if sv is None else (sv[0] + n[0] * ar, sv[1] + n[1] * ar, sv[2] + n[2] * ar)
+    keys = [k for k in sorted(areas, key=lambda k: -areas[k])[:top] if areas[k] >= min_area]
+    tris = {k: [] for k in keys}
+    if keys:
+        for xs, ys, zs, text, t0, t1 in meshes:
+            n_v = len(xs)
+            for mt in _RE_TRI_IDX.finditer(text, t0, t1):
+                a, b, c = int(mt.group(1)), int(mt.group(2)), int(mt.group(3))
+                if a >= n_v or b >= n_v or c >= n_v:
+                    continue
+                p = ((xs[a], ys[a], zs[a]), (xs[b], ys[b], zs[b]), (xs[c], ys[c], zs[c]))
+                key = _tri_key(*p)[0]
+                if key in tris:
+                    tris[key].append(p)
+    return [(areas[k], _unit(sums[k]), tris[k][0][0], tris[k]) for k in keys if tris[k]]
+
+
+def _tri_key(p0, p1, p2):
+    n = _cross(_sub(p1, p0), _sub(p2, p0))
+    a2 = math.sqrt(_dot(n, n))
+    if a2 < 1e-9:
+        return None, None, 0.0
+    n = (n[0] / a2, n[1] / a2, n[2] / a2)
+    return (round(n[0] * 40), round(n[1] * 40), round(n[2] * 40), round(_dot(n, p0) / 0.3)), n, a2 / 2
+
+
+def _sub(a, b):
+    return (a[0] - b[0], a[1] - b[1], a[2] - b[2])
+
+
+def _cross(a, b):
+    return (a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0])
+
+
+def _dot(a, b):
+    return a[0] * b[0] + a[1] * b[1] + a[2] * b[2]
+
+
+def _unit(a):
+    n = math.sqrt(_dot(a, a))
+    return (a[0] / n, a[1] / n, a[2] / n) if n > 1e-12 else (0.0, 0.0, 1.0)
+
+
+def _frame(n):
+    u = _unit(_cross(n, (1.0, 0.0, 0.0) if abs(n[0]) < 0.9 else (0.0, 1.0, 0.0)))
+    return u, _cross(n, u)
+
+
+def _face_2d(face, u, v, origin):
+    return [tuple((_dot(_sub(p, origin), u), _dot(_sub(p, origin), v)) for p in t) for t in face[3]]
+
+
+def _centroid_2d(tris2):
+    sa = sx = sy = 0.0
+    for a, b, c in tris2:
+        ar = abs((b[0] - a[0]) * (c[1] - a[1]) - (c[0] - a[0]) * (b[1] - a[1])) / 2
+        sa += ar
+        sx += ar * (a[0] + b[0] + c[0]) / 3
+        sy += ar * (a[1] + b[1] + c[1]) / 3
+    return (sx / sa, sy / sa) if sa > 1e-9 else (0.0, 0.0)
+
+
+def _raster(tris2, cell, ext):
+    """Cases (i, j) couvertes par la face, sur une grille centree en 0."""
+    cells = set()
+    for a, b, c in tris2:
+        x0, x1 = min(a[0], b[0], c[0]), max(a[0], b[0], c[0])
+        y0, y1 = min(a[1], b[1], c[1]), max(a[1], b[1], c[1])
+        den = (b[1] - c[1]) * (a[0] - c[0]) + (c[0] - b[0]) * (a[1] - c[1])
+        if abs(den) < 1e-12:
+            continue
+        for i in range(int(math.floor(x0 / cell)), int(math.floor(x1 / cell)) + 1):
+            x = (i + 0.5) * cell
+            for j in range(int(math.floor(y0 / cell)), int(math.floor(y1 / cell)) + 1):
+                y = (j + 0.5) * cell
+                l1 = ((b[1] - c[1]) * (x - c[0]) + (c[0] - b[0]) * (y - c[1])) / den
+                l2 = ((c[1] - a[1]) * (x - c[0]) + (a[0] - c[0]) * (y - c[1])) / den
+                if l1 >= -1e-9 and l2 >= -1e-9 and l1 + l2 <= 1 + 1e-9:
+                    cells.add((i, j))
+    return cells
+
+
+def _iou(cells_a, pts_b, cell, ang):
+    ca, sa = math.cos(ang), math.sin(ang)
+    hit = 0
+    for x, y in pts_b:
+        xr, yr = x * ca - y * sa, x * sa + y * ca
+        if (int(math.floor(xr / cell)), int(math.floor(yr / cell))) in cells_a:
+            hit += 1
+    return hit / float(len(cells_a) + len(pts_b) - hit) if pts_b else 0.0
+
+
+def _rot_axis(axis, ang):
+    x, y, z = axis
+    c, s, k = math.cos(ang), math.sin(ang), 1 - math.cos(ang)
+    return (c + x * x * k, y * x * k + z * s, z * x * k - y * s,
+            x * y * k - z * s, c + y * y * k, z * y * k + x * s,
+            x * z * k + y * s, y * z * k - x * s, c + z * z * k, 0.0, 0.0, 0.0)
+
+
+def _rot_onto(a, b):
+    """Rotation qui amene la direction a sur la direction b."""
+    a, b = _unit(a), _unit(b)
+    c = _dot(a, b)
+    if c > 1 - 1e-9:
+        return IDENT
+    if c < -1 + 1e-9:
+        return _rot_axis(_frame(a)[0], math.pi)
+    return _rot_axis(_unit(_cross(a, b)), math.acos(max(-1.0, min(1.0, c))))
+
+
+def _translate(d):
+    return (1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, d[0], d[1], d[2])
+
+
+def fit_pieces(src, oids):
+    """Emboite les morceaux choisis par leurs faces de coupe. Le premier reste ou il est ; chaque suivant est
+    pose contre le meilleur couple de faces planes de meme forme. Retourne ({id: place}, ressemblance 0..1)."""
+    objs = [src.objects[o] for o in oids]
+    place = {objs[0].id: objs[0].instances[0].transform}
+    placed = _piece_faces(src, objs[0], place[objs[0].id])
+    worst = 1.0
+    for o in objs[1:]:
+        faces_b = _piece_faces(src, o, o.instances[0].transform)
+        best = None
+        for fa in sorted(placed, key=lambda f: -f[0])[:6]:
+            for fb in faces_b:
+                if not 0.6 < fa[0] / fb[0] < 1.67:
+                    continue
+                r1 = _rot_onto(fb[1], (-fa[1][0], -fa[1][1], -fa[1][2]))
+                u, v = _frame(fa[1])
+                ta = _face_2d(fa, u, v, fa[2])
+                tb = _face_2d((0, 0, 0, [tuple(apply_transform(r1, p) for p in t) for t in fb[3]]), u, v, fa[2])
+                ca, cb = _centroid_2d(ta), _centroid_2d(tb)
+                ta = [tuple((p[0] - ca[0], p[1] - ca[1]) for p in t) for t in ta]
+                tb = [tuple((p[0] - cb[0], p[1] - cb[1]) for p in t) for t in tb]
+                ext = max(max(abs(c) for t in ta for p in t for c in p), 1.0)
+                cell = max(ext / 40.0, 0.2)
+                cells_a = _raster(ta, cell, ext)
+                pts_b = [((i + 0.5) * cell, (j + 0.5) * cell) for i, j in _raster(tb, cell, ext)]
+                if not cells_a or not pts_b:
+                    continue
+                score, ang = max((_iou(cells_a, pts_b, cell, math.radians(k)), math.radians(k)) for k in range(0, 360, 6))
+                for step in (2.0, 0.5):
+                    for k in (-2, -1, 1, 2):
+                        a2 = ang + math.radians(k * step)
+                        s2 = _iou(cells_a, pts_b, cell, a2)
+                        if s2 > score:
+                            score, ang = s2, a2
+                if best is None or score > best[0]:
+                    # place : b tourne (r1), sa face centree en 0, tournee de ang autour de la normale de a, posee sur a
+                    pb = fb[2]
+                    cb3 = (cb[0] * u[0] + cb[1] * v[0], cb[0] * u[1] + cb[1] * v[1], cb[0] * u[2] + cb[1] * v[2])
+                    ob = _sub(apply_transform(r1, pb), (0, 0, 0))
+                    shift_b = (-(fa[2][0] + cb3[0]) + 0, -(fa[2][1] + cb3[1]), -(fa[2][2] + cb3[2]))
+                    # point de la face b (apres r1) projete dans le plan de a : on garde son ecart le long de la normale
+                    off = _dot(_sub(ob, fa[2]), fa[1])
+                    shift_b = (shift_b[0] - off * fa[1][0], shift_b[1] - off * fa[1][1], shift_b[2] - off * fa[1][2])
+                    ca3 = (fa[2][0] + ca[0] * u[0] + ca[1] * v[0], fa[2][1] + ca[0] * u[1] + ca[1] * v[1],
+                           fa[2][2] + ca[0] * u[2] + ca[1] * v[2])
+                    m = mat_mul(_translate(shift_b), r1)
+                    m = mat_mul(_rot_axis(fa[1], ang), m)
+                    m = mat_mul(_translate(ca3), m)
+                    best = (score, m)
+        if best is None:
+            return None, 0.0
+        worst = min(worst, best[0])
+        place[o.id] = mat_mul(best[1], o.instances[0].transform)
+        placed = placed + _piece_faces(src, o, place[o.id])
+    return place, worst
+
+
 def _png_data_url(v, limit=8 << 20):
     """Octets d'une image PNG envoyee par la page (data:image/png;base64,...), ou None."""
     if not isinstance(v, str) or not v.startswith("data:image/png;base64,") or len(v) > limit * 4 // 3 + 64:
@@ -17207,7 +18464,20 @@ def build_output(src, template, group, slots, report, keep_supports=False, keep_
     return _pack(src, out_files)
 
 
+_PACK_HOOK = threading.local()
+
+
+def _say(progress, text, frac=None):
+    """progress(texte, part faite 0..1) ; les anciens appelants ne prennent que le texte."""
+    try:
+        progress(text, frac)
+    except TypeError:
+        progress(text)
+
+
 def _pack(src, out_files):
+    hook = getattr(_PACK_HOOK, "f", None)
+    _PACK_HOOK.f = None
     order = list(src.names)
     for extra in (PROJECT_CFG, MODEL_CFG):
         if extra not in src.nameset:
@@ -17226,8 +18496,23 @@ def _pack(src, out_files):
             final.append(name)
     keep = set(final)
     buf = io.BytesIO()
+    sizes = {}
+    if hook:
+        for name in final:
+            d = out_files.get(name)
+            if d is not None:
+                sizes[name] = len(d)
+            else:
+                try:
+                    sizes[name] = src.zip.getinfo(name).file_size
+                except Exception:
+                    sizes[name] = 1
+    total, done = float(sum(sizes.values()) or 1), 0
     with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED, compresslevel=6) as z:
         for name in final:
+            if hook:
+                hook(done / total)
+                done += sizes.get(name, 0)
             if name == PKG_RELS and name not in out_files:
                 data = _filter_pkg_rels(src.raw(name), keep)
             elif name in out_files:
@@ -17474,7 +18759,7 @@ def plate_needs_drawing(src, plate):
     return any(not src.filament(i)["color"] for i in plate.filaments)
 
 
-def draw_previews(src, plates, deadline, alive=None, on_plate=None):
+def draw_previews(src, plates, deadline, alive=None, on_plate=None, max_tri=None):
     """Dessine les plaques qui en ont besoin (resultat garde dans src.pv_drawn : apercu, ou None si impossible).
     on_plate(index, apercu) est appele pour chaque plaque dessinee."""
     drawn = src.__dict__.setdefault("pv_drawn", {})
@@ -17485,7 +18770,7 @@ def draw_previews(src, plates, deadline, alive=None, on_plate=None):
             return
         colors = {i: src.filament(i)["color"] for i in p.filaments}
         try:
-            r = render_plate(src, p, colors, deadline=deadline)
+            r = render_plate(src, p, colors, deadline=deadline, max_tri=max_tri)
         except Exception:
             import traceback
             log_error(traceback.format_exc())
@@ -17510,6 +18795,8 @@ def draw_previews(src, plates, deadline, alive=None, on_plate=None):
 PV_RENDER_SIZE = 520          # cote le plus long de l'image, en pixels
 PV_RENDER_BUDGET = 8.0        # secondes au plus pour dessiner toutes les plaques d'une analyse
 PV_RENDER_MAX_TRI = 2500000   # au-dela (triangles de la plaque, peinture comprise), pas d'apercu dessine
+PV_REBUILT_MAX_TRI = 6000000  # piece reconstruite (0.17.0) : on la dessine meme tres detaillee, il faut la voir pour la colorier
+PV_REBUILT_BUDGET = 120.0
 _RE_TRI_FAST = re.compile(r'<triangle v1="(\d+)" v2="(\d+)" v3="(\d+)"(?: (?:paint_color|slic3rpe:mmu_segmentation)="([0-9A-Fa-f]+)")?')
 _RE_TRI_ANY = re.compile(r"<triangle\b([^>]*)/?>")
 _SKIP_SUBTYPES = ("negative_part", "support_blocker", "support_enforcer", "modifier_part")
@@ -17557,7 +18844,7 @@ def _mesh_geometry(src, key, cache):
                 except ValueError:
                     verts = None
                 seg = text[t0:t1]
-                count = seg.count("<triangle")
+                count = seg.count("<triangle") - seg.count("<triangles")   # 0.17.0 : la balise <triangles> n'est pas un triangle
                 tris = [(int(a), int(b), int(c), p or None) for a, b, c, p in _RE_TRI_FAST.findall(seg)]
                 if len(tris) != count:
                     tris = []
@@ -17698,7 +18985,7 @@ def _png_rgba(w, h, rows):
             + chunk(b"IDAT", zlib.compress(bytes(raw), 6)) + chunk(b"IEND", b""))
 
 
-def render_plate(src, plate, colors, size=PV_RENDER_SIZE, deadline=None, top=None, ids=True):
+def render_plate(src, plate, colors, size=PV_RENDER_SIZE, deadline=None, top=None, ids=True, max_tri=None):
     """Dessine une plaque. colors = {filament: "#RRGGBB" ou None (inconnue)}.
     Rend {"lit": PNG, "flat": PNG, "ids": {"#RRGGBB": filament}} ou None (rien a dessiner, trop gros, trop long).
     ids=False : l'aplat prend la couleur de chaque filament, comme la vignette sans lumiere de Bambu Studio."""
@@ -17717,7 +19004,7 @@ def render_plate(src, plate, colors, size=PV_RENDER_SIZE, deadline=None, top=Non
         inst_of.append(inst)
         verts, tris = geo
         total += len(tris)
-        if total > PV_RENDER_MAX_TRI:
+        if total > (max_tri or PV_RENDER_MAX_TRI):
             return None
         a0, a1, a2, a3, a4, a5, a6, a7, a8, t9, t10, t11 = tf
         wv = [(x * a0 + y * a3 + z * a6 + t9, x * a1 + y * a4 + z * a7 + t10, x * a2 + y * a5 + z * a8 + t11) for x, y, z in verts]
@@ -17974,6 +19261,9 @@ def analyze(src, template, one_per_plate=False, with_thumbs=True, choices=None, 
         "supports": supports_info(src, src.keep_supports),
         "author": author_info(src, template),
         "height_only": sorted(src.height_only_filaments()),
+        "assemblies": _safe_list(find_assemblies, src),
+        "pieces": _piece_lists(src),
+        "rebuilt": _rebuilt_info(src, template),
         "multiace": bool(uses_multiace(template.config, template.slot_count, template.nozzle_count)),
     }
 
@@ -18052,8 +19342,11 @@ def convert(src, template, files, progress=None, thumbs=None):
     results = []
     multiple = len(files) > 1
     for fi, f in enumerate(files):
+        text = tr("p_file", fi + 1, len(files)) if multiple else tr("p_converting")
         if progress:
-            progress(tr("p_file", fi + 1, len(files)) if multiple else tr("p_converting"))
+            _say(progress, text, fi / len(files))
+            # 0.17.0 : la barre avance aussi pendant l'ecriture du fichier (le plus long sur un gros modele)
+            _PACK_HOOK.f = (lambda x, fi=fi, text=text: _say(progress, text, (fi + 0.2 + 0.8 * x) / len(files)))
         plates = [src.plates[i] for i in f["plates"]]
         report = {"warnings": []}
         for j, s in enumerate(f["slots"]):
@@ -18948,7 +20241,7 @@ button.mixsw:hover{box-shadow:inset 0 0 0 1px rgba(255,255,255,.22),0 0 0 3px va
 .warn{display:flex;gap:7px;align-items:center;color:#F3C98A;font-size:12px;margin-top:3px}
 a.reset,a.split{color:var(--teal);cursor:pointer;text-decoration:underline}
 .tr .cn .mg .dot{width:10px;height:10px;vertical-align:-1px;margin:0 4px 0 1px}
-.notes button.mrg,.notes button.amx,.notes button.amu,.notes button.brg,.notes button.brx{height:26px;padding:0 10px;margin-left:4px;font-size:12.5px;vertical-align:baseline}
+.notes button.mrg,.notes button.amx,.notes button.amu,.notes button.brg,.notes button.brx,.notes button.rba,.notes button.rbu,.notes button.rbm,.notes button.rbs{height:26px;padding:0 10px;margin-left:4px;font-size:12.5px;vertical-align:baseline}
 .prof .mgb{flex:none;width:34px;padding:0;color:var(--muted)}.prof .mgb svg{width:15px;height:15px;flex:none}.prof .mgb span{display:none}
 @media (min-width:1500px){.prof .mgb{width:auto;padding:0 11px}.prof .mgb span{display:inline}}   /* le mot « Fusionner » quand la place le permet */
 .prof .mgb:hover,.prof .mgb.on{color:var(--teal);border-color:var(--teal)}
@@ -19125,6 +20418,23 @@ footer{min-height:52px;padding:8px 16px 8px 22px;font-size:12.5px;border-top-col
 .evom code{display:block;margin-top:6px;padding:6px 8px;background:var(--tray);border:1px solid var(--edge2);border-radius:5px;font:11px ui-monospace,Consolas,monospace;word-break:break-all;user-select:all;color:var(--fg)}
 .evof{display:flex;justify-content:flex-end;gap:8px}
 .newsl{margin:4px 0 14px;padding-left:20px;line-height:1.5}.newsl li{margin:6px 0}
+.rbh{margin:2px 0 10px;line-height:1.45;opacity:.85}.rbpl{margin:8px 0 2px;font-size:12px;opacity:.7;text-transform:uppercase;letter-spacing:.04em}.rbt{text-align:right;margin:0 0 4px}.rbt button{font-size:12px;padding:3px 10px}.rbl{display:flex;flex-direction:column;gap:4px;max-height:46vh;overflow:auto;margin:0 0 12px}
+.rbl label{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:8px;background:rgba(255,255,255,.04);cursor:pointer}
+.rbl b{min-width:16px;color:#1FA89B}
+#rbParty{position:fixed;inset:0;z-index:99;display:flex;align-items:center;justify-content:center;background:rgba(10,12,14,.55)!important;animation:rbIn .25s ease-out;cursor:pointer}
+#rbParty.out{animation:rbOut .4s ease-in forwards}
+#rbParty .st{position:relative;width:200px;height:230px}#rbParty .u1{width:200px;position:absolute;left:0;bottom:0}
+#rbParty .u1.burp{animation:rbJump .5s ease-out 2}
+#rbParty .pc{position:absolute;left:92px;top:28px;width:16px;height:16px;border-radius:3px;border:1.5px solid #2a2e34;animation:rbFly .7s cubic-bezier(.3,.1,.4,1) both}
+#rbParty .cf{position:absolute;left:97px;top:20px;width:7px;height:7px;border-radius:2px;animation:rbBoom 1s ease-out forwards}
+#rbParty .tx{position:absolute;left:50%;top:-84px;transform:translateX(-50%);white-space:nowrap;font-weight:700;font-size:17px;color:#fff;background:#1FA89B;border-radius:14px;padding:6px 14px;box-shadow:0 4px 14px rgba(0,0,0,.35);animation:rbPop .45s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes rbIn{from{opacity:0}}@keyframes rbOut{to{opacity:0}}
+@keyframes rbFly{from{transform:translate(var(--x),var(--y)) rotate(var(--r)) scale(1.4)}80%{transform:translate(0,0) rotate(0) scale(1);opacity:1}to{transform:translate(0,26px) scale(.4);opacity:0}}
+@keyframes rbBoom{from{transform:translate(0,0) rotate(0);opacity:1}to{transform:translate(var(--x),var(--y)) rotate(var(--r));opacity:0}}
+@keyframes rbJump{50%{transform:translateY(-22px) rotate(-4deg)}}
+@keyframes rbPop{from{transform:translateX(-50%) scale(0)}}
+#rbParty.still .pc{display:none}#rbParty.still *{animation:none!important}#rbParty.still .cf{transform:translate(var(--x),var(--y)) rotate(var(--r))}
+.bar2 i.det{animation:none!important;transition:width .3s ease}
 /* evolution : fin */
 /* dessin 0.69 (comme la maquette « une seule interface » de multiACE Bridge 0.69) : debut */
 :root{--edge2:#35383D}
@@ -19622,6 +20932,68 @@ function newsOpen(m){if(!m||!m.news||!m.news.length||window.newsShown==m.version
  w.querySelector(".evox").onclick=shut;w.querySelector("#newsOk").onclick=shut;w.addEventListener("mousedown",function(e){if(e.target===w)shut()});
  w.addEventListener("keydown",function(e){if(e.key=="Escape"){e.preventDefault();e.stopPropagation();shut()}});
  setTimeout(function(){var b=document.getElementById("newsOk");if(b)b.focus()},0)}
+/* ---- reconstruire une piece coupee (0.17.0) : notes « Avant de convertir » et fenetre « a la main ». go(extra) envoie
+   « replan » avec extra ({rebuild: {kind, objects}} ou {rebuild_undo: true}) ---- */
+function rbPlate(a,i){var p=(a.plates||[]).filter(function(x){return x.index==i})[0];return p?String(p.id):String(i+1)}
+/* fete quand une piece est reconstruite (0.17.0) : U1 avale les morceaux, mache et rote des confettis */
+var rbWant=0;
+function rbParty(a){var still=!!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches);
+ var tp=document.getElementById("u1t");if(!tp)return;var old=document.getElementById("rbParty");if(old)old.remove();
+ var cols=[];(a.filaments||[]).forEach(function(f){var c=String(f.color||"").slice(0,7);if(/^#[0-9a-f]{6}$/i.test(c)&&cols.indexOf(c)<0)cols.push(c)});
+ if(!cols.length)cols=["#1FA89B","#F2C230","#E0302B","#4FD1C0"];
+ var n=Math.min(cols.length,8),w=document.createElement("div");w.id="rbParty";if(still)w.className="still";w.setAttribute("aria-hidden","true");
+ var st=document.createElement("div");st.className="st";w.appendChild(st);
+ var u=document.importNode(tp.content.firstElementChild,true);st.appendChild(u);
+ function set(c){u.setAttribute("class","u1");void u.getBoundingClientRect();u.setAttribute("class","u1 "+c)}
+ function rnd(a,b){return a+Math.random()*(b-a)}
+ set("hungry");
+ cols.slice(0,n).forEach(function(c,k){var p=document.createElement("i");p.className="pc";var ang=rnd(0,6.28),d=rnd(170,260);
+  p.style.cssText="background:"+c+";--x:"+Math.round(Math.cos(ang)*d)+"px;--y:"+Math.round(Math.sin(ang)*d-60)+"px;--r:"+Math.round(rnd(-300,300))+"deg;animation-delay:"+(k*.09).toFixed(2)+"s";st.appendChild(p)});
+ var tm=[];function later(f,ms){tm.push(setTimeout(f,still?Math.max(0,ms-2700):ms+n*90))}
+ /* animations reduites dans Windows : la meme fete, mais immobile (U1 content, confettis poses, la bulle) */
+ function shut(){tm.forEach(clearTimeout);w.classList.add("out");setTimeout(function(){if(w.parentNode)w.remove()},400)}
+ later(function(){set("chomp")},700);
+ later(function(){set("chew")},1700);
+ later(function(){set("burp");var dots=u.querySelector(".u-dots"),m=Math.min(cols.length,6);
+  if(dots)dots.innerHTML=cols.slice(0,m).map(function(c,k){return'<circle cx="'+(130+(k-(m-1)/2)*9)+'" cy="-26" r="3.5" fill="'+c+'"/>'}).join("");
+  for(var k=0;k<34;k++){var f=document.createElement("i");f.className="cf";var ang=rnd(-3.1,0),d=rnd(80,190);
+   f.style.cssText="background:"+cols[k%cols.length]+";--x:"+Math.round(Math.cos(ang)*d)+"px;--y:"+Math.round(Math.sin(ang)*d)+"px;--r:"+Math.round(rnd(-540,540))+"deg;animation-delay:"+rnd(0,.15).toFixed(2)+"s";st.appendChild(f)}
+  var tx=document.createElement("div");tx.className="tx";tx.textContent=t("rb_party");st.appendChild(tx)},2700);
+ later(shut,5000);
+ w.addEventListener("click",shut);document.body.appendChild(w)}
+function rbNotesHtml(a){if(rbWant&&(a.rebuilt||[]).length&&!a.rebuild_error){rbWant=0;setTimeout(function(){rbParty(a)},60)}else if(a.rebuild_error)rbWant=0;
+ var h="",r=a.rebuilt||[];
+ r.forEach(function(x,k){h+='<div><i class="mk teal"></i><span>'+esc(t("rb_done",x.names.join(" + "))+(x.score!=null?" ("+t("rb_score",x.score)+")":x.kind=="source"?" ("+t("rb_src")+")":""))
+  +(k==r.length-1?' <button class="rbu">'+esc(t("rb_undo"))+'</button>':'')+'</span></div>';
+  if(x.big&&x.size)h+='<div><i class="mk coral"></i><span>'+esc(t("rb_big",x.size.join(" × "),(x.bed||[]).join(" × ")))+(x.fit>=5?' <button class="rbs" data-f="'+x.fit+'">'+esc(t("rb_scale",x.fit))+'</button>':'')+'</span></div>';
+  else if(x.scale&&x.size)h+='<div><i class="mk teal"></i><span>'+esc(t("rb_scaled",x.scale,x.size.join(" × ")))+'</span></div>'});
+ if(a.rebuild_error)h+='<div><i class="mk coral"></i><span>'+esc(a.rebuild_error)+'</span></div>';
+ (a.assemblies||[]).forEach(function(g,n){h+='<div><i class="mk teal"></i><span>'+esc(t("rb_auto",rbPlate(a,g.plate),g.names.join(", ")))+' <button class="rba" data-n="'+n+'">'+esc(t("rb_do"))+'</button></span></div>'});
+ if((a.pieces||[]).length)h+='<div><i class="mk"></i><span>'+esc(t("rb_manual_q"))+' <button class="rbm">'+esc(t("rb_manual"))+'</button></span></div>';
+ return h}
+function rbClick(b,a,go){if(!b||!a)return false;
+ if(b.classList.contains("rba")){var g=(a.assemblies||[])[+b.getAttribute("data-n")];if(g){b.disabled=true;rbWant=Date.now();go({rebuild:{kind:"auto",objects:g.objects}})}return true}
+ if(b.classList.contains("rbu")){b.disabled=true;go({rebuild_undo:true});return true}
+ if(b.classList.contains("rbs")){b.disabled=true;go({rebuild:{kind:"scale",factor:(+b.getAttribute("data-f"))/100}});return true}
+ if(b.classList.contains("rbm")){rbOpen(a,go);return true}
+ return false}
+function rbOpen(a,go){var L=a.pieces||[];if(!L.length)return;var w=document.getElementById("rbd");if(w)w.remove();
+ var sel=[],all=[];L.forEach(function(g){g.objects.forEach(function(o){all.push(o.id)})});w=document.createElement("div");w.id="rbd";w.className="evo";w.setAttribute("role","dialog");w.setAttribute("aria-modal","true");
+ function draw(){var sc=(w.querySelector(".rbl")||{}).scrollTop||0;
+  w.innerHTML='<div class="evod"><div class="evoh"><b>'+esc(t("rb_title"))+'</b><button class="evox" type="button" aria-label="'+esc(t("rb_cancel"))+'">✕</button></div>'
+   +'<p class="rbh">'+esc(t("rb_hint"))+'</p>'
+   +'<div class="rbt"><button type="button" id="rbAll">'+esc(t(sel.length==all.length?"rb_none":"rb_all"))+'</button></div>'
+   +'<div class="rbl">'+L.map(function(g){return(L.length>1?'<div class="rbpl">'+esc(cap1(t("plate1"))+" "+rbPlate(a,g.plate))+'</div>':'')
+     +g.objects.map(function(o){var n=sel.indexOf(o.id);return'<label><input type="checkbox" data-id="'+esc(o.id)+'"'+(n>=0?' checked':'')+'><b>'+(n>=0?n+1:"")+'</b><span>'+esc(o.name)+'</span></label>'}).join("")}).join("")+'</div>'
+   +'<div class="evof"><button type="button" class="evoc2" id="rbNo">'+esc(t("rb_cancel"))+'</button><button type="button" class="go" id="rbGo"'+(sel.length<2?' disabled':'')+'>'+esc(t("rb_go"))+'</button></div></div>';
+  w.querySelector(".rbl").scrollTop=sc;
+  w.querySelector(".evox").onclick=shut;w.querySelector("#rbNo").onclick=shut;
+  w.querySelector("#rbAll").onclick=function(){if(sel.length==all.length)sel=[];else all.forEach(function(id){if(sel.indexOf(id)<0)sel.push(id)});draw()};
+  w.querySelector("#rbGo").onclick=function(){if(sel.length<2)return;var s2=sel.slice();shut();rbWant=Date.now();go({rebuild:{kind:"manual",objects:s2}})};
+  [].forEach.call(w.querySelectorAll(".rbl input"),function(x){x.onchange=function(){var id=x.getAttribute("data-id"),n=sel.indexOf(id);if(x.checked&&n<0)sel.push(id);else if(!x.checked&&n>=0)sel.splice(n,1);draw()}})}
+ function shut(){if(w.parentNode)w.remove()}
+ w.addEventListener("mousedown",function(e){if(e.target===w)shut()});w.addEventListener("keydown",function(e){if(e.key=="Escape"){e.preventDefault();e.stopPropagation();shut()}});
+ draw();document.body.appendChild(w)}
 /* ---- evolution : fin ---- */
 /* ---- numero du filament (0.15.0, issue #2) : debut ---- */
 function numSwap(a,f,sl,k){var ph=f.slots.filter(function(s){return!s.mix}),i=ph.indexOf(sl);if(i<0||!(k>=1)||k==i+1)return false;
@@ -19936,7 +21308,7 @@ function statics(){document.documentElement.lang=lang.replace("_","-");
  Object.keys(L).forEach(function(k){h+='<option value="'+esc(k)+'">'+esc(L[k].lang_name||k)+'</option>'});
  $("lang").innerHTML=h;$("lang").value=S.langChoice;$("dlgX").setAttribute("aria-label",t("close"))}
 function status(kind,html,progress){var box=(S.conv&&$("cstatus"))||$("status");if(box!==$("status"))$("status").innerHTML="";
- box.innerHTML=html?'<div class="msg '+kind+'"><i class="mk '+(kind=="err"?"coral":kind=="warn"?"":"teal")+'"></i><div class="grow">'+html+(progress?'<div class="bar2"><i></i></div>':'')+'</div></div>':''}
+ box.innerHTML=html?'<div class="msg '+kind+'"><i class="mk '+(kind=="err"?"coral":kind=="warn"?"":"teal")+'"></i><div class="grow">'+html+(progress?'<div class="bar2"><i'+(typeof progress=="number"?' class="det" style="width:'+Math.max(2,Math.round(progress*100))+'%"':'')+'></i></div>':'')+'</div></div>':''}
 function ago(x){if(!x)return"";var s=(Date.now()/1000-x);if(s<90)return t("ago_now");if(s<3600)return t("ago_min",Math.round(s/60));if(s<86400)return t("ago_h",Math.round(s/3600));return t("ago_d",Math.round(s/86400))}
 function size(b){return b>1048576?(b/1048576).toFixed(1)+" "+t("mb"):Math.max(1,Math.round(b/1024))+" "+t("kb")}
 var BEDS={"Textured PEI Plate":"bed_tpei","Cool Plate":"bed_cool","Engineering Plate":"bed_eng","High Temp Plate":"bed_hot","Supertack Plate":"bed_tack","Textured Cool Plate":"bed_tcool"};
@@ -20145,6 +21517,7 @@ function renderAnalysis(a,fresh){S.an=a;S.token=a.token;if(a.one_per_plate!=null
   if(f._au){nn+='<div><i class="mk teal"></i><span>'+esc(pf+t("auto_done",f._au.head,f._au.mix))+' <button class="amu" data-af="'+fi+'">'+esc(t("auto_undo"))+'</button></span></div>';
    if(autoFar(a,f,cxa))nn+='<div><i class="mk"></i><span>'+esc(pf+t("auto_far"))+'</span></div>'}
   else if(autoCan(a,f,cxa))nn+='<div><i class="mk teal"></i><span>'+esc(pf+t("auto_offer",f.slots.filter(function(s){return isModel(s)&&!s.mix}).length,cxa.pos))+' <button class="amx" data-af="'+fi+'">'+esc(t("auto_do"))+'</button></span></div>'});
+ nn+=rbNotesHtml(a);
  a.warnings.forEach(function(w){nn+='<div><i class="mk"></i><span>'+esc(w)+'</span></div>'});
  if(a.not_ready)nn+='<div><i class="mk coral"></i><span>'+esc(a.not_ready)+'</span></div>';
  if(!nn)nn='<div><i class="mk grey"></i><span>'+esc(t("all_good"))+'</span></div>';
@@ -20168,6 +21541,8 @@ function renderAnalysis(a,fresh){S.an=a;S.token=a.token;if(a.one_per_plate!=null
   send({command:"replan",token:S.token,template:S.choice,one_per_plate:S.onePer,author:g})}});
  each("select[data-f]",function(sel){sel.onchange=function(){var f=a.files[+sel.getAttribute("data-f")],si=+sel.getAttribute("data-s"),v=String(sel.value);
   if(v.charAt(0)=="m")mergeRows(a,f,si,+v.slice(1));else f.slots[si].base=+v;renderAnalysis(a)}});
+ each("#notes button.rba,#notes button.rbu,#notes button.rbm,#notes button.rbs",function(b){b.onclick=function(){rbClick(b,a,function(x){
+  var m={command:"replan",token:S.token,template:S.choice,one_per_plate:S.onePer};for(var k in x)m[k]=x[k];send(m)})}});
  each("button.amx",function(b){b.onclick=function(){var f=a.files[+b.getAttribute("data-af")];if(!f)return;var keep=JSON.stringify(f.slots);f._au=autoAll(a,f,cxT(a));f._au.keep=keep;renderAnalysis(a)}});
  each("button.amu",function(b){b.onclick=function(){var f=a.files[+b.getAttribute("data-af")];if(!f||!f._au)return;f.slots=JSON.parse(f._au.keep);delete f._au;renderAnalysis(a)}});
  each("a.mxr",function(x){x.onclick=function(){var f=a.files[+x.getAttribute("data-xf")];if(f)autoRedo(a,f,cxT(a),f.slots[+x.getAttribute("data-xs")]);renderAnalysis(a)}});
@@ -20462,7 +21837,7 @@ orca.onMessage(function(m){if(!m||!m.command)return;if(m.command=="cpk"){cpkGot(
  else if(m.command=="result"){
   if(m.relabel){if(S.res)renderResult(m);return}
   S.busy=false;status();S.conv=false;$("cancel").disabled=false;S.copied=false;renderResult(m);view("res");top()}
- else if(m.command=="progress"){if(S.skip>0&&!S.conv)return;if(m.token&&V()=="busy"&&!S.conv)S.runTok=m.token;S.busy=true;if(V()=="busy"&&!S.conv){S.busyText=m.text;renderHead()}else status("info",esc(m.text),true)}
+ else if(m.command=="progress"){if(S.skip>0&&!S.conv)return;if(m.token&&V()=="busy"&&!S.conv)S.runTok=m.token;S.busy=true;if(V()=="busy"&&!S.conv){S.busyText=m.text;renderHead()}else status("info",esc(m.text)+(m.frac>=0?" "+Math.round(m.frac*100)+" %":""),m.frac>=0?m.frac:true)}
  else if(m.command=="error"){if(S.skip>0&&!S.conv&&!S.upId){S.skip--;return}S.upId=null;S.runTok=null;var wasConv=S.conv;S.busy=false;S.conv=false;$("cancel").disabled=false;if(V()=="busy")view(S.an&&S.token?"an":"home");status("err",esc(m.text));if(U.on)eatSpit(t("u1_sick"));else u1Flash(U.small,"spit",1700)}});
 $("go").onclick=function(){var p=$("path").value.trim().replace(/^"|"$/g,"");if(p)analyze({path:p})};
 $("path").onkeydown=function(e){if(e.key=="Enter")$("go").click()};
@@ -20588,7 +21963,7 @@ __EVOCSS__
 .map .mg{display:flex;align-items:center;flex-wrap:wrap;gap:2px 5px}.map .mg .dot{width:10px;height:10px}
 .map button.spl{display:inline;width:auto;height:auto;padding:0;border:0;border-radius:0;background:none;color:var(--teal);font-weight:400;font-size:12px;text-decoration:underline}
 .map button.spl:hover{color:#2bc4b5}
-.notes button.mrg,.notes button.amx,.notes button.amu,.notes button.brg,.notes button.brx{display:inline-flex;width:auto;height:24px;padding:0 9px;margin:4px 0 0;font-size:12px;vertical-align:baseline}
+.notes button.mrg,.notes button.amx,.notes button.amu,.notes button.brg,.notes button.brx,.notes button.rba,.notes button.rbu,.notes button.rbm,.notes button.rbs{display:inline-flex;width:auto;height:24px;padding:0 9px;margin:4px 0 0;font-size:12px;vertical-align:baseline}
 .map button.mgb{width:26px;height:26px;padding:0;flex:none;border-radius:6px;color:var(--muted)}.map button.mgb svg{width:14px;height:14px}
 .map button.mgb:hover,.map button.mgb.on{color:var(--teal);border-color:var(--teal)}
 .map button.mxb{width:26px;height:26px;padding:0;flex:none;border-radius:6px;color:var(--muted)}.map button.mxb svg{width:15px;height:15px}.map button.mxb:hover{color:var(--teal);border-color:var(--teal)}
@@ -20970,6 +22345,7 @@ function notesHtml(){var a=P.an,h="",maxf=0,ex=0;
   if(f._au){h+='<div><i class="mk teal"></i><span>'+esc(pf+t("auto_done",f._au.head,f._au.mix))+' <button class="amu" data-f="'+fi+'">'+esc(t("auto_undo"))+'</button></span></div>';
    if(autoFar(a,f,cxa))h+=note("",pf+t("auto_far"))}
   else if(autoCan(a,f,cxa))h+='<div><i class="mk teal"></i><span>'+esc(pf+t("auto_offer",f.slots.filter(function(s){return isModelP(s)&&!s.mix}).length,cxa.pos))+' <button class="amx" data-f="'+fi+'">'+esc(t("auto_do"))+'</button></span></div>'});
+ h+=rbNotesHtml(a);
  if(ex)h+=note("grey",t("extras_note"));
  (a.warnings||[]).forEach(function(w){h+=note("",w)});
  if(a.not_ready)h+=note("coral",a.not_ready);
@@ -21009,7 +22385,7 @@ orca.onMessage(function(m){if(!m||!m.command)return;if(m.command=="cpk"){cpkGot(
  if(c=="hello"){if(m.lang&&L[m.lang])lang=m.lang;if(m.mode)P.mode=m.mode;if(m.printer!=null)P.printer=m.printer;statics();render(true);newsOpen(m)}
  else if(c=="offer"){P.offer=m.file;if(v!="busy"&&v!="conv"&&!P.upId)view("offer",!!m.replay)}
  else if(c=="rest"){P.offer=null;if(v!="busy"&&v!="conv"&&!P.upId){P.an=null;P.plan=null;P.res=null;view("rest",true)}}
- else if(c=="progress"){if(m.token&&(v=="busy"||m.replay))P.tok=m.token;
+ else if(c=="progress"){if(m.token&&(v=="busy"||m.replay))P.tok=m.token;setTimeout(function(){var bi=document.querySelector("#bar i");if(bi){bi.className=m.frac>=0?"det":"";bi.style.width=m.frac>=0?Math.max(2,Math.round(m.frac*100))+"%":""}},0);
   if(m.replay){P.text=m.text;view(P.an?"conv":"busy",true)}
   else if(v=="busy"||v=="conv"){P.text=m.text;render(true)}
   else if(mine&&(v=="an"||v=="done")){P.text=m.text;view("conv")}}   /* l'onglet convertit ce que montre le panneau */
@@ -21056,7 +22432,8 @@ $("map").addEventListener("click",function(e){var b=e.target.closest&&e.target.c
  else if(b.classList.contains("padg")){P.padsOpen[fi]=1;render(true)}});
 document.addEventListener("keydown",function(e){if(e.key!="Escape"||!P.mgOpen||P.v!="an")return;var k=P.mgOpen.split(":");P.mgOpen=null;render(true);
  var o=document.querySelector('#map button.mgb[data-f="'+k[0]+'"][data-s="'+k[1]+'"]');if(o)o.focus()});
-$("notes").addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("button.mrg,button.amx,button.amu,button.brg,button.brx");
+$("notes").addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("button.mrg,button.amx,button.amu,button.brg,button.brx,button.rba,button.rbu,button.rbm,button.rbs");
+ if(b&&P.v=="an"&&P.an&&rbClick(b,P.an,function(x){var m={command:"replan",token:P.an.token};for(var k in x)m[k]=x[k];send(m)}))return;
  if(b&&P.v=="done"){if(b.classList.contains("brg"))send({command:"bridge_link"});else if(b.classList.contains("brx")){P.brX=true;render(true)}return}
  if(!b||P.v!="an"||!P.an)return;var f=P.files[+b.getAttribute("data-f")];
  if(f&&b.classList.contains("amx")){var keep=JSON.stringify(f.slots);f._au=autoAll(P.an,f,cxP(P.an));f._au.keep=keep;edited();return}
@@ -21189,7 +22566,8 @@ def installed_plugin_names(base=None):
 
 
 # Nouveautes de chaque version, montrees une fois au premier lancement (0.16.0) : cles des textes.
-NEWS = {"0.16.0": ["news_0160_a", "news_0160_b", "news_0160_c", "news_0160_d"]}
+NEWS = {"0.16.0": ["news_0160_a", "news_0160_b", "news_0160_c", "news_0160_d"],
+        "0.17.0": ["news_0170_a", "news_0170_b", "news_0170_c"]}
 
 
 def news_due():
@@ -21854,6 +23232,22 @@ class Converter:
     def start_replan(self, msg):
         """Nouvelle analyse du meme 3MF : autres reglages, un fichier par plaque, supports de l'auteur
         (gardes ou non ; ce choix est retenu pour les fois suivantes)."""
+        if ("rebuild" in msg or msg.get("rebuild_undo")) and not msg.get("_bg"):
+            # 0.17.0 : emboiter des morceaux peut prendre du temps (gros modeles) : dans un fil a part
+            job = self._job(msg.get("token"))
+            self.post({"command": "progress", "text": tr("p_rebuild"), "token": msg.get("token")})
+
+            def bg():
+                try:
+                    self.start_replan(dict(msg, _bg=True))
+                except ConvertError as e:
+                    self.post({"command": "error", "text": message_of(e), "token": msg.get("token")})
+                except Exception as e:
+                    import traceback
+                    log_error(traceback.format_exc())
+                    self.post({"command": "error", "text": tr("err_analyse", job.get("name", ""), e), "token": msg.get("token")})
+            threading.Thread(target=bg, daemon=True).start()
+            return
         job = self._job(msg.get("token"))
         choice = msg.get("template") if "template" in msg else job.get("template")
         template = self.template_for(choice)
@@ -21885,7 +23279,36 @@ class Converter:
                 and choice == job.get("template") and job.get("profiles")):
             old = job.get("plan") or [{"plates": f["plates"], "slots": [{"src": s["src"], "base": s["base"]} for s in f["slots"]]}
                                       for f in job.get("files") or []]
+        rb_error = None
+        if "rebuild" in msg or msg.get("rebuild_undo"):
+            # 0.17.0 : piece coupee reconstruite (ou defaite) ; les etapes sont rejouees sur le 3MF d'origine
+            base = job.get("orig") or job["src"]
+            ops = list(job.get("ops") or [])
+            if msg.get("rebuild_undo"):
+                ops = ops[:-1]
+            else:
+                ops.append(msg.get("rebuild") or {})
+            last = [0.0]
+
+            def step(f):
+                now = time.time()
+                if now - last[0] > 0.25 or f >= 0.9:
+                    last[0] = now
+                    self.post({"command": "progress", "text": tr("p_rebuild"), "token": msg.get("token"),
+                               "frac": round(min(0.9, 0.9 * f), 3)})
+            try:
+                if msg.get("rebuild_undo") or len(ops) == 1 or job.get("src") is None:
+                    new = rebuild_apply(base, ops, step)
+                else:       # une etape de plus : sur le resultat deja fait, sans tout rejouer
+                    new = rebuild_apply(job["src"], ops[-1:], step)
+                with self.lock:
+                    job["orig"], job["ops"], job["src"] = base, ops, new
+            except ConvertError as e:
+                rb_error = message_of(e)
+            old = job.get("plan") if rb_error else None
         res = analyze(job["src"], template, one, choices=load_choices(), supports=keep, one_color=mono, author=author)
+        if rb_error:
+            res["rebuild_error"] = rb_error
         if old:
             carry_choices(old, job["profiles"], res["profiles"], res["files"])
             res["kept"] = True
@@ -21901,6 +23324,19 @@ class Converter:
                     "dest_hint": self.dest_hint(job["path"]),
                     "not_ready": self.ready_message(choice)})
         self.post(res)
+        if ("rebuild" in msg or msg.get("rebuild_undo")) and not rb_error:
+            src, token = job["src"], msg.get("token")
+
+            def draw():
+                try:
+                    draw_previews(src, src.plates, time.time() + PV_REBUILT_BUDGET, alive=lambda: self.alive(token),
+                                  on_plate=lambda i, pv: self.post({"command": "preview", "token": token,
+                                                                    "plates": {str(i): pv}}),
+                                  max_tri=PV_REBUILT_MAX_TRI)
+                except Exception:
+                    import traceback
+                    log_error(traceback.format_exc())
+            threading.Thread(target=draw, daemon=True).start()
 
     # ---- conversion
     def start_convert(self, msg, origin="tab"):
@@ -21932,7 +23368,7 @@ class Converter:
         def worker():
             try:
                 results = convert(job["src"], template, files,
-                                  progress=lambda t: self.post(dict(tag, command="progress", text=t)),
+                                  progress=lambda t, f=None: self.post(dict(tag, command="progress", text=t, **({} if f is None else {"frac": round(f, 3)}))),
                                   thumbs=msg.get("thumbs"))
                 with self.lock:
                     self.built[token] = results
@@ -22304,6 +23740,11 @@ class Panel:
                         again[k] = bool(msg.get(k))
                 if "author" in msg:
                     again["author"] = author_choice(msg.get("author"))
+                if isinstance(msg.get("rebuild"), dict):
+                    again["rebuild"] = {"kind": "auto" if msg["rebuild"].get("kind") == "auto" else "manual",
+                                        "objects": [str(x) for x in (msg["rebuild"].get("objects") or [])][:32]}
+                if msg.get("rebuild_undo"):
+                    again["rebuild_undo"] = True
                 conv.start_replan(again)
             elif cmd == "panel_mode":
                 conv.choose_panel_mode(msg.get("mode"))

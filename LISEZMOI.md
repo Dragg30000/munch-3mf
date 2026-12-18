@@ -16,7 +16,7 @@
 **Mange n'importe quel 3MF et le recrache en projet OrcaSlicer prêt pour ton imprimante** : Snapmaker U1, Bambu Lab, Prusa, Flashforge, Creality, Qidi, Anycubic, Elegoo… toutes les imprimantes à filament d'Orca.
 Projets MakerWorld / Bambu Studio, Printables / PrusaSlicer, Snapmaker Orca, OrcaSlicer et ses variantes, 3MF de logiciels de CAO : exactement les couleurs du modèle (un filament par couleur), la peinture et les plaques sont gardées, et ce sont **tes** réglages qui sont utilisés.
 
-- Version : **0.16.0** (16/12/2026) — voir [CHANGELOG.md](CHANGELOG.md). Il s'appelait Mange-3MF avant la 0.8.0.
+- Version : **0.17.0** (18/12/2026) — voir [CHANGELOG.md](CHANGELOG.md). Il s'appelait Mange-3MF avant la 0.8.0.
 - Pour : OrcaSlicer 2.5 (plugins Python), toutes ses imprimantes à filament : changeurs d'outils, une buse avec une boîte à couleurs, plusieurs buses, une seule bobine ([§ 5](#5-toutes-les-imprimantes))
 - Langues : les 23 langues d'Orca, du français au japonais (la langue d'Orca par défaut, au choix dans l'onglet : [§ 4.5](#45-langue-de-longlet))
 - Auteur : Dragg avec son ami Claude — licence GPL-3.0 ([LICENSE](LICENSE))
@@ -78,7 +78,8 @@ Munch-3MF ajoute à OrcaSlicer un **onglet « Munch-3MF »**, et un **panneau à
 - **qualité, solidité et vitesse de l'auteur** (0.12.0) : au choix, une case par onglet du profil d'impression d'Orca, sinon c'est ton profil ;
 - **ordre des filaments** : les couleurs qui ressemblent le plus à tes bobines actuelles prennent leurs cases (les têtes d'un changeur d'outils, les emplacements de ta boîte), les autres suivent ;
 - **purge** (imprimante à une buse) : calculée d'après les couleurs du projet converti, comme Orca quand tu changes une couleur ;
-- **une seule bobine** : « Tout en une couleur » met toutes les pièces et la peinture sur ton filament.
+- **une seule bobine** : « Tout en une couleur » met toutes les pièces et la peinture sur ton filament ;
+- **pièce coupée** (0.17.0) : des morceaux, sur une ou plusieurs plaques, redeviennent une seule pièce, chacun avec sa couleur ; trop grande, elle se réduit d'un clic ([§ 4.9](#49-reconstruire-une-pièce-coupée)).
 
 ![Ouvert tel quel dans Orca : 4 × Generic ABS. Converti par Munch-3MF : 7 couleurs, 7 filaments](docs/visuals/before_after.jpg)
 
@@ -222,6 +223,20 @@ Tu as plusieurs imprimantes (une U1 et une P1S, par exemple) ? Mémorise les ré
 Si tes réglages n'ont qu'un filament (une imprimante sans boîte à couleurs), un modèle à plusieurs couleurs propose la case **« Tout en une couleur »** (sous « Avant de convertir », et dans le panneau) : une seule ligne, **toutes les couleurs**, et toutes les pièces et la peinture passent sur ton filament, avec sa couleur (ou celle que tu choisis). Décochée, chaque couleur garde son filament : il faudra changer de bobine pendant l'impression.
 
 ![« Tout en une couleur » : une seule ligne pour les trois couleurs du modèle](docs/captures/10_une_couleur.png)
+
+### 4.9 Reconstruire une pièce coupée
+
+Un modèle coupé en morceaux (souvent une couleur par morceau, pour les imprimer l'un après l'autre) peut redevenir **une seule pièce**, chaque morceau à sa place avec sa couleur, à imprimer d'un bloc sur un changeur d'outils.
+
+- **Par la vue d'assemblage** : quand le 3MF (Bambu Studio, Orca) montre dans sa vue « Assemblage » des morceaux d'une même plaque qui se touchent mais sont posés autrement sur la plaque, « Avant de convertir » le propose : clique sur **« Reconstruire »**.
+- **À la main, sur toutes les plaques** : « Une pièce coupée en morceaux ? **Reconstruire…** ». La fenêtre montre les morceaux de toutes les plaques (une figurine exportée en plusieurs STL a souvent un morceau par plaque), avec **« Tout cocher / Tout décocher »**. Le premier coché reste en place. Quand le 3MF garde la position d'origine de chaque morceau (Bambu Studio et Orca la gardent à l'import d'un STL) et que les morceaux se touchent, ils y sont remis exactement ; sinon Munch-3MF les emboîte par leurs faces de coupe, et le dit quand elles ne collent pas (moins de 80 %).
+- La pièce est posée sur la plaque à la place du premier morceau et son aperçu est redessiné, même pour un modèle très détaillé, pour pouvoir la colorier. Une barre montre l'avancement ; la U1 fait la fête quand c'est fini.
+- **Trop grande pour ton imprimante ?** « Avant de convertir » donne sa taille et celle de ton imprimante, avec un bouton **« Réduire à … % »** : la pièce est réduite pour tenir, toujours posée sur la plaque.
+- **« Défaire »** annule la dernière étape. Une pièce reconstruite s'imprime d'un bloc : vérifie l'aperçu et les supports.
+
+![Reconstruire une pièce coupée : les morceaux de toutes les plaques](docs/captures/22_fenetre.png)
+
+![La pièce reconstruite, son aperçu et « Réduire à … % »](docs/captures/23_reconstruite.png)
 
 ## 5. Toutes les imprimantes
 

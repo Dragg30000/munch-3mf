@@ -15,6 +15,7 @@ https://api.orcaslicer.com/api/v1/bundles/media/354a83f3-f914-46d5-a3a7-34df5739
 - 🎨 **Exactly the model's colors**: one filament per color. 7 colors give 7 filaments, nothing split or merged unless you ask. Each color goes to the head or box slot whose spool looks most like it.
 - 🌀 **Missing a color? Mix it** *(new in 0.10)*: click **Mix** next to a color and pick two or three of your filaments with their share, or a gradient from bottom to top, with the options of OrcaSlicer 2.5's mixed filaments. Suggested mixes come first and you see the result before you confirm. Orange from red + yellow: no extra spool, no extra slot.
 - 🖌️ **Everything kept**: painting, per-part colors, modifiers, layer color changes and plates, and the editable text of OrcaSlicer projects.
+- 🧱 **Rebuild a cut part** *(new in 0.17)*: pieces split across plates go back together, each keeping its color. Too big? **Scale to … %**.
 - 🧩 **PrusaSlicer and Printables projects too**: parts, modifiers, painting, per-layer color changes and layer ranges come along. Plain 3MFs from CAD tools keep their colors.
 - 🍽️ **Right there in Prepare**: open a 3MF that isn't set up for your printer and the U1 shows up beside the plate, offers to eat it, lets you pick colors and profiles and converts it on the spot. Prefer a notification, or nothing? One setting.
 - ⚙️ **Your settings**: printer, nozzles, process and plate, saved once from your Orca and shown like on the printer: one card per head, or your spools feeding your nozzle.
@@ -32,16 +33,15 @@ https://api.orcaslicer.com/api/v1/bundles/media/354a83f3-f914-46d5-a3a7-34df5739
 - 🛟 **The author's supports, your call**: one tick keeps the author's supports; otherwise your settings decide.
 - 🎚️ **The author's quality, strength or speed** *(new in 0.12)*: one tick per tab of Orca's process keeps the author's layer height, walls and infill, or speeds, with a summary of theirs and yours. Speeds are never faster than your profile.
 - 🌍 **23 languages, all of Orca's**: the tab and the panel follow Orca's language, or pick one in the tab. Translations by Claude: corrections are welcome on GitHub.
-- 💡 **An idea box**: **Suggest an improvement** opens a pre-filled GitHub issue that you send yourself.
-- 😋 **A hungry U1**: drop a 3MF on the tab and she swallows it, chews during the analysis, then burps the model's colors. Files are signed with your printer's name: "… - P1S-by-Dragg.3mf".
+- 😋 **A hungry U1**: drop a 3MF on the tab and she swallows it, chews, then burps the model's colors.
+
+![Rebuild a cut part](visuals/11_rebuild.jpg){align=center}
 
 ![Missing a color? Mix it: orange from red + yellow](visuals/08_mix.jpg){align=center}
 
 ![With my spools: the missing colors mixed from your spools](visuals/10_my_spools.jpg){align=center}
 
 ![Every printer in Orca: tool changers, one nozzle with a color box, several nozzles, a single spool](visuals/07_printers.jpg){align=center}
-
-![The analysis: one filament per color of the model](visuals/02_colors.jpg){align=center}
 
 ### 🚀 How it works
 1. Save your usual settings once: **Settings › Save Orca's current settings**. Another printer? Save it too, then pick it next to **For**.

@@ -26,6 +26,7 @@ TESTS = [
     ("test_0150.py", "0.15.0 : un prereglage de filament garde tous ses reglages (parent, grand-parent) dans le projet (issue #3)"),
     ("test_0141.py", "0.14.1 : « à côté du 3MF d'origine » : fichier glissé ou dossier refusé par Orca → Téléchargements, et c'est dit (issue #1)"),
     ("test_0140.py", "0.14.0 : « Proposer une évolution » (lien GitHub) et conversion de bout en bout sur toutes les imprimantes connues"),
+    ("test_0170.py", "0.17.0 : reconstruire une piece coupee (vue d'assemblage, a la main par les faces de coupe)"),
     ("test_0160.py", "0.16.0 : pauses pour changer de bobine (U1 sans multiACE, couleurs par hauteur), multiACE reconnu, plugins installes"),
     ("test_author.py", "réglages de l'auteur : Qualité, Solidité, Vitesse gardées au choix, vitesses plafonnées, PrusaSlicer"),
 ]

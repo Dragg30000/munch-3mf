@@ -7,7 +7,7 @@
 **Eats any 3MF and spits out an OrcaSlicer project ready for your printer**: Snapmaker U1, Bambu Lab, Prusa, Flashforge, Creality, Qidi, Anycubic, Elegoo… every filament printer in Orca.
 MakerWorld / Bambu Studio projects, Printables / PrusaSlicer, Snapmaker Orca, OrcaSlicer and its forks, plain 3MFs from CAD tools: exactly the model's colors (one filament per color), the painting and the plates are kept, and **your** settings are used.
 
-- Version: **0.16.0** (2026-12-16) — see [CHANGELOG.md](CHANGELOG.md) (in French). Formerly called Mange-3MF.
+- Version: **0.17.0** (2026-12-18) — see [CHANGELOG.md](CHANGELOG.md) (in French). Formerly called Mange-3MF.
 - For: OrcaSlicer 2.5 (Python plugins), all its filament printers: tool changers, one nozzle with a color box, several nozzles, a single spool ([§ 5](#5-every-printer))
 - Languages: all 23 of Orca's, from English to Japanese (Orca's language by default, selectable in the tab: [§ 4.5](#45-language-of-the-tab))
 - Author: Dragg with his friend Claude — GPL-3.0 license ([LICENSE](LICENSE))
@@ -65,7 +65,8 @@ Munch-3MF adds a **Munch-3MF tab** to OrcaSlicer, and a **panel beside the plate
 - **the author's quality, strength and speed** (0.12.0): your call, one tick per tab of Orca's process, otherwise your profile applies;
 - **filament order**: the colors closest to your current spools take their slots (the heads of a tool changer, the slots of your box), the others follow;
 - **purge** (one-nozzle printer): computed from the colors of the converted project, like Orca does when you change a color;
-- **a single spool**: All in one color puts every part and the painting on your filament.
+- **a single spool**: All in one color puts every part and the painting on your filament;
+- **cut parts** (0.17.0): pieces, on one plate or several, become one part again, each keeping its color; too big, it scales down in one click ([§ 4.9](#49-rebuild-a-cut-part)).
 
 ![Opened as is in Orca: 4 × Generic ABS. Converted by Munch-3MF: 7 colors, 7 filaments](docs/visuals/before_after.jpg)
 
@@ -208,6 +209,20 @@ Got several printers (a U1 and a P1S, say)? Save the settings of each ([§ 4.1](
 If your settings have a single filament (a printer without a color box), a model with several colors offers the **All in one color** box (under "Before converting", and in the panel): one row, **all colors**, and every part and the painting go on your filament, with its color (or the one you pick). Unticked, each color keeps its filament: you'll swap spools during the print.
 
 ![All in one color: one row for the model's three colors](docs/captures/en/10_une_couleur.png)
+
+### 4.9 Rebuild a cut part
+
+A model cut into pieces (often one color per piece, to print them one after the other) can become **one part again**, each piece in its place with its color, to print in one go on a tool changer.
+
+- **From the assembly view**: when the 3MF (Bambu Studio, Orca) shows in its "Assemble" view pieces of the same plate that touch each other but lie elsewhere on the plate, "Before converting" offers it: click **Rebuild**.
+- **By hand, on any plate**: "A part cut into pieces? **Rebuild…**". The window lists the pieces of every plate (a figure exported as several STLs often has one piece per plate), with **Select all / Deselect all**. The first ticked piece stays in place. When the 3MF keeps each piece's original position (Bambu Studio and Orca keep it when they import an STL) and the pieces touch, they go back exactly there; otherwise Munch-3MF fits them by their cut faces, and says so when they don't match (under 80 %).
+- The part lands on the plate where the first piece was and its preview is redrawn, even for a very detailed model, so you can color it. A bar shows the progress; the U1 celebrates when it's done.
+- **Too big for your printer?** "Before converting" gives its size and your printer's, with a **Scale to … %** button: the part is scaled down to fit, still on the plate.
+- **Undo** cancels the last step. A rebuilt part prints in one go: check the preview and the supports.
+
+![Rebuild a cut part: the pieces of every plate](docs/captures/en/22_fenetre.png)
+
+![The rebuilt part, its preview and Scale to … %](docs/captures/en/23_reconstruite.png)
 
 ## 5. Every printer
 

@@ -1,5 +1,19 @@
 # Historique des versions — Munch-3MF (anciennement Mange-3MF)
 
+## 0.17.0 — 18/12/2026
+
+- **Reconstruire une pièce coupée.** Une pièce coupée en morceaux (souvent une couleur par morceau, pour l'imprimer en plusieurs fois) redevient un seul objet à plusieurs pièces : chaque morceau à sa place, avec sa couleur, à imprimer d'un bloc sur un changeur d'outils.
+  - **Par la vue d'assemblage** : quand le 3MF (Bambu Studio, Orca) montre dans sa vue « Assemblage » des morceaux d'une même plaque qui se touchent mais sont posés autrement sur la plaque, « Avant de convertir » le propose : un clic sur « Reconstruire ».
+  - **À la main, sur toutes les plaques** : « Une pièce coupée en morceaux ? Reconstruire… ». La fenêtre montre les morceaux de toutes les plaques (une figurine exportée en plusieurs STL a souvent un morceau par plaque), avec « Tout cocher / Tout décocher ». Le premier coché reste en place. Quand le 3MF garde la position d'origine de chaque morceau (Bambu Studio et Orca la gardent à l'import d'un STL) et que les morceaux se touchent, ils y sont remis exactement ; sinon Munch-3MF les emboîte par leurs faces de coupe (en dessous de 80 % de ressemblance, il refuse et le dit).
+  - La pièce est posée sur la plaque à la place du premier morceau, et **l'aperçu est redessiné, même pour un très gros modèle** (jusqu'à 6 millions de triangles), pour pouvoir la colorier. « Défaire » annule la dernière étape.
+  - **Trop grande pour l'imprimante ?** Munch-3MF le dit (taille de la pièce et de l'imprimante) et propose « Réduire à … % » : la pièce est réduite pour tenir, avec un peu de marge, toujours posée sur la plaque.
+  - **Une barre qui avance** pendant la reconstruction, avec le pourcentage.
+  - **Une petite fête** quand c'est fini : la U1 avale les morceaux aux couleurs du modèle, mâche, et rote des confettis : « Miam, tout recollé ! » (un clic la ferme ; immobile si les animations sont réduites dans le système).
+- **Aperçus 3 fois plus rapides** sur les gros modèles : la lecture rapide des triangles n'était jamais utilisée (un comptage incluait la balise `<triangles>`).
+- **Barre de progression pendant la conversion** : elle avance pendant l'écriture du fichier, avec le pourcentage (onglet et panneau).
+- Les nouveautés de la 0.17.0 s'affichent au premier lancement.
+- Tests : `test_0170.py` (nouveau), `tests/ui/check_0170.py` dans Chrome (onglet et panneau), captures `tests/ui/make_0170_captures.py` (une fusée en 5 morceaux faite par le test, pas un modèle d'auteur). 1257 vérifications.
+
 ## 0.16.2 — 16/12/2026
 
 - **Le fichier converti garde son image** : avant, Munch-3MF retirait les vignettes de l'auteur (elles montrent ses couleurs) et le projet converti n'avait plus d'image (dans Munch-3MF, la plaque était redessinée en petit). Maintenant, « Convertir » envoie les vignettes repeintes avec tes couleurs (la plaque éclairée et la même sans lumière) et elles sont écrites dans le fichier converti (`Metadata/plate_N.png`, `plate_no_light_N.png`). Seulement les plaques dont l'aperçu est prêt.
