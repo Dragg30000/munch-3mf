@@ -10814,6 +10814,20 @@ for _lc, _lt in TEXTS_0141.items():
 # 0.15.0 : numero du filament au choix (issue #2)
 for _lc, _lt in {'fr': "Numéro du filament : choisis-le pour qu'il corresponde à ton emplacement (échange avec celui qui l'a)", 'en': 'Filament number: pick it to match your slot (swaps with the one that has it)', 'de': 'Filamentnummer: wähle sie passend zu deinem Platz (tauscht mit dem, der sie hat)', 'es': 'Número de filamento: elígelo para que coincida con tu ranura (se intercambia con el que lo tiene)', 'it': 'Numero del filamento: sceglilo in base al tuo slot (si scambia con quello che lo ha)', 'ca': "Número de filament: tria'l perquè coincideixi amb la teva ranura (s'intercanvia amb el que el té)", 'cs': 'Číslo filamentu: vyber ho podle své pozice (prohodí se s tím, kdo ho má)', 'eu': 'Harizpiaren zenbakia: aukeratu zure zirrikituarekin bat etor dadin (duenarekin trukatzen da)', 'hu': 'Filament száma: válaszd a helyedhez igazítva (cserél azzal, akié most)', 'ja': 'フィラメント番号：スロットに合わせて選んでください（その番号の色と入れ替わります）', 'ko': '필라멘트 번호: 슬롯에 맞게 고르세요(그 번호를 가진 색과 서로 바뀝니다)', 'lt': 'Gijos numeris: pasirink jį pagal savo vietą (susikeičia su tuo, kuris jį turi)', 'nl': 'Filamentnummer: kies het passend bij je slot (wisselt met het filament dat het heeft)', 'pl': 'Numer filamentu: wybierz go zgodnie ze swoim slotem (zamienia się z tym, który go ma)', 'pt': 'Número do filamento: escolha para combinar com seu slot (troca com o que tem esse número)', 'ru': 'Номер филамента: выбери его по своему слоту (меняется местами с тем, у кого он сейчас)', 'sv': 'Filamentnummer: välj det så att det stämmer med din plats (byter med den som har det)', 'th': 'หมายเลขฟิลาเมนต์: เลือกให้ตรงกับช่องของคุณ (สลับกับสีที่ใช้หมายเลขนั้นอยู่)', 'tr': 'Filament numarası: yuvana uyacak şekilde seç (o numaradakiyle yer değiştirir)', 'uk': 'Номер філаменту: вибери його відповідно до свого слота (міняється з тим, у кого він зараз)', 'vi': 'Số filament: chọn cho khớp với khe của bạn (đổi chỗ với màu đang giữ số đó)', 'zh_CN': '耗材编号：按你的料位选择（与占用该编号的颜色互换）', 'zh_TW': '線材編號：依你的料位選擇（與占用該編號的顏色互換）'}.items():
     TEXTS[_lc]["num_pick"] = _lt
+for _lc, _lt in {
+    "fr": "Lots de préréglages de filament", "en": "Filament preset bundles",
+    "de": "Filamentprofil-Pakete", "es": "Paquetes de perfiles de filamento",
+    "it": "Pacchetti di profili filamento", "ca": "Paquets de perfils de filament",
+    "cs": "Balíčky předvoleb filamentu", "eu": "Harizpi-profilen paketeak",
+    "hu": "Filamentprofil-csomagok", "ja": "フィラメントプリセットバンドル",
+    "ko": "필라멘트 프리셋 번들", "lt": "Gijų profilių rinkiniai",
+    "nl": "Bundels met filamentprofielen", "pl": "Pakiety ustawień filamentu",
+    "pt": "Pacotes de perfis de filamento", "ru": "Наборы профилей филамента",
+    "sv": "Paket med filamentprofiler", "th": "ชุดโปรไฟล์ฟิลาเมนต์",
+    "tr": "Filament profili paketleri", "uk": "Пакунки профілів філаменту",
+    "vi": "Gói cấu hình filament", "zh_CN": "耗材预设包", "zh_TW": "線材預設套件",
+}.items():
+    TEXTS[_lc]["filament_bundles"] = _lt
 DEFAULT_LANG = "en"
 # noms de langue de Windows (« French_France », « Chinese (Simplified)_China »...)
 _LANG_WORDS = {"french": "fr", "english": "en", "german": "de", "deutsch": "de", "spanish": "es",
@@ -12142,36 +12156,114 @@ class FilamentPreset:
         return norm_color(self.first("default_filament_colour") or "") or None
 
 
+def _bundle_json(path):
+    try:
+        with open(path, encoding="utf-8") as f:
+            data = json.load(f)
+    except (OSError, TypeError, ValueError):
+        return {}
+    return data if isinstance(data, dict) else {}
+
+
+def _enabled_filament_bundles(options):
+    ids = options.get("filament_bundles")
+    return {item for item in ids if isinstance(item, str) and item} if isinstance(ids, list) else set()
+
+
+def list_filament_bundles():
+    """Lots qui fournissent des filaments dans l'Orca en cours, avec leur nom affiche si disponible."""
+    try:
+        coll = orca.host.preset_bundle().filaments
+    except Exception:
+        return []
+    bundles = {}
+    for i in range(coll.size()):
+        preset = coll.preset(i)
+        bundle_id = getattr(preset, "bundle_id", "")
+        if not bundle_id or bundle_id in bundles or preset.is_system or preset.is_project_embedded or preset.is_default:
+            continue
+        name = None
+        path = getattr(preset, "file", "")
+        if path:
+            folder = os.path.dirname(os.path.dirname(path))
+            name = _bundle_json(os.path.join(folder, "bundle_metadata.json")).get("name")
+        bundles[bundle_id] = name if isinstance(name, str) and name.strip() else bundle_id
+    enabled = _enabled_filament_bundles(load_options())
+    return [{"id": key, "name": name, "enabled": key in enabled}
+            for key, name in sorted(bundles.items(), key=lambda pair: (pair[1].casefold(), pair[0]))]
+
+
 def read_filament_presets(template):
     """Prereglages utiles a la conversion, lus dans Orca (fil de l'interface) : ceux de
-    l'utilisateur, et ceux des cases des reglages (par leur nom, sans le nom de projet ajoute par
-    Orca). Retourne {"user": [FilamentPreset...], "slots": {case: FilamentPreset}}."""
+    l'utilisateur, ceux des lots actives pour l'imprimante cible, et ceux des cases des reglages (par
+    leur nom, sans le nom de projet ajoute par Orca)."""
     out = {"user": [], "slots": {}}
     try:
         bundle = orca.host.preset_bundle()
         coll = bundle.filaments
     except Exception:
         return out
+    printers = _printer_names(template)
+    same_printer = False
     try:
-        same_printer = bundle.current_printer_preset().name == _cfg_str(template.config, "printer_settings_id")
+        printer = bundle.current_printer_preset()
+        same_printer = printer.name == _cfg_str(template.config, "printer_settings_id")
+        if same_printer:
+            parent = _unescape_cstyle(printer.config_value("inherits") or "").strip()
+            if parent:
+                printers.add(parent)
     except Exception:
-        same_printer = False
-    for s, name in enumerate(template.slot_names):
-        clean = strip_project_suffix(name)
+        pass
+
+    enabled = _enabled_filament_bundles(load_options())
+
+    def read_profile(preset, other=False):
+        profile = FilamentPreset.read(preset, other=other, coll=coll)
+        bundle_id = getattr(preset, "bundle_id", "")
+        if bundle_id in enabled and not profile.scalar("filament_id"):
+            # L'API d'Orca expose la configuration du profil, mais pas toujours son filament_id.
+            filament_id = _bundle_json(getattr(preset, "file", "")).get("filament_id")
+            if isinstance(filament_id, str) and filament_id.strip():
+                profile.raw["filament_id"] = filament_id.strip()
+        return profile
+
+    slot_names = [strip_project_suffix(name) for name in template.slot_names]
+    for s, clean in enumerate(slot_names):
         try:
             p = coll.find_preset(clean) if clean else None
             if p is not None and not p.is_project_embedded and not p.is_default:
-                out["slots"][s] = FilamentPreset.read(p, coll=coll)
+                out["slots"][s] = read_profile(p)
                 out["slots"][s].user = bool(p.is_user())
         except Exception as e:
             log_error("prereglage %s : %s" % (clean, e))
-    taken = {p.name for p in out["slots"].values()}
+    taken = set(slot_names) | {p.name for p in out["slots"].values()}
     for i in range(coll.size()):
         try:
             p = coll.preset(i)
-            if p.is_default or p.is_project_embedded or not p.is_user() or p.name in taken:
+            if p.is_default or p.is_project_embedded or p.name in taken:
                 continue
-            out["user"].append(FilamentPreset.read(p, other=bool(same_printer and not p.is_compatible), coll=coll))
+            bundle_id = getattr(p, "bundle_id", "")
+            if bundle_id:
+                if bundle_id not in enabled or p.is_system:
+                    continue
+                compatible = split_serialized(p.config_value("compatible_printers") or "", True)
+                if compatible:
+                    if not printers.intersection(compatible):
+                        continue
+                else:
+                    condition = _unescape_cstyle(p.config_value("compatible_printers_condition") or "").strip()
+                    # Orca n'evalue la condition que pour son imprimante active.
+                    if condition and not (same_printer and p.is_compatible):
+                        continue
+                profile = read_profile(p)
+                if not profile.scalar("filament_id"):
+                    continue   # Evite d'ecrire l'identifiant d'une autre bobine a la place du sien.
+            elif p.is_user():
+                profile = read_profile(p, other=bool(same_printer and not p.is_compatible))
+            else:
+                continue
+            out["user"].append(profile)
+            taken.add(p.name)
         except Exception as e:
             log_error("prereglage %d : %s" % (i, e))
     out["user"].sort(key=lambda p: (p.other, p.name.lower()))
@@ -17291,9 +17383,12 @@ def build_project_config(template, slots):
             p.name if p is not None else strip_project_suffix(names[b] if b < len(names) else "")
             for b, p in zip(bases, presets)]
     ids = cfg.get("filament_ids")
-    if isinstance(ids, list) and len(ids) == total:
-        cfg["filament_ids"] = [(p.scalar("filament_id") if p is not None and p.scalar("filament_id") is not None
-                                else ids[b]) for b, p in zip(bases, presets)]
+    if not isinstance(ids, list):
+        ids = []
+    preset_ids = [p.scalar("filament_id") if p is not None else None for p in presets]
+    if len(ids) == total or any(preset_ids):
+        cfg["filament_ids"] = [pid if pid is not None else ids[b] if b < len(ids) else ""
+                               for b, pid in zip(bases, preset_ids)]
     if self_index:
         cfg["filament_self_index"] = [str(j + 1) for j, n in enumerate(counts) for _r in range(n)]
     # tete et buse prevues : celles de la case pour les premieres places, sinon celles du profil
@@ -20574,6 +20669,10 @@ button.numb{cursor:pointer;border:0;padding:0 6px;width:auto;flex:none;font:inhe
     <label><input type="radio" name="out" value="folder"><span data-t="out_folder"></span></label>
     <div class="row"><input type="text" id="outDir" data-tp="out_ph"><button id="outOk" data-t="out_ok"></button></div>
     <span id="outMsg" class="muted small"></span></div>
+   <section id="filamentBundles" class="hidden" aria-labelledby="filamentBundlesTitle">
+    <div class="sec" style="margin-top:8px"><h2 id="filamentBundlesTitle" data-t="filament_bundles" style="font-size:17px"></h2></div>
+    <div class="out" id="filamentBundleList"></div>
+   </section>
   </div>
   <div class="col"><div class="sec"><div><h2 id="dlgRigTitle" style="font-size:17px"></h2><p id="rigSubDlg"></p></div><button id="editTpl" class="hidden" data-t="edit_btn" data-tt="edit_tt"></button></div><div id="dlgRig"></div><div id="tplEdit" class="hidden"></div>
    <div class="sec" style="margin-top:8px"><h2 data-t="pn_h" style="font-size:17px"></h2></div>
@@ -21804,7 +21903,7 @@ $("dlgRig").addEventListener("keydown",function(e){if(e.key!="Enter"&&e.key!=" "
 $("editTpl").onclick=function(){editOpen("")};
 /* ---- reglages modifies dans la fenetre : fin ---- */
 /* ---- settings window ---- */
-function openSet(){S.memForgot=false;renderMem();$("dlg").classList.remove("hidden");var r=document.querySelector('#tplChoices input:checked')||$("capture");if(r)r.focus()}
+function openSet(){S.memForgot=false;renderMem();$("dlg").classList.remove("hidden");send({command:"bundle_list"});var r=document.querySelector('#tplChoices input:checked')||$("capture");if(r)r.focus()}
 function closeSet(){editClose();$("dlg").classList.add("hidden")}
 $("openSet").onclick=openSet;$("editSet").onclick=openSet;$("dlgClose").onclick=closeSet;$("dlgX").onclick=closeSet;
 $("dlg").onclick=function(e){if(e.target===$("dlg"))closeSet()};
@@ -21812,6 +21911,16 @@ document.addEventListener("keydown",function(e){if(e.key=="Escape"&&!$("dlg").cl
  else if(e.key=="Escape"&&S.mgOpen&&S.an){var k=S.mgOpen.split(":");S.mgOpen=null;renderAnalysis(S.an);
   var o=document.querySelector('button.mgb[data-mf="'+k[0]+'"][data-ms="'+k[1]+'"]');if(o)o.focus()}});
 function renderPmode(){each('input[name=pmode]',function(r){r.checked=r.value==S.pmode})}
+function renderBundles(bundles){
+ var list=$("filamentBundleList");list.textContent="";
+ $("filamentBundles").classList.toggle("hidden",!bundles.length);
+ bundles.forEach(function(bundle){
+  var label=document.createElement("label"),input=document.createElement("input");
+  input.type="checkbox";input.checked=bundle.enabled;
+  input.onchange=function(){send({command:"bundle_select",id:bundle.id,enabled:input.checked,token:V()=="an"&&!S.busy&&!S.conv?S.token:null})};
+  label.append(input,document.createTextNode(bundle.name));list.appendChild(label);
+ });
+}
 /* memoire des choix : profils changes a la main, repris la fois suivante pour la meme couleur */
 function renderMem(){var n=S.choices||0;$("memMsg").textContent=S.memForgot&&!n?t("mem_forgot"):(n?t("mem_count",n):"");$("forget").disabled=!n}
 function relabel(){statics();renderTpl();renderOpened();renderRecent();renderOut();renderPmode();renderMem();
@@ -21821,6 +21930,7 @@ orca.onMessage(function(m){if(!m||!m.command)return;if(m.command=="cpk"){cpkGot(
   if(m.lang_choice)S.langChoice=m.lang_choice;var nl=(m.lang&&L[m.lang])?m.lang:lang;lang=nl;
   S.opened=m.opened;if(m.cap!=null)$("capMsg").textContent=m.cap;if(m.out)S.out=m.out;if(m.panel)S.pmode=m.panel;if(m.choices!=null)S.choices=m.choices;relabel()}
  else if(m.command=="recent"){S.rec=m;renderRecent()}
+ else if(m.command=="bundle_list"){renderBundles(m.bundles||[])}
  else if(m.command=="edit"||m.command=="edit_error"||m.command=="edit_done")editMsg(m)
  else if(m.command=="choices"){S.choices=m.n;renderMem()}
  else if(m.command=="preview"){if(S.an&&S.an.token==m.token){pvTake(S.an,m.plates);renderPlates(S.an);pvRefresh();renderHead()}}
@@ -22863,6 +22973,10 @@ class Converter:
                 self.choose_language(msg.get("lang"))
             elif cmd == "outdir":
                 self.choose_output(msg.get("mode"), msg.get("dir"))
+            elif cmd == "bundle_list":
+                self._send({"command": "bundle_list", "bundles": list_filament_bundles()})
+            elif cmd == "bundle_select":
+                self.choose_filament_bundle(msg)
             elif cmd == "recent":
                 self.list_recent()
             elif cmd == "capture":
@@ -23210,6 +23324,24 @@ class Converter:
         elif self.panel is not None:
             self.panel.relay(plan, "tab")
 
+    def choose_filament_bundle(self, msg):
+        bundle_id, enabled = msg.get("id"), msg.get("enabled")
+        if not isinstance(bundle_id, str) or not bundle_id or not isinstance(enabled, bool):
+            return
+        options = load_options()
+        bundles = _enabled_filament_bundles(options)
+        if enabled:
+            bundles.add(bundle_id)
+        else:
+            bundles.discard(bundle_id)
+        options["filament_bundles"] = sorted(bundles)
+        save_options(options)
+        token = msg.get("token")
+        with self.lock:
+            job = self.jobs.get(token) if token else None
+        if job is not None and "src" in job:
+            self.start_replan({"token": token, "keep_choices": True})
+
     def choose_panel_mode(self, mode):
         """Reglage : panneau, notification seule ou rien quand Orca ouvre un 3MF pas regle pour la U1."""
         options = load_options()
@@ -23273,9 +23405,9 @@ class Converter:
                 log_error("options : %s" % e)
         else:
             author = author_choice(options.get("author"))
-        # supports ou reglages de l'auteur gardes ou non : tes choix (profils, couleurs, couleurs en plus) restent
+        # Garde les choix de couleur et les profils encore disponibles quand les options changent.
         old = None
-        if (("supports" in msg or "author" in msg) and one == bool(job.get("one")) and mono == bool(job.get("mono"))
+        if (("supports" in msg or "author" in msg or msg.get("keep_choices")) and one == bool(job.get("one")) and mono == bool(job.get("mono"))
                 and choice == job.get("template") and job.get("profiles")):
             old = job.get("plan") or [{"plates": f["plates"], "slots": [{"src": s["src"], "base": s["base"]} for s in f["slots"]]}
                                       for f in job.get("files") or []]
