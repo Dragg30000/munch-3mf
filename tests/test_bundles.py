@@ -109,4 +109,16 @@ ok(updated["kept"] and extra not in [p["name"] for p in updated["profiles"]],
 target = m.Converter().template_for("saved")
 ok([(p.name, p.scalar("filament_id")) for p in target.presets] == [("Autre lot PLA", "BUNDLEPLA")],
    "choix memorises par lot, seuls les profils compatibles du lot active sont ajoutes")
+converter.on_message({"command": "bundle_select", "id": "other", "enabled": False})
+state["presets"].append(FakePreset("PLA perso avec identifiant", {"filament_type": "PLA", "filament_id": "PERSO"}))
+plain = m.Converter().template_for("saved")
+names = [p.name for p in plain.presets]
+ok(names == ["PLA perso avec identifiant"], "plus aucun lot coche : plus aucun profil de lot")
+plain.config["filament_ids"] = ["ancien"]   # mauvaise longueur : laissee telle quelle sans lot coche (0.17.1)
+plan = plan_of(m.analyze(src, plain, with_thumbs=False))
+plan[0]["slots"][slot_index]["base"] = plain.slot_count + names.index("PLA perso avec identifiant")
+output = m.convert(src, plain, plan)[0]["data"]
+with zipfile.ZipFile(io.BytesIO(output)) as archive:
+    exported = json.loads(archive.read(m.PROJECT_CFG))
+ok(exported.get("filament_ids") == ["ancien"], "sans lot coche, la liste des identifiants ne change pas (comme avant)")
 done()

@@ -1,5 +1,12 @@
 # Historique des versions — Munch-3MF (anciennement Mange-3MF)
 
+## 0.17.1 — 20/12/2026
+
+- **Profils de filament d'un autre plugin (idée et code de Desterly, [PR #5](https://github.com/Dragg30000/munch-3mf/pull/5)).** Certains plugins (Spooler, gestion des bobines) installent leurs profils de filament en « lot » : Orca ne les compte pas comme les tiens, et Munch-3MF ne les proposait pas. Les Réglages ont maintenant une section « Lots de préréglages de filament », une case par lot installé (cachée s'il n'y en a pas). Les profils d'un lot coché sont proposés pour chaque couleur, seulement s'ils vont avec l'imprimante cible (imprimante, son parent ou sa condition de compatibilité), un seul par nom, et le 3MF converti garde l'identifiant de la bobine (`filament_id`, lu dans le fichier du profil si Orca ne le donne pas). Cocher ou décocher un lot refait l'analyse en cours en gardant tes choix.
+- **Sans lot coché, rien ne change** : la liste des identifiants de filament du fichier converti n'est refaite comme avant que si elle a la bonne longueur ; elle n'est complétée dans les autres cas que lorsqu'un profil d'un lot coché est choisi.
+- Les nouveautés de la 0.17.1 s'affichent au premier lancement, avec le nom de Desterly.
+- Tests : `test_bundles.py` (nouveau, de Desterly, complété : rien de changé sans lot coché), `test_0160.py` (nouveautés de la 0.17.1). Textes dans les 23 langues.
+
 ## 0.17.0 — 18/12/2026
 
 - **Reconstruire une pièce coupée.** Une pièce coupée en morceaux (souvent une couleur par morceau, pour l'imprimer en plusieurs fois) redevient un seul objet à plusieurs pièces : chaque morceau à sa place, avec sa couleur, à imprimer d'un bloc sur un changeur d'outils.

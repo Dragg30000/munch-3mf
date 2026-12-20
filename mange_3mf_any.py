@@ -5,7 +5,7 @@
 # name = "Munch-3MF (Snapmaker U1)"
 # description = "Tab that converts any 3MF (MakerWorld / Bambu Studio, PrusaSlicer / Printables, Snapmaker Orca, other Orca forks) into an OrcaSlicer project for your printer (Snapmaker U1, Bambu Lab, Prusa, Flashforge, Creality, Anycubic, Elegoo, Qidi...): exactly the model's colors, painting and plates kept, with your own settings. In all 23 languages of OrcaSlicer."
 # author = "Dragg avec son ami Claude"
-# version = "0.17.0"
+# version = "0.17.1"
 # ///
 """Munch-3MF - convertit un 3MF d'un autre logiciel en projet OrcaSlicer pour ton imprimante.
 
@@ -61,7 +61,7 @@ try:
 except ImportError:  # tests hors d'OrcaSlicer
     orca = None
 
-VERSION = "0.17.0"
+VERSION = "0.17.1"
 PLUGIN_NAME = "Munch-3MF"
 
 # --------------------------------------------------------------------------- fichiers du 3MF
@@ -10828,6 +10828,32 @@ for _lc, _lt in {
     "vi": "Gói cấu hình filament", "zh_CN": "耗材预设包", "zh_TW": "線材預設套件",
 }.items():
     TEXTS[_lc]["filament_bundles"] = _lt
+for _lc, _lt in {
+    "fr": "Idée de Desterly : les profils de filament installés par un autre plugin (Spooler…) peuvent être proposés. Coche leur lot dans les Réglages ; sans lot coché, rien ne change.",
+    "en": "Desterly's idea: filament presets installed by another plugin (Spooler…) can be offered. Tick their bundle in Settings; with no bundle ticked, nothing changes.",
+    "de": "Idee von Desterly: Filamentprofile, die ein anderes Plugin installiert (Spooler…), können angeboten werden. Hake ihr Paket in den Einstellungen an; ohne angehaktes Paket ändert sich nichts.",
+    "es": "Idea de Desterly: se pueden proponer los perfiles de filamento instalados por otro plugin (Spooler…). Marca su paquete en Ajustes; sin paquete marcado, nada cambia.",
+    "it": "Idea di Desterly: i profili filamento installati da un altro plugin (Spooler…) possono essere proposti. Spunta il loro pacchetto nelle Impostazioni; senza pacchetti spuntati, non cambia nulla.",
+    "ca": "Idea de Desterly: es poden proposar els perfils de filament instal·lats per un altre plugin (Spooler…). Marca el seu paquet a Configuració; sense cap paquet marcat, no canvia res.",
+    "cs": "Nápad od Desterly: lze nabídnout profily filamentu nainstalované jiným pluginem (Spooler…). Zaškrtni jejich balíček v Nastavení; bez zaškrtnutého balíčku se nic nemění.",
+    "eu": "Desterlyren ideia: beste plugin batek instalatutako harizpi-profilak (Spooler…) proposa daitezke. Markatu haien paketea Ezarpenetan; paketerik markatu gabe, ez da ezer aldatzen.",
+    "hu": "Desterly ötlete: egy másik bővítmény (Spooler…) által telepített filamentprofilok is felajánlhatók. Jelöld be a csomagjukat a Beállításokban; bejelölt csomag nélkül semmi sem változik.",
+    "ja": "Desterly さんのアイデア：別のプラグイン（Spooler など）が入れたフィラメントプリセットも候補に出せます。設定でそのバンドルにチェック。チェックがなければ何も変わりません。",
+    "ko": "Desterly의 아이디어: 다른 플러그인(Spooler…)이 설치한 필라멘트 프리셋도 제안할 수 있습니다. 설정에서 해당 번들을 체크하세요. 체크한 번들이 없으면 아무것도 바뀌지 않습니다.",
+    "lt": "Desterly idėja: galima siūlyti kito papildinio (Spooler…) įdiegtus gijų profilius. Pažymėk jų rinkinį Nustatymuose; nepažymėjus jokio rinkinio, niekas nesikeičia.",
+    "nl": "Idee van Desterly: filamentprofielen die een andere plugin installeert (Spooler…) kunnen worden aangeboden. Vink hun bundel aan in Instellingen; zonder aangevinkte bundel verandert er niets.",
+    "pl": "Pomysł Desterly: można proponować profile filamentu zainstalowane przez inną wtyczkę (Spooler…). Zaznacz ich pakiet w Ustawieniach; bez zaznaczonego pakietu nic się nie zmienia.",
+    "pt": "Ideia de Desterly: perfis de filamento instalados por outro plugin (Spooler…) podem ser oferecidos. Marque o pacote deles nas Configurações; sem pacote marcado, nada muda.",
+    "ru": "Идея Desterly: можно предлагать профили филамента, установленные другим плагином (Spooler…). Отметь их набор в Настройках; без отмеченного набора ничего не меняется.",
+    "sv": "Desterlys idé: filamentprofiler som ett annat tillägg installerar (Spooler…) kan erbjudas. Kryssa i deras paket i Inställningar; utan ikryssat paket ändras ingenting.",
+    "th": "ไอเดียของ Desterly: เสนอโปรไฟล์ฟิลาเมนต์ที่ปลั๊กอินอื่น (Spooler…) ติดตั้งไว้ได้ ติ๊กชุดของมันในการตั้งค่า ถ้าไม่ติ๊กชุดใดเลย จะไม่มีอะไรเปลี่ยน",
+    "tr": "Desterly'nin fikri: başka bir eklentinin (Spooler…) kurduğu filament profilleri de önerilebilir. Ayarlar'da paketlerini işaretle; işaretli paket yoksa hiçbir şey değişmez.",
+    "uk": "Ідея Desterly: можна пропонувати профілі філаменту, встановлені іншим плагіном (Spooler…). Познач їхній пакунок у Налаштуваннях; без позначеного пакунка нічого не змінюється.",
+    "vi": "Ý tưởng của Desterly: có thể đề xuất các cấu hình filament do plugin khác (Spooler…) cài đặt. Đánh dấu gói của chúng trong Cài đặt; không đánh dấu gói nào thì không có gì thay đổi.",
+    "zh_CN": "Desterly 的点子：可以提供其他插件（Spooler…）安装的耗材预设。在设置中勾选它们的预设包；不勾选则一切照旧。",
+    "zh_TW": "Desterly 的點子：可以提供其他外掛（Spooler…）安裝的線材預設。在設定中勾選它們的預設套件；不勾選則一切照舊。",
+}.items():
+    TEXTS[_lc]["news_0171_a"] = _lt
 DEFAULT_LANG = "en"
 # noms de langue de Windows (« French_France », « Chinese (Simplified)_China »...)
 _LANG_WORDS = {"french": "fr", "english": "en", "german": "de", "deutsch": "de", "spanish": "es",
@@ -12082,6 +12108,7 @@ class FilamentPreset:
         self.system = False         # prereglage systeme d'Orca (propose pour une matiere qui te manque)
         self.light = False          # lu en bref (nom, matiere, couleur) : relu en entier s'il sert
         self.visible = True         # montre dans les listes d'Orca
+        self.bundle = False         # d'un lot coche dans les Reglages (0.17.1, Spooler...)
         self.own = sorted(k for k in raw if k not in DIFF_META)   # ses ecarts a son parent (0.15.4)
         self._cache = {}
 
@@ -12220,7 +12247,8 @@ def read_filament_presets(template):
     def read_profile(preset, other=False):
         profile = FilamentPreset.read(preset, other=other, coll=coll)
         bundle_id = getattr(preset, "bundle_id", "")
-        if bundle_id in enabled and not profile.scalar("filament_id"):
+        profile.bundle = bool(bundle_id) and bundle_id in enabled
+        if profile.bundle and not profile.scalar("filament_id"):
             # L'API d'Orca expose la configuration du profil, mais pas toujours son filament_id.
             filament_id = _bundle_json(getattr(preset, "file", "")).get("filament_id")
             if isinstance(filament_id, str) and filament_id.strip():
@@ -17386,7 +17414,10 @@ def build_project_config(template, slots):
     if not isinstance(ids, list):
         ids = []
     preset_ids = [p.scalar("filament_id") if p is not None else None for p in presets]
-    if len(ids) == total or any(preset_ids):
+    # 0.17.1 : liste refaite meme de mauvaise longueur seulement quand un profil d'un lot coche est choisi ;
+    # sans lot coche, rien ne change (comme avant)
+    from_bundle = any(p is not None and getattr(p, "bundle", False) and p.scalar("filament_id") for p in presets)
+    if len(ids) == total or from_bundle:
         cfg["filament_ids"] = [pid if pid is not None else ids[b] if b < len(ids) else ""
                                for b, pid in zip(bases, preset_ids)]
     if self_index:
@@ -22677,7 +22708,8 @@ def installed_plugin_names(base=None):
 
 # Nouveautes de chaque version, montrees une fois au premier lancement (0.16.0) : cles des textes.
 NEWS = {"0.16.0": ["news_0160_a", "news_0160_b", "news_0160_c", "news_0160_d"],
-        "0.17.0": ["news_0170_a", "news_0170_b", "news_0170_c"]}
+        "0.17.0": ["news_0170_a", "news_0170_b", "news_0170_c"],
+        "0.17.1": ["news_0171_a"]}
 
 
 def news_due():
