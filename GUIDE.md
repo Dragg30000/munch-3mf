@@ -67,6 +67,7 @@ Munch-3MF adds a **Munch-3MF tab** to OrcaSlicer, and a **panel beside the plate
 - **purge** (one-nozzle printer): computed from the colors of the converted project, like Orca does when you change a color;
 - **a single spool**: All in one color puts every part and the painting on your filament;
 - **cut parts** (0.17.0): pieces, on one plate or several, become one part again, each keeping its color; too big, it scales down in one click ([§ 4.9](#49-rebuild-a-cut-part)).
+- **presets from another plugin** (0.17.1, Desterly's idea): filament presets installed by a plugin like Spooler can be offered, by ticking their bundle in Settings.
 
 ![Opened as is in Orca: 4 × Generic ABS. Converted by Munch-3MF: 7 colors, 7 filaments](docs/visuals/before_after.jpg)
 
@@ -105,6 +106,8 @@ Do it again when your usual settings change, or edit them right in the window (b
 ![Edit in the Settings window: one row per head (color, filament profile, nozzle), then the process and the plate](docs/captures/en/17_modifier.png)
 
 Still in the Settings window, **Converted files** sets where they are written: **next to the original 3MF** (default), **in Downloads**, or **in this folder**: paste a folder path (in File Explorer: right-click the folder › "Copy as path"), then **OK**. The choice is kept and shown at the bottom of the home view. Orca may ask for permission to write in a folder outside Downloads. **Close** (or Esc) closes the window.
+
+**Filament preset bundles** (0.17.1, Desterly's idea): some plugins (Spooler…) install their filament presets as a "bundle", which Orca doesn't count as yours. This section, under Converted files, has one box per installed bundle; tick one and its presets that fit the target printer are offered for each color (the converted file keeps the spool's ID). With no bundle installed the section doesn't show; with none ticked, nothing changes.
 
 > Do it **before** opening a foreign 3MF in Orca: at that point, Orca's current settings are the author's project or Orca's defaults. The Settings window tells you so ("from the open project").
 

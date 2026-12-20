@@ -367,6 +367,14 @@ Capacité « onglet » avec `on_lifecycle_event` :
 - **Conversion** : `_PACK_HOOK` (par fil) donne l'avancement de `_pack` (octets écrits) ; `convert` l'envoie par `_say(progress, texte, part)`.
 - **Tests** : `tests/test_0170.py`, `tests/ui/check_0170.py`, captures `tests/ui/make_0170_captures.py`.
 
+## 9 unvicies. Lots de préréglages de filament (0.17.1, idée et code de Desterly, PR #5)
+
+- **Liste** : `list_filament_bundles` (préréglages de filament avec `bundle_id`, ni système, ni copie de projet, ni défaut ; nom lu dans `bundle_metadata.json` du dossier du lot, sinon l'identifiant). La page la demande à l'ouverture des Réglages (`bundle_list`) ; section `#filamentBundles` cachée si elle est vide.
+- **Choix** : `bundle_select` → `choose_filament_bundle`, options `filament_bundles` (liste d'identifiants) ; si une analyse est ouverte, `start_replan` avec `keep_choices`.
+- **Lecture** (`read_filament_presets`) : un profil d'un lot coché est ajouté s'il va avec l'imprimante cible (`compatible_printers` contre `_printer_names` + le parent du profil d'imprimante actuel ; sinon `compatible_printers_condition`, évaluée par Orca seulement pour son imprimante active) et s'il a un `filament_id` (lu dans son fichier JSON si Orca ne le donne pas) ; un seul profil par nom. `FilamentPreset.bundle` le marque.
+- **Écriture** : `filament_ids` est refait comme avant s'il a la bonne longueur ; il n'est complété dans les autres cas que si un profil d'un lot coché est choisi (limite ajoutée à la PR : sans lot coché, rien ne change).
+- **Tests** : `tests/test_bundles.py`.
+
 ## 10. Références (OrcaSlicer 2.5.1)
 
 - **OrcaSlicer 2.5.3** (vérifié pour la 0.7.3) : rien à changer. Plugins (`src/slic3r/plugin/`) : page d'onglet cachée quand l'onglet de débordement la remplace (`PluginPages::relayout`), plugins chargés au démarrage après les préréglages (`GUI_App::on_init_inner`), effacement du dossier d'un plugin réessayé sous Windows, fils Python attendus à la fermeture ; API Python et Python 3.12.13 inchangés. `bbs_3mf.cpp` : champ de plaque facultatif `skirt_start_angle`, décalage des maillages partagés tourné avec leur composant. `Preset::load_external_preset` : `compatible_printers` et `compatible_prints` ne comptent plus pour reconnaître le filament local d'un projet. `Print::apply` : une valeur de `filament_map` hors des buses vaut la buse 1 (celles du plugin viennent des réglages). Aucune option renommée ni retirée ; mêmes mots pour les onglets et le menu dans la traduction.

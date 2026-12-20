@@ -80,6 +80,7 @@ Munch-3MF ajoute à OrcaSlicer un **onglet « Munch-3MF »**, et un **panneau à
 - **purge** (imprimante à une buse) : calculée d'après les couleurs du projet converti, comme Orca quand tu changes une couleur ;
 - **une seule bobine** : « Tout en une couleur » met toutes les pièces et la peinture sur ton filament ;
 - **pièce coupée** (0.17.0) : des morceaux, sur une ou plusieurs plaques, redeviennent une seule pièce, chacun avec sa couleur ; trop grande, elle se réduit d'un clic ([§ 4.9](#49-reconstruire-une-pièce-coupée)).
+- **profils d'un autre plugin** (0.17.1, idée de Desterly) : les profils de filament installés par un plugin comme Spooler peuvent être proposés, en cochant leur lot dans les Réglages.
 
 ![Ouvert tel quel dans Orca : 4 × Generic ABS. Converti par Munch-3MF : 7 couleurs, 7 filaments](docs/visuals/before_after.jpg)
 
@@ -118,6 +119,8 @@ Plusieurs imprimantes : mémorise les réglages de chacune, voir [§ 4.7](#47-pl
 ![« Modifier » dans la fenêtre Réglages : une ligne par tête (couleur, profil de filament, buse), puis le profil et la plaque](docs/captures/17_modifier.png)
 
 Toujours dans la fenêtre Réglages, **« Fichiers convertis »** choisit où les écrire : **à côté du 3MF d'origine** (par défaut), **dans Téléchargements**, ou **dans ce dossier** : colle le chemin d'un dossier (dans l'Explorateur : clic droit sur le dossier › « Copier en tant que chemin d'accès ») puis **OK**. Le choix est gardé et rappelé en bas de l'accueil. Orca peut demander l'autorisation d'écrire dans un dossier hors de Téléchargements. **Fermer** (ou Échap) referme la fenêtre.
+
+**« Lots de préréglages de filament »** (0.17.1, idée de Desterly) : certains plugins (Spooler…) installent leurs profils de filament en « lot », qu'Orca ne compte pas comme les tiens. Cette section, sous « Fichiers convertis », donne une case par lot installé ; coche un lot et ses profils qui vont avec l'imprimante cible sont proposés pour chaque couleur (le fichier converti garde l'identifiant de la bobine). Sans lot installé, la section n'apparaît pas ; sans lot coché, rien ne change.
 
 > Fais-le **avant** d'ouvrir dans Orca un 3MF venu d'ailleurs : à ce moment-là, les réglages actuels d'Orca sont ceux du projet de l'auteur ou ses valeurs par défaut. La fenêtre Réglages l'indique (« viennent du projet ouvert »).
 
