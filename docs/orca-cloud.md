@@ -4,6 +4,13 @@
 
 Opened a MakerWorld or Printables model in Orca and got 4 × Generic ABS, the painting gone, or the author's printer and filaments instead of yours? The U1, our mascot, waits beside the plate: she asks for the 3MF and gives it back with every color, on your own settings, for your printer. No spool in the color the model wants? Mix it from the ones you have.
 
+### 🌐 New: from MakerWorld in one click
+Pick **U1** in MakerWorld's printer menu, click **Send to Munch**: the model lands in the Munch-3MF tab, already analyzed. Optional browser extension for the Snapmaker U1 on Windows (Chrome, Brave, Edge).
+
+**⬇ Download and install:** https://github.com/Dragg30000/munch-3mf/blob/main/browser-extension/README.md
+
+![From MakerWorld in one click](visuals/12_send_to_munch.jpg){align=center}
+
 ### ▶ Munch-3MF in 2 minutes
 
 https://api.orcaslicer.com/api/v1/bundles/media/354a83f3-f914-46d5-a3a7-34df5739df69/content
@@ -13,46 +20,47 @@ https://api.orcaslicer.com/api/v1/bundles/media/354a83f3-f914-46d5-a3a7-34df5739
 ### ✨ What you get
 - 🖨️ **Every printer in Orca**: tool changers and IDEX (Snapmaker U1, Prusa XL, CORE One INDX, Flashforge Creator 5, Snapmaker J1, UltiMaker S5…), one nozzle with a color box (Bambu Lab AMS, Prusa MMU3, Flashforge AD5X IFS, Creality CFS, Anycubic ACE Pro, Qidi Box, Elegoo…), several nozzles (Bambu Lab H2D, H2C, X2D) or a single spool. Your settings are saved per printer: switch in one click.
 - 🎨 **Exactly the model's colors**: one filament per color. 7 colors give 7 filaments, nothing split or merged unless you ask. Each color goes to the head or box slot whose spool looks most like it.
-- 🌀 **Missing a color? Mix it** *(new in 0.10)*: click **Mix** next to a color and pick two or three of your filaments with their share, or a gradient from bottom to top, with the options of OrcaSlicer 2.5's mixed filaments. Suggested mixes come first and you see the result before you confirm. Orange from red + yellow: no extra spool, no extra slot.
+- 🌀 **Missing a color? Mix it**: click **Mix** next to a color and pick two or three of your filaments with their share, or a gradient from bottom to top, with the options of OrcaSlicer 2.5's mixed filaments. Suggested mixes come first and you see the result before you confirm. Orange from red + yellow: no extra spool, no extra slot.
 - 🖌️ **Everything kept**: painting, per-part colors, modifiers, layer color changes and plates, and the editable text of OrcaSlicer projects.
 - 🧱 **Rebuild a cut part** *(new in 0.17)*: pieces split across plates go back together, each keeping its color. Too big? **Scale to … %**.
 - 🧩 **PrusaSlicer and Printables projects too**: parts, modifiers, painting, per-layer color changes and layer ranges come along. Plain 3MFs from CAD tools keep their colors.
 - 🍽️ **Right there in Prepare**: open a 3MF that isn't set up for your printer and the U1 shows up beside the plate, offers to eat it, lets you pick colors and profiles and converts it on the spot. Prefer a notification, or nothing? One setting.
 - ⚙️ **Your settings**: printer, nozzles, process and plate, saved once from your Orca and shown like on the printer: one card per head, or your spools feeding your nozzle.
-- ✏️ **Edit them right there** *(new in 0.11)*: in the Settings window, click **Edit** (or a head) to change each head's filament profile and spool color, its nozzle (Standard / High flow), the process and the plate, without going back to Orca.
+- ✏️ **Edit them right there**: in the Settings window, click **Edit** (or a head) to change each head's filament profile and spool color, its nozzle (Standard / High flow), the process and the plate, without going back to Orca.
 - 🧮 **Purge like Orca**: on printers with a color box or several nozzles, the purge between colors is computed from the model's colors, the way Orca does it.
 - 🧵 **Your filament presets, and Orca's**: each color gets the closest of your profiles (same material), or any of your presets or Orca's system presets for your printer, with **all** its settings *(0.15: inherited ones included)*. One profile can serve several colors, each keeping its own color.
-- 👀 **See your colors before converting**: click a color swatch for **Orca's own color picker** *(new in 0.13: basic colors, Orca palette, RAL, saved colors, shades of your color, Solid / Gradient)*, and the plate's thumbnail is repainted right away, shading kept. Click it to see it large and flip between **Model colors** and **Your colors**. No usable thumbnail in the 3MF? Munch-3MF draws the plate from the model's parts.
-- 🪄 **With my spools** *(new in 0.16)*: more colors than heads? One click mixes the missing ones from your spools, redone when a color changes.
-- ⏸️ **Pauses to change spools** *(new in 0.16)*: U1 without multiACE, colors changing by height? It pauses and says what to load.
-- 🔢 **Your filament numbers** *(new in 0.15)*: click a color's number and pick another one, so each color lands on the slot you want (handy with a BMCU or any fixed spool order). Two colors swap; the painting follows.
+- 👀 **See your colors before converting**: click a color swatch for **Orca's own color picker** *(basic colors, Orca palette, RAL, saved colors, shades of your color, Solid / Gradient)*, and the plate's thumbnail is repainted right away, shading kept. Click it to see it large and flip between **Model colors** and **Your colors**. No usable thumbnail in the 3MF? Munch-3MF draws the plate from the model's parts.
+- 🪄 **With my spools**: more colors than heads? One click mixes the missing ones from your spools, redone when a color changes.
+- ⏸️ **Pauses to change spools**: U1 without multiACE, colors changing by height? It pauses and says what to load.
+- 🔢 **Your filament numbers**: click a color's number and pick another one, so each color lands on the slot you want (handy with a BMCU or any fixed spool order). Two colors swap; the painting follows.
 - 🔗 **Merge colors**: two colors you'll print from the same spool? Click **Merge** next to a color and pick the other one, or **Merge them** when two colors have the same color and material. **Split** undoes it.
 - ➕ **Extra colors**: add filaments the model doesn't use, with the color and profile you want, ready to paint or recolor a part in Orca.
 - 1️⃣ **All in one color**: a single spool? One tick puts every part and the painting on your filament.
 - 🧠 **Your choices remembered**: pick another profile for a color once, it comes back next time for the same color and material.
 - 🛟 **The author's supports, your call**: one tick keeps the author's supports; otherwise your settings decide.
-- 🎚️ **The author's quality, strength or speed** *(new in 0.12)*: one tick per tab of Orca's process keeps the author's layer height, walls and infill, or speeds, with a summary of theirs and yours. Speeds are never faster than your profile.
+- 🎚️ **The author's quality, strength or speed**: one tick per tab of Orca's process keeps the author's layer height, walls and infill, or speeds, with a summary of theirs and yours. Speeds are never faster than your profile.
 - 🌍 **23 languages, all of Orca's**: the tab and the panel follow Orca's language, or pick one in the tab. Translations by Claude: corrections are welcome on GitHub.
+- 📥 **A drop folder** *(new in 0.18)*: save a 3MF in `Downloads/Munch/Envoi` (create the folder) and it's analyzed on its own.
 - 😋 **A hungry U1**: drop a 3MF on the tab and she swallows it, chews, then burps the model's colors.
 
 ![Rebuild a cut part](visuals/11_rebuild.jpg){align=center}
 
 ![Missing a color? Mix it: orange from red + yellow](visuals/08_mix.jpg){align=center}
 
-![With my spools: the missing colors mixed from your spools](visuals/10_my_spools.jpg){align=center}
+![With my spools](visuals/10_my_spools.jpg){align=center}
 
-![Every printer in Orca: tool changers, one nozzle with a color box, several nozzles, a single spool](visuals/07_printers.jpg){align=center}
+![Every printer in Orca](visuals/07_printers.jpg){align=center}
 
 ### 🚀 How it works
 1. Save your usual settings once: **Settings › Save Orca's current settings**. Another printer? Save it too, then pick it next to **For**.
 2. Open a 3MF in Orca and click **Eat it** when the U1 asks for it. Or drop it on the **Munch-3MF** tab (up to 500 MB), or pick one from your Downloads.
 3. Check the colors (change one, add, merge or mix if you like), click **Convert**, then open the new project: copy its path, **Ctrl+O**, paste.
 
-![She waits in Prepare: she asks for the 3MF, you pick colors and profiles, the project is ready](visuals/05_prepare.jpg){align=center}
+![She waits in Prepare](visuals/05_prepare.jpg){align=center}
 
 ![Your settings, one set per printer](visuals/03_settings.jpg){align=center}
 
-![The converted project, ready to open, in your language](visuals/04_ready.jpg){align=center}
+![Ready to open](visuals/04_ready.jpg){align=center}
 
 ### 🌈 More colors than your printer holds?
 The project always has one filament per color; the tab tells you when your printer holds fewer. Mix some of them from the spools you have: a mixed filament takes no slot. On the U1, above 4 filaments the G-code also uses T4, T5…: the **multiACE** virtual toolheads handle them. On a box printer, load more spools; on a single spool, tick **All in one color**. Or tick **One file per plate**.
