@@ -16,7 +16,7 @@
 **Mange n'importe quel 3MF et le recrache en projet OrcaSlicer prêt pour ton imprimante** : Snapmaker U1, Bambu Lab, Prusa, Flashforge, Creality, Qidi, Anycubic, Elegoo… toutes les imprimantes à filament d'Orca.
 Projets MakerWorld / Bambu Studio, Printables / PrusaSlicer, Snapmaker Orca, OrcaSlicer et ses variantes, 3MF de logiciels de CAO : exactement les couleurs du modèle (un filament par couleur), la peinture et les plaques sont gardées, et ce sont **tes** réglages qui sont utilisés.
 
-- Version : **0.17.1** (20/12/2026) — voir [CHANGELOG.md](CHANGELOG.md). Il s'appelait Mange-3MF avant la 0.8.0.
+- Version : **0.18.2** (28/12/2026) — voir [CHANGELOG.md](CHANGELOG.md). Il s'appelait Mange-3MF avant la 0.8.0.
 - Pour : OrcaSlicer 2.5 (plugins Python), toutes ses imprimantes à filament : changeurs d'outils, une buse avec une boîte à couleurs, plusieurs buses, une seule bobine ([§ 5](#5-toutes-les-imprimantes))
 - Langues : les 23 langues d'Orca, du français au japonais (la langue d'Orca par défaut, au choix dans l'onglet : [§ 4.5](#45-langue-de-longlet))
 - Auteur : Dragg avec son ami Claude — licence GPL-3.0 ([LICENSE](LICENSE))
@@ -81,6 +81,7 @@ Munch-3MF ajoute à OrcaSlicer un **onglet « Munch-3MF »**, et un **panneau à
 - **une seule bobine** : « Tout en une couleur » met toutes les pièces et la peinture sur ton filament ;
 - **pièce coupée** (0.17.0) : des morceaux, sur une ou plusieurs plaques, redeviennent une seule pièce, chacun avec sa couleur ; trop grande, elle se réduit d'un clic ([§ 4.9](#49-reconstruire-une-pièce-coupée)).
 - **profils d'un autre plugin** (0.17.1, idée de Desterly) : les profils de filament installés par un plugin comme Spooler peuvent être proposés, en cochant leur lot dans les Réglages.
+- **dossier d'arrivée** (0.18.2) : un 3MF déposé dans `Téléchargements/Munch/Envoi` (crée le dossier la première fois) est analysé tout seul, puis rangé dans `Téléchargements/Munch`. Sous Windows, l'onglet Munch-3MF passe devant ; ailleurs, une notification te le dit. Avec plusieurs Orca ouverts, seul le dernier utilisé le prend.
 
 ![Ouvert tel quel dans Orca : 4 × Generic ABS. Converti par Munch-3MF : 7 couleurs, 7 filaments](docs/visuals/before_after.jpg)
 

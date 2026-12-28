@@ -375,6 +375,14 @@ Capacité « onglet » avec `on_lifecycle_event` :
 - **Écriture** : `filament_ids` est refait comme avant s'il a la bonne longueur ; il n'est complété dans les autres cas que si un profil d'un lot coché est choisi (limite ajoutée à la PR : sans lot coché, rien ne change).
 - **Tests** : `tests/test_bundles.py`.
 
+## 9 duovicies. Dossier d'arrivée (0.18.2)
+
+- **`Inbox`** : fil lancé par `on_load`, arrêté par `on_unload`. Toutes les 0,5 s, il lit `Téléchargements/Munch/Envoi`. Un `.3mf` vu deux fois avec la même taille est pris : `os.rename` vers `Téléchargements/Munch` (un seul Orca y arrive). Fichiers de plus de 15 minutes laissés. Pas de création de dossier : Orca refuse aux plugins de créer un dossier hors du fil principal.
+- **`TabButton`** (Windows, `user32` par `ctypes`) : `find` cherche le bouton « Munch-3MF » de la barre d'onglets (`InternalGetWindowText`, qui n'envoie pas de message : jamais bloqué par l'interface) ; `click` lui envoie `WM_LBUTTONDOWN` et `WM_LBUTTONUP`, sauf si la fenêtre d'Orca est désactivée par une autre ; `rank` compte les autres Orca passés devant celui-ci (`EnumWindows` donne l'ordre des fenêtres), chacun leur laisse 1,5 s ; `front` met la fenêtre devant.
+- **Analyse** : `Converter.receive` envoie `inbox` à la page, qui demande l'analyse dès qu'elle est libre (les réglages d'Orca se lisent sur le fil de l'interface). Page pas encore créée : Orca la crée quand l'onglet se montre, `init` envoie alors le fichier en attente.
+- **`build_project_config`** retire `filament_dev_value_count` (OrcaSlicer 2.5.4 et plus, `PresetBundle.cpp`, `FilamentDevValueSplitter`).
+- **Tests** : `tests/test_0180.py`.
+
 ## 10. Références (OrcaSlicer 2.5.1)
 
 - **OrcaSlicer 2.5.3** (vérifié pour la 0.7.3) : rien à changer. Plugins (`src/slic3r/plugin/`) : page d'onglet cachée quand l'onglet de débordement la remplace (`PluginPages::relayout`), plugins chargés au démarrage après les préréglages (`GUI_App::on_init_inner`), effacement du dossier d'un plugin réessayé sous Windows, fils Python attendus à la fermeture ; API Python et Python 3.12.13 inchangés. `bbs_3mf.cpp` : champ de plaque facultatif `skirt_start_angle`, décalage des maillages partagés tourné avec leur composant. `Preset::load_external_preset` : `compatible_printers` et `compatible_prints` ne comptent plus pour reconnaître le filament local d'un projet. `Print::apply` : une valeur de `filament_map` hors des buses vaut la buse 1 (celles du plugin viennent des réglages). Aucune option renommée ni retirée ; mêmes mots pour les onglets et le menu dans la traduction.

@@ -1,5 +1,15 @@
 # Historique des versions — Munch-3MF (anciennement Mange-3MF)
 
+## 0.18.2 — 28/12/2026
+
+- **Un 3MF déposé dans `Téléchargements/Munch/Envoi` est analysé tout seul** (dossier à créer la première fois). Munch-3MF le range dans `Téléchargements/Munch`, montre son onglet et lance l'analyse, sans ouvrir le projet dans Orca. Si Orca était fermé, le fichier est pris au démarrage (s'il a moins de 15 minutes). Pendant une analyse ou une conversion, il attend la fin. Ces fichiers sont aussi dans la liste des 3MF récents.
+  - **L'onglet passe devant (Windows)** : Orca ne donne aux plugins aucune fonction pour changer d'onglet, donc Munch-3MF fait le clic sur son propre bouton de la barre d'onglets, sans bouger la souris. Il ne clique pas si une fenêtre d'Orca attend une réponse. Bouton introuvable (barre trop étroite, onglet rangé dans le menu ▾), ou autre système que Windows : une notification demande d'ouvrir l'onglet.
+  - **Plusieurs Orca ouverts** : un seul prend le fichier, le dernier utilisé (Windows). Les autres ne bougent pas.
+  - Ce dossier servira aussi à une extension de navigateur, pas publiée pour l'instant.
+- **OrcaSlicer 2.5.4 et plus** : la liste `filament_dev_value_count` (séchage des filaments), que Munch-3MF recopiait avec l'ancien nombre de filaments, n'est plus dans le fichier converti. Orca la recalcule. Sans effet sur l'impression.
+- La nouveauté de la 0.18.2 s'affiche au premier lancement. Textes dans les 23 langues.
+- Tests : `test_0180.py` (nouveau), `test_template.py` et `test_0160.py` complétés. Pas de 0.18.0 ni de 0.18.1 publiées.
+
 ## 0.17.1 — 20/12/2026
 
 - **Profils de filament d'un autre plugin (idée et code de Desterly, [PR #5](https://github.com/Dragg30000/munch-3mf/pull/5)).** Certains plugins (Spooler, gestion des bobines) installent leurs profils de filament en « lot » : Orca ne les compte pas comme les tiens, et Munch-3MF ne les proposait pas. Les Réglages ont maintenant une section « Lots de préréglages de filament », une case par lot installé (cachée s'il n'y en a pas). Les profils d'un lot coché sont proposés pour chaque couleur, seulement s'ils vont avec l'imprimante cible (imprimante, son parent ou sa condition de compatibilité), un seul par nom, et le 3MF converti garde l'identifiant de la bobine (`filament_id`, lu dans le fichier du profil si Orca ne le donne pas). Cocher ou décocher un lot refait l'analyse en cours en gardant tes choix.
