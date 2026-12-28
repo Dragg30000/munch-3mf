@@ -37,6 +37,13 @@ ok(not bad, "tous les autres reglages de filament ont 7 valeurs (%s)" % bad[:5])
 ok(cfg["filament_map"] == ["1", "2", "3", "4", "1", "2", "1"], "tetes prevues %s" % cfg["filament_map"])
 ok(cfg["filament_volume_map"] == ["0", "1", "1", "0", "1", "1", "0"], "buses prevues %s" % cfg["filament_volume_map"])
 ok(cfg["filament_map_mode"] == "Auto For Flush", "mode d'attribution des tetes inchange")
+# 0.18.0 : liste d'OrcaSlicer 2.5.4+ (valeurs de sechage par filament) : perimee des que les filaments changent
+KEY = "filament_dev_value_count"
+tc[KEY] = ["filament_dev_ams_drying_time:" + ",".join(["1"] * 6)] * 8
+ok(all(KEY not in m.build_project_config(vt, [{"base": i % 5, "color": None} for i in range(c)]) for c in range(1, 17)),
+   "liste de sechage d'Orca 2.5.4+ pas recopiee (1 a 16 filaments)")
+ok(len(tc[KEY]) == 8, "reglages memorises pas touches")
+del tc[KEY]
 # couleurs melangees retirees
 ok(cfg["filament_is_mixed"] == ["0"] * n and cfg["filament_mixed_components"] == [""] * n
    and cfg["filament_mixed_sublayer_ratios"] == [""] * n, "plus de couleur melangee")

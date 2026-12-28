@@ -5,7 +5,7 @@
 # name = "Munch-3MF (Snapmaker U1)"
 # description = "Tab that converts any 3MF (MakerWorld / Bambu Studio, PrusaSlicer / Printables, Snapmaker Orca, other Orca forks) into an OrcaSlicer project for your printer (Snapmaker U1, Bambu Lab, Prusa, Flashforge, Creality, Anycubic, Elegoo, Qidi...): exactly the model's colors, painting and plates kept, with your own settings. In all 23 languages of OrcaSlicer."
 # author = "Dragg avec son ami Claude"
-# version = "0.17.1"
+# version = "0.18.2"
 # ///
 """Munch-3MF - convertit un 3MF d'un autre logiciel en projet OrcaSlicer pour ton imprimante.
 
@@ -61,7 +61,7 @@ try:
 except ImportError:  # tests hors d'OrcaSlicer
     orca = None
 
-VERSION = "0.17.1"
+VERSION = "0.18.2"
 PLUGIN_NAME = "Munch-3MF"
 
 # --------------------------------------------------------------------------- fichiers du 3MF
@@ -10854,6 +10854,61 @@ for _lc, _lt in {
     "zh_TW": "Desterly 的點子：可以提供其他外掛（Spooler…）安裝的線材預設。在設定中勾選它們的預設套件；不勾選則一切照舊。",
 }.items():
     TEXTS[_lc]["news_0171_a"] = _lt
+# Nouveaute de la 0.18.2.
+for _lc, _lt in {
+    "fr": "Un 3MF déposé dans Téléchargements/Munch/Envoi (dossier à créer) est analysé tout seul, et l'onglet Munch-3MF passe devant (Windows).",
+    "en": "A 3MF saved in Downloads/Munch/Envoi (create the folder) is analyzed on its own, and the Munch-3MF tab comes to the front (Windows).",
+    "de": "Eine 3MF in Downloads/Munch/Envoi (Ordner anlegen) wird von selbst analysiert, und der Tab Munch-3MF kommt nach vorn (Windows).",
+    "es": "Un 3MF guardado en Downloads/Munch/Envoi (crea la carpeta) se analiza solo y la pestaña Munch-3MF pasa al frente (Windows).",
+    "it": "Un 3MF salvato in Downloads/Munch/Envoi (crea la cartella) viene analizzato da solo e la scheda Munch-3MF passa in primo piano (Windows).",
+    "ca": "Un 3MF desat a Downloads/Munch/Envoi (crea la carpeta) s'analitza tot sol i la pestanya Munch-3MF passa al davant (Windows).",
+    "cs": "3MF uložený do Downloads/Munch/Envoi (složku vytvoř) se analyzuje sám a karta Munch-3MF přejde do popředí (Windows).",
+    "eu": "Downloads/Munch/Envoi karpetan (sortu karpeta) gordetako 3MF bat bere kabuz aztertzen da, eta Munch-3MF fitxa aurrera dator (Windows).",
+    "hu": "A Downloads/Munch/Envoi mappába (hozd létre) mentett 3MF magától elemződik, és a Munch-3MF lap előtérbe kerül (Windows).",
+    "ja": "Downloads/Munch/Envoi（フォルダーは作成してください）に保存した 3MF は自動で解析され、Munch-3MF タブが前面に出ます（Windows）。",
+    "ko": "Downloads/Munch/Envoi(폴더를 만드세요)에 저장한 3MF가 자동으로 분석되고 Munch-3MF 탭이 앞으로 나옵니다(Windows).",
+    "lt": "3MF, išsaugotas aplanke Downloads/Munch/Envoi (sukurk jį), analizuojamas pats, o kortelė Munch-3MF iškyla į priekį (Windows).",
+    "nl": "Een 3MF in Downloads/Munch/Envoi (maak de map aan) wordt vanzelf geanalyseerd en het tabblad Munch-3MF komt naar voren (Windows).",
+    "pl": "Plik 3MF zapisany w Downloads/Munch/Envoi (utwórz folder) analizuje się sam, a karta Munch-3MF przechodzi na wierzch (Windows).",
+    "pt": "Um 3MF salvo em Downloads/Munch/Envoi (crie a pasta) é analisado sozinho e a aba Munch-3MF vem para a frente (Windows).",
+    "ru": "3MF, сохранённый в Downloads/Munch/Envoi (создай папку), анализируется сам, а вкладка Munch-3MF выходит на передний план (Windows).",
+    "sv": "En 3MF som sparas i Downloads/Munch/Envoi (skapa mappen) analyseras av sig själv, och fliken Munch-3MF kommer fram (Windows).",
+    "th": "3MF ที่บันทึกใน Downloads/Munch/Envoi (สร้างโฟลเดอร์ก่อน) จะถูกวิเคราะห์เอง และแท็บ Munch-3MF จะขึ้นมาด้านหน้า (Windows)",
+    "tr": "Downloads/Munch/Envoi klasörüne (klasörü oluştur) kaydedilen 3MF kendiliğinden analiz edilir ve Munch-3MF sekmesi öne gelir (Windows).",
+    "uk": "3MF, збережений у Downloads/Munch/Envoi (створи теку), аналізується сам, а вкладка Munch-3MF виходить на передній план (Windows).",
+    "vi": "3MF lưu trong Downloads/Munch/Envoi (hãy tạo thư mục) được tự động phân tích và tab Munch-3MF hiện lên trước (Windows).",
+    "zh_CN": "保存到 Downloads/Munch/Envoi（请先创建该文件夹）的 3MF 会自动分析，Munch-3MF 标签页会切换到最前（Windows）。",
+    "zh_TW": "儲存到 Downloads/Munch/Envoi（請先建立該資料夾）的 3MF 會自動分析，Munch-3MF 分頁會切換到最前（Windows）。",
+}.items():
+    TEXTS[_lc]["news_0182_a"] = _lt
+
+# Fichier envoye par l'extension de navigateur « Envoyer a Munch » (0.18.0).
+for _lc, _lt in {
+    "fr": "« {0} » est arrivé : ouvre l'onglet Munch-3MF.",
+    "en": "“{0}” has arrived: open the Munch-3MF tab.",
+    "de": "„{0}“ ist angekommen: Öffne den Tab Munch-3MF.",
+    "es": "«{0}» ha llegado: abre la pestaña Munch-3MF.",
+    "it": "«{0}» è arrivato: apri la scheda Munch-3MF.",
+    "ca": "«{0}» ha arribat: obre la pestanya Munch-3MF.",
+    "cs": "„{0}“ dorazil: otevři kartu Munch-3MF.",
+    "eu": "“{0}” iritsi da: ireki Munch-3MF fitxa.",
+    "hu": "„{0}” megérkezett: nyisd meg a Munch-3MF lapot.",
+    "ja": "「{0}」が届きました：Munch-3MF タブを開いてください。",
+    "ko": "“{0}” 파일이 도착했습니다: Munch-3MF 탭을 여세요.",
+    "lt": "„{0}“ atkeliavo: atidaryk kortelę Munch-3MF.",
+    "nl": "“{0}” is binnen: open het tabblad Munch-3MF.",
+    "pl": "„{0}” dotarł: otwórz kartę Munch-3MF.",
+    "pt": "“{0}” chegou: abra a aba Munch-3MF.",
+    "ru": "«{0}» получен: открой вкладку Munch-3MF.",
+    "sv": "”{0}” har kommit: öppna fliken Munch-3MF.",
+    "th": "“{0}” มาถึงแล้ว: เปิดแท็บ Munch-3MF",
+    "tr": "“{0}” geldi: Munch-3MF sekmesini aç.",
+    "uk": "«{0}» отримано: відкрий вкладку Munch-3MF.",
+    "vi": "“{0}” đã đến: hãy mở tab Munch-3MF.",
+    "zh_CN": "“{0}”已送达：请打开 Munch-3MF 标签页。",
+    "zh_TW": "「{0}」已送達：請開啟 Munch-3MF 分頁。",
+}.items():
+    TEXTS[_lc]["n_inbox"] = _lt
 DEFAULT_LANG = "en"
 # noms de langue de Windows (« French_France », « Chinese (Simplified)_China »...)
 _LANG_WORDS = {"french": "fr", "english": "en", "german": "de", "deutsch": "de", "spanish": "es",
@@ -17347,6 +17402,9 @@ def build_project_config(template, slots):
     du prereglage d'Orca s'il y en a un (avec ses variantes de buse, comme Orca l'ecrit dans un
     projet), sinon de la case de base (lignes de filament_self_index)."""
     cfg = json.loads(json.dumps(template.config))
+    # 0.18.0 : tailles des listes de sechage des filaments du projet de depart (OrcaSlicer 2.5.4 et plus). Fausses
+    # des que le nombre de filaments change ; sans cette cle, Orca les recalcule.
+    cfg.pop("filament_dev_value_count", None)
     total = template.filament_total
     if not total or not slots:
         return cfg
@@ -19583,6 +19641,12 @@ def downloads_dir():
     return os.path.join(os.path.expanduser("~"), "Downloads")
 
 
+def inbox_dir():
+    """Dossier des 3MF recus du navigateur : Telechargements/Munch. L'extension « Envoyer a Munch » les depose
+    dans son sous-dossier Envoi ; l'Orca qui en prend un le range ici (0.18.2)."""
+    return os.path.join(downloads_dir(), "Munch")
+
+
 def _template_path():
     return os.path.join(storage_dir(), "reglages_memorises.json")
 
@@ -21531,6 +21595,8 @@ function skeleton(){var h='<div class="th"><span></span><span>'+esc(t("th_color"
 function busyStart(name,text){S.conv=false;S.busy=true;S.busyName=name;S.busyText=text;status();skeleton();view("busy");top()}
 function analyze(src,cont){if(S.busy&&!cont)return;src.command="analyze";src.template=S.choice;src.one_per_plate=S.onePer;
  var name=src.name||String(src.path||"").split(/[\\\/]/).pop();if(cont){S.busyText=t("analysing");renderHead()}else busyStart(name,t("analysing"));send(src)}
+/* 3MF envoye par le navigateur : analyse des que la page est libre */
+function inbox(path){S.inbox=path;if(S.inboxT)return;S.inboxT=setInterval(function(){if(S.busy)return;clearInterval(S.inboxT);S.inboxT=0;send({command:"recent"});analyze({path:S.inbox,inbox:true})},150)}
 /* ---- analysis ---- */
 function profLabel(p){var ty=p.type&&p.type!="?"&&p.type!=p.name?' · '+p.type:'';return (p.n?p.n+' · ':'')+(p.name||p.type)+ty}
 function profOpts(sel){var groups={slot:[],user:[],system:[],other:[]};
@@ -21960,6 +22026,7 @@ orca.onMessage(function(m){if(!m||!m.command)return;if(m.command=="cpk"){cpkGot(
  if(m.command=="state"){$("ver").textContent="v"+m.version;newsOpen(m);S.tpl=m.saved;S.cur=m.current;S.printers=m.printers||[];if(!S.tpl)S.choice="current";else if(m.choice)S.choice=m.choice;
   if(m.lang_choice)S.langChoice=m.lang_choice;var nl=(m.lang&&L[m.lang])?m.lang:lang;lang=nl;
   S.opened=m.opened;if(m.cap!=null)$("capMsg").textContent=m.cap;if(m.out)S.out=m.out;if(m.panel)S.pmode=m.panel;if(m.choices!=null)S.choices=m.choices;relabel()}
+ else if(m.command=="inbox"){inbox(m.path)}
  else if(m.command=="recent"){S.rec=m;renderRecent()}
  else if(m.command=="bundle_list"){renderBundles(m.bundles||[])}
  else if(m.command=="edit"||m.command=="edit_error"||m.command=="edit_done")editMsg(m)
@@ -22709,7 +22776,7 @@ def installed_plugin_names(base=None):
 # Nouveautes de chaque version, montrees une fois au premier lancement (0.16.0) : cles des textes.
 NEWS = {"0.16.0": ["news_0160_a", "news_0160_b", "news_0160_c", "news_0160_d"],
         "0.17.0": ["news_0170_a", "news_0170_b", "news_0170_c"],
-        "0.17.1": ["news_0171_a"]}
+        "0.17.1": ["news_0171_a"], "0.18.2": ["news_0182_a"]}
 
 
 def news_due():
@@ -22867,6 +22934,8 @@ class Converter:
         self.out_arg = ""
         self.panel = None       # la U1 dans le panneau de Preparer (Panel, plus bas)
         self.edit = None        # reglages memorises en cours de modification dans la fenetre (0.11.0)
+        self.tab_ready = False  # la page de l'onglet a demarre (elle peut recevoir « inbox »)
+        self.pending = None     # 3MF envoye par le navigateur avant que la page de l'onglet existe (0.18.0)
 
     def attach(self, page):
         if page is not None:
@@ -23001,6 +23070,11 @@ class Converter:
                     replay = [self.replay[k] for k in ("analysis", "plan", "result", "progress") if k in self.replay]
                 for m in replay:
                     self._send(m)
+                with self.lock:
+                    self.tab_ready = True
+                    pending, self.pending = self.pending, None
+                if pending:
+                    self._send({"command": "inbox", "path": pending, "name": os.path.basename(pending)})
             elif cmd == "lang":
                 self.choose_language(msg.get("lang"))
             elif cmd == "outdir":
@@ -23036,7 +23110,7 @@ class Converter:
             elif cmd == "upload_drop":
                 self.drop_upload(msg.get("id"))
             elif cmd == "analyze":
-                self.start_analyze(msg)
+                self.start_analyze(msg, on_done=self.inbox_done if msg.get("inbox") else None)
             elif cmd == "plan":
                 self.set_plan(msg)
             elif cmd == "panel_mode":
@@ -23179,8 +23253,10 @@ class Converter:
         def worker():
             files = []
             try:
-                names = [n for n in os.listdir(folder) if n.lower().endswith(".3mf")]
-                paths = sorted((os.path.join(folder, n) for n in names), key=lambda p: -os.path.getmtime(p))[:12]
+                paths = [os.path.join(folder, n) for n in os.listdir(folder) if n.lower().endswith(".3mf")]
+                if os.path.isdir(inbox_dir()):
+                    paths += [os.path.join(inbox_dir(), n) for n in os.listdir(inbox_dir()) if n.lower().endswith(".3mf")]
+                paths = sorted(paths, key=lambda p: -os.path.getmtime(p))[:12]
                 for p in paths:
                     info = sniff_3mf(p)
                     info["label"] = source_label(info)
@@ -23593,6 +23669,29 @@ class Converter:
         self.send_state()
         self.post({"command": "result", "files": files, "token": token, "bridge": bridge_hint_once()})
 
+    # ---- 3MF envoye par le navigateur (0.18.0)
+    def receive(self, path):
+        """3MF arrive dans le dossier Munch (fil de surveillance) : l'onglet Munch-3MF passe devant et sa page
+        demande l'analyse, comme un clic sur « Analyser » (les reglages d'Orca se lisent sur le fil de
+        l'interface). Page pas encore creee : Orca la cree quand l'onglet se montre, et l'analyse part alors.
+        Onglet introuvable : une notification demande de l'ouvrir."""
+        name = os.path.basename(path)
+        with self.lock:
+            ready = self.tab_ready
+            if not ready:
+                self.pending = path
+        if ready:
+            self._send({"command": "inbox", "path": path, "name": name})
+        TAB_BUTTON.front()
+        if TAB_BUTTON.show(lambda: self.tab_ready, first=not ready):
+            return
+        if not ready:
+            self.notify(tr("n_inbox", name), level="RegularNotificationLevel")
+
+    def inbox_done(self, name, ok):
+        if ok:
+            self.notify(tr("n_ready", name), level="RegularNotificationLevel")
+
     # ---- evenements d'Orca
     def notify(self, text, hypertext="", callback=None, level="ImportantNotificationLevel"):
         try:
@@ -23702,7 +23801,283 @@ def _free_path(path):
     return "%s (%d)%s" % (base, int(time.time()), ext)
 
 
+class TabButton:
+    """Affiche l'onglet Munch-3MF (0.18.1, Windows). Orca ne donne aux plugins aucune fonction pour changer
+    d'onglet : on fait le clic a la place de l'utilisateur, sur le bouton « Munch-3MF » de la barre d'onglets
+    (une petite fenetre de Windows dans celle d'Orca). La souris ne bouge pas. Si la barre manque de place,
+    Orca retire le texte du bouton : on se sert alors du bouton deja repere quand il avait son texte."""
+
+    WAIT, PAUSE, AGAIN = 10.0, 0.25, 3.0
+
+    def __init__(self):
+        self.known = None       # (bouton, barre d'onglets)
+        self.programs = {}      # processus -> chemin de son programme
+        self.lib = None
+
+    def user32(self):
+        if self.lib is None and os.name == "nt":
+            import ctypes
+            u = ctypes.WinDLL("user32")
+            H = ctypes.c_void_p
+            self.proc = ctypes.WINFUNCTYPE(ctypes.c_int, H, H)
+            for f, res, args in (
+                    ("EnumWindows", ctypes.c_int, [self.proc, H]), ("EnumChildWindows", ctypes.c_int, [H, self.proc, H]),
+                    ("GetWindowThreadProcessId", ctypes.c_uint32, [H, H]), ("GetParent", H, [H]),
+                    ("IsWindow", ctypes.c_int, [H]), ("IsWindowVisible", ctypes.c_int, [H]),
+                    ("IsWindowEnabled", ctypes.c_int, [H]), ("GetAncestor", H, [H, ctypes.c_uint32]),
+                    ("GetWindowRect", ctypes.c_int, [H, H]), ("InternalGetWindowText", ctypes.c_int, [H, H, ctypes.c_int]),
+                    ("PostMessageW", ctypes.c_int, [H, ctypes.c_uint32, H, H]),
+                    ("GetForegroundWindow", H, []), ("SetForegroundWindow", ctypes.c_int, [H]),
+                    ("GetLastActivePopup", H, [H]), ("IsIconic", ctypes.c_int, [H]),
+                    ("ShowWindow", ctypes.c_int, [H, ctypes.c_int]),
+                    ("SendInput", ctypes.c_uint32, [ctypes.c_uint32, H, ctypes.c_int])):
+                fn = getattr(u, f)
+                fn.restype, fn.argtypes = res, args
+            self.lib = u
+        return self.lib
+
+    def pid(self, h):
+        import ctypes
+        n = ctypes.c_uint32()
+        self.lib.GetWindowThreadProcessId(h, ctypes.byref(n))
+        return n.value
+
+    def text(self, h):
+        import ctypes       # InternalGetWindowText n'envoie pas de message : jamais bloque par l'interface
+        buf = ctypes.create_unicode_buffer(64)
+        self.lib.InternalGetWindowText(h, buf, 64)
+        return buf.value
+
+    def height(self, h):
+        import ctypes
+        r = (ctypes.c_long * 4)()
+        self.lib.GetWindowRect(h, ctypes.byref(r))
+        return r[3] - r[1]
+
+    def program(self, pid):
+        """Chemin du programme d'un processus (« » si Windows ne le donne pas)."""
+        if pid not in self.programs:
+            import ctypes
+            k = ctypes.WinDLL("kernel32")
+            H = ctypes.c_void_p
+            k.OpenProcess.restype, k.OpenProcess.argtypes = H, [ctypes.c_uint32, ctypes.c_int, ctypes.c_uint32]
+            k.QueryFullProcessImageNameW.argtypes = [H, ctypes.c_uint32, H, H]
+            k.CloseHandle.argtypes = [H]
+            name, h = "", k.OpenProcess(0x1000, 0, pid)     # PROCESS_QUERY_LIMITED_INFORMATION
+            if h:
+                buf, n = ctypes.create_unicode_buffer(1024), ctypes.c_uint32(1024)
+                if k.QueryFullProcessImageNameW(h, 0, buf, ctypes.byref(n)):
+                    name = os.path.normcase(buf.value)
+                k.CloseHandle(h)
+            self.programs[pid] = name
+        return self.programs[pid]
+
+    def windows(self):
+        """Fenetres visibles de l'ecran, de la premiere a la derniere : [(fenetre, processus)]."""
+        u, out = self.user32(), []
+
+        def top(h, _l):
+            if u.IsWindowVisible(h) and self.height(h) > 0:
+                out.append((h, self.pid(h)))
+            return 1
+
+        if u is not None:
+            u.EnumWindows(self.proc(top), None)
+        return out
+
+    def rank(self):
+        """Combien d'autres Orca ouverts ont ete utilises apres celui-ci (0 : c'est le dernier utilise)."""
+        try:
+            self.programs = {}
+            mine, before = os.getpid(), set()
+            for _h, pid in self.windows():
+                if pid == mine:
+                    return len(before)
+                if self.program(pid) and self.program(pid) == self.program(mine):
+                    before.add(pid)
+            return len(before)
+        except Exception as e:
+            log_error("rang : %s" % e)
+            return 0
+
+    def front(self):
+        """Met la fenetre de cet Orca devant les autres (celle qui attend une reponse, s'il y en a une)."""
+        try:
+            u, mine = self.user32(), os.getpid()
+            if u is None or self.pid(u.GetForegroundWindow()) == mine:
+                return
+            own = [h for h, pid in self.windows() if pid == mine]
+            if not own:
+                return
+            root = u.GetAncestor(self.known[0], 2) if self.known and u.IsWindow(self.known[0]) else max(own, key=self.height)
+            if u.IsIconic(root):
+                u.ShowWindow(root, 9)       # SW_RESTORE
+            # Windows ne laisse passer devant que le programme qui vient de recevoir une entree : un
+            # mouvement de souris nul suffit (rien ne bouge).
+            import ctypes
+            u.SendInput(1, ctypes.byref((ctypes.c_byte * 40)()), 40 if ctypes.sizeof(ctypes.c_void_p) == 8 else 28)
+            u.SetForegroundWindow(u.GetLastActivePopup(root) or root)
+        except Exception as e:
+            log_error("premier plan : %s" % e)
+
+    def find(self):
+        """Le bouton visible de l'onglet, ou None."""
+        u = self.user32()
+        if u is None:
+            return None
+        found, mine = [], os.getpid()
+
+        def child(h, _l):
+            if self.text(h) == PLUGIN_NAME and u.IsWindowVisible(h) and self.pid(h) == mine and 0 < self.height(h) <= 150:
+                found.append(h)
+                return 0
+            return 1
+
+        def top(h, _l):
+            if self.pid(h) == mine and u.IsWindowVisible(h):
+                u.EnumChildWindows(h, on_child, None)
+            return 0 if found else 1
+
+        on_child = self.proc(child)
+        u.EnumWindows(self.proc(top), None)
+        if found:
+            self.known = (found[0], u.GetParent(found[0]))
+            return found[0]
+        if self.known:
+            h, bar = self.known
+            if u.IsWindow(h) and self.pid(h) == mine and u.GetParent(h) == bar and u.IsWindowVisible(h) and not self.text(h):
+                return h
+        return None
+
+    def click(self):
+        """Clic sur le bouton. False s'il est introuvable, ou si une fenetre d'Orca attend une reponse."""
+        h = self.find()
+        if h is None or not self.lib.IsWindowEnabled(self.lib.GetAncestor(h, 2)):     # GA_ROOT
+            return False
+        at = 8 << 16 | 8
+        return bool(self.lib.PostMessageW(h, 0x0201, 1, at) and self.lib.PostMessageW(h, 0x0202, 0, at))
+
+    def show(self, built, first=False):
+        """Montre l'onglet. first : sa page n'existe pas encore ; Orca la cree en montrant l'onglet, donc on
+        attend qu'elle ait demarre et on reclique au besoin (Orca finit de s'ouvrir et revient sur Preparer)."""
+        end = time.time() + self.WAIT
+        clicked = 0.0
+        while time.time() < end:
+            if first and clicked and built():
+                return True
+            if time.time() - clicked >= self.AGAIN:
+                try:
+                    if self.click():
+                        if not first:
+                            return True
+                        if not clicked:
+                            end = time.time() + self.WAIT
+                        clicked = time.time()
+                    elif self.lib is None:
+                        return False
+                except Exception as e:
+                    log_error("onglet : %s" % e)
+                    return False
+            time.sleep(self.PAUSE)
+        return False
+
+
+TAB_BUTTON = TabButton()
+
+
+class Inbox:
+    """Surveille Telechargements/Munch/Envoi. Prendre un 3MF, c'est le deplacer dans Telechargements/Munch : si
+    plusieurs Orca sont ouverts, un seul y arrive, et l'extension voit que le fichier est parti (elle n'ouvre
+    Orca que s'il reste la). L'Orca utilise en dernier se sert le premier, les autres lui laissent TURN secondes
+    chacun. Au demarrage, un 3MF depose depuis moins de FRESH secondes est pris aussi. (0.18.2)"""
+
+    EVERY, TURN, FRESH = 0.5, 1.5, 900
+
+    def __init__(self, conv):
+        self.conv = conv
+        self.quit = None
+        self.seen = {}          # chemin -> (taille, vu depuis)
+        self.held = None        # 3MF pris avant que la fenetre d'Orca soit prete
+
+    def scan(self):
+        """Les 3MF deposes, du plus ancien au plus recent : [(date, taille, chemin)]."""
+        out = []
+        try:
+            for e in os.scandir(os.path.join(inbox_dir(), "Envoi")):
+                if not e.name.lower().endswith(".3mf"):
+                    continue        # telechargement en cours
+                st = e.stat()
+                # Windows : st_ctime est la creation ; un fichier peut garder la date de modification du site
+                when = max(st.st_mtime, st.st_ctime)
+                if st.st_size and when > time.time() - self.FRESH:
+                    out.append((when, st.st_size, e.path))
+        except OSError:
+            pass
+        return sorted(out)
+
+    def take(self, path):
+        """Deplace le fichier et rend son nouveau chemin, ou None : un autre Orca l'a pris, ou il est encore
+        tenu par l'antivirus (on reessaiera)."""
+        stem, ext = os.path.splitext(os.path.basename(path))
+        for i in range(1, 1000):
+            to = os.path.join(inbox_dir(), stem + (" (%d)" % i if i > 1 else "") + ext)
+            if os.path.exists(to):
+                continue
+            try:
+                os.rename(path, to)
+                return to
+            except FileExistsError:
+                continue
+            except OSError:
+                return None
+        return None
+
+    def step(self):
+        files = self.scan()
+        now, seen = time.monotonic(), {}
+        for _when, size, path in files:
+            old = self.seen.get(path)
+            seen[path] = old if old and old[0] == size else (size, now)
+        self.seen = seen
+        ripe = [p for _w, _s, p in files if now - seen[p][1] >= self.EVERY]
+        if ripe:
+            turn = self.EVERY + TAB_BUTTON.rank() * self.TURN
+            for path in ripe:
+                if now - seen[path][1] >= turn:
+                    self.held = self.take(path) or self.held       # le plus recent est analyse
+        if self.held is None:
+            return False
+        orca.host.plater()          # leve une erreur tant que la fenetre d'Orca n'existe pas : on reessaiera
+        path, self.held = self.held, None
+        # a part : montrer l'onglet peut attendre, et le 3MF suivant doit etre pris sans delai
+        threading.Thread(target=self.conv.receive, args=(path,), daemon=True).start()
+        return True
+
+    def start(self):
+        if self.quit is not None:
+            return
+        self.quit = threading.Event()
+        threading.Thread(target=self.run, args=(self.quit,), daemon=True).start()
+
+    def stop(self):
+        if self.quit is not None:
+            self.quit.set()
+            self.quit = None
+
+    def run(self, quit):
+        looks = 0
+        while not quit.wait(self.EVERY):
+            try:
+                if TAB_BUTTON.known is None and looks < 240:
+                    looks += 1          # repere le bouton pendant que la barre d'onglets a son texte
+                    TAB_BUTTON.find()
+                self.step()
+            except Exception:
+                pass
+
+
 CONVERTER = Converter()
+INBOX = Inbox(CONVERTER)
 
 
 class Panel:
@@ -24006,8 +24381,19 @@ if orca is not None:
         def get_default_config(self):
             return {}
 
+        def on_load(self):
+            CONVERTER.attach(self)
+            try:
+                INBOX.start()
+            except Exception as e:
+                log_error("dossier Munch : %s" % e)
+
+        def on_unload(self):
+            INBOX.stop()
+
         def get_ui(self):
             CONVERTER.attach(self)
+            CONVERTER.tab_ready = False
             CONVERTER.refresh_language()
             return page_html()
 

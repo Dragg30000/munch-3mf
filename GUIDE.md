@@ -68,6 +68,7 @@ Munch-3MF adds a **Munch-3MF tab** to OrcaSlicer, and a **panel beside the plate
 - **a single spool**: All in one color puts every part and the painting on your filament;
 - **cut parts** (0.17.0): pieces, on one plate or several, become one part again, each keeping its color; too big, it scales down in one click ([§ 4.9](#49-rebuild-a-cut-part)).
 - **presets from another plugin** (0.17.1, Desterly's idea): filament presets installed by a plugin like Spooler can be offered, by ticking their bundle in Settings.
+- **drop folder** (0.18.2): a 3MF saved in `Downloads/Munch/Envoi` (create the folder the first time) is analyzed on its own, then filed in `Downloads/Munch`. On Windows the Munch-3MF tab comes to the front; elsewhere a notification tells you. With several OrcaSlicer windows open, only the last one used takes it.
 
 ![Opened as is in Orca: 4 × Generic ABS. Converted by Munch-3MF: 7 colors, 7 filaments](docs/visuals/before_after.jpg)
 
