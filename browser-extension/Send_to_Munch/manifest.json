@@ -1,0 +1,24 @@
+{
+  "manifest_version": 3,
+  "name": "__MSG_name__",
+  "default_locale": "en",
+  "version": "0.4.1",
+  "description": "__MSG_description__",
+  "minimum_chrome_version": "111",
+  "icons": { "48": "icone48.png", "128": "icone128.png" },
+  "permissions": ["downloads"],
+  "background": { "service_worker": "fond.js" },
+  "content_scripts": [
+    {
+      "matches": ["https://makerworld.com/*", "https://www.makerworld.com/*"],
+      "js": ["munch.js"],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": ["https://makerworld.com/*", "https://www.makerworld.com/*"],
+      "js": ["relais.js"],
+      "run_at": "document_start"
+    }
+  ]
+}
