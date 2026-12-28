@@ -47,5 +47,6 @@ ok(m.read_filament_presets(tpl)["user"][0].raw.get("filament_type") == '"PLA"', 
 import re
 desc = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "docs", "orca-cloud.md"), encoding="utf-8").read()
 full = re.sub(r"\]\(visuals/", "](https://raw.githubusercontent.com/Dragg30000/munch-3mf/" + "0" * 40 + "/docs/visuals/", desc)
-ok(len(full) <= 9800, "description Orca Cloud : %d caractères avec les liens complets (Orca Cloud refuse au-delà de 10 000)" % len(full))
+size = len(full.encode("utf-16-le")) // 2      # un emoji compte pour 2
+ok(size <= 9850, "description Orca Cloud : %d caractères avec les liens complets (Orca Cloud refuse au-delà de 10 000)" % size)
 done()

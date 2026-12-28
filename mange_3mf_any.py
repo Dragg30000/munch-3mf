@@ -5,7 +5,7 @@
 # name = "Munch-3MF (Snapmaker U1)"
 # description = "Tab that converts any 3MF (MakerWorld / Bambu Studio, PrusaSlicer / Printables, Snapmaker Orca, other Orca forks) into an OrcaSlicer project for your printer (Snapmaker U1, Bambu Lab, Prusa, Flashforge, Creality, Anycubic, Elegoo, Qidi...): exactly the model's colors, painting and plates kept, with your own settings. In all 23 languages of OrcaSlicer."
 # author = "Dragg avec son ami Claude"
-# version = "0.18.2"
+# version = "0.18.3"
 # ///
 """Munch-3MF - convertit un 3MF d'un autre logiciel en projet OrcaSlicer pour ton imprimante.
 
@@ -61,7 +61,7 @@ try:
 except ImportError:  # tests hors d'OrcaSlicer
     orca = None
 
-VERSION = "0.18.2"
+VERSION = "0.18.3"
 PLUGIN_NAME = "Munch-3MF"
 
 # --------------------------------------------------------------------------- fichiers du 3MF
@@ -10882,6 +10882,173 @@ for _lc, _lt in {
 }.items():
     TEXTS[_lc]["news_0182_a"] = _lt
 
+# Nouveaute de la 0.18.3 : l'extension de navigateur « Envoyer a Munch », en encadre dans la fenetre des nouveautes
+# (titre, texte, trois etapes d'installation, deux boutons).
+for _lc, _lt in {
+    "fr": ("De MakerWorld à Munch-3MF en un clic",
+        "Nouveau : l'extension « Envoyer à Munch » ajoute un bouton aux pages de MakerWorld. Le modèle arrive ici, déjà analysé. Pour la Snapmaker U1, sous Windows, avec Chrome.",
+        "Télécharge l'extension et dézippe-la dans un dossier que tu gardes.",
+        "Dans Chrome, ouvre chrome://extensions et active le Mode développeur (en haut à droite).",
+        "Clique sur « Charger l'extension non empaquetée », choisis le dossier Send_to_Munch, puis recharge MakerWorld et choisis « U1 » dans le menu des imprimantes.",
+        "Télécharger l'extension",
+        "Aide à l'installation"),
+    "en": ("From MakerWorld to Munch-3MF in one click",
+        "New: the “Send to Munch” extension adds a button to MakerWorld pages. The model lands here, already analyzed. For the Snapmaker U1, on Windows, with Chrome.",
+        "Download the extension and unzip it in a folder you'll keep.",
+        "In Chrome, open chrome://extensions and turn on Developer mode (top right).",
+        "Click “Load unpacked”, pick the Send_to_Munch folder, then reload MakerWorld and pick “U1” in the printer menu.",
+        "Download the extension",
+        "Installation help"),
+    "de": ("Von MakerWorld zu Munch-3MF mit einem Klick",
+        "Neu: Die Erweiterung „Send to Munch“ fügt den MakerWorld-Seiten einen Knopf hinzu. Das Modell landet hier, schon analysiert. Für den Snapmaker U1, unter Windows, mit Chrome.",
+        "Lade die Erweiterung herunter und entpacke sie in einen Ordner, den du behältst.",
+        "Öffne in Chrome chrome://extensions und schalte den Entwicklermodus ein (oben rechts).",
+        "Klicke auf „Entpackte Erweiterung laden“, wähle den Ordner Send_to_Munch, lade MakerWorld neu und wähle „U1“ im Druckermenü.",
+        "Erweiterung herunterladen",
+        "Hilfe zur Installation"),
+    "es": ("De MakerWorld a Munch-3MF en un clic",
+        "Nuevo: la extensión «Send to Munch» añade un botón a las páginas de MakerWorld. El modelo llega aquí, ya analizado. Para la Snapmaker U1, en Windows, con Chrome.",
+        "Descarga la extensión y descomprímela en una carpeta que vayas a conservar.",
+        "En Chrome, abre chrome://extensions y activa el Modo de desarrollador (arriba a la derecha).",
+        "Haz clic en «Cargar descomprimida», elige la carpeta Send_to_Munch, recarga MakerWorld y elige «U1» en el menú de impresoras.",
+        "Descargar la extensión",
+        "Ayuda para instalarla"),
+    "it": ("Da MakerWorld a Munch-3MF con un clic",
+        "Novità: l'estensione «Send to Munch» aggiunge un pulsante alle pagine di MakerWorld. Il modello arriva qui, già analizzato. Per la Snapmaker U1, su Windows, con Chrome.",
+        "Scarica l'estensione ed estraila in una cartella che conserverai.",
+        "In Chrome, apri chrome://extensions e attiva la Modalità sviluppatore (in alto a destra).",
+        "Fai clic su «Carica estensione non pacchettizzata», scegli la cartella Send_to_Munch, ricarica MakerWorld e scegli «U1» nel menu delle stampanti.",
+        "Scarica l'estensione",
+        "Aiuto per l'installazione"),
+    "ca": ("De MakerWorld a Munch-3MF amb un clic",
+        "Nou: l'extensió «Send to Munch» afegeix un botó a les pàgines de MakerWorld. El model arriba aquí, ja analitzat. Per a la Snapmaker U1, al Windows, amb Chrome.",
+        "Baixa l'extensió i descomprimeix-la en una carpeta que conservaràs.",
+        "Al Chrome, obre chrome://extensions i activa el Mode de desenvolupador (a dalt a la dreta).",
+        "Fes clic a «Carrega descomprimida», tria la carpeta Send_to_Munch, torna a carregar MakerWorld i tria «U1» al menú d'impressores.",
+        "Baixa l'extensió",
+        "Ajuda per instal·lar-la"),
+    "cs": ("Z MakerWorldu do Munch-3MF jedním kliknutím",
+        "Novinka: rozšíření „Send to Munch“ přidá na stránky MakerWorldu tlačítko. Model dorazí sem, už analyzovaný. Pro Snapmaker U1, ve Windows, s Chromem.",
+        "Stáhni rozšíření a rozbal ho do složky, kterou si necháš.",
+        "V Chromu otevři chrome://extensions a zapni Režim pro vývojáře (vpravo nahoře).",
+        "Klikni na „Načíst rozbalené“, vyber složku Send_to_Munch, znovu načti MakerWorld a v nabídce tiskáren vyber „U1“.",
+        "Stáhnout rozšíření",
+        "Nápověda k instalaci"),
+    "eu": ("MakerWorldetik Munch-3MFra klik bakarrean",
+        "Berria: «Send to Munch» luzapenak botoi bat gehitzen die MakerWorldeko orriei. Modeloa hona iristen da, jada aztertuta. Snapmaker U1erako, Windowsen, Chromerekin.",
+        "Deskargatu luzapena eta deskonprimitu gordeko duzun karpeta batean.",
+        "Chromen, ireki chrome://extensions eta aktibatu garatzaile modua (goian eskuinean).",
+        "Egin klik «Load unpacked» botoian (deskonprimitutako luzapena kargatu), aukeratu Send_to_Munch karpeta, kargatu berriro MakerWorld eta aukeratu «U1» inprimagailuen menuan.",
+        "Deskargatu luzapena",
+        "Instalatzeko laguntza"),
+    "hu": ("A MakerWorldről a Munch-3MF-be egy kattintással",
+        "Új: a „Send to Munch” bővítmény gombot tesz a MakerWorld oldalaira. A modell ide érkezik, már elemezve. Snapmaker U1-hez, Windowson, Chrome-mal.",
+        "Töltsd le a bővítményt, és csomagold ki egy mappába, amelyet megtartasz.",
+        "A Chrome-ban nyisd meg a chrome://extensions oldalt, és kapcsold be a Fejlesztői módot (jobbra fent).",
+        "Kattints a „Kicsomagolt bővítmény betöltése” gombra, válaszd ki a Send_to_Munch mappát, töltsd újra a MakerWorldöt, és válaszd az „U1”-et a nyomtatók menüjében.",
+        "Bővítmény letöltése",
+        "Segítség a telepítéshez"),
+    "ja": ("MakerWorld から Munch-3MF へワンクリック",
+        "新機能：拡張機能「Send to Munch」が MakerWorld のページにボタンを追加します。モデルは解析済みでここに届きます。Snapmaker U1、Windows、Chrome 用です。",
+        "拡張機能をダウンロードし、残しておくフォルダーに解凍します。",
+        "Chrome で chrome://extensions を開き、デベロッパー モードをオンにします（右上）。",
+        "「パッケージ化されていない拡張機能を読み込む」をクリックして Send_to_Munch フォルダーを選び、MakerWorld を再読み込みして、プリンターのメニューで「U1」を選びます。",
+        "拡張機能をダウンロード",
+        "インストールのヘルプ"),
+    "ko": ("MakerWorld에서 Munch-3MF로 클릭 한 번에",
+        "새 기능: 'Send to Munch' 확장 프로그램이 MakerWorld 페이지에 버튼을 추가합니다. 모델이 분석된 상태로 여기에 도착합니다. Snapmaker U1, Windows, Chrome용입니다.",
+        "확장 프로그램을 다운로드하고 계속 보관할 폴더에 압축을 푸세요.",
+        "Chrome에서 chrome://extensions를 열고 개발자 모드를 켜세요(오른쪽 위).",
+        "'압축해제된 확장 프로그램을 로드합니다'를 클릭해 Send_to_Munch 폴더를 선택한 다음, MakerWorld를 새로고침하고 프린터 메뉴에서 'U1'을 선택하세요.",
+        "확장 프로그램 다운로드",
+        "설치 도움말"),
+    "lt": ("Iš MakerWorld į Munch-3MF vienu spustelėjimu",
+        "Nauja: plėtinys „Send to Munch“ prideda mygtuką MakerWorld puslapiuose. Modelis atkeliauja čia jau išanalizuotas. Skirta Snapmaker U1, Windows, su Chrome.",
+        "Atsisiųsk plėtinį ir išskleisk jį aplanke, kurį pasiliksi.",
+        "Naršyklėje Chrome atidaryk chrome://extensions ir įjunk kūrėjo režimą (viršuje dešinėje).",
+        "Spustelėk „Load unpacked“ (įkelti išskleistą plėtinį), pasirink aplanką Send_to_Munch, iš naujo įkelk MakerWorld ir spausdintuvų meniu pasirink „U1“.",
+        "Atsisiųsti plėtinį",
+        "Diegimo pagalba"),
+    "nl": ("Van MakerWorld naar Munch-3MF met één klik",
+        "Nieuw: de extensie ‘Send to Munch’ zet een knop op de pagina's van MakerWorld. Het model komt hier binnen, al geanalyseerd. Voor de Snapmaker U1, op Windows, met Chrome.",
+        "Download de extensie en pak hem uit in een map die je bewaart.",
+        "Open in Chrome chrome://extensions en zet de Ontwikkelaarsmodus aan (rechtsboven).",
+        "Klik op ‘Uitgepakte extensie laden’, kies de map Send_to_Munch, laad MakerWorld opnieuw en kies ‘U1’ in het printermenu.",
+        "Extensie downloaden",
+        "Hulp bij installeren"),
+    "pl": ("Z MakerWorld do Munch-3MF jednym kliknięciem",
+        "Nowość: rozszerzenie „Send to Munch” dodaje przycisk do stron MakerWorld. Model trafia tutaj, już przeanalizowany. Dla Snapmaker U1, w Windows, z Chrome.",
+        "Pobierz rozszerzenie i rozpakuj je w folderze, który zachowasz.",
+        "W Chrome otwórz chrome://extensions i włącz Tryb dewelopera (prawy górny róg).",
+        "Kliknij „Załaduj rozpakowane”, wybierz folder Send_to_Munch, odśwież MakerWorld i wybierz „U1” w menu drukarek.",
+        "Pobierz rozszerzenie",
+        "Pomoc w instalacji"),
+    "pt": ("Do MakerWorld ao Munch-3MF em um clique",
+        "Novo: a extensão “Send to Munch” adiciona um botão às páginas do MakerWorld. O modelo chega aqui, já analisado. Para a Snapmaker U1, no Windows, com o Chrome.",
+        "Baixe a extensão e descompacte-a em uma pasta que você vai manter.",
+        "No Chrome, abra chrome://extensions e ative o Modo do desenvolvedor (no canto superior direito).",
+        "Clique em “Carregar sem compactação”, escolha a pasta Send_to_Munch, recarregue o MakerWorld e escolha “U1” no menu de impressoras.",
+        "Baixar a extensão",
+        "Ajuda para instalar"),
+    "ru": ("Из MakerWorld в Munch-3MF одним щелчком",
+        "Новое: расширение «Send to Munch» добавляет кнопку на страницы MakerWorld. Модель попадает сюда уже проанализированной. Для Snapmaker U1, в Windows, с Chrome.",
+        "Скачай расширение и распакуй его в папку, которую не будешь удалять.",
+        "В Chrome открой chrome://extensions и включи режим разработчика (справа вверху).",
+        "Нажми «Загрузить распакованное расширение», выбери папку Send_to_Munch, обнови страницу MakerWorld и выбери «U1» в меню принтеров.",
+        "Скачать расширение",
+        "Помощь по установке"),
+    "sv": ("Från MakerWorld till Munch-3MF med ett klick",
+        "Nytt: tillägget ”Send to Munch” lägger till en knapp på MakerWorlds sidor. Modellen landar här, redan analyserad. För Snapmaker U1, i Windows, med Chrome.",
+        "Ladda ner tillägget och packa upp det i en mapp som du behåller.",
+        "Öppna chrome://extensions i Chrome och slå på Programmerarläge (uppe till höger).",
+        "Klicka på ”Läs in okomprimerat tillägg”, välj mappen Send_to_Munch, ladda om MakerWorld och välj ”U1” i skrivarmenyn.",
+        "Ladda ner tillägget",
+        "Hjälp med installationen"),
+    "th": ("จาก MakerWorld สู่ Munch-3MF ในคลิกเดียว",
+        "ใหม่: ส่วนขยาย “Send to Munch” เพิ่มปุ่มในหน้า MakerWorld โมเดลจะมาถึงที่นี่โดยวิเคราะห์แล้ว สำหรับ Snapmaker U1 บน Windows ด้วย Chrome",
+        "ดาวน์โหลดส่วนขยายแล้วแตกไฟล์ไว้ในโฟลเดอร์ที่จะเก็บไว้",
+        "ใน Chrome เปิด chrome://extensions แล้วเปิดโหมดนักพัฒนาซอฟต์แวร์ (มุมขวาบน)",
+        "คลิก “โหลดส่วนขยายที่คลายการแพคแล้ว” เลือกโฟลเดอร์ Send_to_Munch จากนั้นโหลด MakerWorld ใหม่และเลือก “U1” ในเมนูเครื่องพิมพ์",
+        "ดาวน์โหลดส่วนขยาย",
+        "วิธีติดตั้ง"),
+    "tr": ("MakerWorld'den Munch-3MF'ye tek tıkla",
+        "Yeni: “Send to Munch” uzantısı MakerWorld sayfalarına bir düğme ekler. Model buraya analiz edilmiş olarak gelir. Snapmaker U1 için, Windows'ta, Chrome ile.",
+        "Uzantıyı indir ve saklayacağın bir klasöre çıkar.",
+        "Chrome'da chrome://extensions sayfasını aç ve Geliştirici modunu etkinleştir (sağ üstte).",
+        "“Paketlenmemiş öğe yükle” düğmesine tıkla, Send_to_Munch klasörünü seç, MakerWorld'ü yenile ve yazıcı menüsünden “U1”i seç.",
+        "Uzantıyı indir",
+        "Kurulum yardımı"),
+    "uk": ("З MakerWorld до Munch-3MF одним клацанням",
+        "Нове: розширення «Send to Munch» додає кнопку на сторінки MakerWorld. Модель потрапляє сюди вже проаналізованою. Для Snapmaker U1, у Windows, з Chrome.",
+        "Завантаж розширення й розпакуй його в теку, яку збережеш.",
+        "У Chrome відкрий chrome://extensions і ввімкни режим розробника (праворуч угорі).",
+        "Натисни «Завантажити розпаковане розширення», вибери теку Send_to_Munch, онови сторінку MakerWorld і вибери «U1» у меню принтерів.",
+        "Завантажити розширення",
+        "Допомога зі встановленням"),
+    "vi": ("Từ MakerWorld đến Munch-3MF chỉ bằng một cú nhấp",
+        "Mới: tiện ích “Send to Munch” thêm một nút vào các trang MakerWorld. Mô hình đến đây, đã được phân tích sẵn. Dành cho Snapmaker U1, trên Windows, với Chrome.",
+        "Tải tiện ích xuống và giải nén vào một thư mục bạn sẽ giữ lại.",
+        "Trong Chrome, mở chrome://extensions và bật Chế độ dành cho nhà phát triển (góc trên bên phải).",
+        "Nhấp “Tải tiện ích đã giải nén”, chọn thư mục Send_to_Munch, rồi tải lại MakerWorld và chọn “U1” trong menu máy in.",
+        "Tải tiện ích xuống",
+        "Trợ giúp cài đặt"),
+    "zh_CN": ("从 MakerWorld 一键送到 Munch-3MF",
+        "新功能：扩展程序“Send to Munch”会在 MakerWorld 页面上添加一个按钮。模型会直接送到这里，并已完成分析。适用于 Snapmaker U1、Windows 和 Chrome。",
+        "下载扩展程序，并解压到一个会保留的文件夹。",
+        "在 Chrome 中打开 chrome://extensions，并开启右上角的“开发者模式”。",
+        "点击“加载未打包的扩展程序”，选择 Send_to_Munch 文件夹，然后刷新 MakerWorld，并在打印机菜单中选择“U1”。",
+        "下载扩展程序",
+        "安装帮助"),
+    "zh_TW": ("從 MakerWorld 一鍵送到 Munch-3MF",
+        "新功能：擴充功能「Send to Munch」會在 MakerWorld 頁面上加入一個按鈕。模型會直接送到這裡，並已完成分析。適用於 Snapmaker U1、Windows 和 Chrome。",
+        "下載擴充功能，並解壓縮到會保留的資料夾。",
+        "在 Chrome 中開啟 chrome://extensions，並開啟右上角的「開發人員模式」。",
+        "點選「載入未封裝項目」，選擇 Send_to_Munch 資料夾，然後重新整理 MakerWorld，並在印表機選單中選擇「U1」。",
+        "下載擴充功能",
+        "安裝說明"),
+}.items():
+    TEXTS[_lc].update(zip(("ext_title", "news_0183_a", "ext_1", "ext_2", "ext_3", "ext_get", "ext_how"), _lt))
+
 # Fichier envoye par l'extension de navigateur « Envoyer a Munch » (0.18.0).
 for _lc, _lt in {
     "fr": "« {0} » est arrivé : ouvre l'onglet Munch-3MF.",
@@ -20607,6 +20774,8 @@ footer{min-height:52px;padding:8px 16px 8px 22px;font-size:12.5px;border-top-col
 .evom{margin:0;font-size:12px;color:var(--muted)}.evom:empty{display:none}.evom.ok{color:#7FE0D6}.evom.err{color:var(--amber)}
 .evom code{display:block;margin-top:6px;padding:6px 8px;background:var(--tray);border:1px solid var(--edge2);border-radius:5px;font:11px ui-monospace,Consolas,monospace;word-break:break-all;user-select:all;color:var(--fg)}
 .evof{display:flex;justify-content:flex-end;gap:8px}
+.extc{padding:12px 14px;border:1px solid var(--teal);border-radius:8px;background:rgba(34,179,165,.1)}.extc>b{font-size:15px;font-weight:740}
+.extc p{margin:6px 0}.extc ol{margin:8px 0 12px;padding-left:20px}.extc li{margin:4px 0;overflow-wrap:anywhere}.extb{display:flex;flex-wrap:wrap;gap:8px}
 .newsl{margin:4px 0 14px;padding-left:20px;line-height:1.5}.newsl li{margin:6px 0}
 .rbh{margin:2px 0 10px;line-height:1.45;opacity:.85}.rbpl{margin:8px 0 2px;font-size:12px;opacity:.7;text-transform:uppercase;letter-spacing:.04em}.rbt{text-align:right;margin:0 0 4px}.rbt button{font-size:12px;padding:3px 10px}.rbl{display:flex;flex-direction:column;gap:4px;max-height:46vh;overflow:auto;margin:0 0 12px}
 .rbl label{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:8px;background:rgba(255,255,255,.04);cursor:pointer}
@@ -21113,19 +21282,26 @@ function evoOpen(){var w=document.getElementById("evo");window.evoBack=document.
  evoTx(w);evoMsg("","");w.hidden=false;document.getElementById("evoT").focus()}
 function evoDone(m){var w=document.getElementById("evo");if(!w||w.hidden)return;var g=document.getElementById("evoGo");if(g)g.disabled=false;
  if(m.ok)evoMsg("ok",esc(t("evo_opened")));else evoMsg("err",esc(t("evo_fail"))+"<code>"+esc(m.url||"")+"</code>")}
+/* ---- extension « Envoyer a Munch » (0.18.3) : encadre en tete des nouveautes, avec l'installation et deux liens ---- */
+function extCard(){return'<div class="extc"><b>'+esc(t("ext_title"))+'</b><p>'+esc(t("news_0183_a"))+'</p><ol>'
+  +["ext_1","ext_2","ext_3"].map(function(k){return'<li>'+esc(t(k))+'</li>'}).join("")+'</ol>'
+  +'<div class="extb"><button type="button" class="go" data-ext="get">'+esc(t("ext_get"))+'</button><button type="button" data-ext="how">'+esc(t("ext_how"))+'</button></div></div>'}
 /* ---- nouveautes (0.16.0) : au premier lancement d'une nouvelle version, la liste de ses nouveautes (m.news : cles des
    textes, envoyees par le plugin dans « state » / « hello »), une seule fois ; « J'ai compris » -> news_seen ---- */
 function newsOpen(m){if(!m||!m.news||!m.news.length||window.newsShown==m.version)return;window.newsShown=m.version;
+ var list=m.news.filter(function(k){return k!="news_0183_a"});
  var w=document.getElementById("news");if(w)w.remove();w=document.createElement("div");w.id="news";w.className="evo";
  w.setAttribute("role","dialog");w.setAttribute("aria-modal","true");
  w.innerHTML='<div class="evod"><div class="evoh"><b>'+esc(t("news_title",m.version))+'</b><button class="evox" type="button" aria-label="'+esc(t("news_ok"))+'">✕</button></div>'
-  +'<ul class="newsl">'+m.news.map(function(k){return'<li>'+esc(t(k))+'</li>'}).join("")+'</ul>'
+  +(m.news.indexOf("news_0183_a")<0?"":extCard())
+  +(list.length?'<ul class="newsl">'+list.map(function(k){return'<li>'+esc(t(k))+'</li>'}).join("")+'</ul>':"")
   +'<div class="evof"><button type="button" class="go" id="newsOk">'+esc(t("news_ok"))+'</button></div></div>';
  document.body.appendChild(w);
  function shut(){if(!w.parentNode)return;w.remove();send({command:"news_seen"})}
+ w.querySelectorAll("[data-ext]").forEach(function(b){b.onclick=function(){send({command:"ext_link",what:b.getAttribute("data-ext")})}});
  w.querySelector(".evox").onclick=shut;w.querySelector("#newsOk").onclick=shut;w.addEventListener("mousedown",function(e){if(e.target===w)shut()});
  w.addEventListener("keydown",function(e){if(e.key=="Escape"){e.preventDefault();e.stopPropagation();shut()}});
- setTimeout(function(){var b=document.getElementById("newsOk");if(b)b.focus()},0)}
+ setTimeout(function(){var b=document.getElementById("newsOk");if(b)b.focus({preventScroll:true})},0)}
 /* ---- reconstruire une piece coupee (0.17.0) : notes « Avant de convertir » et fenetre « a la main ». go(extra) envoie
    « replan » avec extra ({rebuild: {kind, objects}} ou {rebuild_undo: true}) ---- */
 function rbPlate(a,i){var p=(a.plates||[]).filter(function(x){return x.index==i})[0];return p?String(p.id):String(i+1)}
@@ -22723,6 +22899,9 @@ def open_browser(url):
 
 # --------------------------------------------------------------------------- multiACE Bridge propose (0.16.0)
 BRIDGE_URL = "https://github.com/Dragg30000/multiace-bridge"
+# Extension de navigateur « Envoyer a Munch » (0.18.3) : le zip (nom sans version, le lien reste bon) et le mode d'emploi.
+EXT_LINKS = {"get": "https://github.com/Dragg30000/munch-3mf/raw/main/browser-extension/Send_to_Munch.zip",
+             "how": "https://github.com/Dragg30000/munch-3mf/blob/main/browser-extension/README.md"}
 _MULTIACE_GCODE = re.compile(r"\bACE_[A-Z]|multi\s*ace", re.I)
 
 
@@ -22776,7 +22955,7 @@ def installed_plugin_names(base=None):
 # Nouveautes de chaque version, montrees une fois au premier lancement (0.16.0) : cles des textes.
 NEWS = {"0.16.0": ["news_0160_a", "news_0160_b", "news_0160_c", "news_0160_d"],
         "0.17.0": ["news_0170_a", "news_0170_b", "news_0170_c"],
-        "0.17.1": ["news_0171_a"], "0.18.2": ["news_0182_a"]}
+        "0.17.1": ["news_0171_a"], "0.18.2": ["news_0182_a"], "0.18.3": ["news_0183_a"]}
 
 
 def news_due():
@@ -22875,6 +23054,7 @@ def panel_html(lang=None):
     mix_js = _page_part("/* ---- melange (0.10.0) : debut", "/* ---- melange : fin ---- */", True)
     evo_js = _page_part("/* ---- evolution (0.14.0) : debut", "/* ---- evolution : fin ---- */", True)
     keys = set(re.findall(r'"(\w+)"', PANEL_PAGE + pal_js + mix_js + evo_js + _page_part("/* ---- numero du filament (0.15.0, issue #2) : debut", "/* ---- numero du filament : fin ---- */", True))) & set(TEXTS[DEFAULT_LANG])
+    keys |= {k for ks in NEWS.values() for k in ks}      # envoyees par le plugin, pas citees dans la page (0.18.3)
     texts = json.dumps({code: {k: v for k, v in t.items() if k in keys} for code, t in TEXTS.items()})
     return (_html_lang(PANEL_PAGE, lang or current_language()).replace("__TEXTS__", texts.replace("</", "<\\/"))
             .replace("__LANG__", lang or current_language())
@@ -23128,6 +23308,8 @@ class Converter:
                 self.post(suggest(msg))
             elif cmd == "bridge_link":
                 open_browser(BRIDGE_URL)
+            elif cmd == "ext_link":
+                open_browser(EXT_LINKS.get(msg.get("what"), EXT_LINKS["how"]))
             elif cmd == "news_seen":
                 news_seen()
             elif cmd in ("cpk_fav", "cpk_ui"):
@@ -24254,6 +24436,8 @@ class Panel:
                 self.send(suggest(msg))
             elif cmd == "bridge_link":
                 open_browser(BRIDGE_URL)
+            elif cmd == "ext_link":
+                open_browser(EXT_LINKS.get(msg.get("what"), EXT_LINKS["how"]))
             elif cmd == "news_seen":
                 news_seen()
             elif cmd in ("cpk_fav", "cpk_ui"):

@@ -203,4 +203,25 @@ out = json.loads(zipfile.ZipFile(io.BytesIO(res[0]["data"])).read(m.PROJECT_CFG)
 ok(KEY not in out, "retiree du projet converti")
 ok(KEY in t.config, "tes reglages ne sont pas touches")
 ok(KEY not in m.build_project_config(t, []), "retiree aussi sans filament")
+
+print("== extension « Envoyer a Munch » dans les nouveautes (0.18.3)")
+EXT = ("ext_title", "news_0183_a", "ext_1", "ext_2", "ext_3", "ext_get", "ext_how")
+ok(m.NEWS["0.18.3"] == ["news_0183_a"] and all(m.TEXTS[l].get(k) for l in m.TEXTS for k in EXT), "annoncee, textes dans les 23 langues")
+ok(all("chrome://extensions" in m.TEXTS[l]["ext_2"] and "Send_to_Munch" in m.TEXTS[l]["ext_3"] and "U1" in m.TEXTS[l]["ext_3"]
+       for l in m.TEXTS), "adresse, dossier et « U1 » cites dans chaque langue")
+opened, keep = [], m.open_browser
+m.open_browser = opened.append
+for what in ("get", "how", "https://ailleurs.example"):
+    tab.on_message({"command": "ext_link", "what": what})
+m.open_browser = keep
+ok(opened == [m.EXT_LINKS["get"], m.EXT_LINKS["how"], m.EXT_LINKS["how"]], "les deux liens, jamais une autre adresse")
+ok(all(k in m.panel_html("fr") for v in m.NEWS.values() for k in v), "panneau : textes de toutes les nouveautes, pas leurs cles")
+REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+for n in ("get", "how"):
+    ok(os.path.isfile(os.path.join(REPO, m.EXT_LINKS[n].split("/main/")[1])), "« %s » : le fichier est dans le depot" % n)
+z = zipfile.ZipFile(os.path.join(REPO, "browser-extension", "Send_to_Munch.zip"))
+SRC = os.path.join(REPO, "browser-extension", "Send_to_Munch")
+files = sorted(os.path.relpath(os.path.join(d, f), os.path.dirname(SRC)).replace(os.sep, "/") for d, _, fs in os.walk(SRC) for f in fs)
+ok(sorted(z.namelist()) == files and all(z.read(f) == open(os.path.join(os.path.dirname(SRC), f), "rb").read() for f in files),
+   "zip identique aux sources de l'extension")
 done()
