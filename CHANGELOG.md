@@ -1,5 +1,12 @@
 # Historique des versions — Munch-3MF (anciennement Mange-3MF)
 
+## 0.18.3 — 28/12/2026
+
+- **L'extension « Envoyer à Munch » est montrée après la mise à jour** : la fenêtre des nouveautés s'ouvre sur un encadré avec ce qu'elle fait, l'installation dans Chrome en trois étapes, et deux boutons (télécharger, aide à l'installation). Une seule fois, dans l'onglet ou dans le panneau de Préparer. Textes dans les 23 langues.
+- **Corrigé** : dans le panneau de Préparer, la fenêtre des nouveautés montrait des noms internes (« news_0182_a ») à la place des textes, depuis la 0.16.0.
+- `browser-extension/Send_to_Munch.zip` : le même zip sous un nom sans version, pour que le bouton du plugin reste bon.
+- Tests : `test_0180.py` et `test_0160.py` complétés, `tests/ui/check_0183.py` (nouveau : la fenêtre dans Chrome, onglet et panneau, 23 langues).
+
 ## 0.18.2 — 28/12/2026
 
 - **Un 3MF déposé dans `Téléchargements/Munch/Envoi` est analysé tout seul** (dossier à créer la première fois). Munch-3MF le range dans `Téléchargements/Munch`, montre son onglet et lance l'analyse, sans ouvrir le projet dans Orca. Si Orca était fermé, le fichier est pris au démarrage (s'il a moins de 15 minutes). Pendant une analyse ou une conversion, il attend la fin. Ces fichiers sont aussi dans la liste des 3MF récents.

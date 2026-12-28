@@ -337,4 +337,11 @@ n_err = count(w, "error")
 tab.on_message({"command": "panel_show"})
 ok(count(w, "error") == n_err + 1 and "2.5.1" in last(w, "error")["text"], "bouton des Reglages : %s" % last(w, "error")["text"])
 print("\nsorties :", tmp)
+print("== extension « Envoyer a Munch » (0.18.3)")
+links, keep = [], m.open_browser
+m.open_browser = links.append
+for what in ("get", "how", "https://ailleurs.example"):
+    st["panels"][-1].send({"command": "ext_link", "what": what})
+m.open_browser = keep
+ok(links == [m.EXT_LINKS["get"], m.EXT_LINKS["how"], m.EXT_LINKS["how"]], "les deux liens s'ouvrent, jamais une autre adresse")
 done()

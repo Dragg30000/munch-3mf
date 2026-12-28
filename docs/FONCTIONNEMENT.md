@@ -381,7 +381,8 @@ Capacité « onglet » avec `on_lifecycle_event` :
 - **`TabButton`** (Windows, `user32` par `ctypes`) : `find` cherche le bouton « Munch-3MF » de la barre d'onglets (`InternalGetWindowText`, qui n'envoie pas de message : jamais bloqué par l'interface) ; `click` lui envoie `WM_LBUTTONDOWN` et `WM_LBUTTONUP`, sauf si la fenêtre d'Orca est désactivée par une autre ; `rank` compte les autres Orca passés devant celui-ci (`EnumWindows` donne l'ordre des fenêtres), chacun leur laisse 1,5 s ; `front` met la fenêtre devant.
 - **Analyse** : `Converter.receive` envoie `inbox` à la page, qui demande l'analyse dès qu'elle est libre (les réglages d'Orca se lisent sur le fil de l'interface). Page pas encore créée : Orca la crée quand l'onglet se montre, `init` envoie alors le fichier en attente.
 - **`build_project_config`** retire `filament_dev_value_count` (OrcaSlicer 2.5.4 et plus, `PresetBundle.cpp`, `FilamentDevValueSplitter`).
-- **Tests** : `tests/test_0180.py`.
+- **Extension « Envoyer à Munch » (0.18.3)** : `extCard()` (page de l'onglet et du panneau) dessine l'encadré quand `news_0183_a` est dans les nouveautés ; ses boutons envoient `ext_link` (`get` ou `how`), et le plugin n'ouvre que les adresses d'`EXT_LINKS`. Nouvelle version de l'extension : refaire aussi `browser-extension/Send_to_Munch.zip`. `panel_html` ajoute les textes de `NEWS` à ceux trouvés dans la page.
+- **Tests** : `tests/test_0180.py`, `tests/ui/check_0183.py`.
 
 ## 10. Références (OrcaSlicer 2.5.1)
 
