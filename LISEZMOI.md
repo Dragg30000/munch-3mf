@@ -82,6 +82,7 @@ Munch-3MF ajoute à OrcaSlicer un **onglet « Munch-3MF »**, et un **panneau à
 - **pièce coupée** (0.17.0) : des morceaux, sur une ou plusieurs plaques, redeviennent une seule pièce, chacun avec sa couleur ; trop grande, elle se réduit d'un clic ([§ 4.9](#49-reconstruire-une-pièce-coupée)).
 - **profils d'un autre plugin** (0.17.1, idée de Desterly) : les profils de filament installés par un plugin comme Spooler peuvent être proposés, en cochant leur lot dans les Réglages.
 - **dossier d'arrivée** (0.18.2) : un 3MF déposé dans `Téléchargements/Munch/Envoi` (crée le dossier la première fois) est analysé tout seul, puis rangé dans `Téléchargements/Munch`. Sous Windows, l'onglet Munch-3MF passe devant ; ailleurs, une notification te le dit. Avec plusieurs Orca ouverts, seul le dernier utilisé le prend.
+- **extension de navigateur** (facultative) : [Envoyer à Munch](browser-extension/README.md#-en-français) ajoute aux pages de MakerWorld un bouton qui envoie le modèle directement dans l'onglet (Snapmaker U1, Windows, Chrome / Brave / Edge).
 
 ![Ouvert tel quel dans Orca : 4 × Generic ABS. Converti par Munch-3MF : 7 couleurs, 7 filaments](docs/visuals/before_after.jpg)
 
@@ -339,6 +340,7 @@ Les couleurs mélangées (Full Spectrum de Snapmaker Orca, filaments mixtes d'Or
 | `docs/captures/` | Captures de l'onglet (accueil, analyse, fichier prêt, U1 gourmande, fenêtre Réglages, deux imprimantes, « Tout en une couleur », fusion de couleurs) et du panneau de Préparer, en anglais dans `docs/captures/en/`. |
 | `docs/visuals/` | Visuels pour Orca Cloud et GitHub (bannière, avant / après, captures mises en scène, la U1 gourmande en GIF). |
 | `docs/visuals/logo/` | Le logo : icône (SVG, PNG 512), mascotte sans fond, logo en largeur pour fond sombre ou clair, icône de l'onglet. |
+| `browser-extension/` | L'extension facultative « Envoyer à Munch » : zip à télécharger, source et mode d'emploi. |
 | `tests/` | Tests automatiques (sans Orca) : `python tests/run_all.py`. Voir [tests/README.md](tests/README.md). |
 | `LICENSE` | Licence GPL-3.0. |
 | `OFL.txt` | Licence des polices de l'interface (Hubot Sans et Mona Sans de GitHub, SIL OFL 1.1). |

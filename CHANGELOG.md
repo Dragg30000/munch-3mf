@@ -5,7 +5,7 @@
 - **Un 3MF déposé dans `Téléchargements/Munch/Envoi` est analysé tout seul** (dossier à créer la première fois). Munch-3MF le range dans `Téléchargements/Munch`, montre son onglet et lance l'analyse, sans ouvrir le projet dans Orca. Si Orca était fermé, le fichier est pris au démarrage (s'il a moins de 15 minutes). Pendant une analyse ou une conversion, il attend la fin. Ces fichiers sont aussi dans la liste des 3MF récents.
   - **L'onglet passe devant (Windows)** : Orca ne donne aux plugins aucune fonction pour changer d'onglet, donc Munch-3MF fait le clic sur son propre bouton de la barre d'onglets, sans bouger la souris. Il ne clique pas si une fenêtre d'Orca attend une réponse. Bouton introuvable (barre trop étroite, onglet rangé dans le menu ▾), ou autre système que Windows : une notification demande d'ouvrir l'onglet.
   - **Plusieurs Orca ouverts** : un seul prend le fichier, le dernier utilisé (Windows). Les autres ne bougent pas.
-  - Ce dossier servira aussi à une extension de navigateur, pas publiée pour l'instant.
+  - Il sert aussi à l'extension de navigateur « Envoyer à Munch » (facultative, 0.4.1), qui ajoute un bouton aux pages de MakerWorld : voir [browser-extension](browser-extension/README.md). Ajoutée au dépôt juste après la sortie de la 0.18.2 ; le plugin ne change pas.
 - **OrcaSlicer 2.5.4 et plus** : la liste `filament_dev_value_count` (séchage des filaments), que Munch-3MF recopiait avec l'ancien nombre de filaments, n'est plus dans le fichier converti. Orca la recalcule. Sans effet sur l'impression.
 - La nouveauté de la 0.18.2 s'affiche au premier lancement. Textes dans les 23 langues.
 - Tests : `test_0180.py` (nouveau), `test_template.py` et `test_0160.py` complétés. Pas de 0.18.0 ni de 0.18.1 publiées.

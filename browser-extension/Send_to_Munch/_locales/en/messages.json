@@ -1,0 +1,17 @@
+{
+  "name": {
+    "message": "Send to Munch"
+  },
+  "description": {
+    "message": "Adds “U1” to MakerWorld's printers and a button that sends the model to the Munch-3MF tab in OrcaSlicer."
+  },
+  "refused": {
+    "message": "request refused"
+  },
+  "interrupted": {
+    "message": "interrupted"
+  },
+  "reload": {
+    "message": "reload the page (F5)"
+  }
+}

@@ -77,6 +77,8 @@ It adds a **Munch-3MF** tab to OrcaSlicer, and the U1, our mascot, waits for you
 
 ![She waits in Prepare: she asks for the 3MF, you pick colors and profiles, the project is ready](docs/visuals/05_prepare.jpg)
 
+**From MakerWorld in one click** (optional): the [Send to Munch browser extension](browser-extension/README.md) adds a button to model pages that sends the model straight to the Munch-3MF tab. Snapmaker U1, Windows, Chrome / Brave / Edge, installed by hand. **[⬇ Download](https://github.com/Dragg30000/munch-3mf/raw/main/browser-extension/Send_to_Munch_0.4.1.zip)**
+
 Everything else (what is kept, limits, troubleshooting) is in the **[full user guide](GUIDE.md)**.
 
 <p>
