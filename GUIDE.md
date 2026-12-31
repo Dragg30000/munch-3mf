@@ -73,7 +73,7 @@ Munch-3MF adds a **Munch-3MF tab** to OrcaSlicer, and a **panel beside the plate
 
 ![Opened as is in Orca: 4 × Generic ABS. Converted by Munch-3MF: 7 colors, 7 filaments](docs/visuals/before_after.jpg)
 
-The converted file is written next to the original (or in the folder you choose), signed with your printer's name, for example `My model - U1-by-Dragg.3mf` or `My model - P1S-by-Dragg.3mf`. You then open it with **File › Open Project (Ctrl+O)**: an Orca plugin cannot open a project by itself.
+The converted file is written next to the original (or in the folder you choose), signed with your printer's name, for example `My model - U1-by-Dragg.3mf` or `My model - P1S-by-Dragg.3mf`. On Windows it then opens in Orca on its own *(0.19)*; elsewhere, open it with **File › Open Project (Ctrl+O)**.
 
 ## 3. Install and update
 
@@ -167,7 +167,7 @@ During the analysis the U1 chews and the page tells you how far it is. Then the 
 
 **Convert** (at the bottom of the tab, progress shows next to it) writes the file in the chosen folder ([§ 4.1](#41-save-your-settings-once)): by default next to the original 3MF (or in Downloads if it came from a temporary folder or from drag and drop). An existing file is never overwritten: `(2)`, `(3)`… are added to the name. **Cancel**, next to Convert, goes back to the home view without writing anything (it also works during the analysis).
 
-The tab then shows **Open it in Orca: 3 steps**: **Copy path**, then in Orca **File › Open Project (Ctrl+O)**, paste the path (Ctrl+V) and confirm. Your settings and the colors are already in the project. At the bottom, **Back to the colors** reopens the analysis (to change a profile and convert again), **Convert another 3MF** goes back to the home view.
+On Windows *(0.19)*, the project **opens in Orca on its own**. If something is already on the plate, Orca asks what to do: choose **Open as project** (Orca preselects the other choice, which would drop your settings). One file per plate? Each has its **Open in Orca** button. If nothing opens, use that button or the 3 steps below. On macOS and Linux, the tab shows **Open it in Orca: 3 steps**: **Copy path**, then in Orca **File › Open Project (Ctrl+O)**, paste the path (Ctrl+V) and confirm. Your settings and the colors are already in the project. At the bottom, **Back to the colors** reopens the analysis (to change a profile and convert again), **Convert another 3MF** goes back to the home view.
 
 ![File ready](docs/captures/en/3_resultat.png)
 
@@ -187,7 +187,7 @@ When Orca opens a 3MF that isn't set up for the U1 (a MakerWorld, Bambu Studio o
 
 1. **"Yum!"**: she shows the file, where it comes from and its printer. **Eat it** starts the analysis with your saved settings (or Orca's current settings if none are saved). **Not now** puts her away.
 2. **"Burp!"**: one row per filament, as in the tab. Click the swatch to change the color (Orca's color picker, scaled down to fit the panel), and pick the filament profile among your settings and your presets. The **free slots** row opens to choose their filament; **+ Add a color** adds an extra color (the cross removes it). The **Merge** button (the icon on the right of each color), **split** and **Merge them** work as in the tab, and so does the **Mix** button (two circles; 0.10.0, the window takes the panel's width). Above the colors, the **plate's thumbnail repainted with your colors** (0.9.0), with Model colors / Your colors as soon as a color changes; a click shows it large in the panel. Warnings (material, more than 4 filaments…) show below. **Convert** writes the file in the folder chosen in Settings.
-3. **"It's ready!"**: the file's path and **Copy path**, then **File › Open Project (Ctrl+O)**, paste the path and confirm.
+3. The project opens in Orca on its own (Windows; if Orca asks, choose **Open as project**). Otherwise, **"It's ready!"**: the file's path and **Copy path**, then **File › Open Project (Ctrl+O)**, paste the path and confirm.
 
 ![The U1 in Prepare: she asks for the 3MF, you pick colors and profiles, the project is ready](docs/captures/en/6_panneau.png)
 
@@ -287,7 +287,7 @@ Mixed colors (Snapmaker Orca Full Spectrum, Orca mixed filaments) become plain c
 - **Already sliced** files (`.gcode.3mf`, `.bgcode`): refused, they don't contain the model.
 - **Materials**: if neither your profiles nor Orca's profiles for your printer have the model's material, the plugin warns you but doesn't create a profile.
 - The **author's supports** are kept only if you tick the box; their line width, speeds and cooling stay yours.
-- An Orca plugin **cannot open** a project (open the converted file with Ctrl+O) nor **bring its tab to the front** by itself.
+- On macOS and Linux, Munch-3MF cannot open the converted project by itself (use Ctrl+O) nor bring its tab to the front. On Windows, if Orca's **Load behavior** preference is set to geometry only, open the project with Ctrl+O.
 - The **panel** only exists in Prepare and Preview, and Orca shows it in both: it can't be limited to one of them.
 
 ## 8. Troubleshooting

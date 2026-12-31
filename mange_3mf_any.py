@@ -5,7 +5,7 @@
 # name = "Munch-3MF (Snapmaker U1)"
 # description = "Tab that converts any 3MF (MakerWorld / Bambu Studio, PrusaSlicer / Printables, Snapmaker Orca, other Orca forks) into an OrcaSlicer project for your printer (Snapmaker U1, Bambu Lab, Prusa, Flashforge, Creality, Anycubic, Elegoo, Qidi...): exactly the model's colors, painting and plates kept, with your own settings. In all 23 languages of OrcaSlicer."
 # author = "Dragg avec son ami Claude"
-# version = "0.18.3"
+# version = "0.19.0"
 # ///
 """Munch-3MF - convertit un 3MF d'un autre logiciel en projet OrcaSlicer pour ton imprimante.
 
@@ -34,8 +34,8 @@ espagnol, italien, chinois, japonais, coreen, russe, polonais, portugais...) : l
 l'onglet ; tous les textes sont dans TEXTS. Quand Orca ouvre un 3MF pas regle pour
 ton imprimante, la U1 (la mascotte) apparait aussi dans un panneau a cote du plateau (Preparer et Apercu) : elle le mange, propose
 tes profils et le convertit (au choix dans les Reglages : panneau, notification seule ou rien). Le
-fichier converti s'ouvre ensuite avec Fichier > Ouvrir (Ctrl+O) : un plugin ne peut pas ouvrir un
-projet lui-meme.
+fichier converti s'ouvre ensuite tout seul dans Orca sous Windows (0.19.0, class Opener) ; ailleurs,
+ou si Orca ne le prend pas : Fichier > Ouvrir (Ctrl+O).
 
 Plugin communautaire, non officiel. Licence GPL-3.0.
 """
@@ -61,7 +61,7 @@ try:
 except ImportError:  # tests hors d'OrcaSlicer
     orca = None
 
-VERSION = "0.18.3"
+VERSION = "0.19.0"
 PLUGIN_NAME = "Munch-3MF"
 
 # --------------------------------------------------------------------------- fichiers du 3MF
@@ -11049,6 +11049,172 @@ for _lc, _lt in {
 }.items():
     TEXTS[_lc].update(zip(("ext_title", "news_0183_a", "ext_1", "ext_2", "ext_3", "ext_get", "ext_how"), _lt))
 
+# Projet converti ouvert tout seul dans Orca (0.19.0) ; « Ouvrir en tant que projet » : le texte du bouton d'Orca.
+for _lc, _lt in {
+    "fr": ("Ouvrir dans Orca",
+        "Projet envoyé à Orca",
+        "Si Orca pose la question, choisis « Ouvrir en tant que projet ».",
+        "Projet ouvert dans Orca",
+        "Si le projet ne s'ouvre pas tout seul, fais ces 3 gestes.",
+        "Orca n'a pas pris le fichier : ouvre-le à la main.",
+        "Le projet converti s'ouvre tout seul dans Orca (Windows). Le chemin à copier reste là en secours."),
+    "en": ("Open in Orca",
+        "Project sent to Orca",
+        "If Orca asks, choose “Open as project”.",
+        "Project opened in Orca",
+        "If the project doesn't open on its own, do these 3 steps.",
+        "Orca didn't take the file: open it by hand.",
+        "The converted project opens on its own in Orca (Windows). The path to copy is still there as a fallback."),
+    "de": ("In Orca öffnen",
+        "Projekt an Orca gesendet",
+        "Wenn Orca fragt, wähle „Als Projekt öffnen“.",
+        "Projekt in Orca geöffnet",
+        "Falls sich das Projekt nicht von selbst öffnet, mach diese 3 Schritte.",
+        "Orca hat die Datei nicht angenommen: Öffne sie von Hand.",
+        "Das umgewandelte Projekt öffnet sich in Orca von selbst (Windows). Der Pfad zum Kopieren bleibt als Reserve."),
+    "es": ("Abrir en Orca",
+        "Proyecto enviado a Orca",
+        "Si Orca pregunta, elige «Abrir como proyecto».",
+        "Proyecto abierto en Orca",
+        "Si el proyecto no se abre solo, sigue estos 3 pasos.",
+        "Orca no ha aceptado el archivo: ábrelo a mano.",
+        "El proyecto convertido se abre solo en Orca (Windows). La ruta para copiar sigue ahí por si acaso."),
+    "it": ("Apri in Orca",
+        "Progetto inviato a Orca",
+        "Se Orca lo chiede, scegli «Apri come progetto».",
+        "Progetto aperto in Orca",
+        "Se il progetto non si apre da solo, segui questi 3 passi.",
+        "Orca non ha preso il file: aprilo a mano.",
+        "Il progetto convertito si apre da solo in Orca (Windows). Il percorso da copiare resta come riserva."),
+    "ca": ("Obre a Orca",
+        "Projecte enviat a Orca",
+        "Si Orca ho pregunta, tria «Obre com a projecte».",
+        "Projecte obert a Orca",
+        "Si el projecte no s'obre tot sol, segueix aquests 3 passos.",
+        "Orca no ha agafat el fitxer: obre'l a mà.",
+        "El projecte convertit s'obre tot sol a Orca (Windows). El camí per copiar hi continua sent per si de cas."),
+    "cs": ("Otevřít v Orca",
+        "Projekt odeslán do Orca",
+        "Pokud se Orca zeptá, vyber „Otevřít jako projekt“.",
+        "Projekt otevřen v Orca",
+        "Pokud se projekt neotevře sám, udělej tyto 3 kroky.",
+        "Orca soubor nepřevzala: otevři ho ručně.",
+        "Převedený projekt se v Orca otevře sám (Windows). Cesta ke zkopírování zůstává jako záloha."),
+    "eu": ("Ireki Orcan",
+        "Proiektua Orcara bidali da",
+        "Orcak galdetzen badu, aukeratu «Ireki proiektu gisa».",
+        "Proiektua Orcan ireki da",
+        "Proiektua bere kabuz irekitzen ez bada, egin 3 urrats hauek.",
+        "Orcak ez du fitxategia hartu: ireki eskuz.",
+        "Bihurtutako proiektua bere kabuz irekitzen da Orcan (Windows). Kopiatzeko bidea hor dago, badaezpada."),
+    "hu": ("Megnyitás az Orcában",
+        "Projekt elküldve az Orcának",
+        "Ha az Orca kérdez, válaszd a „Megnyitás projektként” lehetőséget.",
+        "Projekt megnyitva az Orcában",
+        "Ha a projekt nem nyílik meg magától, tedd meg ezt a 3 lépést.",
+        "Az Orca nem vette át a fájlt: nyisd meg kézzel.",
+        "Az átalakított projekt magától megnyílik az Orcában (Windows). A másolható útvonal tartaléknak megmarad."),
+    "ja": ("Orca で開く",
+        "プロジェクトを Orca に送りました",
+        "Orca に聞かれたら「プロジェクトとして開く」を選んでください。",
+        "Orca でプロジェクトを開きました",
+        "自動で開かない場合は、次の 3 ステップで開いてください。",
+        "Orca がファイルを受け取りませんでした。手動で開いてください。",
+        "変換したプロジェクトが Orca で自動的に開きます（Windows）。パスのコピーも予備として残っています。"),
+    "ko": ("Orca에서 열기",
+        "프로젝트를 Orca로 보냈습니다",
+        "Orca가 물어보면 “프로젝트로 열기”를 선택하세요.",
+        "Orca에서 프로젝트를 열었습니다",
+        "프로젝트가 저절로 열리지 않으면 이 3단계를 따르세요.",
+        "Orca가 파일을 받지 않았습니다. 직접 여세요.",
+        "변환된 프로젝트가 Orca에서 자동으로 열립니다(Windows). 경로 복사도 예비로 남아 있습니다."),
+    "lt": ("Atidaryti Orca",
+        "Projektas nusiųstas į Orca",
+        "Jei Orca paklaus, pasirink „Atidaryti kaip projektą“.",
+        "Projektas atidarytas Orca",
+        "Jei projektas neatsidaro pats, atlik šiuos 3 žingsnius.",
+        "Orca nepriėmė failo: atidaryk jį rankiniu būdu.",
+        "Konvertuotas projektas pats atsidaro Orca (Windows). Kelias kopijavimui lieka atsargai."),
+    "nl": ("Openen in Orca",
+        "Project naar Orca gestuurd",
+        "Als Orca het vraagt, kies ‘Open als project’.",
+        "Project geopend in Orca",
+        "Gaat het project niet vanzelf open, doe dan deze 3 stappen.",
+        "Orca heeft het bestand niet aangenomen: open het zelf.",
+        "Het omgezette project gaat vanzelf open in Orca (Windows). Het pad om te kopiëren blijft als reserve."),
+    "pl": ("Otwórz w Orca",
+        "Projekt wysłany do Orca",
+        "Jeśli Orca zapyta, wybierz „Otwórz jako projekt”.",
+        "Projekt otwarty w Orca",
+        "Jeśli projekt nie otworzy się sam, wykonaj te 3 kroki.",
+        "Orca nie przyjęła pliku: otwórz go ręcznie.",
+        "Przekonwertowany projekt sam otwiera się w Orca (Windows). Ścieżka do skopiowania zostaje w zapasie."),
+    "pt": ("Abrir no Orca",
+        "Projeto enviado ao Orca",
+        "Se o Orca perguntar, escolha “Abrir como projeto”.",
+        "Projeto aberto no Orca",
+        "Se o projeto não abrir sozinho, siga estes 3 passos.",
+        "O Orca não aceitou o arquivo: abra-o manualmente.",
+        "O projeto convertido abre sozinho no Orca (Windows). O caminho para copiar continua lá como reserva."),
+    "ru": ("Открыть в Orca",
+        "Проект отправлен в Orca",
+        "Если Orca спросит, выбери «Открыть как проект».",
+        "Проект открыт в Orca",
+        "Если проект не открылся сам, сделай эти 3 шага.",
+        "Orca не приняла файл: открой его вручную.",
+        "Преобразованный проект сам открывается в Orca (Windows). Путь для копирования остаётся про запас."),
+    "sv": ("Öppna i Orca",
+        "Projektet skickat till Orca",
+        "Om Orca frågar, välj ”Öppna som projekt”.",
+        "Projektet öppnat i Orca",
+        "Om projektet inte öppnas av sig själv, gör de här 3 stegen.",
+        "Orca tog inte emot filen: öppna den för hand.",
+        "Det konverterade projektet öppnas av sig självt i Orca (Windows). Sökvägen att kopiera finns kvar som reserv."),
+    "th": ("เปิดใน Orca",
+        "ส่งโปรเจกต์ไปยัง Orca แล้ว",
+        "ถ้า Orca ถาม ให้เลือก “เปิดเป็นโครงการ”",
+        "เปิดโปรเจกต์ใน Orca แล้ว",
+        "ถ้าโปรเจกต์ไม่เปิดเอง ให้ทำ 3 ขั้นตอนนี้",
+        "Orca ไม่ได้รับไฟล์: เปิดไฟล์ด้วยตัวเอง",
+        "โปรเจกต์ที่แปลงแล้วจะเปิดเองใน Orca (Windows) ยังคัดลอกพาธไว้ใช้สำรองได้"),
+    "tr": ("Orca'da aç",
+        "Proje Orca'ya gönderildi",
+        "Orca sorarsa “Proje olarak aç” seçeneğini seç.",
+        "Proje Orca'da açıldı",
+        "Proje kendiliğinden açılmazsa bu 3 adımı uygula.",
+        "Orca dosyayı almadı: dosyayı elle aç.",
+        "Dönüştürülen proje Orca'da kendiliğinden açılır (Windows). Kopyalanacak yol yedek olarak duruyor."),
+    "uk": ("Відкрити в Orca",
+        "Проєкт надіслано в Orca",
+        "Якщо Orca запитає, вибери «Відкрити як проєкт».",
+        "Проєкт відкрито в Orca",
+        "Якщо проєкт не відкрився сам, зроби ці 3 кроки.",
+        "Orca не прийняла файл: відкрий його вручну.",
+        "Перетворений проєкт сам відкривається в Orca (Windows). Шлях для копіювання лишається про запас."),
+    "vi": ("Mở trong Orca",
+        "Đã gửi dự án tới Orca",
+        "Nếu Orca hỏi, hãy chọn “Mở như dự án”.",
+        "Đã mở dự án trong Orca",
+        "Nếu dự án không tự mở, hãy làm 3 bước này.",
+        "Orca không nhận tệp: hãy mở tệp bằng tay.",
+        "Dự án đã chuyển đổi tự mở trong Orca (Windows). Đường dẫn để sao chép vẫn còn để dự phòng."),
+    "zh_CN": ("在 Orca 中打开",
+        "项目已发送到 Orca",
+        "如果 Orca 询问，请选择“按项目打开”。",
+        "项目已在 Orca 中打开",
+        "如果项目没有自动打开，请按这 3 步操作。",
+        "Orca 没有接收文件：请手动打开。",
+        "转换后的项目会在 Orca 中自动打开（Windows）。仍可复制路径作为备用。"),
+    "zh_TW": ("在 Orca 中開啟",
+        "專案已傳送到 Orca",
+        "如果 Orca 詢問，請選擇「作為專案開啟」。",
+        "專案已在 Orca 中開啟",
+        "如果專案沒有自動開啟，請依照這 3 個步驟操作。",
+        "Orca 沒有接收檔案：請手動開啟。",
+        "轉換後的專案會在 Orca 中自動開啟（Windows）。仍可複製路徑作為備用。"),
+}.items():
+    TEXTS[_lc].update(zip(("op_btn", "op_sent", "op_ask", "op_ok", "op_sub", "op_fail", "news_0190_a"), _lt))
+
 # Fichier envoye par l'extension de navigateur « Envoyer a Munch » (0.18.0).
 for _lc, _lt in {
     "fr": "« {0} » est arrivé : ouvre l'onglet Munch-3MF.",
@@ -20613,6 +20779,8 @@ a.reset,a.split{color:var(--teal);cursor:pointer;text-decoration:underline}
 .changed{color:var(--teal)}
 /* result: 3 steps */
 .gest{display:flex;flex-direction:column;gap:8px}
+.opask{font-size:14px;font-weight:600}
+#opst .hd{margin:0}.opn{white-space:nowrap}
 .g{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--edge);border-radius:11px;padding:12px 14px;font-size:14px}
 .g.on{background:var(--teal-card);border:1.5px solid var(--teal);flex-direction:column;align-items:stretch;gap:10px;padding:14px 16px}
 .g.done{opacity:.75}
@@ -22079,14 +22247,23 @@ function sameProf(old,a,b){var p=old.profiles[b];if(!p)return-1;for(var i=0;i<a.
 $("convert").onclick=function(){var a=S.an;if(S.busy||!a)return;S.busy=true;S.conv=true;$("cancel").disabled=true;status("info",esc(t("converting")),true);
  var th={};try{th=pvExport(a,function(p){return pvCols(a,p)})}catch(e){}send({command:"convert",token:S.token,template:S.choice,files:planOf(a),thumbs:th})};
 /* ---- result: open it in Orca in 3 steps ---- */
-function renderResult(r){S.res=r;var c=S.copied,h='<div class="gest">';
- h+='<div class="g g1'+(c?' done':' on')+'"><div class="hd"><span class="num'+(c?' gr':' teal')+'">'+(c?'✓':'1')+'</span><span class="h">'+esc(t("step_copy"))+'</span></div>';
- r.files.forEach(function(f){h+='<div class="file"><code>'+esc(f.path)+'</code><button class="'+(c?'':'go')+'" data-c="'+esc(f.path)+'">'+esc(t("copy_path"))+'</button></div>'+(f.warnings.length?'<div class="notes">'+f.warnings.map(function(w){return '<div><i class="mk"></i><span>'+esc(w)+'</span></div>'}).join("")+'</div>':'')});
+/* 0.19.0, Windows (r.opener) : le projet s'ouvre tout seul dans Orca ; les 3 gestes restent dessous, en secours.
+   opState : ce qu'est devenu le dernier fichier envoye a Orca ("" : aucun, sent, ok, fail) */
+var OPS={sent:"op_sent",ok:"op_ok",fail:"op_fail"};
+function opState(r){var s="";r.files.forEach(function(f){if(f.open)s=f.open});return r.opener?s:""}
+function opSet(r,m){r.files.forEach(function(f,i){f.open=i==m.i?m.state:""})}
+function opBtn(f,i,go){return '<button class="opn'+(go?' go':'')+'" data-o="'+i+'">'+esc(t("op_btn"))+'</button>'}
+function renderResult(r){S.res=r;var c=S.copied,st=opState(r),man=!r.opener||st=="fail",h='';
+ $("s4").querySelector("h2").textContent=t(r.opener?"op_btn":"h_open");$("s4").querySelector("p").textContent=!r.opener?t("open_sub"):r.files.length>1?"":t("op_sub");
+ if(st)h+='<div class="g on" id="opst" style="margin-bottom:12px"><div class="hd"><span class="num '+(st=="fail"?'gr':'teal')+'">'+(st=="fail"?'!':'✓')+'</span><span class="h">'+esc(t(OPS[st]))+'</span></div>'+(st=="sent"?'<div class="opask">'+esc(t("op_ask"))+'</div>':'')+'</div>';
+ h+='<div class="gest">';
+ h+='<div class="g g1'+(c?' done':man?' on':'')+'"><div class="hd"><span class="num'+(c||!man?' gr':' teal')+'">'+(c?'✓':'1')+'</span><span class="h">'+esc(t("step_copy"))+'</span></div>';
+ r.files.forEach(function(f,i){h+='<div class="file"><code>'+esc(f.path)+'</code>'+(r.opener?opBtn(f,i,!f.open):'')+'<button class="'+(c||!man?'':'go')+'" data-c="'+esc(f.path)+'">'+esc(t("copy_path"))+'</button></div>'+(f.warnings.length?'<div class="notes">'+f.warnings.map(function(w){return '<div><i class="mk"></i><span>'+esc(w)+'</span></div>'}).join("")+'</div>':'')});
  h+='</div><div class="g'+(c?' on':'')+'"><div class="hd"><span class="num'+(c?' teal':' gr')+'">2</span><b>'+esc(t("step_open"))+'</b><span class="k"><kbd>Ctrl</kbd>+<kbd>O</kbd></span></div></div>';
  h+='<div class="g"><div class="hd"><span class="num gr">3</span><b>'+esc(t("step_paste"))+'</b><span class="k"><kbd>Ctrl</kbd>+<kbd>V</kbd> <kbd>'+esc(t("key_enter"))+'</kbd></span></div></div></div>';
  h+='<div class="notes" style="margin-top:16px">'+r.files.map(function(f){return '<div><i class="mk grey"></i><span><b>'+esc(f.name)+'</b> : '+esc(colors(f.colors))+', '+esc(t("n_filaments",f.filaments))+', '+esc(plateLbl(f.plates.length))+' '+esc(f.plates.join(", "))+'</span></div>'}).join("")+'</div>';
  if(r.bridge&&!S.brX)h+='<div class="notes bridge" style="margin-top:12px"><div><i class="mk teal"></i><span>'+esc(t("bridge_hint"))+' <button class="brg">'+esc(t("bridge_see"))+'</button> <button class="brx" aria-label="'+esc(t("bridge_close"))+'">'+esc(t("bridge_close"))+'</button></span></div></div>';
- $("result").innerHTML=h;each("button.brg",function(b){b.onclick=function(){send({command:"bridge_link"})}});each("button.brx",function(b){b.onclick=function(){S.brX=true;renderResult(r)}});$("segs").innerHTML='<i class="'+(c?'done':'on')+'"></i><i class="'+(c?'on':'')+'"></i><i></i>';
+ $("result").innerHTML=h;each("button.brg",function(b){b.onclick=function(){send({command:"bridge_link"})}});each("button.brx",function(b){b.onclick=function(){S.brX=true;renderResult(r)}});each("button[data-o]",function(b){b.onclick=function(){send({command:"open_result",token:r.token,i:+b.getAttribute("data-o")})}});$("segs").innerHTML=!man?'':'<i class="'+(c?'done':'on')+'"></i><i class="'+(c?'on':'')+'"></i><i></i>';
  each("button[data-c]",function(b){b.onclick=function(){copy(b.getAttribute("data-c"));S.copied=true;renderResult(r);var nb=document.querySelector('button[data-c="'+CSS.escape(b.getAttribute("data-c"))+'"]');if(nb){nb.textContent=t("copied");setTimeout(function(){nb.textContent=t("copy_path")},1500)}}})}
 function copy(x){try{navigator.clipboard.writeText(x)}catch(e){}var ta=document.createElement("textarea");ta.value=x;document.body.appendChild(ta);ta.select();try{document.execCommand("copy")}catch(e){}ta.remove()}
 $("back").onclick=function(){if(S.an)view("an")};
@@ -22218,6 +22395,7 @@ orca.onMessage(function(m){if(!m||!m.command)return;if(m.command=="cpk"){cpkGot(
   if(U.on){u1Set(U.mini,"idle full");eatBurp(m)}else u1Flash(U.mini,"burp",1800)}
  else if(m.command=="plan"){if(S.an&&m.token==S.an.token&&!S.conv&&applyPlan(S.an,m.files)){S.mgOpen=null;lastPlan=S.an.token+"|"+JSON.stringify(planOf(S.an));renderAnalysis(S.an)}}
  else if(m.command=="built"){send({command:"write",token:m.token})}
+ else if(m.command=="opening"){if(S.res&&S.res.token==m.token&&S.res.files[m.i]){opSet(S.res,m);renderResult(S.res)}}
  else if(m.command=="result"){
   if(m.relabel){if(S.res)renderResult(m);return}
   S.busy=false;status();S.conv=false;$("cancel").disabled=false;S.copied=false;renderResult(m);view("res");top()}
@@ -22451,6 +22629,7 @@ __U1CSS__
  <button class="go hidden" id="eat" data-t="pn_eat"></button>
  <button class="hidden" id="later" data-t="pn_later"></button>
  <button class="go hidden" id="convert"></button>
+ <button class="hidden" id="openO" data-t="op_btn"></button>
  <button class="go hidden" id="copy" data-t="copy_path"></button>
  <button class="hidden" id="cancel" data-t="cancel"></button>
  <button class="hidden" id="ok" data-t="pn_ok"></button>
@@ -22474,8 +22653,8 @@ function t(k){var a=arguments,s=L[lang]&&L[lang][k];if(s==null)s=L.en&&L.en[k];i
 var P={v:"rest",back:"rest",mode:"panel",offer:null,an:null,files:[],padsOpen:{},res:null,text:"",err:"",upId:null,tok:null,dead:{},pvBefore:false,pvOpen:null};
 var UP=window.M3D_UP={CHUNK:16*1048576,MAXUP:500*1048576};   /* comme l'onglet : morceaux de 16 Mo, 500 Mo au plus */
 var PARTS={rest:["zone","pmode"],drag:["zone"],offer:["card","eat","later","hint","pmode"],busy:["bar","cancel"],an:["map","notes","convert","hint"],
- conv:["bar"],done:["paths","copy","notes","hint"],err:["ok"],bye:[]};
-var ALL=["card","map","notes","paths","zone","bar","eat","later","convert","copy","cancel","ok","hint","pmode"];
+ conv:["bar"],done:["paths","openO","copy","notes","hint"],err:["ok"],bye:[]};
+var ALL=["card","map","notes","paths","zone","bar","eat","later","convert","openO","copy","cancel","ok","hint","pmode"];
 function $(id){return document.getElementById(id)}
 function esc(x){var d=document.createElement("span");d.textContent=x==null?"":String(x);return d.innerHTML}
 function send(m){orca.postMessage(m)}
@@ -22738,7 +22917,10 @@ function notesHtml(){var a=P.an,h="",maxf=0,ex=0;
 function capNote(a,maxf){var p=a.printer||{kind:"tools",capacity:4,u1:true,short:"U1"};if(maxf<=(p.capacity||1))return"";
  return note("",p.u1?t("need_ace",maxf):p.kind=="tools"?t("need_heads",maxf,p.capacity,p.short):p.kind=="single"?t("need_one",maxf):t("need_box",maxf,p.capacity,p.short))}
 function pathsHtml(){var r=P.res,many=r.files.length>1,h="";
- r.files.forEach(function(f,i){h+='<code>'+esc(f.path)+'</code>'+(many?'<button data-c="'+i+'">'+esc(t("copy_path"))+'</button>':'')});return h}
+ r.files.forEach(function(f,i){h+='<code>'+esc(f.path)+'</code>'+(many&&r.opener?'<button data-o="'+i+'">'+esc(t("op_btn"))+'</button> ':'')+(many?'<button data-c="'+i+'">'+esc(t("copy_path"))+'</button>':'')});return h}
+/* 0.19.0, Windows : ce qu'est devenu le dernier fichier envoye a Orca ("" : aucun, sent, ok, fail) */
+var OPS={sent:"op_sent",ok:"op_ok",fail:"op_fail"};
+function opState(r){var s="";r.files.forEach(function(f){if(f.open)s=f.open});return r.opener?s:""}
 function offerInfo(o){return [o.label||cap1(t("another_slicer")),o.printer].filter(Boolean).join(", ")}
 function render(quiet){var v=P.v,a=P.an,say="",say2="",hint="";
  ALL.forEach(function(id){show(id,PARTS[v].indexOf(id)>=0)});pvRefreshP();
@@ -22751,7 +22933,8 @@ function render(quiet){var v=P.v,a=P.an,say="",say2="",hint="";
   var nh=notesHtml();$("notes").innerHTML=nh;show("notes",!!nh);
   var c=$("convert");c.textContent=a.files.length>1?t("convert_n",a.files.length):t("convert");c.disabled=!!a.not_ready;hint=esc(t("pn_an_hint"))}
  else if(v=="conv"){say=t("pn_conv");say2=P.text||t("p_converting")}
- else if(v=="done"&&P.res){var r=P.res,w=[];say=t("pn_done");$("paths").innerHTML=pathsHtml();show("copy",r.files.length==1);
+ else if(v=="done"&&P.res){var r=P.res,w=[];say=t("pn_done");$("paths").innerHTML=pathsHtml();show("copy",r.files.length==1);show("openO",!!r.opener&&r.files.length==1);
+  var st=opState(r);if(st)say=t(OPS[st]);if(st=="sent")say2=t("op_ask");$("copy").classList.toggle("go",!r.opener||st=="fail");$("openO").classList.toggle("go",!st);
   r.files.forEach(function(f){(f.warnings||[]).forEach(function(x){w.push(note("",x))})});
   if(r.bridge&&!P.brX)w.push('<div><i class="mk teal"></i><span>'+esc(t("bridge_hint"))+' <button class="brg">'+esc(t("bridge_see"))+'</button> <button class="brx">'+esc(t("bridge_close"))+'</button></span></div>');
   $("notes").innerHTML=w.join("");show("notes",w.length>0);
@@ -22760,7 +22943,7 @@ function render(quiet){var v=P.v,a=P.an,say="",say2="",hint="";
  else if(v=="bye"){say=t("pn_bye");say2=t("pn_bye2")}
  $("pmodeSel").value=P.mode;
  $("say").textContent=say;$("say2").textContent=say2;show("say2",!!say2);$("hint").innerHTML=hint;if(!hint)show("hint",false);
- show("foot",["eat","later","convert","copy","cancel","ok"].some(function(id){return!$(id).classList.contains("hidden")}));
+ show("foot",["eat","later","convert","openO","copy","cancel","ok"].some(function(id){return!$(id).classList.contains("hidden")}));
  u1For(v,quiet)}
 function view(v,quiet){var was=P.v;P.v=v;document.body.setAttribute("data-v",v);render(quiet);if(was!=v&&v!="drag")send({command:"view",v:v})}
 /* ---- messages du plugin ---- */
@@ -22780,6 +22963,7 @@ orca.onMessage(function(m){if(!m||!m.command)return;if(m.command=="cpk"){cpkGot(
  else if(c=="preview"){if(mine){pvTake(P.an,m.plates);pvRefreshP()}}
  else if(c=="plan"){if(mine){var pf=fromPlan(P.an,m.files);if(pf){P.files=pf;P.mgOpen=null;if(v=="an")render(true)}}}
  else if(c=="built"){send({command:"write",token:m.token})}
+ else if(c=="opening"){if(P.res&&P.res.token==m.token&&P.res.files[m.i]){P.res.files.forEach(function(f,i){f.open=i==m.i?m.state:""});if(v=="done")render(true)}}
  else if(c=="result"){
   if(m.relabel){if(P.res){P.res=m;if(v=="done")render(true)}return}
   if(m.replay||v=="conv"||mine){P.res=m;P.text="";view("done",!!m.replay)}}
@@ -22823,8 +23007,11 @@ $("notes").addEventListener("click",function(e){var b=e.target.closest&&e.target
  if(f&&b.classList.contains("amx")){var keep=JSON.stringify(f.slots);f._au=autoAll(P.an,f,cxP(P.an));f._au.keep=keep;edited();return}
  if(f&&b.classList.contains("amu")){if(f._au){f.slots=JSON.parse(f._au.keep);delete f._au;edited()}return}
  if(f){mergeP(P.an,f,+b.getAttribute("data-j"),+b.getAttribute("data-i"));edited()}});
+function openIt(i){send({command:"open_result",token:P.res.token,i:i})}
+$("openO").onclick=function(){if(P.res)openIt(0)};
 $("copy").onclick=function(){var f=P.res&&P.res.files[0];if(f){copy(f.path);flash($("copy"))}};
-$("paths").onclick=function(e){var b=e.target.closest&&e.target.closest("button[data-c]");if(b&&P.res){copy(P.res.files[+b.getAttribute("data-c")].path);flash(b)}};
+$("paths").onclick=function(e){var o=e.target.closest&&e.target.closest("button[data-o]");if(o&&P.res){openIt(+o.getAttribute("data-o"));return}
+ var b=e.target.closest&&e.target.closest("button[data-c]");if(b&&P.res){copy(P.res.files[+b.getAttribute("data-c")].path);flash(b)}};
 $("ok").onclick=function(){P.err="";view(P.back=="an"&&P.an?"an":"rest",true)};
 /* Reglage, aussi dans l'onglet (Reglages) : la U1 ici, une notification seulement, ou rien. Sans le panneau, il se range. */
 $("pmodeSel").onchange=function(){var v=$("pmodeSel").value;P.mode=v;send({command:"panel_mode",mode:v});
@@ -22955,7 +23142,8 @@ def installed_plugin_names(base=None):
 # Nouveautes de chaque version, montrees une fois au premier lancement (0.16.0) : cles des textes.
 NEWS = {"0.16.0": ["news_0160_a", "news_0160_b", "news_0160_c", "news_0160_d"],
         "0.17.0": ["news_0170_a", "news_0170_b", "news_0170_c"],
-        "0.17.1": ["news_0171_a"], "0.18.2": ["news_0182_a"], "0.18.3": ["news_0183_a"]}
+        "0.17.1": ["news_0171_a"], "0.18.2": ["news_0182_a"], "0.18.3": ["news_0183_a"],
+        "0.19.0": ["news_0190_a"]}
 
 
 def news_due():
@@ -23115,6 +23303,7 @@ class Converter:
         self.panel = None       # la U1 dans le panneau de Preparer (Panel, plus bas)
         self.edit = None        # reglages memorises en cours de modification dans la fenetre (0.11.0)
         self.tab_ready = False  # la page de l'onglet a demarre (elle peut recevoir « inbox »)
+        self.outputs = {}       # jeton -> fichiers ecrits (les seuls que « Ouvrir dans Orca » accepte, 0.19.0)
         self.pending = None     # 3MF envoye par le navigateur avant que la page de l'onglet existe (0.18.0)
 
     def attach(self, page):
@@ -23318,6 +23507,8 @@ class Converter:
                 self.start_convert(msg)
             elif cmd == "write":
                 self.write_outputs(msg.get("token"))
+            elif cmd == "open_result":
+                self.open_output(msg.get("token"), msg.get("i"))
         except PermissionError as e:
             self.post({"command": "error", "text": tr("err_denied", e)})
         except ConvertError as e:
@@ -23849,7 +24040,50 @@ class Converter:
             for f in files:
                 f["warnings"] = [where] + list(f["warnings"])
         self.send_state()
-        self.post({"command": "result", "files": files, "token": token, "bridge": bridge_hint_once()})
+        opener = OPENER.available()
+        with self.lock:
+            self.outputs[token] = files
+        if opener and len(files) == 1:
+            files[0]["open"] = "sent"
+        self.post({"command": "result", "files": files, "token": token, "bridge": bridge_hint_once(), "opener": opener})
+        if opener and len(files) == 1:
+            self.hand_over(token, 0, wait=OPENER.PAUSE)
+
+    # ---- projet converti ouvert dans Orca (0.19.0, Windows)
+    def open_output(self, token, i):
+        """Bouton « Ouvrir dans Orca » : seulement un fichier que Munch-3MF vient d'ecrire."""
+        with self.lock:
+            files = self.outputs.get(token) or []
+        if not isinstance(i, int) or not 0 <= i < len(files) or not OPENER.available():
+            return
+        self.opening(token, i, "sent")
+        self.hand_over(token, i)
+
+    def hand_over(self, token, i, wait=0.0):
+        """Donne le fichier a Orca, sur un fil a part : l'interface doit rester libre pour le recevoir."""
+        path = self.outputs[token][i]["path"]
+
+        def run():
+            time.sleep(wait)
+            if not OPENER.open(path):
+                self.opening(token, i, "fail")
+        threading.Thread(target=run, daemon=True).start()
+
+    def opening(self, token, i, state):
+        """Ce que devient le fichier donne a Orca (sent, ok, fail) : retenu dans le resultat, dit aux pages."""
+        for n, f in enumerate(self.outputs.get(token) or []):
+            f["open"] = state if n == i else ""
+        self.post({"command": "opening", "token": token, "i": i, "state": state})
+
+    def is_output(self, path):
+        """(jeton, numero) du fichier converti qu'Orca vient d'ouvrir, ou None."""
+        key = _path_key(path)
+        with self.lock:
+            for token, files in self.outputs.items():
+                for i, f in enumerate(files):
+                    if _path_key(f["path"]) == key:
+                        return token, i
+        return None
 
     # ---- 3MF envoye par le navigateur (0.18.0)
     def receive(self, path):
@@ -23906,6 +24140,14 @@ class Converter:
         """Projet ouvert dans Orca. S'il n'est pas regle pour la U1 : la U1 le reclame dans le panneau
         de Preparer, ou une notification (selon le reglage, ou si le panneau ne peut pas)."""
         self.opened = None
+        mine = self.is_output(path) if path else None
+        if mine is not None:
+            # projet que Munch-3MF vient d'ecrire : c'est fait. Plusieurs fichiers : le panneau reste, avec les autres
+            if OPENER.available():
+                self.opening(mine[0], mine[1], "ok")
+            if self.panel is not None and len(self.outputs[mine[0]]) == 1:
+                self.panel.project_changed()
+            return
         foreign = False
         if path and path.lower().endswith(".3mf"):
             if _inside(path, downloads_dir()):
@@ -23942,6 +24184,10 @@ class Converter:
         if self.panel is not None:
             self.panel.project_changed()
         self.send_state()
+
+
+def _path_key(path):
+    return os.path.normcase(os.path.abspath(path))
 
 
 def _inside(path, folder):
@@ -24165,6 +24411,90 @@ class TabButton:
 
 
 TAB_BUTTON = TabButton()
+
+
+class Opener:
+    """Ouvre un projet dans cet Orca (0.19.0, Windows). L'API des plugins n'a rien pour ca, mais Orca sait
+    recevoir un fichier d'un autre Orca (« une seule instance ») : un message WM_COPYDATA a sa fenetre
+    principale, avec la ligne de commande de l'autre. Il l'ecoute toujours, meme avec cette option decochee
+    (InstanceCheck.cpp d'OrcaSlicer 2.5.5). On l'envoie a la fenetre de notre propre processus : les autres Orca
+    ouverts ne bougent pas. Orca ouvre alors le fichier comme un double-clic dans l'explorateur : il demande
+    quoi faire du projet en cours, et « Ouvrir en tant que projet » si le plateau n'est pas vide.
+    Meme voie que orca-3mf-converter de ben0551 (licence MIT)."""
+
+    PAUSE = 0.6             # la page affiche le resultat avant qu'Orca passe a « Preparer »
+    WAIT = 15000            # ms ; plus long : Orca est occupe, le fichier s'ouvre a la main
+    WM_COPYDATA, ABORT_IF_HUNG = 0x004A, 2
+    MARKS = ("Instance_Hash_Minor", "Instance_Hash_Major")    # posees par Orca sur sa fenetre principale
+
+    def __init__(self, tab):
+        self.tab = tab
+        self.kept = []      # messages encore lisibles par Orca (reponse trop longue)
+
+    def available(self):
+        try:
+            return self.user32() is not None
+        except Exception as e:
+            log_error("ouverture : %s" % e)
+            return False
+
+    def user32(self):
+        u = self.tab.user32()
+        if u is not None and not getattr(self, "ready", False):
+            import ctypes
+            H = ctypes.c_void_p
+            u.GetPropW.restype, u.GetPropW.argtypes = H, [H, ctypes.c_wchar_p]
+            u.SendMessageTimeoutW.restype = ctypes.c_ssize_t
+            u.SendMessageTimeoutW.argtypes = [H, ctypes.c_uint32, H, H, ctypes.c_uint32, ctypes.c_uint32, H]
+            self.ready = True
+        return u
+
+    def window(self):
+        """Fenetre principale de cet Orca, ou None."""
+        u, mine, found = self.user32(), os.getpid(), []
+
+        def top(h, _l):
+            if self.tab.pid(h) == mine and all(u.GetPropW(h, k) for k in self.MARKS):
+                found.append(h)
+                return 0
+            return 1
+
+        u.EnumWindows(self.tab.proc(top), None)
+        return found[0] if found else None
+
+    @staticmethod
+    def payload(path):
+        """Ligne de commande comme Orca l'ecrit (escape_strings_cstyle) : le programme, puis le fichier."""
+        return ";".join('"%s"' % x.replace("\\", "\\\\").replace('"', '\\"') for x in ("orca-slicer", path))
+
+    def open(self, path):
+        """True si Orca a pris le message. Jamais sur le fil de l'interface."""
+        try:
+            if not os.path.isfile(path):
+                return False
+            h = self.window()
+            if h is None:
+                log_error("ouverture : fenetre d'Orca introuvable")
+                return False
+            import ctypes
+
+            class CopyData(ctypes.Structure):
+                _fields_ = [("dwData", ctypes.c_size_t), ("cbData", ctypes.c_uint32), ("lpData", ctypes.c_void_p)]
+
+            text = ctypes.create_unicode_buffer(self.payload(os.path.abspath(path)))
+            data = CopyData(1, ctypes.sizeof(text), ctypes.addressof(text))
+            answer = ctypes.c_size_t()
+            self.kept = self.kept[-7:] + [(text, data, answer)]
+            if self.user32().SendMessageTimeoutW(h, self.WM_COPYDATA, None, ctypes.addressof(data), self.ABORT_IF_HUNG,
+                                                 self.WAIT, ctypes.addressof(answer)):
+                return True
+            log_error("ouverture : pas de reponse d'Orca")
+        except Exception as e:
+            log_error("ouverture : %s" % e)
+        return False
+
+
+OPENER = Opener(TAB_BUTTON)
 
 
 class Inbox:
@@ -24475,6 +24805,8 @@ class Panel:
                 conv.start_convert({"token": msg.get("token"), "files": msg.get("files")}, origin="panel")
             elif cmd == "write":
                 conv.write_outputs(msg.get("token"))
+            elif cmd == "open_result":
+                conv.open_output(msg.get("token"), msg.get("i"))
         except PermissionError as e:
             self.send({"command": "error", "text": tr("err_denied", e)})
         except ConvertError as e:

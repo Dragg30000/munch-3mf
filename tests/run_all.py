@@ -29,6 +29,7 @@ TESTS = [
     ("test_0140.py", "0.14.0 : « Proposer une évolution » (lien GitHub) et conversion de bout en bout sur toutes les imprimantes connues"),
     ("test_0170.py", "0.17.0 : reconstruire une piece coupee (vue d'assemblage, a la main par les faces de coupe)"),
     ("test_0180.py", "0.18.0 : 3MF envoye par le navigateur (Telechargements/Munch) analyse tout seul dans l'onglet qui passe devant, liste de sechage d'Orca 2.5.4+ retiree"),
+    ("test_0190.py", "0.19.0 : projet converti ouvert tout seul dans Orca (faux Windows), secours, plusieurs Orca, plusieurs fichiers"),
     ("test_0160.py", "0.16.0 : pauses pour changer de bobine (U1 sans multiACE, couleurs par hauteur), multiACE reconnu, plugins installes"),
     ("test_author.py", "réglages de l'auteur : Qualité, Solidité, Vitesse gardées au choix, vitesses plafonnées, PrusaSlicer"),
 ]

@@ -16,7 +16,7 @@
 **Mange n'importe quel 3MF et le recrache en projet OrcaSlicer prêt pour ton imprimante** : Snapmaker U1, Bambu Lab, Prusa, Flashforge, Creality, Qidi, Anycubic, Elegoo… toutes les imprimantes à filament d'Orca.
 Projets MakerWorld / Bambu Studio, Printables / PrusaSlicer, Snapmaker Orca, OrcaSlicer et ses variantes, 3MF de logiciels de CAO : exactement les couleurs du modèle (un filament par couleur), la peinture et les plaques sont gardées, et ce sont **tes** réglages qui sont utilisés.
 
-- Version : **0.18.3** (28/12/2026) — voir [CHANGELOG.md](CHANGELOG.md). Il s'appelait Mange-3MF avant la 0.8.0.
+- Version : **0.19.0** (31/12/2026) — voir [CHANGELOG.md](CHANGELOG.md). Il s'appelait Mange-3MF avant la 0.8.0.
 - Pour : OrcaSlicer 2.5 (plugins Python), toutes ses imprimantes à filament : changeurs d'outils, une buse avec une boîte à couleurs, plusieurs buses, une seule bobine ([§ 5](#5-toutes-les-imprimantes))
 - Langues : les 23 langues d'Orca, du français au japonais (la langue d'Orca par défaut, au choix dans l'onglet : [§ 4.5](#45-langue-de-longlet))
 - Auteur : Dragg avec son ami Claude — licence GPL-3.0 ([LICENSE](LICENSE))
@@ -86,7 +86,7 @@ Munch-3MF ajoute à OrcaSlicer un **onglet « Munch-3MF »**, et un **panneau à
 
 ![Ouvert tel quel dans Orca : 4 × Generic ABS. Converti par Munch-3MF : 7 couleurs, 7 filaments](docs/visuals/before_after.jpg)
 
-Le fichier converti est écrit à côté de l'original (ou dans le dossier de ton choix), signé du nom de ton imprimante, par exemple `Mon modèle - U1-by-Dragg.3mf` ou `Mon modèle - P1S-by-Dragg.3mf`. Tu l'ouvres ensuite avec **Fichier › Ouvrir un projet (Ctrl+O)** : un plugin Orca ne peut pas ouvrir un projet lui-même.
+Le fichier converti est écrit à côté de l'original (ou dans le dossier de ton choix), signé du nom de ton imprimante, par exemple `Mon modèle - U1-by-Dragg.3mf` ou `Mon modèle - P1S-by-Dragg.3mf`. Sous Windows, il s'ouvre ensuite tout seul dans Orca (0.19) ; ailleurs, ouvre-le avec **Fichier › Ouvrir un projet (Ctrl+O)**.
 
 ## 3. Installation et mise à jour
 
@@ -180,7 +180,7 @@ Pendant l'analyse, la U1 mâche et la page dit où elle en est. Puis l'analyse r
 
 **Convertir** (en bas de l'onglet, le message de suivi s'affiche à côté) écrit le fichier dans le dossier choisi ([§ 4.1](#41-mémoriser-tes-réglages-une-seule-fois)) : par défaut à côté du 3MF d'origine (ou dans Téléchargements s'il venait d'un dossier temporaire ou d'un glisser-déposer). Un nom déjà pris n'est jamais écrasé : `(2)`, `(3)`… sont ajoutés. **Annuler**, à côté de Convertir, ramène à l'accueil sans rien écrire (il marche aussi pendant l'analyse).
 
-L'onglet affiche alors **« L'ouvrir dans Orca : 3 gestes »** : **Copier le chemin**, puis dans Orca **Fichier › Ouvrir un projet (Ctrl+O)**, colle le chemin (Ctrl+V) et valide. Tes réglages et les couleurs sont déjà dans le projet. En bas, **Revenir aux couleurs** rouvre l'analyse (pour changer un profil et reconvertir), **Convertir un autre 3MF** ramène à l'accueil.
+Sous Windows (0.19), le projet **s'ouvre tout seul dans Orca**. S'il y a déjà quelque chose sur le plateau, Orca demande quoi faire : choisis **« Ouvrir en tant que projet »** (Orca coche l'autre choix d'office, qui laisserait tes réglages de côté). Un fichier par plaque : chacun a son bouton **Ouvrir dans Orca**. Si rien ne s'ouvre, sers-toi de ce bouton ou des 3 gestes. Sous macOS et Linux, l'onglet affiche **« L'ouvrir dans Orca : 3 gestes »** : **Copier le chemin**, puis dans Orca **Fichier › Ouvrir un projet (Ctrl+O)**, colle le chemin (Ctrl+V) et valide. Tes réglages et les couleurs sont déjà dans le projet. En bas, **Revenir aux couleurs** rouvre l'analyse (pour changer un profil et reconvertir), **Convertir un autre 3MF** ramène à l'accueil.
 
 ![Fichier prêt](docs/captures/3_resultat.png)
 
@@ -201,7 +201,7 @@ Quand Orca ouvre un 3MF qui n'est pas réglé pour ton imprimante (celle choisie
 
 1. **« Miam ! »** : elle montre le fichier, son origine et son imprimante. **Le manger** lance l'analyse, avec tes réglages mémorisés (sinon les réglages actuels d'Orca). **Pas maintenant** la range.
 2. **« Burp ! »** : une ligne par filament, comme dans l'onglet. Clique la pastille pour changer la couleur (le sélecteur de couleur d'Orca, réduit pour tenir dans le panneau), et choisis le profil de filament parmi tes réglages et tes préréglages. La ligne des **cases libres** s'ouvre pour choisir leur filament ; **+ Ajouter une couleur** ajoute une couleur en plus (la croix la retire). Le bouton **Fusionner** (l'icône à droite de chaque couleur), **« séparer »** et **« Les fusionner »** marchent comme dans l'onglet, et le bouton **Mélange** (deux ronds) aussi (0.10.0 ; la fenêtre prend la largeur du panneau). Au-dessus des couleurs, la **vignette de la plaque repeinte avec tes couleurs** (0.9.0), avec « Couleurs du modèle » / « Tes couleurs » dès qu'une couleur change ; un clic la montre en grand dans le panneau. Les alertes (matière, plus de couleurs que ton imprimante n'en tient…) s'affichent dessous, et « Tout en une couleur » si tu n'as qu'une bobine. **Convertir** écrit le fichier dans le dossier choisi dans les Réglages.
-3. **« C'est prêt ! »** : le chemin du fichier et **Copier le chemin**, puis **Fichier › Ouvrir un projet (Ctrl+O)**, colle le chemin et valide.
+3. Le projet s'ouvre tout seul dans Orca (Windows ; si Orca pose la question, choisis **« Ouvrir en tant que projet »**). Sinon, **« C'est prêt ! »** : le chemin du fichier et **Copier le chemin**, puis **Fichier › Ouvrir un projet (Ctrl+O)**, colle le chemin et valide.
 
 ![La U1 dans Préparer : elle réclame le 3MF, tu choisis couleurs et profils, le projet est prêt](docs/captures/6_panneau.png)
 
@@ -301,7 +301,7 @@ Les couleurs mélangées (Full Spectrum de Snapmaker Orca, filaments mixtes d'Or
 - Fichiers **déjà tranchés** (`.gcode.3mf`, `.bgcode`) : refusés, ils ne contiennent pas le modèle.
 - **Matières** : si ni tes profils ni ceux d'Orca pour ton imprimante n'ont la matière du modèle, le plugin te prévient mais ne crée pas de profil.
 - Les **supports de l'auteur** ne sont repris que si tu coches la case ; leur largeur de ligne, leurs vitesses et leur ventilation restent les tiennes.
-- Un plugin Orca **ne peut pas ouvrir** de projet (le fichier converti s'ouvre avec Ctrl+O) ni **afficher son onglet** tout seul.
+- Sous macOS et Linux, Munch-3MF ne peut ni ouvrir le projet converti tout seul (Ctrl+O), ni afficher son onglet. Sous Windows, si la préférence « Comportement du chargement » d'Orca est sur la géométrie seulement, ouvre le projet avec Ctrl+O.
 - Le **panneau** n'existe que dans Préparer et Aperçu, et Orca le montre dans les deux : il ne peut pas se limiter à l'un des deux.
 
 ## 8. Dépannage

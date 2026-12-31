@@ -1,5 +1,16 @@
 # Historique des versions — Munch-3MF (anciennement Mange-3MF)
 
+## 0.19.0 — 31/12/2026
+
+- **Le projet converti s'ouvre tout seul dans Orca (Windows).** L'API des plugins n'a rien pour ouvrir un projet, mais Orca sait recevoir un fichier d'un autre Orca (`WM_COPYDATA`, `InstanceCheck.cpp`), même avec « une seule instance » décochée. Munch-3MF envoie ce message à la fenêtre de l'Orca où il tourne : les autres Orca ouverts ne bougent pas.
+  - S'il y a déjà quelque chose sur le plateau, Orca demande quoi faire : choisir **« Ouvrir en tant que projet »** (Orca coche l'autre choix d'office). Munch-3MF le rappelle. Un projet pas enregistré : Orca pose sa question habituelle, rien n'est perdu.
+  - **Secours** : le chemin à copier et les 3 gestes restent là, avec un bouton « Ouvrir dans Orca » pour recommencer. Si Orca ne répond pas, Munch-3MF le dit.
+  - Un fichier par plaque : rien ne s'ouvre tout seul, chaque fichier a son bouton.
+  - macOS et Linux : comme avant (3 gestes).
+- Un projet que Munch-3MF vient d'écrire n'est plus jamais proposé à manger, même converti pour une autre imprimante que celle choisie.
+- Textes dans les 23 langues, nouveauté affichée au premier lancement.
+- Tests : `test_0190.py` et `tests/ui/check_0190.py` (nouveaux). Essayé dans le vrai OrcaSlicer 2.5.5 pour Windows, sous Wine.
+
 ## 0.18.3 — 28/12/2026
 
 - **L'extension « Envoyer à Munch » est montrée après la mise à jour** : la fenêtre des nouveautés s'ouvre sur un encadré avec ce qu'elle fait, l'installation dans Chrome en trois étapes, et deux boutons (télécharger, aide à l'installation). Une seule fois, dans l'onglet ou dans le panneau de Préparer. Textes dans les 23 langues.

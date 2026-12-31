@@ -33,7 +33,7 @@ https://api.orcaslicer.com/api/v1/bundles/media/354a83f3-f914-46d5-a3a7-34df5739
 - 🧱 **Rebuild a cut part** *(new in 0.17)*: pieces split across plates go back together, each keeping its color. Too big? **Scale to … %**.
 - 🧩 **PrusaSlicer and Printables projects too**: parts, modifiers, painting, per-layer color changes and layer ranges come along. Plain 3MFs from CAD tools keep their colors.
 - 🍽️ **Right there in Prepare**: open a 3MF that isn't set up for your printer and the U1 shows up beside the plate, offers to eat it, lets you pick colors and profiles and converts it on the spot.
-- ⚙️ **Your settings**: printer, nozzles, process and plate, saved once from your Orca and shown like on the printer: one card per head, or your spools feeding your nozzle.
+- ⚙️ **Your settings**: printer, nozzles, process and plate, saved once from your Orca and shown like on the printer.
 - ✏️ **Edit them right there**: in the Settings window, click **Edit** (or a head) to change each head's filament profile and spool color, its nozzle (Standard / High flow), the process and the plate.
 - 🧮 **Purge like Orca**: on printers with a color box or several nozzles, the purge between colors is computed from the model's colors.
 - 🧵 **Your filament presets, and Orca's**: each color gets the closest of your profiles (same material), or any of your presets or Orca's system presets for your printer, with **all** its settings. One profile can serve several colors, each keeping its own color.
@@ -48,6 +48,7 @@ https://api.orcaslicer.com/api/v1/bundles/media/354a83f3-f914-46d5-a3a7-34df5739
 - 🛟 **The author's supports, your call**: one tick keeps the author's supports; otherwise your settings decide.
 - 🎚️ **The author's quality, strength or speed**: one tick per tab of Orca's process keeps the author's layer height, walls and infill, or speeds. Speeds are never faster than your profile.
 - 🌍 **23 languages, all of Orca's**: the tab and the panel follow Orca's language, or pick one in the tab. Translations by Claude: corrections are welcome on GitHub.
+- 🚀 **Opens in Orca on its own** *(new in 0.19, Windows)*: the converted project opens by itself. If Orca asks, choose **Open as project**.
 - 📥 **A drop folder** *(new in 0.18)*: save a 3MF in `Downloads/Munch/Envoi` (create the folder) and it's analyzed on its own.
 - 😋 **A hungry U1**: drop a 3MF on the tab and she swallows it, chews, then burps the model's colors.
 
@@ -62,7 +63,7 @@ https://api.orcaslicer.com/api/v1/bundles/media/354a83f3-f914-46d5-a3a7-34df5739
 ### 🚀 How it works
 1. Save your usual settings once: **Settings › Save Orca's current settings**. Another printer? Save it too, then pick it next to **For**.
 2. Open a 3MF in Orca and click **Eat it** when the U1 asks for it. Or drop it on the **Munch-3MF** tab (up to 500 MB), or pick one from your Downloads.
-3. Check the colors (change one, add, merge or mix if you like), click **Convert**, then open the new project: copy its path, **Ctrl+O**, paste.
+3. Check the colors (change one, add, merge or mix if you like), click **Convert**, and the new project opens in Orca (Windows; elsewhere, copy its path, **Ctrl+O**, paste).
 
 ![She waits in Prepare](visuals/05_prepare.jpg){align=center}
 

@@ -384,6 +384,12 @@ Capacité « onglet » avec `on_lifecycle_event` :
 - **Extension « Envoyer à Munch » (0.18.3)** : `extCard()` (page de l'onglet et du panneau) dessine l'encadré quand `news_0183_a` est dans les nouveautés ; ses boutons envoient `ext_link` (`get` ou `how`), et le plugin n'ouvre que les adresses d'`EXT_LINKS`. Nouvelle version de l'extension : refaire aussi `browser-extension/Send_to_Munch.zip`. `panel_html` ajoute les textes de `NEWS` à ceux trouvés dans la page.
 - **Tests** : `tests/test_0180.py`, `tests/ui/check_0183.py`.
 
+## 9 tervicies. Ouverture dans Orca (0.19.0, Windows)
+
+- **`Opener`** : `WM_COPYDATA` (`dwData` = 1, texte UTF-16 `"orca-slicer";"<chemin>"` échappé comme `escape_strings_cstyle`) à la fenêtre de notre processus qui porte `Instance_Hash_Minor` et `Instance_Hash_Major`. Orca (`OtherInstanceMessageHandler`) ouvre alors le fichier comme `Plater::open_3mf_file` : préférence `project_load_behaviour`, question si le plateau n'est pas vide. Toujours envoyé d'un fil à part ; le message reste en mémoire si Orca tarde.
+- **`Converter`** : `outputs` (jeton → fichiers écrits) ; `open_result` n'accepte qu'eux. `opening` (`sent`, `ok`, `fail`) va aux deux pages ; `ok` vient de l'événement `ProjectOpened`.
+- **Tests** : `tests/test_0190.py`, `tests/ui/check_0190.py`.
+
 ## 10. Références (OrcaSlicer 2.5.1)
 
 - **OrcaSlicer 2.5.3** (vérifié pour la 0.7.3) : rien à changer. Plugins (`src/slic3r/plugin/`) : page d'onglet cachée quand l'onglet de débordement la remplace (`PluginPages::relayout`), plugins chargés au démarrage après les préréglages (`GUI_App::on_init_inner`), effacement du dossier d'un plugin réessayé sous Windows, fils Python attendus à la fermeture ; API Python et Python 3.12.13 inchangés. `bbs_3mf.cpp` : champ de plaque facultatif `skirt_start_angle`, décalage des maillages partagés tourné avec leur composant. `Preset::load_external_preset` : `compatible_printers` et `compatible_prints` ne comptent plus pour reconnaître le filament local d'un projet. `Print::apply` : une valeur de `filament_map` hors des buses vaut la buse 1 (celles du plugin viennent des réglages). Aucune option renommée ni retirée ; mêmes mots pour les onglets et le menu dans la traduction.
