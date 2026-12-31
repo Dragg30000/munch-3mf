@@ -395,6 +395,13 @@ Capacité « onglet » avec `on_lifecycle_event` :
 - Fin d'une analyse demandée par `inbox` : `Converter.inbox_done` envoie `auto` (jeton) si `auto_open()` vaut `on` ; jamais rejoué si la page redémarre. `autoGo` (page) attend 2 s puis clique « Convertir », ou répond `auto_wait` (notification) si `autoNeeds` voit un choix à faire. `auto_open()` vaut `none` hors de Windows : la case n'apparaît pas.
 - **Tests** : `tests/test_0200.py`, `tests/ui/check_0200.py`.
 
+## 9 quinvicies. « + » et « − » à côté de « Filament » (0.21.0, Windows)
+
+- `Sidebar::show_SEMM_buttons` (Plater.cpp, 2.5.5) cache `m_bpButton_add_filament` et `m_bpButton_del_filament` quand `single_extruder_multi_material` est faux et que l'imprimante n'est pas une Bambu Lab. Les fenêtres existent toujours : `class SpoolButtons` les montre et les place, le clic reste celui d'Orca.
+- Repère : le bouton « Volumes de purge » a l'identifiant `wxID_RESET` (5111) ; les quatre `Button` qui le suivent sont +, −, synchro, réglages. Autre forme : on ne touche à rien.
+- L'imprimante se lit sur le fil de l'interface (`learn()` : création de l'onglet, événements `PresetSelected`, `NewProject`, `ProjectOpened`, `PlateSelected`, état de la page) ; un fil à part place les boutons chaque seconde (`tick()`). Marche sans que l'onglet Munch-3MF ait été ouvert.
+- **Tests** : `tests/test_0210.py` (fausses fenêtres) ; essayé dans le vrai OrcaSlicer 2.5.5 sous Wine (U1, P1S, Ender-3 V3).
+
 ## 10. Références (OrcaSlicer 2.5.1)
 
 - **OrcaSlicer 2.5.3** (vérifié pour la 0.7.3) : rien à changer. Plugins (`src/slic3r/plugin/`) : page d'onglet cachée quand l'onglet de débordement la remplace (`PluginPages::relayout`), plugins chargés au démarrage après les préréglages (`GUI_App::on_init_inner`), effacement du dossier d'un plugin réessayé sous Windows, fils Python attendus à la fermeture ; API Python et Python 3.12.13 inchangés. `bbs_3mf.cpp` : champ de plaque facultatif `skirt_start_angle`, décalage des maillages partagés tourné avec leur composant. `Preset::load_external_preset` : `compatible_printers` et `compatible_prints` ne comptent plus pour reconnaître le filament local d'un projet. `Print::apply` : une valeur de `filament_map` hors des buses vaut la buse 1 (celles du plugin viennent des réglages). Aucune option renommée ni retirée ; mêmes mots pour les onglets et le menu dans la traduction.

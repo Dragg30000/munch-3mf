@@ -69,6 +69,7 @@ Munch-3MF adds a **Munch-3MF tab** to OrcaSlicer, and a **panel beside the plate
 - **cut parts** (0.17.0): pieces, on one plate or several, become one part again, each keeping its color; too big, it scales down in one click ([§ 4.9](#49-rebuild-a-cut-part)).
 - **presets from another plugin** (0.17.1, Desterly's idea): filament presets installed by a plugin like Spooler can be offered, by ticking their bundle in Settings.
 - **drop folder** (0.18.2): a 3MF saved in `Downloads/Munch/Envoi` (create the folder the first time) is analyzed on its own, then filed in `Downloads/Munch`. On Windows the Munch-3MF tab comes to the front, and *(0.20)* the 3MF is converted and opened in Orca on its own after 2 seconds (a click stops it; it waits for you when there is a choice to make; you can turn this off in **Settings**); elsewhere a notification tells you. With several OrcaSlicer windows open, only the last one used takes it.
+- **one more spool** (0.21, Windows): Orca hides its “+” and “−” next to **Filament** for printers with several heads; Munch-3MF shows them again. Above 4 filaments, the U1 needs multiACE. You can turn this off in **Settings**.
 - **browser extension** (optional): [Send to Munch](browser-extension/README.md) adds a button to MakerWorld pages that sends the model straight to the tab (Snapmaker U1, Windows, Chrome / Brave / Edge).
 
 ![Opened as is in Orca: 4 × Generic ABS. Converted by Munch-3MF: 7 colors, 7 filaments](docs/visuals/before_after.jpg)

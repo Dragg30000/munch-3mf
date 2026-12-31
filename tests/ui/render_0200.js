@@ -35,6 +35,11 @@ fs.mkdirSync(outDir, { recursive: true });
   if (ace.files[0].slots.length < 5 || await sent('convert') != 1) fail('multiACE, 6 couleurs : converti', ace.files[0].slots.length);
   await start(simple, 'on', Object.assign({}, state, { saved: null })); await pg.waitForTimeout(2500);
   if (await sent('convert') || await sent('auto_wait') != 1) fail('sans réglages mémorisés : attend');
+  // 0.21.0
+  await start(simple, 'none', Object.assign({}, state, { spools: 'on' }));
+  await pg.evaluate(() => document.getElementById('dlg').classList.remove('hidden'));
+  if (!await pg.isChecked('#sbOpt') || !await pg.isVisible('#sbRow')) fail('case des bobines'); await pg.locator('#sbRow').scrollIntoViewIfNeeded(); await pg.screenshot({ path: path.join(outDir, 'bobines_fr.png') });
+  await pg.click('#sbOpt'); if (await pg.evaluate(() => (window.__sent.find(x => x.command == 'spools_opt') || {}).on) !== false) fail('case des bobines envoyée');
   // Reglages
   await start(simple, 'none'); if (await pg.evaluate(() => !document.getElementById('auRow').classList.contains('hidden'))) fail('autre système : pas de case');
   await start(simple, 'off'); await pg.evaluate(() => { document.getElementById('dlg').classList.remove('hidden'); });

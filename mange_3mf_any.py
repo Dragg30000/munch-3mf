@@ -5,7 +5,7 @@
 # name = "Munch-3MF (Snapmaker U1)"
 # description = "Tab that converts any 3MF (MakerWorld / Bambu Studio, PrusaSlicer / Printables, Snapmaker Orca, other Orca forks) into an OrcaSlicer project for your printer (Snapmaker U1, Bambu Lab, Prusa, Flashforge, Creality, Anycubic, Elegoo, Qidi...): exactly the model's colors, painting and plates kept, with your own settings. In all 23 languages of OrcaSlicer."
 # author = "Dragg avec son ami Claude"
-# version = "0.20.0"
+# version = "0.21.0"
 # ///
 """Munch-3MF - convertit un 3MF d'un autre logiciel en projet OrcaSlicer pour ton imprimante.
 
@@ -61,7 +61,7 @@ try:
 except ImportError:  # tests hors d'OrcaSlicer
     orca = None
 
-VERSION = "0.20.0"
+VERSION = "0.21.0"
 PLUGIN_NAME = "Munch-3MF"
 
 # --------------------------------------------------------------------------- fichiers du 3MF
@@ -11312,6 +11312,57 @@ for _lc, _lt in {
 }.items():
     TEXTS[_lc].update(zip(("au_opt", "au_run", "au_stop", "news_0200_a"), _lt))
 
+# « + » et « - » a cote de « Filament » (0.21.0).
+for _lc, _lt in {
+    "fr": ("Montrer « + » et « − » à côté de « Filament » dans Préparer (plus de filaments que de têtes : avec multiACE)",
+        "Une bobine de plus : les boutons « + » et « − » reviennent à côté de « Filament » dans Préparer, pour les imprimantes à plusieurs têtes comme la U1 (Windows). À couper dans les Réglages."),
+    "en": ("Show “+” and “−” next to “Filament” in Prepare (more filaments than heads: with multiACE)",
+        "One more spool: the “+” and “−” buttons are back next to “Filament” in Prepare, for printers with several heads like the U1 (Windows). You can turn this off in Settings."),
+    "de": ("„+“ und „−“ neben „Filament“ in „Vorbereiten“ anzeigen (mehr Filamente als Köpfe: mit multiACE)",
+        "Eine Spule mehr: Die Knöpfe „+“ und „−“ sind neben „Filament“ in „Vorbereiten“ zurück, für Drucker mit mehreren Köpfen wie den U1 (Windows). In den Einstellungen abschaltbar."),
+    "es": ("Mostrar «+» y «−» junto a «Filamento» en Preparar (más filamentos que cabezales: con multiACE)",
+        "Una bobina más: los botones «+» y «−» vuelven junto a «Filamento» en Preparar, para impresoras con varios cabezales como la U1 (Windows). Se puede desactivar en los Ajustes."),
+    "it": ("Mostra «+» e «−» accanto a «Filamento» in Prepara (più filamenti che testine: con multiACE)",
+        "Una bobina in più: i pulsanti «+» e «−» tornano accanto a «Filamento» in Prepara, per le stampanti con più testine come la U1 (Windows). Si può disattivare nelle Impostazioni."),
+    "ca": ("Mostra «+» i «−» al costat de «Filament» a Prepara (més filaments que capçals: amb multiACE)",
+        "Una bobina més: els botons «+» i «−» tornen al costat de «Filament» a Prepara, per a impressores amb diversos capçals com la U1 (Windows). Es pot desactivar a la Configuració."),
+    "cs": ("Zobrazit „+“ a „−“ vedle „Filament“ v Přípravě (více filamentů než hlav: s multiACE)",
+        "O cívku víc: tlačítka „+“ a „−“ jsou zpět vedle „Filament“ v Přípravě, pro tiskárny s více hlavami jako U1 (Windows). Lze vypnout v Nastavení."),
+    "eu": ("Erakutsi «+» eta «−» «Filamentua»ren ondoan Prestatu atalean (buruak baino filamentu gehiago: multiACErekin)",
+        "Bobina bat gehiago: «+» eta «−» botoiak itzuli dira «Filamentua»ren ondora Prestatu atalean, U1 bezalako buru anitzeko inprimagailuentzat (Windows). Ezarpenetan desaktiba daiteke."),
+    "hu": ("„+” és „−” megjelenítése a „Filament” mellett az Előkészítésben (több filament, mint fej: multiACE-szal)",
+        "Eggyel több tekercs: a „+” és „−” gomb visszatért a „Filament” mellé az Előkészítésben, a több fejes nyomtatókhoz, mint az U1 (Windows). A Beállításokban kikapcsolható."),
+    "ja": ("「準備」の「フィラメント」の横に「+」と「−」を表示する（ヘッド数より多いフィラメントは multiACE が必要）",
+        "スプールをもう 1 本：U1 のような複数ヘッドのプリンターで、「準備」の「フィラメント」の横に「+」と「−」ボタンが戻りました（Windows）。設定でオフにできます。"),
+    "ko": ("준비 화면의 “필라멘트” 옆에 “+”와 “−” 표시 (헤드보다 많은 필라멘트: multiACE 필요)",
+        "스풀 하나 더: U1처럼 헤드가 여러 개인 프린터에서 준비 화면의 “필라멘트” 옆에 “+”와 “−” 버튼이 돌아왔습니다(Windows). 설정에서 끌 수 있습니다."),
+    "lt": ("Rodyti „+“ ir „−“ šalia „Gija“ skiltyje „Paruošti“ (daugiau gijų nei galvučių: su multiACE)",
+        "Dar viena ritė: mygtukai „+“ ir „−“ grįžo šalia „Gija“ skiltyje „Paruošti“, spausdintuvams su keliomis galvutėmis, kaip U1 (Windows). Galima išjungti Nustatymuose."),
+    "nl": ("‘+’ en ‘−’ tonen naast ‘Filament’ in Voorbereiden (meer filamenten dan koppen: met multiACE)",
+        "Eén spoel extra: de knoppen ‘+’ en ‘−’ staan weer naast ‘Filament’ in Voorbereiden, voor printers met meerdere koppen zoals de U1 (Windows). Uit te zetten in de Instellingen."),
+    "pl": ("Pokaż „+” i „−” obok „Filament” w Przygotowaniu (więcej filamentów niż głowic: z multiACE)",
+        "Jedna szpula więcej: przyciski „+” i „−” wróciły obok „Filament” w Przygotowaniu, dla drukarek z kilkoma głowicami, jak U1 (Windows). Można to wyłączyć w Ustawieniach."),
+    "pt": ("Mostrar “+” e “−” ao lado de “Filamento” em Preparar (mais filamentos que cabeças: com multiACE)",
+        "Mais um carretel: os botões “+” e “−” voltaram ao lado de “Filamento” em Preparar, para impressoras com várias cabeças como a U1 (Windows). Dá para desativar nas Configurações."),
+    "ru": ("Показывать «+» и «−» рядом с «Филамент» в «Подготовке» (филаментов больше, чем голов: с multiACE)",
+        "Ещё одна катушка: кнопки «+» и «−» снова рядом с «Филамент» в «Подготовке», для принтеров с несколькими головами, как U1 (Windows). Можно отключить в настройках."),
+    "sv": ("Visa ”+” och ”−” bredvid ”Filament” i Förbered (fler filament än huvuden: med multiACE)",
+        "En spole till: knapparna ”+” och ”−” är tillbaka bredvid ”Filament” i Förbered, för skrivare med flera huvuden som U1 (Windows). Kan stängas av i Inställningar."),
+    "th": ("แสดง “+” และ “−” ข้าง “เส้นพลาสติก” ในหน้าเตรียม (เส้นมากกว่าหัวพิมพ์: ใช้กับ multiACE)",
+        "เพิ่มอีกหนึ่งม้วน: ปุ่ม “+” และ “−” กลับมาอยู่ข้าง “เส้นพลาสติก” ในหน้าเตรียม สำหรับเครื่องพิมพ์หลายหัวอย่าง U1 (Windows) ปิดได้ในการตั้งค่า"),
+    "tr": ("Hazırla'da “Filament” yanında “+” ve “−” göster (kafadan çok filament: multiACE ile)",
+        "Bir makara daha: U1 gibi çok kafalı yazıcılar için “+” ve “−” düğmeleri Hazırla'da “Filament” yanına geri döndü (Windows). Ayarlar'dan kapatılabilir."),
+    "uk": ("Показувати «+» і «−» поруч із «Філамент» у «Підготовці» (філаментів більше, ніж голів: з multiACE)",
+        "Ще одна котушка: кнопки «+» і «−» знову поруч із «Філамент» у «Підготовці», для принтерів із кількома головами, як U1 (Windows). Можна вимкнути в налаштуваннях."),
+    "vi": ("Hiện “+” và “−” cạnh “Filament” trong Chuẩn bị (nhiều filament hơn số đầu in: cần multiACE)",
+        "Thêm một cuộn: nút “+” và “−” trở lại cạnh “Filament” trong Chuẩn bị, cho máy in nhiều đầu như U1 (Windows). Có thể tắt trong Cài đặt."),
+    "zh_CN": ("在“准备”的“耗材”旁显示“+”和“−”（耗材多于打印头：需要 multiACE）",
+        "再加一卷：对于 U1 这样的多打印头打印机，“准备”中“耗材”旁的“+”和“−”按钮回来了（Windows）。可在设置中关闭。"),
+    "zh_TW": ("在「準備」的「線材」旁顯示「+」和「−」（線材多於列印頭：需要 multiACE）",
+        "再加一捲：對於 U1 這類多列印頭的印表機，「準備」中「線材」旁的「+」和「−」按鈕回來了（Windows）。可在設定中關閉。"),
+}.items():
+    TEXTS[_lc].update(zip(("sb_opt", "news_0210_a"), _lt))
+
 # Fichier envoye par l'extension de navigateur « Envoyer a Munch » (0.18.0).
 for _lc, _lt in {
     "fr": "« {0} » est arrivé : ouvre l'onglet Munch-3MF.",
@@ -21207,6 +21258,7 @@ button.numb{cursor:pointer;border:0;padding:0 6px;width:auto;flex:none;font:inhe
     <div class="row"><input type="text" id="outDir" data-tp="out_ph"><button id="outOk" data-t="out_ok"></button></div>
     <span id="outMsg" class="muted small"></span></div>
    <div class="out hidden" id="auRow"><label><input type="checkbox" id="auOpt"><span data-t="au_opt"></span></label></div>
+   <div class="out hidden" id="sbRow"><label><input type="checkbox" id="sbOpt"><span data-t="sb_opt"></span></label></div>
    <section id="filamentBundles" class="hidden" aria-labelledby="filamentBundlesTitle">
     <div class="sec" style="margin-top:8px"><h2 id="filamentBundlesTitle" data-t="filament_bundles" style="font-size:17px"></h2></div>
     <div class="out" id="filamentBundleList"></div>
@@ -21567,8 +21619,8 @@ function newsOpen(m){if(!m||!m.news||!m.news.length||window.newsShown==m.version
  var w=document.getElementById("news");if(w)w.remove();w=document.createElement("div");w.id="news";w.className="evo";
  w.setAttribute("role","dialog");w.setAttribute("aria-modal","true");
  w.innerHTML='<div class="evod"><div class="evoh"><b>'+esc(t("news_title",m.version))+'</b><button class="evox" type="button" aria-label="'+esc(t("news_ok"))+'">✕</button></div>'
-  +(m.news.indexOf("news_0183_a")<0?"":extCard())
   +(list.length?'<ul class="newsl">'+list.map(function(k){return'<li>'+esc(t(k))+'</li>'}).join("")+'</ul>':"")
+  +extCard()       /* 0.21.0 : le bouton « Telecharger l'extension » reste a chaque version, apres les nouveautes */
   +'<div class="evof"><button type="button" class="go" id="newsOk">'+esc(t("news_ok"))+'</button></div></div>';
  document.body.appendChild(w);
  function shut(){if(!w.parentNode)return;w.remove();send({command:"news_seen"})}
@@ -22495,7 +22547,7 @@ function relabel(){statics();renderTpl();renderOpened();renderRecent();renderOut
 orca.onMessage(function(m){if(!m||!m.command)return;if(m.command=="cpk"){cpkGot(m);return}if(m.command=="suggest_done"){evoDone(m);return}if(m.token&&S.dead[m.token])return;
  if(m.command=="state"){$("ver").textContent="v"+m.version;newsOpen(m);S.tpl=m.saved;S.cur=m.current;S.printers=m.printers||[];if(!S.tpl)S.choice="current";else if(m.choice)S.choice=m.choice;
   if(m.lang_choice)S.langChoice=m.lang_choice;var nl=(m.lang&&L[m.lang])?m.lang:lang;lang=nl;
-  S.opened=m.opened;if(m.cap!=null)$("capMsg").textContent=m.cap;if(m.out)S.out=m.out;if(m.panel)S.pmode=m.panel;if(m.auto!=null){$("auRow").classList.toggle("hidden",m.auto=="none");$("auOpt").checked=m.auto=="on"}if(m.choices!=null)S.choices=m.choices;relabel()}
+  S.opened=m.opened;if(m.cap!=null)$("capMsg").textContent=m.cap;if(m.out)S.out=m.out;if(m.panel)S.pmode=m.panel;if(m.auto!=null){$("auRow").classList.toggle("hidden",m.auto=="none");$("auOpt").checked=m.auto=="on"}if(m.spools!=null){$("sbRow").classList.toggle("hidden",m.spools=="none");$("sbOpt").checked=m.spools=="on"}if(m.choices!=null)S.choices=m.choices;relabel()}
  else if(m.command=="inbox"){inbox(m.path)}
  else if(m.command=="auto"){autoGo(m.token)}
  else if(m.command=="recent"){S.rec=m;renderRecent()}
@@ -22528,6 +22580,7 @@ each('input[name=out]',function(r){r.onchange=function(){if(r.value!="folder"||$
 $("outOk").onclick=function(){if($("outDir").value.trim())sendOut("folder")};
 each('input[name=pmode]',function(r){r.onchange=function(){S.pmode=r.value;send({command:"panel_mode",mode:r.value})}});
 $("auOpt").onchange=function(){send({command:"auto_open",on:$("auOpt").checked})};
+$("sbOpt").onchange=function(){send({command:"spools_opt",on:$("sbOpt").checked})};
 $("forget").onclick=function(){S.memForgot=true;send({command:"forget_choices"})};
 $("pshow").onclick=function(){send({command:"panel_show"});$("pshowMsg").textContent=t("pn_shown")};
 $("outDir").onkeydown=function(e){if(e.key=="Enter")$("outOk").click()};
@@ -23262,7 +23315,7 @@ def installed_plugin_names(base=None):
 NEWS = {"0.16.0": ["news_0160_a", "news_0160_b", "news_0160_c", "news_0160_d"],
         "0.17.0": ["news_0170_a", "news_0170_b", "news_0170_c"],
         "0.17.1": ["news_0171_a"], "0.18.2": ["news_0182_a"], "0.18.3": ["news_0183_a"],
-        "0.19.0": ["news_0190_a"], "0.20.0": ["news_0200_a"]}
+        "0.19.0": ["news_0190_a"], "0.20.0": ["news_0200_a"], "0.21.0": ["news_0210_a"]}
 
 
 def news_due():
@@ -23607,6 +23660,11 @@ class Converter:
                 options = load_options()
                 options["auto_open"] = bool(msg.get("on"))
                 save_options(options)
+            elif cmd == "spools_opt":
+                options = load_options()
+                options["spools"] = bool(msg.get("on"))
+                save_options(options)
+                SPOOLS.tick()
             elif cmd == "auto_wait":
                 self.notify(tr("n_ready", str(msg.get("name") or "")), level="RegularNotificationLevel")
             elif cmd == "panel_show":
@@ -23694,7 +23752,7 @@ class Converter:
                    "printers": printers, "target": target,
                    "choice": choice, "cap": tr(self.cap_key, *self.cap_args) if self.cap_key else "",
                    "lang": current_language(), "lang_choice": self.language_choice(), "panel": panel_mode(),
-                   "auto": auto_open(),
+                   "auto": auto_open(), "spools": SPOOLS.mode(),
                    "choices": len(load_choices()),
                    "out": {"mode": mode, "dir": folder, "msg": out_msg, "error": self.out_key == "err_out_dir"}})
 
@@ -24628,6 +24686,221 @@ class Opener:
 OPENER = Opener(TAB_BUTTON)
 
 
+class SpoolButtons:
+    """« + » et « - » a cote de « Filament » dans Preparer (0.21.0, Windows). Orca cache ces deux boutons pour les
+    imprimantes a plusieurs tetes (Sidebar::show_SEMM_buttons, Plater.cpp d'OrcaSlicer 2.5.5) alors qu'ils savent
+    ajouter un filament de plus, utile avec multiACE. On montre les boutons d'Orca lui-meme : le clic, l'infobulle et
+    l'ajout sont les siens. Orca les croit toujours caches : sa mise en page ne les touche pas, on les place.
+    « - » ne se montre qu'au-dessus du nombre de tetes. Imprimante ou Orca montre ses boutons : on ne touche a rien.
+    L'imprimante choisie ne se lit que sur le fil de l'interface (learn : onglet cree, evenement d'Orca, message de la
+    page) ; run() place les boutons."""
+
+    EVERY = 1.0
+    WX_RESET = 5111         # wxID_RESET : bouton « Volumes de purge », juste avant « + » et « - »
+    GAP, NEAR = 34, 20      # ecarts entre deux boutons, pour un bouton de 16 points
+
+    def __init__(self, tab):
+        self.tab = tab
+        self.row = None         # fenetres de la barre : flush, add, del, ams, set, count, title
+        self.mine = False       # « + » montre par nous
+        self.told = False       # annonce faite
+        self.printer = None     # (tetes, Orca montre ses boutons), lu par learn()
+        self.quit = None
+        self.lib = None
+
+    def user32(self):
+        u = self.tab.user32()
+        if u is not None and self.lib is None:
+            import ctypes
+            H, I = ctypes.c_void_p, ctypes.c_int
+            for f, res, args in (("GetDlgCtrlID", I, [H]), ("GetWindow", H, [H, ctypes.c_uint32]),
+                                 ("GetClassNameW", I, [H, H, I]), ("GetWindowLongW", ctypes.c_long, [H, I]),
+                                 ("MapWindowPoints", I, [H, H, H, ctypes.c_uint32]),
+                                 ("SetWindowPos", I, [H, H, I, I, I, I, ctypes.c_uint32]),
+                                 ("ShowWindowAsync", I, [H, I])):
+                fn = getattr(u, f)
+                fn.restype, fn.argtypes = res, args
+            self.lib = u
+        return self.lib
+
+    # ---- reglage
+    def heads(self):
+        """(tetes, Orca montre ses propres boutons) de l'imprimante choisie. Sur le fil de l'interface."""
+        p = orca.host.preset_bundle().current_printer_preset()
+
+        def value(key):
+            try:
+                return p.config_value(key) or ""
+            except Exception:
+                return ""
+        own = value("single_extruder_multi_material").strip('"').lower() in ("1", "true")
+        return (len(_split_cfg_value(value("nozzle_diameter"))),
+                own or value("printer_model").strip('"').startswith("Bambu Lab"))
+
+    def learn(self):
+        """Retient l'imprimante choisie. Sur le fil de l'interface."""
+        try:
+            printer = self.heads() if self.user32() is not None else None
+            if printer and printer[0]:
+                self.printer = printer
+        except Exception:
+            pass                # Orca n'a pas fini de demarrer
+        return self.printer
+
+    def mode(self):
+        """« on » (par defaut), « off », ou « none » : pas Windows, ou une imprimante que ca ne concerne pas."""
+        try:
+            n, own = self.learn() or (0, False)
+        except Exception:
+            n, own = 0, False
+        if n < 2 or own:
+            return "none"
+        return "off" if load_options().get("spools") is False else "on"
+
+    # ---- fenetres
+    def kind(self, h):
+        import ctypes
+        buf = ctypes.create_unicode_buffer(64)
+        self.lib.GetClassNameW(h, buf, 64)
+        return buf.value
+
+    def shown(self, h):
+        return bool(self.lib.GetWindowLongW(h, -16) & 0x10000000)       # WS_VISIBLE, meme si Preparer est cache
+
+    def rect(self, h, parent):
+        import ctypes
+        r = (ctypes.c_long * 4)()
+        self.lib.GetWindowRect(h, ctypes.byref(r))
+        self.lib.MapWindowPoints(None, parent, ctypes.byref(r), 2)
+        return list(r)
+
+    def read(self, flush):
+        """La barre « Filament » autour de ce bouton, si elle a bien la forme attendue ; sinon None."""
+        u, parent, kids = self.lib, self.lib.GetParent(flush), []
+        h = u.GetWindow(parent, 5)      # GW_CHILD, puis GW_HWNDNEXT
+        while h and len(kids) < 20:
+            kids.append(h)
+            h = u.GetWindow(h, 2)
+        at = kids.index(flush) if flush in kids else -1
+        if at < 0 or len(kids) != at + 5 or [self.kind(x) for x in kids[at + 1:]] != ["Button"] * 4:
+            return None
+        count = [x for x in kids[:at] if re.match(r"\(\d+\)$", self.tab.text(x))]
+        if len(count) != 1:
+            return None
+        return dict(zip(("flush", "add", "del", "ams", "set"), kids[at:]), count=count[0], title=parent)
+
+    def find(self):
+        u, mine = self.user32(), os.getpid()
+        if u is None:
+            return None
+        if self.row and all(u.IsWindow(x) for x in self.row.values()) and u.GetParent(self.row["add"]) == self.row["title"]:
+            return self.row
+        found = []
+        self.row, self.mine = None, False
+
+        def child(h, _l):
+            if u.GetDlgCtrlID(h) == self.WX_RESET:
+                row = self.read(h)
+                if row:
+                    found.append(row)
+                    return 0
+            return 1
+
+        def top(h, _l):
+            if self.tab.pid(h) == mine:
+                u.EnumChildWindows(h, on_child, None)
+            return 0 if found else 1
+
+        on_child = self.tab.proc(child)
+        u.EnumWindows(self.tab.proc(top), None)
+        self.row = found[0] if found else None
+        return self.row
+
+    def place(self, h, x, like):
+        """Montre ce bouton d'Orca a cette place, avec la taille du bouton voisin."""
+        at = [x, like[1], x + like[2] - like[0], like[3]]
+        if not self.shown(h) or self.rect(h, self.row["title"]) != at:
+            # SWP_NOZORDER | SWP_NOACTIVATE | SWP_SHOWWINDOW | SWP_ASYNCWINDOWPOS (on n'attend pas l'interface)
+            self.lib.SetWindowPos(h, None, at[0], at[1], at[2] - at[0], at[3] - at[1], 0x4 | 0x10 | 0x40 | 0x4000)
+
+    def hide(self, *names):
+        for n in names or ("add", "del"):
+            if self.row and self.lib.IsWindow(self.row[n]) and self.shown(self.row[n]):
+                self.lib.ShowWindowAsync(self.row[n], 0)
+
+    def tick(self):
+        """Remet les boutons a jour."""
+        try:
+            row = self.find() if self.printer else None
+            if row is None:
+                return
+            heads, own = self.printer
+            if own:         # Orca gere ses boutons ; il ne sait pas que « - » etait montre par nous
+                if self.mine and not self.shown(row["flush"]):
+                    self.hide("del")
+                self.mine = False
+                return
+            if heads < 2 or load_options().get("spools") is False:
+                if self.mine:
+                    self.hide()
+                self.mine = False
+                return
+            if self.shown(row["add"]) and not self.mine:
+                return      # une version d'Orca qui les montre elle-meme
+            self.mine = True
+            right = self.rect(row["ams"] if self.shown(row["ams"]) else row["set"], row["title"])
+            unit = (right[2] - right[0]) / 16.0
+            if unit <= 0:
+                return
+            x = right[0] - round(self.GAP * unit)
+            self.place(row["add"], x, right)
+            if int(self.tab.text(row["count"])[1:-1]) > heads:
+                self.place(row["del"], x - round(self.NEAR * unit), right)
+            else:
+                self.hide("del")
+            self.announce()
+        except Exception as e:
+            if not getattr(self, "failed", False):
+                self.failed = True
+                log_error("bobines : %s" % e)
+
+    def announce(self):
+        """Dit une seule fois, par une notification dans Preparer, a quoi servent « + » et « - » : seulement a qui les
+        voit, nouvelle installation comprise (la fenetre des nouveautes ne s'ouvre qu'apres une mise a jour)."""
+        if self.told or not self.lib.IsWindowVisible(self.row["add"]):
+            return
+        self.told = True
+        options = load_options()
+        if not options.get("spools_told"):
+            # la police des notifications d'Orca n'a pas le signe moins (U+2212)
+            CONVERTER.notify(("%s : %s" % (PLUGIN_NAME, tr("news_0210_a"))).replace("\u2212", "-"))
+            news_due()              # premiere installation : notee avant d'ecrire une option, pas de liste de nouveautes
+            options = load_options()
+            options["spools_told"] = True
+            save_options(options)
+
+    # ---- surveillance
+    def start(self):
+        if self.quit is None and self.user32() is not None:
+            self.quit = threading.Event()
+            threading.Thread(target=self.run, args=(self.quit,), daemon=True).start()
+
+    def stop(self):
+        if self.quit is not None:
+            self.quit.set()
+            self.quit = None
+            if self.mine:
+                self.hide()
+            self.mine = False
+
+    def run(self, quit):
+        while not quit.wait(self.EVERY):
+            self.tick()
+
+
+SPOOLS = SpoolButtons(TAB_BUTTON)
+
+
 class Inbox:
     """Surveille Telechargements/Munch/Envoi. Prendre un 3MF, c'est le deplacer dans Telechargements/Munch : si
     plusieurs Orca sont ouverts, un seul y arrive, et l'extension voit que le fichier est parti (elle n'ouvre
@@ -25017,6 +25290,8 @@ if orca is not None:
             return PLUGIN_NAME
 
         def get_icon(self):
+            SPOOLS.learn()
+            CONVERTER.refresh_language()
             try:
                 path = os.path.join(storage_dir(), "mange3mf_icon.svg")
                 with open(path, "w", encoding="utf-8") as f:
@@ -25034,14 +25309,20 @@ if orca is not None:
                 INBOX.start()
             except Exception as e:
                 log_error("dossier Munch : %s" % e)
+            try:
+                SPOOLS.start()
+            except Exception as e:
+                log_error("bobines : %s" % e)
 
         def on_unload(self):
             INBOX.stop()
+            SPOOLS.stop()
 
         def get_ui(self):
             CONVERTER.attach(self)
             CONVERTER.tab_ready = False
             CONVERTER.refresh_language()
+            SPOOLS.learn()
             return page_html()
 
         # Appele sur le fil de l'interface.
@@ -25057,6 +25338,8 @@ if orca is not None:
                     CONVERTER.on_project_opened(getattr(ctx, "name", "") or "")
                 elif event == getattr(orca.LifecycleEvent, "NewProject", object()):
                     CONVERTER.on_new_project()
+                if event in [getattr(orca.LifecycleEvent, n, None) for n in ("PresetSelected", "NewProject", "ProjectOpened", "PlateSelected")]:
+                    SPOOLS.learn()
             except Exception as e:
                 log_error("evenement : %s" % e)
 

@@ -34,13 +34,16 @@ fs.mkdirSync(outDir, { recursive: true });
         const d = document.querySelector('#news .evod'), c = d.querySelector('.extc');
         const over = [d, ...d.querySelectorAll('*')].filter(e => e.clientWidth && e.scrollWidth > e.clientWidth + 1).map(e => e.className || e.tagName);
         c.querySelectorAll('[data-ext]').forEach(b => b.click());
-        return { title: c.querySelector('b').textContent, steps: c.querySelectorAll('ol li').length, first: c.nextElementSibling.className,
+        return { title: c.querySelector('b').textContent, steps: c.querySelectorAll('ol li').length, first: c.previousElementSibling.className,
           others: [...d.querySelectorAll('.newsl li')].filter(x => !/^news_/.test(x.textContent)).length, over, top: d.scrollTop, open: !!document.getElementById('news'),
           sent: window.__sent.filter(x => x.command == 'ext_link').map(x => x.what).join() };
       });
       if (r.title != L[l].ext_title || r.steps != 3 || r.first != 'newsl' || r.others != 2 || r.over.length || r.top || !r.open || r.sent != 'get,how') fail(name + ' ' + l, r);
       if (['fr', 'en', 'de', 'ja'].includes(l)) await pg.screenshot({ path: path.join(outDir, `${name}_${l}.png`) });
     }
+    await show('fr', ['news_0200_a', 'news_0210_a']);      // 0.21.0 : l'encadre reste a chaque version
+    if (!(await pg.isVisible('.newsl')) || !(await pg.$('.extc [data-ext=get]'))) fail(name + ' : bouton gardé');
+    await pg.screenshot({ path: path.join(outDir, `${name}_0210.png`) });
     await show('fr', ['news_0183_a']);
     if (await pg.$('.newsl') || !(await pg.$('.extc'))) fail(name + ' : extension seule');
     await pg.click('#newsOk');

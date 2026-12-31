@@ -1,5 +1,15 @@
 # Historique des versions — Munch-3MF (anciennement Mange-3MF)
 
+## 0.21.0 — 31/12/2026
+
+- **Une bobine de plus dans Préparer (Windows)** : les boutons « + » et « − » d'Orca reviennent à côté de « Filament » pour les imprimantes à plusieurs têtes, comme la U1. Orca les cache pour ces imprimantes ; Munch-3MF les remontre, et c'est Orca qui ajoute ou retire le filament.
+  - « − » n'apparaît qu'au-dessus du nombre de têtes. Au-delà de 4 filaments, la U1 a besoin de multiACE.
+  - Rien ne change pour les imprimantes où Orca montre déjà ses boutons (Bambu Lab, une seule buse).
+  - Case dans les Réglages, cochée d'office, visible seulement pour les imprimantes concernées.
+  - Une notification d'Orca l'annonce une fois, la première fois que les boutons apparaissent (nouvelle installation ou mise à jour).
+- **Fenêtre des nouveautés** : l'encadré de l'extension, avec son bouton « Télécharger l'extension », reste affiché à chaque nouvelle version, sous les nouveautés.
+- Textes dans les 23 langues. Tests : `test_0210.py` (nouveau), `tests/ui/check_0200.py` complété.
+
 ## 0.20.0 — 31/12/2026
 
 - **De MakerWorld à Orca en un clic (Windows)** : un 3MF envoyé par l'extension « Envoyer à Munch » (ou déposé dans `Téléchargements/Munch/Envoi`) est analysé, converti et ouvert dans Orca tout seul.
