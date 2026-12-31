@@ -2,9 +2,9 @@
 
 🇫🇷 [En français plus bas](#-en-français)
 
-Adds a **Send to Munch** button to MakerWorld model pages. One click, and the model is in the Munch-3MF tab of OrcaSlicer, already analyzed.
+Adds a **Send to Munch** button to MakerWorld model pages. One click, and the model is in the Munch-3MF tab of OrcaSlicer, already analyzed. With Munch-3MF 0.20 or later, it is also converted and opened in OrcaSlicer.
 
-**[⬇ Download Send_to_Munch_0.4.1.zip](https://github.com/Dragg30000/munch-3mf/raw/main/browser-extension/Send_to_Munch_0.4.1.zip)**
+**[⬇ Download Send_to_Munch_0.4.2.zip](https://github.com/Dragg30000/munch-3mf/raw/main/browser-extension/Send_to_Munch_0.4.2.zip)**
 
 You need **Munch-3MF 0.18.2 or later** in OrcaSlicer. Made for the **Snapmaker U1** on **Windows**, with Chrome, Brave, Edge or another Chromium browser.
 
@@ -33,9 +33,9 @@ Models end up in `Downloads/Munch`. The browser must save to the standard Downlo
 
 ## 🇫🇷 En français
 
-Ajoute un bouton **Envoyer à Munch** aux pages de modèles de MakerWorld. Un clic, et le modèle est dans l'onglet Munch-3MF d'OrcaSlicer, déjà analysé.
+Ajoute un bouton **Envoyer à Munch** aux pages de modèles de MakerWorld. Un clic, et le modèle est dans l'onglet Munch-3MF d'OrcaSlicer, déjà analysé. Avec Munch-3MF 0.20 ou plus récent, il est aussi converti et ouvert dans OrcaSlicer.
 
-**[⬇ Télécharger Send_to_Munch_0.4.1.zip](https://github.com/Dragg30000/munch-3mf/raw/main/browser-extension/Send_to_Munch_0.4.1.zip)**
+**[⬇ Télécharger Send_to_Munch_0.4.2.zip](https://github.com/Dragg30000/munch-3mf/raw/main/browser-extension/Send_to_Munch_0.4.2.zip)**
 
 Il faut **Munch-3MF 0.18.2 ou plus récent** dans OrcaSlicer. Faite pour la **Snapmaker U1** sous **Windows**, avec Chrome, Brave, Edge ou un autre navigateur Chromium.
 

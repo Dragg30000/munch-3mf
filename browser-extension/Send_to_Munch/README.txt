@@ -1,4 +1,4 @@
-Send to Munch 0.4.1 (Snapmaker U1, Windows, Munch-3MF 0.18.2 or later)
+Send to Munch 0.4.2 (Snapmaker U1, Windows, Munch-3MF 0.18.2 or later)
 
 1. Keep this folder where it is: the browser reads the extension from it.
 2. Open chrome://extensions (or brave://extensions, edge://extensions) and turn on Developer mode.

@@ -5,9 +5,9 @@
 Opened a MakerWorld or Printables model in Orca and got 4 × Generic ABS, the painting gone, or the author's printer and filaments instead of yours? The U1, our mascot, waits beside the plate: she asks for the 3MF and gives it back with every color, on your own settings, for your printer. No spool in the color the model wants? Mix it from the ones you have.
 
 ### 🌐 New: from MakerWorld in one click
-Pick **U1** in MakerWorld's printer menu, click **Send to Munch**: the model lands in the Munch-3MF tab, already analyzed. Optional Chrome extension for the Snapmaker U1 on Windows.
+Pick **U1** in MakerWorld's printer menu, click **Send to Munch**: the model is converted and opens in Orca on its own *(new in 0.20)*. Optional Chrome extension for the Snapmaker U1 on Windows.
 
-**⬇ Download the extension:** https://github.com/Dragg30000/munch-3mf/raw/main/browser-extension/Send_to_Munch_0.4.1.zip
+**⬇ Download the extension:** https://github.com/Dragg30000/munch-3mf/raw/main/browser-extension/Send_to_Munch_0.4.2.zip
 
 **Install it in Chrome (2 minutes):**
 1. Unzip the file in a folder you'll keep.
@@ -48,8 +48,8 @@ https://api.orcaslicer.com/api/v1/bundles/media/354a83f3-f914-46d5-a3a7-34df5739
 - 🛟 **The author's supports, your call**: one tick keeps the author's supports; otherwise your settings decide.
 - 🎚️ **The author's quality, strength or speed**: one tick per tab of Orca's process keeps the author's layer height, walls and infill, or speeds. Speeds are never faster than your profile.
 - 🌍 **23 languages, all of Orca's**: the tab and the panel follow Orca's language, or pick one in the tab. Translations by Claude: corrections are welcome on GitHub.
-- 🚀 **Opens in Orca on its own** *(new in 0.19, Windows)*: the converted project opens by itself. If Orca asks, choose **Open as project**.
-- 📥 **A drop folder** *(new in 0.18)*: save a 3MF in `Downloads/Munch/Envoi` (create the folder) and it's analyzed on its own.
+- 🚀 **Opens in Orca on its own** *(new in 0.19, Windows)*: if Orca asks, choose **Open as project**.
+- 📥 **A drop folder**: save a 3MF in `Downloads/Munch/Envoi` (create the folder) and it's converted on its own (Windows).
 - 😋 **A hungry U1**: drop a 3MF on the tab and she swallows it, chews, then burps the model's colors.
 
 ![Rebuild a cut part](visuals/11_rebuild.jpg){align=center}

@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "__MSG_name__",
   "default_locale": "en",
-  "version": "0.4.1",
+  "version": "0.4.2",
   "description": "__MSG_description__",
   "minimum_chrome_version": "111",
   "icons": { "48": "icone48.png", "128": "icone128.png" },

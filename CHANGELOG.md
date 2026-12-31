@@ -1,5 +1,14 @@
 # Historique des versions — Munch-3MF (anciennement Mange-3MF)
 
+## 0.20.0 — 31/12/2026
+
+- **De MakerWorld à Orca en un clic (Windows)** : un 3MF envoyé par l'extension « Envoyer à Munch » (ou déposé dans `Téléchargements/Munch/Envoi`) est analysé, converti et ouvert dans Orca tout seul.
+  - Les couleurs s'affichent 2 secondes avant la conversion : un clic, une touche ou la molette l'arrête, pour choisir soi-même.
+  - Munch-3MF attend quand il y a un choix à faire : pas de réglages mémorisés, un fichier par plaque, plus de couleurs que l'imprimante n'en tient (sauf avec multiACE), ou une couleur dans une autre matière que son profil. Une notification le dit.
+  - Case dans les Réglages : « Convertir et ouvrir tout seul les 3MF envoyés depuis MakerWorld », cochée d'office.
+- **Extension 0.4.2** : « U1 » manquait dans le menu de MakerWorld pour les modèles trop grands pour l'A1 mini.
+- Textes dans les 23 langues. Tests : `test_0200.py` et `tests/ui/check_0200.py` (nouveaux).
+
 ## 0.19.0 — 31/12/2026
 
 - **Le projet converti s'ouvre tout seul dans Orca (Windows).** L'API des plugins n'a rien pour ouvrir un projet, mais Orca sait recevoir un fichier d'un autre Orca (`WM_COPYDATA`, `InstanceCheck.cpp`), même avec « une seule instance » décochée. Munch-3MF envoie ce message à la fenêtre de l'Orca où il tourne : les autres Orca ouverts ne bougent pas.

@@ -5,7 +5,7 @@
 # name = "Munch-3MF (Snapmaker U1)"
 # description = "Tab that converts any 3MF (MakerWorld / Bambu Studio, PrusaSlicer / Printables, Snapmaker Orca, other Orca forks) into an OrcaSlicer project for your printer (Snapmaker U1, Bambu Lab, Prusa, Flashforge, Creality, Anycubic, Elegoo, Qidi...): exactly the model's colors, painting and plates kept, with your own settings. In all 23 languages of OrcaSlicer."
 # author = "Dragg avec son ami Claude"
-# version = "0.19.0"
+# version = "0.20.0"
 # ///
 """Munch-3MF - convertit un 3MF d'un autre logiciel en projet OrcaSlicer pour ton imprimante.
 
@@ -61,7 +61,7 @@ try:
 except ImportError:  # tests hors d'OrcaSlicer
     orca = None
 
-VERSION = "0.19.0"
+VERSION = "0.20.0"
 PLUGIN_NAME = "Munch-3MF"
 
 # --------------------------------------------------------------------------- fichiers du 3MF
@@ -11215,6 +11215,103 @@ for _lc, _lt in {
 }.items():
     TEXTS[_lc].update(zip(("op_btn", "op_sent", "op_ask", "op_ok", "op_sub", "op_fail", "news_0190_a"), _lt))
 
+# 3MF envoye depuis MakerWorld : converti et ouvert tout seul (0.20.0).
+for _lc, _lt in {
+    "fr": ("Convertir et ouvrir tout seul les 3MF envoyés depuis MakerWorld",
+        "Conversion dans un instant… Clique n'importe où pour l'arrêter.",
+        "À toi de jouer : vérifie les couleurs, puis clique sur « Convertir ».",
+        "Un clic sur « Envoyer à Munch » suffit : le modèle MakerWorld est converti et ouvert dans Orca (Windows). S'il faut choisir quelque chose, Munch-3MF t'attend. À couper dans les Réglages."),
+    "en": ("Convert and open 3MFs sent from MakerWorld on their own",
+        "Converting in a moment… Click anywhere to stop it.",
+        "Your turn: check the colors, then click “Convert”.",
+        "One click on “Send to Munch” is enough: the MakerWorld model is converted and opened in Orca (Windows). If something needs your choice, Munch-3MF waits for you. You can turn it off in Settings."),
+    "de": ("Von MakerWorld gesendete 3MF von selbst umwandeln und öffnen",
+        "Umwandlung gleich… Klicke irgendwo, um sie anzuhalten.",
+        "Du bist dran: Prüfe die Farben und klicke dann auf „Umwandeln“.",
+        "Ein Klick auf „Send to Munch“ genügt: Das MakerWorld-Modell wird umgewandelt und in Orca geöffnet (Windows). Wenn du etwas wählen musst, wartet Munch-3MF. In den Einstellungen abschaltbar."),
+    "es": ("Convertir y abrir solos los 3MF enviados desde MakerWorld",
+        "Conversión en un instante… Haz clic en cualquier lugar para detenerla.",
+        "Te toca: revisa los colores y haz clic en «Convertir ».",
+        "Basta un clic en «Send to Munch»: el modelo de MakerWorld se convierte y se abre en Orca (Windows). Si hay algo que elegir, Munch-3MF te espera. Se puede desactivar en Ajustes."),
+    "it": ("Converti e apri da soli i 3MF inviati da MakerWorld",
+        "Conversione tra un attimo… Clicca ovunque per fermarla.",
+        "Tocca a te: controlla i colori, poi clicca su «Converti».",
+        "Basta un clic su «Send to Munch»: il modello di MakerWorld viene convertito e aperto in Orca (Windows). Se c'è da scegliere, Munch-3MF ti aspetta. Si disattiva nelle Impostazioni."),
+    "ca": ("Converteix i obre tot sols els 3MF enviats des de MakerWorld",
+        "Conversió d'aquí a un moment… Fes clic on vulguis per aturar-la.",
+        "Et toca a tu: revisa els colors i fes clic a «Converteix».",
+        "N'hi ha prou amb un clic a «Send to Munch»: el model de MakerWorld es converteix i s'obre a Orca (Windows). Si cal triar res, Munch-3MF t'espera. Es pot desactivar a la configuració."),
+    "cs": ("Převádět a otevírat 3MF odeslané z MakerWorldu samočinně",
+        "Převod za okamžik… Kliknutím kamkoli ho zastavíš.",
+        "Teď ty: zkontroluj barvy a klikni na „Převést“.",
+        "Stačí jedno kliknutí na „Send to Munch“: model z MakerWorldu se převede a otevře v Orca (Windows). Když je třeba něco vybrat, Munch-3MF počká. Vypneš to v Nastavení."),
+    "eu": ("Bihurtu eta ireki MakerWorldetik bidalitako 3MFak bere kabuz",
+        "Bihurketa laster… Egin klik edonon gelditzeko.",
+        "Zure txanda: egiaztatu koloreak eta egin klik «Bihurtu» botoian.",
+        "Nahikoa da klik bat «Send to Munch» botoian: MakerWorldeko modeloa bihurtu eta Orcan irekitzen da (Windows). Zerbait aukeratu behar bada, Munch-3MFk itxaroten dizu. Ezarpenetan desaktiba daiteke."),
+    "hu": ("A MakerWorldről küldött 3MF-ek átalakítása és megnyitása magától",
+        "Átalakítás egy pillanat múlva… Kattints bárhová a leállításhoz.",
+        "Te jössz: ellenőrizd a színeket, majd kattints az „Átalakítás” gombra.",
+        "Elég egy kattintás a „Send to Munch” gombra: a MakerWorld-modell átalakul és megnyílik az Orcában (Windows). Ha választani kell, a Munch-3MF megvár. A Beállításokban kikapcsolható."),
+    "ja": ("MakerWorld から送った 3MF を自動で変換して開く",
+        "まもなく変換します… 止めるにはどこかをクリックしてください。",
+        "あなたの番です：色を確認して「変換」をクリックしてください。",
+        "「Send to Munch」をクリックするだけで、MakerWorld のモデルが変換されて Orca で開きます（Windows）。選択が必要なときは Munch-3MF が待ちます。設定でオフにできます。"),
+    "ko": ("MakerWorld에서 보낸 3MF를 자동으로 변환하고 열기",
+        "곧 변환합니다… 멈추려면 아무 곳이나 클릭하세요.",
+        "당신 차례입니다: 색상을 확인한 뒤 “변환”을 클릭하세요.",
+        "“Send to Munch”를 한 번 클릭하면 MakerWorld 모델이 변환되어 Orca에서 열립니다(Windows). 선택이 필요하면 Munch-3MF가 기다립니다. 설정에서 끌 수 있습니다."),
+    "lt": ("Iš MakerWorld atsiųstus 3MF konvertuoti ir atidaryti automatiškai",
+        "Konvertuojama po akimirkos… Spustelėk bet kur, kad sustabdytum.",
+        "Tavo eilė: patikrink spalvas ir spustelėk „Konvertuoti“.",
+        "Užtenka vieno spustelėjimo „Send to Munch“: MakerWorld modelis konvertuojamas ir atidaromas Orca (Windows). Jei reikia ką nors pasirinkti, Munch-3MF palauks. Išjungiama nustatymuose."),
+    "nl": ("3MF's van MakerWorld vanzelf omzetten en openen",
+        "Omzetten begint zo… Klik ergens om te stoppen.",
+        "Jouw beurt: controleer de kleuren en klik op ‘Converteren’.",
+        "Eén klik op ‘Send to Munch’ is genoeg: het MakerWorld-model wordt omgezet en in Orca geopend (Windows). Moet je iets kiezen, dan wacht Munch-3MF. Uit te zetten in Instellingen."),
+    "pl": ("Samoczynnie konwertuj i otwieraj pliki 3MF wysłane z MakerWorld",
+        "Konwersja za chwilę… Kliknij gdziekolwiek, aby ją zatrzymać.",
+        "Twoja kolej: sprawdź kolory i kliknij „Konwertuj”.",
+        "Wystarczy jedno kliknięcie „Send to Munch”: model z MakerWorld zostaje przekonwertowany i otwarty w Orca (Windows). Jeśli trzeba coś wybrać, Munch-3MF poczeka. Można to wyłączyć w Ustawieniach."),
+    "pt": ("Converter e abrir sozinhos os 3MF enviados do MakerWorld",
+        "Conversão em instantes… Clique em qualquer lugar para parar.",
+        "Sua vez: confira as cores e clique em “Converter”.",
+        "Basta um clique em “Send to Munch”: o modelo do MakerWorld é convertido e aberto no Orca (Windows). Se for preciso escolher algo, o Munch-3MF espera por você. Dá para desativar nas Configurações."),
+    "ru": ("Самостоятельно преобразовывать и открывать 3MF, отправленные с MakerWorld",
+        "Преобразование через мгновение… Щёлкни где угодно, чтобы остановить.",
+        "Твой ход: проверь цвета и нажми «Конвертировать».",
+        "Достаточно одного нажатия «Send to Munch»: модель с MakerWorld преобразуется и открывается в Orca (Windows). Если нужно что-то выбрать, Munch-3MF подождёт. Отключается в Настройках."),
+    "sv": ("Konvertera och öppna 3MF från MakerWorld av sig själv",
+        "Konverterar strax… Klicka var som helst för att stoppa.",
+        "Din tur: kontrollera färgerna och klicka på ”Konvertera”.",
+        "Ett klick på ”Send to Munch” räcker: MakerWorld-modellen konverteras och öppnas i Orca (Windows). Om något måste väljas väntar Munch-3MF. Kan stängas av i Inställningar."),
+    "th": ("แปลงและเปิด 3MF ที่ส่งจาก MakerWorld เอง",
+        "กำลังจะแปลง… คลิกที่ใดก็ได้เพื่อหยุด",
+        "ถึงตาคุณ: ตรวจสอบสี แล้วคลิก “แปลง”",
+        "คลิก “Send to Munch” ครั้งเดียวก็พอ: โมเดลจาก MakerWorld จะถูกแปลงและเปิดใน Orca (Windows) ถ้ามีอะไรต้องเลือก Munch-3MF จะรอคุณ ปิดได้ในการตั้งค่า"),
+    "tr": ("MakerWorld'den gönderilen 3MF'leri kendiliğinden dönüştür ve aç",
+        "Dönüştürme birazdan… Durdurmak için herhangi bir yere tıkla.",
+        "Sıra sende: renkleri kontrol et, sonra “Dönüştür”e tıkla.",
+        "“Send to Munch”a tek tıklama yeter: MakerWorld modeli dönüştürülür ve Orca'da açılır (Windows). Seçim gerekirse Munch-3MF seni bekler. Ayarlar'dan kapatılabilir."),
+    "uk": ("Самостійно перетворювати й відкривати 3MF, надіслані з MakerWorld",
+        "Перетворення за мить… Клацни будь-де, щоб зупинити.",
+        "Твоя черга: перевір кольори й натисни «Конвертувати».",
+        "Досить одного натискання «Send to Munch»: модель з MakerWorld перетворюється й відкривається в Orca (Windows). Якщо треба щось вибрати, Munch-3MF зачекає. Вимикається в Налаштуваннях."),
+    "vi": ("Tự chuyển đổi và mở các 3MF gửi từ MakerWorld",
+        "Sắp chuyển đổi… Nhấp vào bất kỳ đâu để dừng.",
+        "Đến lượt bạn: kiểm tra màu rồi nhấp “Chuyển đổi”.",
+        "Chỉ cần nhấp “Send to Munch” một lần: mô hình MakerWorld được chuyển đổi và mở trong Orca (Windows). Nếu cần bạn chọn gì đó, Munch-3MF sẽ đợi. Có thể tắt trong Cài đặt."),
+    "zh_CN": ("自动转换并打开从 MakerWorld 发送的 3MF",
+        "即将转换… 点击任意位置可停止。",
+        "轮到你了：检查颜色，然后点击“转换”。",
+        "只需点击一次“Send to Munch”：MakerWorld 模型会被转换并在 Orca 中打开（Windows）。如果需要你选择，Munch-3MF 会等待。可在设置中关闭。"),
+    "zh_TW": ("自動轉換並開啟從 MakerWorld 傳送的 3MF",
+        "即將轉換… 點選任意位置可停止。",
+        "輪到你了：檢查顏色，然後點選「轉換」。",
+        "只需點選一次「Send to Munch」：MakerWorld 模型會被轉換並在 Orca 中開啟（Windows）。如果需要你選擇，Munch-3MF 會等待。可在設定中關閉。"),
+}.items():
+    TEXTS[_lc].update(zip(("au_opt", "au_run", "au_stop", "news_0200_a"), _lt))
+
 # Fichier envoye par l'extension de navigateur « Envoyer a Munch » (0.18.0).
 for _lc, _lt in {
     "fr": "« {0} » est arrivé : ouvre l'onglet Munch-3MF.",
@@ -20148,6 +20245,14 @@ def panel_mode(options=None):
     return o.get("panel") if o.get("panel") in PANEL_MODES else "panel"
 
 
+def auto_open():
+    """3MF envoye depuis MakerWorld converti et ouvert tout seul (0.20.0) : « on » (par defaut), « off », ou « none » sur
+    un systeme ou Munch-3MF ne sait pas ouvrir de projet."""
+    if not OPENER.available():
+        return "none"
+    return "off" if load_options().get("auto_open") is False else "on"
+
+
 def output_choice(options=None):
     """Ou ecrire les fichiers convertis : (mode, dossier choisi)."""
     o = options if options is not None else load_options()
@@ -21101,6 +21206,7 @@ button.numb{cursor:pointer;border:0;padding:0 6px;width:auto;flex:none;font:inhe
     <label><input type="radio" name="out" value="folder"><span data-t="out_folder"></span></label>
     <div class="row"><input type="text" id="outDir" data-tp="out_ph"><button id="outOk" data-t="out_ok"></button></div>
     <span id="outMsg" class="muted small"></span></div>
+   <div class="out hidden" id="auRow"><label><input type="checkbox" id="auOpt"><span data-t="au_opt"></span></label></div>
    <section id="filamentBundles" class="hidden" aria-labelledby="filamentBundlesTitle">
     <div class="sec" style="margin-top:8px"><h2 id="filamentBundlesTitle" data-t="filament_bundles" style="font-size:17px"></h2></div>
     <div class="out" id="filamentBundleList"></div>
@@ -21941,6 +22047,17 @@ function analyze(src,cont){if(S.busy&&!cont)return;src.command="analyze";src.tem
  var name=src.name||String(src.path||"").split(/[\\\/]/).pop();if(cont){S.busyText=t("analysing");renderHead()}else busyStart(name,t("analysing"));send(src)}
 /* 3MF envoye par le navigateur : analyse des que la page est libre */
 function inbox(path){S.inbox=path;if(S.inboxT)return;S.inboxT=setInterval(function(){if(S.busy)return;clearInterval(S.inboxT);S.inboxT=0;send({command:"recent"});analyze({path:S.inbox,inbox:true})},150)}
+/* 0.20.0 : 3MF envoye depuis MakerWorld, converti tout seul 2 s apres l'analyse (le temps de voir les couleurs, un clic ou une
+   touche l'arrete). Un choix a faire (reglages absents, plusieurs fichiers, trop de couleurs, autre matiere) : on attend. */
+var AU={t:0};
+function autoNeeds(a){var P=a.printer||{capacity:4,u1:true},f=a.files[0];if(!S.tpl||a.not_ready||a.files.length!=1)return true;
+ if(f.slots.length>(a.max_filaments||16))return true;
+ if(!(P.u1&&a.multiace)&&f.slots.filter(function(s){return isModel(s)&&!s.mix}).length>(P.capacity||1))return true;
+ return f.slots.some(function(sl){var b=(a.profiles[sl.base]||{}).base;return parts(f,sl).some(function(x){return x.ftype&&x.ftype!="?"&&b&&b!="?"&&b!=x.ftype})})}
+function autoWait(a){send({command:"auto_wait",name:a.file});status("info",esc(t("au_stop")))}
+function autoGo(tok){var a=S.an;if(!a||a.token!=tok||S.busy||V()!="an")return;if(autoNeeds(a)){autoWait(a);return}
+ clearTimeout(AU.t);status("info",esc(t("au_run")),true);AU.t=setTimeout(function(){AU.t=0;if(S.an&&S.an.token==tok&&!S.busy&&V()=="an"){status();$("convert").click()}else status()},2000)}
+["pointerdown","keydown","wheel"].forEach(function(e){document.addEventListener(e,function(){if(!AU.t)return;clearTimeout(AU.t);AU.t=0;status("info",esc(t("au_stop")))},true)});
 /* ---- analysis ---- */
 function profLabel(p){var ty=p.type&&p.type!="?"&&p.type!=p.name?' · '+p.type:'';return (p.n?p.n+' · ':'')+(p.name||p.type)+ty}
 function profOpts(sel){var groups={slot:[],user:[],system:[],other:[]};
@@ -22378,8 +22495,9 @@ function relabel(){statics();renderTpl();renderOpened();renderRecent();renderOut
 orca.onMessage(function(m){if(!m||!m.command)return;if(m.command=="cpk"){cpkGot(m);return}if(m.command=="suggest_done"){evoDone(m);return}if(m.token&&S.dead[m.token])return;
  if(m.command=="state"){$("ver").textContent="v"+m.version;newsOpen(m);S.tpl=m.saved;S.cur=m.current;S.printers=m.printers||[];if(!S.tpl)S.choice="current";else if(m.choice)S.choice=m.choice;
   if(m.lang_choice)S.langChoice=m.lang_choice;var nl=(m.lang&&L[m.lang])?m.lang:lang;lang=nl;
-  S.opened=m.opened;if(m.cap!=null)$("capMsg").textContent=m.cap;if(m.out)S.out=m.out;if(m.panel)S.pmode=m.panel;if(m.choices!=null)S.choices=m.choices;relabel()}
+  S.opened=m.opened;if(m.cap!=null)$("capMsg").textContent=m.cap;if(m.out)S.out=m.out;if(m.panel)S.pmode=m.panel;if(m.auto!=null){$("auRow").classList.toggle("hidden",m.auto=="none");$("auOpt").checked=m.auto=="on"}if(m.choices!=null)S.choices=m.choices;relabel()}
  else if(m.command=="inbox"){inbox(m.path)}
+ else if(m.command=="auto"){autoGo(m.token)}
  else if(m.command=="recent"){S.rec=m;renderRecent()}
  else if(m.command=="bundle_list"){renderBundles(m.bundles||[])}
  else if(m.command=="edit"||m.command=="edit_error"||m.command=="edit_done")editMsg(m)
@@ -22409,6 +22527,7 @@ $("browse").onclick=function(){$("file").click()};
 each('input[name=out]',function(r){r.onchange=function(){if(r.value!="folder"||$("outDir").value.trim())sendOut(r.value);else $("outDir").focus()}});
 $("outOk").onclick=function(){if($("outDir").value.trim())sendOut("folder")};
 each('input[name=pmode]',function(r){r.onchange=function(){S.pmode=r.value;send({command:"panel_mode",mode:r.value})}});
+$("auOpt").onchange=function(){send({command:"auto_open",on:$("auOpt").checked})};
 $("forget").onclick=function(){S.memForgot=true;send({command:"forget_choices"})};
 $("pshow").onclick=function(){send({command:"panel_show"});$("pshowMsg").textContent=t("pn_shown")};
 $("outDir").onkeydown=function(e){if(e.key=="Enter")$("outOk").click()};
@@ -23143,7 +23262,7 @@ def installed_plugin_names(base=None):
 NEWS = {"0.16.0": ["news_0160_a", "news_0160_b", "news_0160_c", "news_0160_d"],
         "0.17.0": ["news_0170_a", "news_0170_b", "news_0170_c"],
         "0.17.1": ["news_0171_a"], "0.18.2": ["news_0182_a"], "0.18.3": ["news_0183_a"],
-        "0.19.0": ["news_0190_a"]}
+        "0.19.0": ["news_0190_a"], "0.20.0": ["news_0200_a"]}
 
 
 def news_due():
@@ -23484,6 +23603,12 @@ class Converter:
                 self.set_plan(msg)
             elif cmd == "panel_mode":
                 self.choose_panel_mode(msg.get("mode"))
+            elif cmd == "auto_open":
+                options = load_options()
+                options["auto_open"] = bool(msg.get("on"))
+                save_options(options)
+            elif cmd == "auto_wait":
+                self.notify(tr("n_ready", str(msg.get("name") or "")), level="RegularNotificationLevel")
             elif cmd == "panel_show":
                 if self.panel is None or not self.panel.open():
                     raise ConvertError(tr("err_panel"))
@@ -23569,6 +23694,7 @@ class Converter:
                    "printers": printers, "target": target,
                    "choice": choice, "cap": tr(self.cap_key, *self.cap_args) if self.cap_key else "",
                    "lang": current_language(), "lang_choice": self.language_choice(), "panel": panel_mode(),
+                   "auto": auto_open(),
                    "choices": len(load_choices()),
                    "out": {"mode": mode, "dir": folder, "msg": out_msg, "error": self.out_key == "err_out_dir"}})
 
@@ -24105,7 +24231,12 @@ class Converter:
             self.notify(tr("n_inbox", name), level="RegularNotificationLevel")
 
     def inbox_done(self, name, ok):
-        if ok:
+        """Analyse finie : la page convertit tout de suite, ou dit qu'il y a un choix a faire (« auto_wait »)."""
+        if ok and auto_open() == "on":
+            with self.lock:
+                token = (self.replay.get("analysis") or {}).get("token")
+            self._send({"command": "auto", "token": token})
+        elif ok:
             self.notify(tr("n_ready", name), level="RegularNotificationLevel")
 
     # ---- evenements d'Orca

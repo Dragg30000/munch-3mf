@@ -213,12 +213,18 @@
   function remember() { try { localStorage.setItem(KEY, JSON.stringify(mem)); } catch (e) { /* stockage refusé */ } }
   function label(b) { return (b.textContent || "").trim(); }
 
+  // MakerWorld n'y met que les imprimantes assez grandes pour le modèle (souvent sans « A1 mini ») : le menu se
+  // reconnaît à sa forme, « Toutes les imprimantes » puis seulement des noms d'imprimantes Bambu Lab.
+  var MODEL = /^[APXH]\d[A-Z]?( (mini|Pro|Carbon|Combo|Max|Plus|Ultra))?$/i;
   function menus() {
-    var out = [];
-    document.querySelectorAll("button").forEach(function (b) {
-      if (label(b) !== "A1 mini") return;
-      var list = b.parentElement, names = Array.prototype.map.call(list.querySelectorAll("button:not([data-munch])"), label);
-      if (names.length > 5 && names.indexOf("P1S") > 0) out.push({ list: list, names: names });
+    var out = [], seen = [];
+    document.querySelectorAll("button:not([data-munch])").forEach(function (b) {
+      var list = b.parentElement;
+      if (!MODEL.test(label(b)) || seen.indexOf(list) >= 0) return;
+      seen.push(list);
+      var names = Array.prototype.map.call(list.querySelectorAll("button:not([data-munch])"), label);
+      var models = names.filter(function (n) { return MODEL.test(n); }).length;
+      if (names[0] && !MODEL.test(names[0]) && models && models >= (names.length - 1) * 0.6) out.push({ list: list, names: names });
     });
     return out;
   }
@@ -232,7 +238,9 @@
   }
   function fillMenu(m) {
     var all = m.list.querySelector("button:not([data-munch])"), ours = m.list.querySelector("[data-munch=u1]");
-    if (mem.all !== m.names[0] || mem.names.length !== m.names.length) { mem.all = m.names[0]; mem.names = m.names; remember(); }
+    // Le menu change d'un modèle à l'autre : tous les noms vus sont gardés.
+    var more = m.names.filter(function (n) { return n && mem.names.indexOf(n) < 0; });
+    if (mem.all !== m.names[0] || more.length) { mem.all = m.names[0]; mem.names = mem.names.concat(more).slice(-80); remember(); }
     if (!ours) {
       ours = all.cloneNode(false);
       ours.classList.remove("selected");
