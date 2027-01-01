@@ -32,6 +32,7 @@ TESTS = [
     ("test_0190.py", "0.19.0 : projet converti ouvert tout seul dans Orca (faux Windows), secours, plusieurs Orca, plusieurs fichiers"),
     ("test_0200.py", "0.20.0 : 3MF envoyé depuis MakerWorld converti et ouvert tout seul, réglage, attentes"),
     ("test_0210.py", "0.21.0 : « + » et « - » à côté de « Filament », selon l'imprimante"),
+    ("test_0211.py", "0.21.1 : plus de 6 bobines : toutes proposées, couleurs sur les bonnes, sans attente (ticket 12)"),
     ("test_0160.py", "0.16.0 : pauses pour changer de bobine (U1 sans multiACE, couleurs par hauteur), multiACE reconnu, plugins installes"),
     ("test_author.py", "réglages de l'auteur : Qualité, Solidité, Vitesse gardées au choix, vitesses plafonnées, PrusaSlicer"),
 ]

@@ -5,7 +5,7 @@
 # name = "Munch-3MF (Snapmaker U1)"
 # description = "Tab that converts any 3MF (MakerWorld / Bambu Studio, PrusaSlicer / Printables, Snapmaker Orca, other Orca forks) into an OrcaSlicer project for your printer (Snapmaker U1, Bambu Lab, Prusa, Flashforge, Creality, Anycubic, Elegoo, Qidi...): exactly the model's colors, painting and plates kept, with your own settings. In all 23 languages of OrcaSlicer."
 # author = "Dragg avec son ami Claude"
-# version = "0.21.0"
+# version = "0.21.1"
 # ///
 """Munch-3MF - convertit un 3MF d'un autre logiciel en projet OrcaSlicer pour ton imprimante.
 
@@ -61,7 +61,7 @@ try:
 except ImportError:  # tests hors d'OrcaSlicer
     orca = None
 
-VERSION = "0.21.0"
+VERSION = "0.21.1"
 PLUGIN_NAME = "Munch-3MF"
 
 # --------------------------------------------------------------------------- fichiers du 3MF
@@ -442,7 +442,6 @@ TEXTS = {
         "rig_used": "Ils vont dans chaque projet converti.",
         "rig_sub": "Une colonne par tête : le filament qu'elle reçoit et sa buse.",
         "filament_n": "filament {0}",
-        "filament_more": "filaments {0} à {1}",
         "via_ace": "via multiACE",
         "k_printer": "Imprimante",
         "k_process": "Profil",
@@ -649,7 +648,6 @@ TEXTS = {
         "nozzle_right": "Buse droite",
         "nozzle_n": "Buse {0}",
         "nozzles_more": "buses {0} à {1}",
-        "heads_more": "têtes {0} à {1}",
         "via_more": "au-delà des têtes",
         "kind_tools": "{0} têtes",
         "kind_box": "1 buse, {0} filaments",
@@ -889,7 +887,6 @@ TEXTS = {
         "rig_used": "They go into every converted project.",
         "rig_sub": "One column per head: its filament and its nozzle.",
         "filament_n": "filament {0}",
-        "filament_more": "filaments {0} to {1}",
         "via_ace": "via multiACE",
         "k_printer": "Printer",
         "k_process": "Process",
@@ -1091,7 +1088,6 @@ TEXTS = {
         "nozzle_right": "Right nozzle",
         "nozzle_n": "Nozzle {0}",
         "nozzles_more": "nozzles {0} to {1}",
-        "heads_more": "heads {0} to {1}",
         "via_more": "beyond the heads",
         "kind_tools": "{0} heads",
         "kind_box": "1 nozzle, {0} filaments",
@@ -1331,7 +1327,6 @@ TEXTS = {
         "rig_used": "Sie kommen in jedes umgewandelte Projekt.",
         "rig_sub": "Eine Spalte pro Kopf: sein Filament und seine Düse.",
         "filament_n": "Filament {0}",
-        "filament_more": "Filamente {0} bis {1}",
         "via_ace": "via multiACE",
         "k_printer": "Drucker",
         "k_process": "Prozess",
@@ -1533,7 +1528,6 @@ TEXTS = {
         "nozzle_right": "Rechte Düse",
         "nozzle_n": "Düse {0}",
         "nozzles_more": "Düsen {0} bis {1}",
-        "heads_more": "Köpfe {0} bis {1}",
         "via_more": "über die Köpfe hinaus",
         "kind_tools": "{0} Köpfe",
         "kind_box": "1 Düse, {0} Filamente",
@@ -1774,7 +1768,6 @@ TEXTS = {
         "rig_used": "Van en cada proyecto convertido.",
         "rig_sub": "Una columna por cabezal: su filamento y su boquilla.",
         "filament_n": "filamento {0}",
-        "filament_more": "filamentos {0} a {1}",
         "via_ace": "vía multiACE",
         "k_printer": "Impresora",
         "k_process": "Proceso",
@@ -1978,7 +1971,6 @@ TEXTS = {
         "nozzle_right": "Boquilla derecha",
         "nozzle_n": "Boquilla {0}",
         "nozzles_more": "boquillas {0} a {1}",
-        "heads_more": "cabezales {0} a {1}",
         "via_more": "más allá de los cabezales",
         "kind_tools": "{0} cabezales",
         "kind_box": "1 boquilla, {0} filamentos",
@@ -2218,7 +2210,6 @@ TEXTS = {
         "rig_used": "Finiscono in ogni progetto convertito.",
         "rig_sub": "Una colonna per testina: il suo filamento e il suo ugello.",
         "filament_n": "filamento {0}",
-        "filament_more": "filamenti da {0} a {1}",
         "via_ace": "via multiACE",
         "k_printer": "Stampante",
         "k_process": "Processo",
@@ -2419,7 +2410,6 @@ TEXTS = {
         "nozzle_right": "Ugello destro",
         "nozzle_n": "Ugello {0}",
         "nozzles_more": "ugelli da {0} a {1}",
-        "heads_more": "testine da {0} a {1}",
         "via_more": "oltre le testine",
         "kind_tools": "{0} testine",
         "kind_box": "1 ugello, {0} filamenti",
@@ -2660,7 +2650,6 @@ TEXTS = {
         "rig_used": "Va a cada projecte convertit.",
         "rig_sub": "Una columna per capçal: el seu filament i el seu broquet.",
         "filament_n": "filament {0}",
-        "filament_more": "filaments {0} a {1}",
         "via_ace": "via multiACE",
         "k_printer": "Impressora",
         "k_process": "Procés",
@@ -2868,7 +2857,6 @@ TEXTS = {
         "nozzle_right": "Broquet dret",
         "nozzle_n": "Broquet {0}",
         "nozzles_more": "broquets {0} a {1}",
-        "heads_more": "capçals {0} a {1}",
         "via_more": "més enllà dels capçals",
         "kind_tools": "{0} capçals",
         "kind_box": "1 broquet, {0} filaments",
@@ -3109,7 +3097,6 @@ TEXTS = {
         "rig_used": "Jde do každého převedeného projektu.",
         "rig_sub": "Jeden sloupec na hlavu: její filament a tryska.",
         "filament_n": "filament {0}",
-        "filament_more": "filamenty {0}–{1}",
         "via_ace": "přes multiACE",
         "k_printer": "Tiskárna",
         "k_process": "Proces",
@@ -3309,7 +3296,6 @@ TEXTS = {
         "nozzle_right": "Pravá tryska",
         "nozzle_n": "Tryska {0}",
         "nozzles_more": "trysky {0}–{1}",
-        "heads_more": "hlavy {0}–{1}",
         "via_more": "nad počet hlav",
         "kind_tools": "hlavy: {0}",
         "kind_box": "1 tryska, filamenty: {0}",
@@ -3552,7 +3538,6 @@ TEXTS = {
         "rig_used": "Bihurtutako proiektu guztietan sartzen dira.",
         "rig_sub": "Zutabe bat buru bakoitzeko: bere filamentua eta bere pita.",
         "filament_n": "{0}. filamentua",
-        "filament_more": "{0}–{1}. filamentuak",
         "via_ace": "multiACE bidez",
         "k_printer": "Inprimagailua",
         "k_process": "Prozesua",
@@ -3762,7 +3747,6 @@ TEXTS = {
         "nozzle_right": "Eskuineko pita",
         "nozzle_n": "{0}. pita",
         "nozzles_more": "{0}–{1}. pitak",
-        "heads_more": "{0}–{1}. buruak",
         "via_more": "buruez haratago",
         "kind_tools": "{0} buru",
         "kind_box": "1 pita, {0} filamentu",
@@ -4006,7 +3990,6 @@ TEXTS = {
         "rig_used": "Minden átalakított projektbe bekerülnek.",
         "rig_sub": "Fejenként egy oszlop: a filamentje és a fúvókája.",
         "filament_n": "{0}. filament",
-        "filament_more": "{0}–{1}. filament",
         "via_ace": "multiACE-en keresztül",
         "k_printer": "Nyomtató",
         "k_process": "Folyamat",
@@ -4212,7 +4195,6 @@ TEXTS = {
         "nozzle_right": "Jobb fúvóka",
         "nozzle_n": "{0}. fúvóka",
         "nozzles_more": "{0}–{1}. fúvóka",
-        "heads_more": "{0}–{1}. fej",
         "via_more": "a fejeken túl",
         "kind_tools": "{0} fej",
         "kind_box": "1 fúvóka, {0} filament",
@@ -4454,7 +4436,6 @@ TEXTS = {
         "rig_used": "変換したすべてのプロジェクトに入ります。",
         "rig_sub": "ヘッドごとに 1 列：そのフィラメントとノズル。",
         "filament_n": "フィラメント {0}",
-        "filament_more": "フィラメント {0}〜{1}",
         "via_ace": "multiACE 経由",
         "k_printer": "プリンター",
         "k_process": "プロセス",
@@ -4656,7 +4637,6 @@ TEXTS = {
         "nozzle_right": "右ノズル",
         "nozzle_n": "ノズル {0}",
         "nozzles_more": "ノズル {0}〜{1}",
-        "heads_more": "ヘッド {0}〜{1}",
         "via_more": "ヘッド数を超える分",
         "kind_tools": "{0} ヘッド",
         "kind_box": "ノズル 1 本、フィラメント {0} 本",
@@ -4895,7 +4875,6 @@ TEXTS = {
         "rig_used": "변환된 모든 프로젝트에 들어갑니다.",
         "rig_sub": "헤드마다 한 열: 필라멘트와 노즐.",
         "filament_n": "필라멘트 {0}",
-        "filament_more": "필라멘트 {0}~{1}",
         "via_ace": "multiACE 경유",
         "k_printer": "프린터",
         "k_process": "프로세스",
@@ -5094,7 +5073,6 @@ TEXTS = {
         "nozzle_right": "오른쪽 노즐",
         "nozzle_n": "노즐 {0}",
         "nozzles_more": "노즐 {0}~{1}",
-        "heads_more": "헤드 {0}~{1}",
         "via_more": "헤드 수 초과분",
         "kind_tools": "헤드 {0}개",
         "kind_box": "노즐 1개, 필라멘트 {0}개",
@@ -5335,7 +5313,6 @@ TEXTS = {
         "rig_used": "Jie įtraukiami į kiekvieną konvertuotą projektą.",
         "rig_sub": "Po stulpelį kiekvienai galvutei: jos gija ir purkštukas.",
         "filament_n": "gija {0}",
-        "filament_more": "gijos {0}–{1}",
         "via_ace": "per multiACE",
         "k_printer": "Spausdintuvas",
         "k_process": "Procesas",
@@ -5540,7 +5517,6 @@ TEXTS = {
         "nozzle_right": "Dešinysis purkštukas",
         "nozzle_n": "Purkštukas {0}",
         "nozzles_more": "purkštukai {0}–{1}",
-        "heads_more": "galvutės {0}–{1}",
         "via_more": "už galvučių ribų",
         "kind_tools": "galvučių: {0}",
         "kind_box": "1 purkštukas, gijų: {0}",
@@ -5782,7 +5758,6 @@ TEXTS = {
         "rig_used": "Ze gaan in elk geconverteerd project.",
         "rig_sub": "Eén kolom per kop: het filament en de nozzle.",
         "filament_n": "filament {0}",
-        "filament_more": "filamenten {0} tot {1}",
         "via_ace": "via multiACE",
         "k_printer": "Printer",
         "k_process": "Proces",
@@ -5987,7 +5962,6 @@ TEXTS = {
         "nozzle_right": "Rechter nozzle",
         "nozzle_n": "Nozzle {0}",
         "nozzles_more": "nozzles {0} tot {1}",
-        "heads_more": "koppen {0} tot {1}",
         "via_more": "voorbij de koppen",
         "kind_tools": "{0} koppen",
         "kind_box": "1 nozzle, {0} filamenten",
@@ -6229,7 +6203,6 @@ TEXTS = {
         "rig_used": "Trafiają do każdego przekonwertowanego projektu.",
         "rig_sub": "Jedna kolumna na głowicę: jej filament i dysza.",
         "filament_n": "filament {0}",
-        "filament_more": "filamenty {0}–{1}",
         "via_ace": "przez multiACE",
         "k_printer": "Drukarka",
         "k_process": "Proces",
@@ -6430,7 +6403,6 @@ TEXTS = {
         "nozzle_right": "Prawa dysza",
         "nozzle_n": "Dysza {0}",
         "nozzles_more": "dysze {0}–{1}",
-        "heads_more": "głowice {0}–{1}",
         "via_more": "poza głowicami",
         "kind_tools": "głowice: {0}",
         "kind_box": "1 dysza, filamenty: {0}",
@@ -6672,7 +6644,6 @@ TEXTS = {
         "rig_used": "Elas vão para todo projeto convertido.",
         "rig_sub": "Uma coluna por cabeça: seu filamento e seu bico.",
         "filament_n": "filamento {0}",
-        "filament_more": "filamentos {0} a {1}",
         "via_ace": "via multiACE",
         "k_printer": "Impressora",
         "k_process": "Processo",
@@ -6874,7 +6845,6 @@ TEXTS = {
         "nozzle_right": "Bico direito",
         "nozzle_n": "Bico {0}",
         "nozzles_more": "bicos {0} a {1}",
-        "heads_more": "cabeças {0} a {1}",
         "via_more": "além das cabeças",
         "kind_tools": "{0} cabeças",
         "kind_box": "1 bico, {0} filamentos",
@@ -7115,7 +7085,6 @@ TEXTS = {
         "rig_used": "Они попадают в каждый сконвертированный проект.",
         "rig_sub": "Одна колонка на голову: её филамент и сопло.",
         "filament_n": "филамент {0}",
-        "filament_more": "филаменты {0}–{1}",
         "via_ace": "через multiACE",
         "k_printer": "Принтер",
         "k_process": "Процесс",
@@ -7314,7 +7283,6 @@ TEXTS = {
         "nozzle_right": "Правое сопло",
         "nozzle_n": "Сопло {0}",
         "nozzles_more": "сопла {0}–{1}",
-        "heads_more": "головы {0}–{1}",
         "via_more": "сверх голов",
         "kind_tools": "голов: {0}",
         "kind_box": "1 сопло, филаментов: {0}",
@@ -7555,7 +7523,6 @@ TEXTS = {
         "rig_used": "De följer med i varje konverterat projekt.",
         "rig_sub": "En kolumn per huvud: dess filament och munstycke.",
         "filament_n": "filament {0}",
-        "filament_more": "filament {0} till {1}",
         "via_ace": "via multiACE",
         "k_printer": "Skrivare",
         "k_process": "Process",
@@ -7756,7 +7723,6 @@ TEXTS = {
         "nozzle_right": "Höger munstycke",
         "nozzle_n": "Munstycke {0}",
         "nozzles_more": "munstycken {0} till {1}",
-        "heads_more": "huvuden {0} till {1}",
         "via_more": "utöver huvudena",
         "kind_tools": "{0} huvuden",
         "kind_box": "1 munstycke, {0} filament",
@@ -7992,7 +7958,6 @@ TEXTS = {
         "rig_used": "จะใส่ไว้ในทุกโปรเจกต์ที่แปลง",
         "rig_sub": "หนึ่งคอลัมน์ต่อหนึ่งหัวพิมพ์: เส้นพลาสติกและหัวฉีดของหัวนั้น",
         "filament_n": "เส้นพลาสติก {0}",
-        "filament_more": "เส้นพลาสติก {0} ถึง {1}",
         "via_ace": "ผ่าน multiACE",
         "k_printer": "เครื่องพิมพ์",
         "k_process": "กระบวนการ",
@@ -8183,7 +8148,6 @@ TEXTS = {
         "nozzle_right": "หัวฉีดขวา",
         "nozzle_n": "หัวฉีด {0}",
         "nozzles_more": "หัวฉีด {0} ถึง {1}",
-        "heads_more": "หัวพิมพ์ {0} ถึง {1}",
         "via_more": "เกินจำนวนหัวพิมพ์",
         "kind_tools": "{0} หัวพิมพ์",
         "kind_box": "1 หัวฉีด, เส้นพลาสติก {0} เส้น",
@@ -8422,7 +8386,6 @@ TEXTS = {
         "rig_used": "Dönüştürülen her projeye girerler.",
         "rig_sub": "Kafa başına bir sütun: filamenti ve nozulu.",
         "filament_n": "filament {0}",
-        "filament_more": "filamentler {0}–{1}",
         "via_ace": "multiACE ile",
         "k_printer": "Yazıcı",
         "k_process": "İşlem",
@@ -8626,7 +8589,6 @@ TEXTS = {
         "nozzle_right": "Sağ nozul",
         "nozzle_n": "Nozul {0}",
         "nozzles_more": "nozullar {0}–{1}",
-        "heads_more": "kafalar {0}–{1}",
         "via_more": "kafaların ötesinde",
         "kind_tools": "{0} kafa",
         "kind_box": "1 nozul, {0} filament",
@@ -8867,7 +8829,6 @@ TEXTS = {
         "rig_used": "Вони потрапляють у кожен сконвертований проєкт.",
         "rig_sub": "Одна колонка на голову: її філамент і сопло.",
         "filament_n": "філамент {0}",
-        "filament_more": "філаменти {0}–{1}",
         "via_ace": "через multiACE",
         "k_printer": "Принтер",
         "k_process": "Процес",
@@ -9068,7 +9029,6 @@ TEXTS = {
         "nozzle_right": "Праве сопло",
         "nozzle_n": "Сопло {0}",
         "nozzles_more": "сопла {0}–{1}",
-        "heads_more": "голови {0}–{1}",
         "via_more": "понад голови",
         "kind_tools": "голів: {0}",
         "kind_box": "1 сопло, філаментів: {0}",
@@ -9308,7 +9268,6 @@ TEXTS = {
         "rig_used": "Chúng được đưa vào mọi dự án đã chuyển đổi.",
         "rig_sub": "Mỗi đầu in một cột: filament và đầu phun của nó.",
         "filament_n": "filament {0}",
-        "filament_more": "filament {0} đến {1}",
         "via_ace": "qua multiACE",
         "k_printer": "Máy in",
         "k_process": "Process",
@@ -9508,7 +9467,6 @@ TEXTS = {
         "nozzle_right": "Đầu phun phải",
         "nozzle_n": "Đầu phun {0}",
         "nozzles_more": "đầu phun {0} đến {1}",
-        "heads_more": "đầu in {0} đến {1}",
         "via_more": "vượt quá số đầu in",
         "kind_tools": "{0} đầu in",
         "kind_box": "1 đầu phun, {0} filament",
@@ -9745,7 +9703,6 @@ TEXTS = {
         "rig_used": "它们会用于每个转换后的项目。",
         "rig_sub": "每个打印头一列：它的耗材和喷嘴。",
         "filament_n": "耗材 {0}",
-        "filament_more": "耗材 {0} 到 {1}",
         "via_ace": "通过 multiACE",
         "k_printer": "打印机",
         "k_process": "工艺",
@@ -9934,7 +9891,6 @@ TEXTS = {
         "nozzle_right": "右喷嘴",
         "nozzle_n": "喷嘴 {0}",
         "nozzles_more": "喷嘴 {0} 到 {1}",
-        "heads_more": "打印头 {0} 到 {1}",
         "via_more": "超出打印头数量",
         "kind_tools": "{0} 个打印头",
         "kind_box": "1 个喷嘴，{0} 个耗材",
@@ -10170,7 +10126,6 @@ TEXTS = {
         "rig_used": "它們會用在每個轉換後的專案中。",
         "rig_sub": "每個列印頭一欄：它的線材和噴嘴。",
         "filament_n": "線材 {0}",
-        "filament_more": "線材 {0} 到 {1}",
         "via_ace": "透過 multiACE",
         "k_printer": "印表機",
         "k_process": "列印參數",
@@ -10359,7 +10314,6 @@ TEXTS = {
         "nozzle_right": "右噴嘴",
         "nozzle_n": "噴嘴 {0}",
         "nozzles_more": "噴嘴 {0} 到 {1}",
-        "heads_more": "列印頭 {0} 到 {1}",
         "via_more": "超出列印頭數量",
         "kind_tools": "{0} 個列印頭",
         "kind_box": "1 個噴嘴，{0} 個線材",
@@ -13916,6 +13870,46 @@ def _slot_cost(entry, s, template):
     return cost
 
 
+PERM_MAX = 200000           # au-dela, essayer tous les placements prendrait trop longtemps
+
+
+def _assign(cost):
+    """Placement le moins cher : cost[i][j] = prix de la ligne i dans la colonne j, pas plus de lignes que de
+    colonnes. Methode hongroise. Retourne la colonne de chaque ligne."""
+    n, k = len(cost), len(cost[0])
+    u, v, owner, way = [0.0] * (n + 1), [0.0] * (k + 1), [0] * (k + 1), [0] * (k + 1)
+    for i in range(1, n + 1):
+        owner[0], j0 = i, 0
+        low, seen = [math.inf] * (k + 1), [False] * (k + 1)
+        while True:
+            seen[j0] = True
+            i0, delta, j1 = owner[j0], math.inf, 0
+            for j in range(1, k + 1):
+                if not seen[j]:
+                    c = cost[i0 - 1][j - 1] - u[i0] - v[j]
+                    if c < low[j]:
+                        low[j], way[j] = c, j0
+                    if low[j] < delta:
+                        delta, j1 = low[j], j
+            for j in range(k + 1):
+                if seen[j]:
+                    u[owner[j]] += delta
+                    v[j] -= delta
+                else:
+                    low[j] -= delta
+            j0 = j1
+            if not owner[j0]:
+                break
+        while j0:
+            owner[j0] = owner[way[j0]]
+            j0 = way[j0]
+    out = [0] * n
+    for j in range(1, k + 1):
+        if owner[j]:
+            out[owner[j] - 1] = j - 1
+    return out
+
+
 def order_entries(entries, template):
     """Place les couleurs : celles qui ressemblent le plus aux bobines de tes places (les tetes d'un
     changeur d'outils, 1 a 4 sur la U1 ; les emplacements de la boite d'une imprimante a une buse)
@@ -13929,24 +13923,24 @@ def order_entries(entries, template):
         return layout
     cost = [[_slot_cost(e, s, template) for s in range(reach)] for e in entries]
     best = None
-    if n <= reach:
+    if math.perm(max(n, reach), min(n, reach)) > PERM_MAX:
+        # beaucoup de bobines ou de couleurs (0.21.1) : meme calcul, sans essayer tous les placements
+        if n <= reach:
+            best = (0.0, {s: i for i, s in enumerate(_assign([[c + 0.001 * s for s, c in enumerate(r)] for r in cost]))})
+        else:
+            best = (0.0, dict(enumerate(_assign([[cost[i][s] + 0.001 * i for i in range(n)] for s in range(reach)]))))
+    elif n <= reach:
         # chaque couleur choisit sa case
         for perm in itertools.permutations(range(reach), n):
             c = sum(cost[i][s] for i, s in enumerate(perm)) + 0.001 * sum(perm)
             if best is None or c < best[0]:
                 best = (c, {s: i for i, s in enumerate(perm)})
-    elif math.perm(n, reach) <= 200000:
+    else:
         # chaque case choisit sa couleur
         for perm in itertools.permutations(range(n), reach):
             c = sum(cost[i][s] for s, i in enumerate(perm)) + 0.001 * sum(perm)
             if best is None or c < best[0]:
                 best = (c, {s: i for s, i in enumerate(perm)})
-    else:
-        taken = {}
-        for s in range(reach):
-            i = min((i for i in range(n) if i not in taken.values()), key=lambda i: (cost[i][s], i))
-            taken[s] = i
-        best = (0.0, taken)
     placed = best[1]
     for s, i in placed.items():
         layout[s] = entries[i]
@@ -21149,7 +21143,7 @@ main{gap:20px;padding:16px 24px;grid-template-columns:minmax(300px,5fr) minmax(0
 .rig{background:none;border:0;padding:6px 8px 4px}
 .tc{background:#26282C;border:1px solid #4C5057;border-radius:8px}
 .tc .t{font-size:15px}
-.tc.ex{background:none;border:1px dashed #4C5057}
+.tc.ex{background:none;border:1px dashed #4C5057}.tc.ex.wide{height:auto}.rgap{height:10px}
 .g{background:#26282C;border:0;border-radius:10px}
 .g.on{background:#183331;border:1px solid var(--teal)}
 .choice{background:#26282C;border-radius:10px}.choice.on{background:#183331;border:1px solid var(--teal)}
@@ -22029,7 +22023,7 @@ function renderHead(){var v=V(),title="",sub="",leg="",th="";
  var want=v=="busy"?"chew":v=="res"?"idle full":"idle";if(U.small&&!U.smallLock&&U.small.getAttribute("class")!="u1 "+want)u1Set(U.small,want)}
 /* ---- settings ---- */
 function tplOf(){return S.choice=="saved"&&S.tpl?S.tpl:(S.cur||S.tpl)}
-/* ton imprimante : un changeur d'outils a une colonne par tete (au-dela de 5, la derniere les resume) ;
+/* ton imprimante : un changeur d'outils a une colonne par tete ;
    sinon une colonne par filament de tes reglages (ta boite), relies a ta buse, ou a tes buses */
 function prName(x){return x?(x.short||x.model||x.printer||"?"):"?"}
 function fils(n){return n>1?t("n_filaments",n):t("n_filament1")}
@@ -22040,18 +22034,24 @@ var DASH='<div class="wire" style="background:repeating-linear-gradient(#7d8088 
 function nozTxt(x,i){var fl=x.flows||[],nz=x.nozzles||[];return fl[i]?flow(fl[i]):(nz[i]?t("nozzle")+" "+nz[i]:"")}
 function rigHtml(x){if(!x)return '<div class="msg info"><i class="mk teal"></i><div class="grow">'+esc(t("tpl_hint"))+'</div></div>';
  var sl=x.slots||[],k=x.kind||"tools",tools=k=="tools",heads=Math.max(1,x.heads||(x.nozzles||[]).length||4);
- var cols=Math.max(1,Math.min(tools?heads:sl.length,5)),shown=sl.slice(0,cols),extra=sl.slice(cols),over=tools&&heads>cols;
- var gc=' style="grid-template-columns:repeat('+cols+',minmax(0,1fr)) minmax(0,.85fr)"',h='<div class="rig">';
- h+='<div class="rg"'+gc+'>'+shown.map(function(s,i){return '<div class="sp" data-ek="f'+i+'"><div class="n1">'+esc(s.name||s.type)+'</div><div class="n2">'+esc(t("filament_n",i+1))+'</div>'+spool(s.color)+'</div>'}).join("");
- h+=extra.length?'<div class="sp" data-ek="f'+cols+'"><div class="n1">'+esc(extra[0].name||extra[0].type)+'</div><div class="n2">'+esc(extra.length>1?t("filament_more",cols+1,cols+extra.length):t("filament_n",cols+1))+'</div>'+spool(extra[0].color)+'</div>':'<div></div>';
- h+='</div><div class="rg"'+gc+'>';
+ /* 0.21.1 : toutes les bobines sont montrees, par rangees de 5 au plus (8 : 4 + 4, comme deux AMS) */
+ var own=sl.slice(0,tools?heads:sl.length),extra=sl.slice(own.length),h='<div class="rig">',at=0;
+ function spCell(s,i){return '<div class="sp" data-ek="f'+i+'"><div class="n1">'+esc(s.name||s.type)+'</div><div class="n2">'+esc(t("filament_n",i+1))+'</div>'+spool(s.color)+'</div>'}
+ function grid(n,cells,tail){return '<div class="rg" style="grid-template-columns:repeat('+n+',minmax(0,1fr))'+(tail==null?'':' minmax(0,.85fr)')+'">'+cells+(tail||'')+'</div>'}
+ function cut(l){var per=Math.ceil(l.length/Math.ceil(l.length/5)),out=[];for(var i=0;i<l.length;i+=per)out.push(l.slice(i,i+per));return{per:per||1,rows:out}}
+ var gap='<div class="rgap"></div>',one=extra.length==1&&own.length<=5,c=cut(own);
  if(tools){
-  h+=shown.map(function(s,i){var c=String(s.color||"#808080").slice(0,7);return '<div>'+wireOf(c)+'<div class="tc" data-ek="h'+i+'" tabindex="-1"><div class="t">T'+(i+1)+'</div><div class="z">'+esc(nozTxt(x,i))+'</div><div class="f">'+dot(c)+esc(cap1(s.cname||s.type||""))+'</div></div></div>'}).join("");
+  c.rows.forEach(function(row,ri){var a=at;at+=row.length;
+   h+=(ri?gap:'')+grid(c.per,row.map(function(s,i){return spCell(s,a+i)}).join(""),one?spCell(extra[0],own.length):null)
+    +grid(c.per,row.map(function(s,i){var c=String(s.color||"#808080").slice(0,7);return '<div>'+wireOf(c)+'<div class="tc" data-ek="h'+(a+i)+'" tabindex="-1"><div class="t">T'+(a+i+1)+'</div><div class="z">'+esc(nozTxt(x,a+i))+'</div><div class="f">'+dot(c)+esc(cap1(s.cname||s.type||""))+'</div></div></div>'}).join(""),
+     one?'<div>'+DASH+'<div class="tc ex">'+esc(t(x.u1?"via_ace":"via_more"))+'</div></div>':null)});
   /* plus de filaments que de tetes : via multiACE sur la U1 */
-  h+=over?'<div>'+DASH+'<div class="tc ex">'+esc(t("heads_more",cols+1,heads))+'</div></div>':extra.length?'<div>'+DASH+'<div class="tc ex">'+esc(t(x.u1?"via_ace":"via_more"))+'</div></div>':'<div></div>';
-  h+='</div>'}
+  if(extra.length&&!one){var e=cut(extra);at=own.length;
+   e.rows.forEach(function(row){var a=at;at+=row.length;h+=gap+grid(e.per,row.map(function(s,i){return spCell(s,a+i)}).join(""))+grid(e.per,row.map(function(){return '<div>'+DASH+'</div>'}).join(""))});
+   h+='<div class="tc ex wide">'+esc(t(x.u1?"via_ace":"via_more"))+'</div>'}}
  else{
-  h+=shown.map(function(s){return '<div>'+wireOf(s.color)+'</div>'}).join("")+(extra.length?'<div>'+DASH+'</div>':'<div></div>')+'</div>';
+  c.rows.forEach(function(row,ri){var a=at;at+=row.length;
+   h+=(ri?gap:'')+grid(c.per,row.map(function(s,i){return spCell(s,a+i)}).join(""))+grid(c.per,row.map(function(s){return '<div>'+wireOf(s.color)+'</div>'}).join(""))});
   /* la buse qui recoit tous tes filaments, ou tes buses (gauche et droite sur une H2D) */
   var nb=k=="multi"?heads:1,show=Math.min(nb,4),maps=x.maps||[];
   h+='<div class="bus" style="grid-template-columns:repeat('+(show+(nb>show?1:0))+',minmax(0,1fr))">';

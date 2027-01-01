@@ -70,6 +70,7 @@ fs.mkdirSync(outDir, { recursive: true });
     await recv(Object.assign({}, state, { saved: x, printers: [x], target: x.key, choice: 'saved' }));
     const r = await page.evaluate(() => ({ cols: getComputedStyle(document.querySelector('#rig .rg')).gridTemplateColumns.split(' ').length,
       heads: [...document.querySelectorAll('#rig .rg .tc .t')].map(e => e.textContent), ex: [...document.querySelectorAll('#rig .tc.ex')].map(e => e.textContent),
+      spools: [...document.querySelectorAll('#rig .sp .n2')].map(e => e.textContent),
       bus: [...document.querySelectorAll('#rig .bus .tc')].map(e => e.textContent), kv: document.querySelector('#rig .kv').textContent,
       wide: document.querySelector('#rig').scrollWidth <= document.querySelector('#rig').clientWidth + 1 }));
     shots[key] = r;
@@ -77,15 +78,21 @@ fs.mkdirSync(outDir, { recursive: true });
   }
   const s = shots;
   const want = (c, msg) => { if (!c) fail(msg, s); };
-  want(s.u1.heads.join() === 'T1,T2,T3,T4' && s.u1.ex[0] === T.via_ace && s.u1.cols === 5, 'U1 : 4 tetes et « via multiACE »');
+  want(s.u1.heads.join() === 'T1,T2,T3,T4' && s.u1.ex.join() === T.via_ace && s.u1.cols === 4 && s.u1.spools.length === 6, 'U1 : 4 tetes et « via multiACE »');
   want(s.xl.heads.join() === 'T1,T2,T3,T4,T5' && !s.xl.ex.length && s.xl.kv.indexOf(fmt(T.kind_tools, 5)) >= 0, 'XL 5T : 5 tetes');
-  want(s.indx.heads.join() === 'T1,T2,T3,T4,T5' && s.indx.ex[0] === fmt(T.heads_more, 6, 8), 'INDX 8T : T1 a T5, puis « tetes 6 a 8 »');
+  want(s.indx.heads.join() === 'T1,T2,T3,T4,T5,T6,T7,T8' && !s.indx.ex.length && s.indx.cols === 4, 'INDX 8T : T1 a T8, 4 par rangee');
+  // 0.21.1 : toutes les bobines, chacune avec son numero (avant, la 6e colonne resumait les autres)
+  const nums = n => Array.from({ length: n }, (_, i) => fmt(T.filament_n, i + 1)).join();
+  want(s.ams2.spools.join() === nums(8) && s.ams2.cols === 4 && s.ams2.bus.length === 1, 'P1S, deux AMS : 8 bobines, 4 par rangee');
+  want(s.ams2ext.spools.join() === nums(9) && s.ams2ext.cols === 5, 'P1S, deux AMS et la bobine externe : 9 bobines');
+  want(s.h3c.spools.join() === nums(9), 'H3C : 9 bobines');
+  want(s.u1ace.heads.join() === 'T1,T2,T3,T4' && s.u1ace.spools.join() === nums(8) && s.u1ace.ex.join() === T.via_ace, 'U1 : 4 tetes, puis les bobines 5 a 8 via multiACE');
   want(s.h2d.bus[0].indexOf(T.nozzle_left) === 0 && s.h2d.bus[1].indexOf(T.nozzle_right) === 0 && s.h2d.bus[0].indexOf(fmt(T.n_filaments, 2)) > 0
        && s.h2d.kv.indexOf(fmt(T.kind_multi, 2, 4)) >= 0, 'H2D : buse gauche, buse droite, 2 filaments chacune');
   want(s.h3c.bus.length === 5 && s.h3c.bus[0].indexOf(fmt(T.nozzle_n, 1)) === 0 && s.h3c.ex.indexOf(fmt(T.nozzles_more, 5, 9)) >= 0
        && s.h3c.kv.indexOf(fmt(T.kind_multi, 9, 9)) >= 0, 'H3C : buses 1 a 4, puis « buses 5 a 9 »');
-  want(s.mini.bus.length === 1 && s.mini.kv.indexOf(T.kind_single) >= 0 && s.mini.cols === 2, 'MINI : une bobine, une buse');
-  want(s.mmu3.kv.indexOf(fmt(T.kind_box, 5)) >= 0 && s.mmu3.cols === 6, 'MK4S MMU3 : 5 bobines');
+  want(s.mini.bus.length === 1 && s.mini.kv.indexOf(T.kind_single) >= 0 && s.mini.cols === 1, 'MINI : une bobine, une buse');
+  want(s.mmu3.kv.indexOf(fmt(T.kind_box, 5)) >= 0 && s.mmu3.cols === 5, 'MK4S MMU3 : 5 bobines');
   want(s.ad5x.kv.indexOf(fmt(T.kind_box, 4)) >= 0 && s.ad5x.bus.length === 1, 'Flashforge AD5X : 4 bobines (IFS), une buse');
   want(s.c5p.heads.join() === 'T1,T2,T3,T4' && s.c5p.ex[0] === T.via_more && s.c5p.kv.indexOf(fmt(T.kind_tools, 4)) >= 0,
        'Flashforge Creator 5 Pro : 4 tetes, le 5e filament « en plus » (pas multiACE)');

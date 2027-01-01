@@ -1,5 +1,11 @@
 # Historique des versions — Munch-3MF (anciennement Mange-3MF)
 
+## 0.21.1 — 01/01/2027
+
+- **Toutes tes bobines sont montrées** (ticket 12) : le dessin de l'imprimante s'arrêtait à 6 bobines et résumait les autres (« filaments 6 à 8 »), alors que la conversion les utilisait toutes. Elles s'affichent maintenant une par une, par rangées de 5 au plus : 8 bobines en 4 + 4. Pareil pour les têtes (Prusa INDX 8T) et pour les bobines de la U1 au-delà de 4 (multiACE).
+- **Corrigé** : avec 10 bobines et autant de couleurs, le placement des couleurs prenait plusieurs secondes, et bien plus au-delà. Il est immédiat, et toujours le meilleur.
+- Tests : `test_0211.py` (nouveau), `tests/ui/check_070.py` complété.
+
 ## 0.21.0 — 31/12/2026
 
 - **Une bobine de plus dans Préparer (Windows)** : les boutons « + » et « − » d'Orca reviennent à côté de « Filament » pour les imprimantes à plusieurs têtes, comme la U1. Orca les cache pour ces imprimantes ; Munch-3MF les remontre, et c'est Orca qui ajoute ou retire le filament.

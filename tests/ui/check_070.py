@@ -27,6 +27,10 @@ RIGS = [  # (nom, imprimante d'Orca ou imitation, couleurs, buse de chaque filam
     ("ad5x", "Flashforge AD5X 0.4 nozzle", ("#F5F5F5", "#FFE11A", "#D32F2F", "#111111"), None),
     ("c5p", "Flashforge Creator 5 Pro 0.4 nozzle", ("#F5F5F5", "#111111", "#D32F2F", "#FFE11A", "#1E5BD8"), None),
     ("j1", "Snapmaker J1 (0.4 nozzle)", ("#F5F5F5", "#111111"), None),
+    # 0.21.1 : plus de 6 bobines (deux AMS, deux AMS et la bobine externe, U1 avec deux ACE)
+    ("ams2", "Bambu Lab P1S 0.4 nozzle", ("#F5F5F5", "#111111", "#D32F2F", "#FFE11A", "#1E5BD8", "#2E7D32", "#FF7A00", "#8E24AA"), None),
+    ("ams2ext", "Bambu Lab P1S 0.4 nozzle", ("#F5F5F5", "#111111", "#D32F2F", "#FFE11A", "#1E5BD8", "#2E7D32", "#FF7A00", "#8E24AA", "#00ACC1"), None),
+    ("u1ace", "Snapmaker U1 (0.4 nozzle)", ("#F5F5F5", "#111111", "#D32F2F", "#FFE11A", "#1E5BD8", "#2E7D32", "#FF7A00", "#8E24AA"), None),
 ]
 
 
